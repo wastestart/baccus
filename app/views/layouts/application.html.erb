@@ -1,8 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html class="h-full">
   <%= render "shared/head" %>
 
-  <body>
-    <%= yield %>
+  <body class="h-full">
+    <div>
+      <%= render "shared/sidebar_mobile" %>
+      <%= render "shared/sidebar" %>
+
+
+      <div class="flex flex-1 flex-col md:pl-64">
+        <%= render "shared/sidebar_mobile_close_button" %>
+        <main class="flex-1">
+          <%= yield %>
+        </main>
+      </div>
+    </div>
   </body>
 </html>
