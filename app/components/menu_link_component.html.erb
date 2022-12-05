@@ -1,0 +1,8 @@
+<%= link_to path, class: classes, data: data do %>
+  <% if icon_path? %>
+    <svg class="text-gray-500 mr-3 flex-shrink-0 h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+      <%= icon_path %>
+    </svg>
+  <% end %>
+  <%= title %>
+<% end %>
