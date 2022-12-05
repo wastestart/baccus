@@ -9,8 +9,14 @@
     <p class="mx-auto mt-6 max-w-lg text-center font-bold text-xl text-white sm:max-w-3xl">Scheduling application. </p>
     <div class="mx-auto mt-10 max-w-sm sm:flex sm:max-w-none sm:justify-center">
       <div class="space-y-4 sm:mx-auto sm:inline-grid sm:grid-cols-2 sm:gap-5 sm:space-y-0">
-        <%= render(PrimaryLinkButtonComponent.new(title: "Log In", path: "#" )) %>
-        <%= render(SecondaryLinkButtonComponent.new(title: "Sign Up", path: "#" )) %>        
+        <% if User.count == 0 %>
+          <div class="col-span-2">
+            <%= render(PrimaryLinkButtonComponent.new(title: "Create Admin Account", path: new_user_registration_path )) %>
+          </div>
+        <% else %>
+          <%= render(PrimaryLinkButtonComponent.new(title: "Log In", path: new_user_session_path )) %>
+          <%= render(SecondaryLinkButtonComponent.new(title: "Request Access", path: "#" )) %>        
+        <% end %>
       </div>
     </div>
   </div>

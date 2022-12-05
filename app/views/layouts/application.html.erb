@@ -4,12 +4,16 @@
 
   <body class="h-full">
     <div>
-      <%= render "shared/sidebar_mobile" %>
-      <%= render "shared/sidebar" %>
+      <% if user_signed_in? %>
+        <%= render "shared/sidebar_mobile" %>
+        <%= render "shared/sidebar" %>
+      <% end %>
 
 
       <div class="flex flex-1 flex-col md:pl-64">
-        <%= render "shared/sidebar_mobile_close_button" %>
+        <% if user_signed_in? %>
+          <%= render "shared/sidebar_mobile_close_button" %>
+        <% end %>
         <main class="flex-1">
           <%= yield %>
         </main>
