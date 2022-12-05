@@ -3,7 +3,12 @@
   <%= render "shared/head" %>
 
   <body class="h-full">
-    <div>
+    <div data-controller="slideover" data-slideover-open-value="false" 
+        data-slideover-invisible-class="-translate-x-full,opacity-0" 
+        data-slideover-visible-class="translate-x-0,opacity-100" 
+        data-slideover-entering-class="" data-slideover-enter-timeout="300,300" 
+        data-slideover-leaving-class="" data-slideover-leave-timeout="300,0" 
+        data-slideover-active-target="#slideover-target" aria-haspopup="true" aria-expanded="false">
       <% if user_signed_in? %>
         <%= render "shared/sidebar_mobile" %>
         <%= render "shared/sidebar" %>
@@ -12,7 +17,7 @@
 
       <div class="flex flex-1 flex-col md:pl-64">
         <% if user_signed_in? %>
-          <%= render "shared/sidebar_mobile_close_button" %>
+          <%= render "shared/sidebar_mobile_show_button" %>
         <% end %>
         <main class="flex-1">
           <%= yield %>

@@ -4,7 +4,7 @@
   <div class="flex min-h-0 flex-1 flex-col border-r border-gray-200 bg-white">
     <div class="flex flex-1 flex-col overflow-y-auto pt-5 pb-4">
       <div class="flex flex-shrink-0 items-center px-4">
-        <img class="h-8 w-auto" src="https://tailwindui.com/img/logos/mark.svg?color=indigo&shade=600" alt="Your Company">
+        <%= image_tag "calendar-time-svgrepo-com.svg", class: "h-8 w-auto", alt: "Baccus" %>
       </div>
       <nav class="mt-5 flex-1 space-y-1 bg-white px-2">
         <!-- Current: "bg-gray-100 text-gray-900", Default: "text-gray-600 hover:bg-gray-50 hover:text-gray-900" -->
@@ -62,17 +62,13 @@
       </nav>
     </div>
     <div class="flex flex-shrink-0 border-t border-gray-200 p-4">
-      <a href="#" class="group block w-full flex-shrink-0">
+      <%= link_to destroy_user_session_path, class:"group block w-full flex-shrink-0", method: :delete, data: { turbo_method: :delete } do %>
         <div class="flex items-center">
-          <div>
-            <img class="inline-block h-9 w-9 rounded-full" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80" alt="">
-          </div>
           <div class="ml-3">
-            <p class="text-sm font-medium text-gray-700 group-hover:text-gray-900">Tom Cook</p>
-            <p class="text-xs font-medium text-gray-500 group-hover:text-gray-700">View profile</p>
+            <p class="text-sm font-medium text-gray-700 group-hover:text-gray-900">Log Out</p>
           </div>
         </div>
-      </a>
+      <% end %>
     </div>
   </div>
 </div>

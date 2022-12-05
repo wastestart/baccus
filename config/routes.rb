@@ -1,7 +1,10 @@
 Rails.application.routes.draw do
+  get 'dashboards/index'
   devise_for :users
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "home#index"
   get 'about/index'
+
+  resources :dashboards, only: [:index]
 end
