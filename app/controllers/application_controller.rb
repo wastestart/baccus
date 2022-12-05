@@ -3,6 +3,10 @@ class ApplicationController < ActionController::Base
 
   protected
 
+  def authenticate_admin!
+    redirect_to root_path unless current_user.admin
+  end
+
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :admin])
   end

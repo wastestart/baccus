@@ -1,14 +1,13 @@
 # frozen_string_literal: true
 
 class MenuGroupComponent < ApplicationComponent
-  private attr_reader :title, :path, :link_classes, :data
+  private attr_reader :title, :link_classes, :data
 
   renders_one :icon_path
   renders_many :menu_group_items, MenuGroupItemComponent
 
-  def initialize(title:, path:, link_classes: nil, data: nil)
+  def initialize(title:, link_classes: nil, data: nil)
     @title = title
-    @path = path
     @link_classes = link_classes
     @data = data
   end

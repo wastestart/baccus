@@ -7,4 +7,5 @@ Rails.application.routes.draw do
   get 'about/index'
 
   resources :dashboards, only: [:index]
+  resources :organisations, only: [:edit, :update]
 end

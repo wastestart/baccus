@@ -1,0 +1,29 @@
+class OrganisationsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :authenticate_admin!
+
+  # GET /organisations/1/edit
+  def edit
+    @organisation = Organisation.first
+  end
+
+  def update
+    @organisation = Organisation.first
+    if @organisation.update(organisation_params)
+      redirect_to dashboards_path, notice: "Organisation was successfully updated."
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_organisation
+      @organisation = Organisation.find(params[:id])
+    end
+
+    # Only allow a list of trusted parameters through.
+    def organisation_params
+      params.require(:organisation).permit(:name)
+    end
+end

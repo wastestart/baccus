@@ -1,0 +1,28 @@
+<%= form_with(model: organisation) do |form| %>
+  <% if organisation.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-lg mt-3">
+      <h2><%= pluralize(organisation.errors.count, "error") %> prohibited this organisation from being saved:</h2>
+
+      <ul>
+        <% organisation.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+
+  <div class="grid grid-cols-2 gap-1">
+    <div>
+      <%= render Forms::FieldComponent.new(form, :name) do |field| %>
+        <% field.with_input_text(rounded: true) %>
+      <% end %>
+    </div>
+    <div>
+    </div>
+  </div>
+
+  <div class="pt-6">
+    <%= render Forms::ButtonSubmitComponent.new(text: "Update Organisation") %>
+  </div>
+<% end %>
