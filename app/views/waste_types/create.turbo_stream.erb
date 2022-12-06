@@ -1,0 +1,6 @@
+<%= turbo_stream.prepend "waste_types" do %>
+  <%= render "waste_type", waste_type: @waste_type %>
+<% end %>
+<%= turbo_stream.replace "#{dom_id(WasteType.new)}_form" do %>
+  <%= render "form", waste_type: WasteType.new %>
+<% end %>

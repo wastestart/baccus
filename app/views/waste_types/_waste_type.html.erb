@@ -1,0 +1,5 @@
+<li id="<%= "#{dom_id(waste_type)}_container" %>" class="py-2 px-4 border-b border-gray-300">
+  <%= turbo_frame_tag dom_id(waste_type) do %>
+    <%= link_to waste_type.description, edit_waste_type_path(waste_type) %>
+  <% end %>
+</li>

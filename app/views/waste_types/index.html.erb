@@ -1,0 +1,10 @@
+<%= render(TypeIndexContainerComponent.new(title: "Waste Types", frame: "waste_types", sub_title: "Waste Types you collect in your organisation. Click on the type to edit.")) do %>
+  <%= turbo_frame_tag "waste_types_container", class: "block w-full py-2 px-4 border border-gray-200 shadow-sm max-w-lg" do %>
+    <div class="py-2 px-4">
+      <%= render "form", waste_type: WasteType.new %>
+    </div>
+    <ul id="waste_types">
+      <%= render @waste_types %>
+    </ul>
+  <% end %>
+<% end %>
