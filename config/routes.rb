@@ -13,4 +13,5 @@ Rails.application.routes.draw do
   # Settings
   resources :locations, except: [:show, :destroy]
   resources :suppliers, except: [:show, :destroy]
+  resources :vehicles, except: [:show, :destroy]
 end

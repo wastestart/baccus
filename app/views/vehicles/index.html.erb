@@ -1,0 +1,48 @@
+
+<%= render(IndexContainerComponent.new(title: "Vehicles", frame: "vehicles", query: @query, search_field_name: :registration_no_cont, new_path: new_vehicle_path, sub_title: "Vehicles in your organistion, you manage schedules from")) do %>
+  <%= turbo_frame_tag "vehicles" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :registration_no) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :notes) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :location_name, "Location") %>
+      <% end %>       
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :hired) %>
+      <% end %>      
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
+      <% end %>    
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @vehicles.each do |vehicle| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to vehicle.registration_no, edit_vehicle_path(vehicle), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to vehicle.notes.to_s.truncate(80), edit_vehicle_path(vehicle), class: "block" %>        
+          <% end %>
+          <% row.with_cell primary: true do %>
+            <%= link_to vehicle.location.name, edit_vehicle_path(vehicle), class: "block" %>
+          <% end %>          
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(vehicle.hired) %>
+          <% end %>          
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(vehicle.active) %>
+          <% end %>        
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_vehicle_path(vehicle), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "vehicles", pagy: @pagy) %>
+  <% end %>  
+<% end %>

@@ -3,7 +3,7 @@
 class Forms::SelectInputComponent < Forms::BaseComponent
     private attr_reader :options, :include_blank, :classes, :read_only, :rounded, :data
   
-    def initialize(form, field, options:, classes: nil, include_blank: false, read_only: false, rounded: false, data: nil)
+    def initialize(form, field, options:, classes: nil, include_blank: false, read_only: false, rounded: true, data: nil)
       super(form, field)
       @options = options
       @include_blank = include_blank

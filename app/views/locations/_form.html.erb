@@ -1,7 +1,7 @@
 <%= form_with(model: location, autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(location) %>
   <div class="space-y-6 bg-white max-w-lg">
-    <div class="grid grid-cols-2 gap-1">
+    <div class="grid grid-cols-2 gap-2">
       <div class="col-span-2" >
         <%= render Forms::FieldComponent.new(form, :name) do |field| %>
           <% field.with_input_text %>
