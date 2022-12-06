@@ -1,0 +1,6 @@
+<%= turbo_stream.prepend "employee_roles" do %>
+  <%= render "employee_role", employee_role: @employee_role %>
+<% end %>
+<%= turbo_stream.replace "#{dom_id(EmployeeRole.new)}_form" do %>
+  <%= render "form", employee_role: EmployeeRole.new %>
+<% end %>

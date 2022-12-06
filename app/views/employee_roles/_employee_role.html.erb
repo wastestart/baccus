@@ -1,0 +1,5 @@
+<li id="<%= "#{dom_id(employee_role)}_container" %>" class="py-2 px-4 border-b border-gray-300">
+  <%= turbo_frame_tag dom_id(employee_role) do %>
+    <%= link_to employee_role.description, edit_employee_role_path(employee_role) %>
+  <% end %>
+</li>
