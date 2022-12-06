@@ -1,0 +1,48 @@
+
+<%= render(IndexContainerComponent.new(title: "Locations", frame: "locations", query: @query, search_field_name: :name_cont, new_path: new_location_path, sub_title: "Locations in your organistion, you manage schedules from")) do %>
+  <%= turbo_frame_tag "locations" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :name) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :address) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :post_code) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :tel_no) %>
+      <% end %>      
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
+      <% end %>    
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @locations.each do |location| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to location.name, edit_location_path(location), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to location.address.to_s.truncate(80), edit_location_path(location), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to location.post_code.to_s, edit_location_path(location), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to location.tel_no.to_s, edit_location_path(location), class: "block" %>        
+          <% end %>          
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(location.active) %>
+          <% end %>        
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_location_path(location), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "locations", pagy: @pagy) %>
+  <% end %>  
+<% end %>

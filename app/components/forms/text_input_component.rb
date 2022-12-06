@@ -3,7 +3,7 @@
 # frozen_string_literal: true
 
 class Forms::TextInputComponent < Forms::BaseComponent
-    def initialize(form, field, classes: nil, type: :text, placeholder: nil, autocomplete: nil, autofocus: false, data: nil, read_only: false, rounded: false)
+    def initialize(form, field, classes: nil, type: :text, placeholder: nil, autocomplete: nil, autofocus: false, data: nil, read_only: false, rounded: true)
       super(form, field)
       @type = type
       @placeholder = placeholder

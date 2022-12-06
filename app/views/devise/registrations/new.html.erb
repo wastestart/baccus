@@ -11,16 +11,16 @@
       <%= f.hidden_field :admin, value: User.count == 0 ? true : false %>
       <div class="-space-y-px rounded-md shadow-sm">
         <%= render Forms::FieldComponent.new(f, :name, label: "Full Name", label_class: "sr-only") do |field| %>
-          <% field.with_input_text(classes: "rounded-t-md", placeholder: "Name", autofocus: true) %>
+          <% field.with_input_text(classes: "rounded-t-md", placeholder: "Name", autofocus: true, rounded: false) %>
         <% end %>
         <%= render Forms::FieldComponent.new(f, :email, label: "Email address", label_class: "sr-only") do |field| %>
-          <% field.with_input_email(autocomplete: "email", placeholder: "Email address") %>
+          <% field.with_input_email(autocomplete: "email", placeholder: "Email address", rounded: false) %>
         <% end %>
         <%= render Forms::FieldComponent.new(f, :password, label: "Password", label_class: "sr-only") do |field| %>
-          <% field.with_input_password(autocomplete: "new-password", placeholder: "Password") %>
+          <% field.with_input_password(autocomplete: "new-password", placeholder: "Password", rounded: false) %>
         <% end %>
         <%= render Forms::FieldComponent.new(f, :password_confirmation, label: "Password Confirmation", label_class: "sr-only") do |field| %>
-          <% field.with_input_password(classes: "rounded-b-md", autocomplete: "new-password", placeholder: "Password Confirmation") %>
+          <% field.with_input_password(classes: "rounded-b-md", autocomplete: "new-password", placeholder: "Password Confirmation", rounded: false) %>
         <% end %>        
       </div>
 

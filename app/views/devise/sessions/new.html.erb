@@ -16,10 +16,10 @@
       <%= render "devise/shared/error_messages", resource: resource %>
       <div class="-space-y-px rounded-md shadow-sm">
         <%= render Forms::FieldComponent.new(f, :email, label: "Email address", label_class: "sr-only") do |field| %>
-          <% field.with_input_email(classes: "rounded-t-md", autocomplete: "email", placeholder: "Email address", autofocus: true) %>
+          <% field.with_input_email(classes: "rounded-t-md", autocomplete: "email", placeholder: "Email address", autofocus: true, rounded: false) %>
         <% end %>
         <%= render Forms::FieldComponent.new(f, :password, label: "Password", label_class: "sr-only") do |field| %>
-          <% field.with_input_password(classes: "rounded-b-md", autocomplete: "current-password", placeholder: "Password") %>
+          <% field.with_input_password(classes: "rounded-b-md", autocomplete: "current-password", placeholder: "Password", rounded: false) %>
         <% end %>        
       </div>
 

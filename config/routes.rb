@@ -1,4 +1,5 @@
 Rails.application.routes.draw do
+
   get 'dashboards/index'
   devise_for :users
 
@@ -7,5 +8,10 @@ Rails.application.routes.draw do
   get 'about/index'
 
   resources :dashboards, only: [:index]
+
+  # Only allow one organisation to be created
   resources :organisations, only: [:edit, :update]
+
+  # Settings
+  resources :locations, except: [:show, :destroy]
 end

@@ -1,4 +1,5 @@
 class ApplicationController < ActionController::Base
+  include Pagy::Backend
   before_action :configure_permitted_parameters, if: :devise_controller?
 
   protected
@@ -9,5 +10,71 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :admin])
+  end
+
+  def ransack_query(model, default_sort = "", default_filters = {})
+    page = current_page
+
+    params[:query] = {} if params[:query].nil?
+
+    apply_sort_to_ransack_params(default_sort)
+
+    apply_query_to_ransack_params(default_filters)
+
+    # this can be expanded to have default filters applied to all queries
+    # e.g.  query = model.column_names.include?("organisation_id") ? model.where(organisation_id: current_user.current_organisation.id) : model
+    query = model 
+
+    ransack_query = query.ransack(params[:query])
+    
+    return ransack_query, page
+  end
+
+  private
+
+  def current_page
+    # update kredis hash with current page if user has changed page then return current page from kredis hash or default to 1
+    page_key = search_hash_key("page")
+    current_user.index_settings.update(page_key =>  params[:page]) if params[:page].present?
+    current_user.index_settings[page_key] || 1
+  end
+
+  def apply_sort_to_ransack_params(default_sort)
+    # update kredis hash with current sort if user has changed sort then return sort from kredis hash or default to default_sort
+    sort_key = search_hash_key("sort")
+    current_user.index_settings.update(sort_key =>  params[:query][:s]) if params[:query][:s].present?
+    params[:query][:s] = current_user.index_settings[sort_key]|| default_sort
+  end
+
+  def apply_query_to_ransack_params(default_filters)
+    # update kredis hash with current query if user has changed query then return query from kredis hash and apply any default filters
+    params[:query].each do |key, value|
+      next if key == "s"
+      query_key = search_hash_key(key)
+      current_user.index_searches.update(query_key =>  value)
+    end
+
+    current_user.index_searches.keys.each do |key|
+      query_key = search_query_key_from_hash_key(key)
+      next if query_key.nil?
+      params[:query][query_key] = current_user.index_searches[key] if params[:query][query_key].nil?
+    end
+
+    default_filters.each do |key, value|
+      params[:query][key] = value if params[:query][key].nil?
+    end
+  end
+
+  def search_hash_key(name, path = nil)
+    full_path = path&.split("?") || request.fullpath.split("?")
+    session_path = full_path.first.split("/")
+    "#{session_path.second_to_last}_#{session_path.last}_#{name}"
+  end
+
+  def search_query_key_from_hash_key(hash_key)
+    base_key = search_hash_key("")
+    return nil unless hash_key.start_with?(base_key)
+
+    hash_key.split(base_key).last
   end
 end
