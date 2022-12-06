@@ -1,5 +1,4 @@
 Rails.application.routes.draw do
-  resources :employee_roles
   devise_for :users
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -15,4 +14,8 @@ Rails.application.routes.draw do
   resources :locations, except: [:show, :destroy]
   resources :suppliers, except: [:show, :destroy]
   resources :vehicles, except: [:show, :destroy]
+
+  # Types
+  resources :route_types, except: [:show, :destroy, :new]
+  resources :employee_roles, except: [:show, :destroy, :new]
 end

@@ -1,0 +1,6 @@
+<%= turbo_stream.prepend "route_types" do %>
+  <%= render "route_type", route_type: @route_type %>
+<% end %>
+<%= turbo_stream.replace "#{dom_id(RouteType.new)}_form" do %>
+  <%= render "form", route_type: RouteType.new %>
+<% end %>
