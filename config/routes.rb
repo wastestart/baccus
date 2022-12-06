@@ -1,12 +1,10 @@
 Rails.application.routes.draw do
-
-  get 'dashboards/index'
   devise_for :users
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   root "home#index"
   get 'about/index'
-
+  
   resources :dashboards, only: [:index]
 
   # Only allow one organisation to be created
@@ -14,4 +12,5 @@ Rails.application.routes.draw do
 
   # Settings
   resources :locations, except: [:show, :destroy]
+  resources :suppliers, except: [:show, :destroy]
 end
