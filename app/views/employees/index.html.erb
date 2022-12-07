@@ -1,5 +1,8 @@
 
-<%= render(IndexContainerComponent.new(title: "Employees", frame: "employees", query: @query, search_field_name: :last_name_or_first_name_cont, new_path: new_employee_path, sub_title: "Locations in your organistion, you manage schedules from")) do %>
+<%= render(IndexContainerComponent.new(title: "Employees", new_path: new_employee_path, sub_title: "Locations in your organistion, you manage schedules from")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "employees", placeholder: "employees", query: @query, search_field_name: :last_name_or_first_name_cont, active_filter: true %>
+  <% end %>
   <%= turbo_frame_tag "employees" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>
