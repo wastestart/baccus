@@ -1,5 +1,8 @@
 
-<%= render(IndexContainerComponent.new(title: "Duties", frame: "duty_types", query: @query, search_field_name: :description_cont, new_path: new_duty_type_path, sub_title: "Duty types (e.g. working, holiday) etc. your employees undertake")) do %>
+<%= render(IndexContainerComponent.new(title: "Duties", new_path: new_duty_type_path, sub_title: "Duty types (e.g. working, holiday) etc. your employees undertake")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "duty_types", placeholder: "duty types", query: @query, search_field_name: :description_cont, active_filter: true %>
+  <% end %>
   <%= turbo_frame_tag "duty_types" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>

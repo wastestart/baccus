@@ -1,4 +1,4 @@
-<%= render(TypeIndexContainerComponent.new(title: "Route Types", frame: "route_types", sub_title: "Route Types you undertake in your organisation. Click on the type to edit.")) do %>
+<%= render(TypeIndexContainerComponent.new(title: "Route Types", sub_title: "Route Types you undertake in your organisation. Click on the type to edit.")) do %>
   <%= turbo_frame_tag "route_types_container", class: "block w-full py-2 px-4 border border-gray-200 shadow-sm max-w-lg" do %>
     <div class="py-2 px-4">
       <%= render "form", route_type: RouteType.new %>

@@ -1,5 +1,8 @@
 
-<%= render(IndexContainerComponent.new(title: "Adjustment Reasons", frame: "adjustment_reasons", query: @query, search_field_name: :description_cont, new_path: new_adjustment_reason_path, sub_title: "Reasons for bonus and deductions and amounts paid for them")) do %>
+<%= render(IndexContainerComponent.new(title: "Adjustment Reasons", new_path: new_adjustment_reason_path, sub_title: "Reasons for bonus and deductions and amounts paid for them")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "adjustment_reasons", placeholder: "adjustment reasons", query: @query, search_field_name: :description_cont, active_filter: true %>
+  <% end %>
   <%= turbo_frame_tag "adjustment_reasons" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>

@@ -1,4 +1,4 @@
-<%= render(TypeIndexContainerComponent.new(title: "Employee Roles", frame: "employee_roles", sub_title: "Roles your employees can undertake in your organisation. Click on role to edit.")) do %>
+<%= render(TypeIndexContainerComponent.new(title: "Employee Roles", sub_title: "Roles your employees can undertake in your organisation. Click on role to edit.")) do %>
   <%= turbo_frame_tag "employee_roles_container", class: "block w-full py-2 px-4 border border-gray-200 shadow-sm max-w-lg" do %>
     <div class="py-2 px-4">
       <%= render "form", employee_role: EmployeeRole.new %>
