@@ -1,0 +1,2 @@
+module DutyTypesHelper
+end
