@@ -19,4 +19,7 @@ Rails.application.routes.draw do
   resources :route_types, except: [:show, :destroy, :new]
   resources :employee_roles, except: [:show, :destroy, :new]
   resources :waste_types, except: [:show, :destroy, :new]
+
+  # Employees
+  resources :employees, except: [:destroy]
 end

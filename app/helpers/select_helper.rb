@@ -1,5 +1,9 @@
 module SelectHelper
   def locations_for_select(selected = nil)
     Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
-  end  
+  end
+
+  def employee_roles_for_select(selected = nil)
+    EmployeeRole.where(active: true).or(EmployeeRole.where(id: selected)).order(:description).map { |employee_role| [employee_role.description, employee_role.id] }
+  end
 end

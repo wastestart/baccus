@@ -1,0 +1,57 @@
+
+<%= render(IndexContainerComponent.new(title: "Employees", frame: "employees", query: @query, search_field_name: :last_name_or_first_name_cont, new_path: new_employee_path, sub_title: "Locations in your organistion, you manage schedules from")) do %>
+  <%= turbo_frame_tag "employees" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :last_name, "Name") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :employee_role_description, "Role") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :location_name, "Location") %>
+      <% end %>         
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :email) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :mobile_no) %>
+      <% end %>  
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
+      <% end %>    
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @employees.each do |employee| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to employee.name, edit_employee_path(employee), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to employee.employee_role&.description || "", edit_employee_path(employee), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to employee.location&.name || "", edit_employee_path(employee), class: "block" %>        
+          <% end %>          
+          <% row.with_cell small_visible: false do %>
+            <%= link_to employee.email.to_s, edit_employee_path(employee), class: "block" %>        
+          <% end %>                    
+          <% row.with_cell small_visible: false do %>
+            <%= link_to employee.email.to_s, edit_employee_path(employee), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to employee.mobile_no.to_s, edit_employee_path(employee), class: "block" %>        
+          <% end %>      
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(employee.active) %>
+          <% end %>        
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_employee_path(employee), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "employees", pagy: @pagy) %>
+  <% end %>  
+<% end %>

@@ -4,7 +4,7 @@
     <div class="grid grid-cols-2 gap-2">
       <div class="col-span-2" >
         <%= render Forms::FieldComponent.new(form, :name) do |field| %>
-          <% field.with_input_text %>
+          <% field.with_input_text(autofocus: true) %>
         <% end %>
       </div>
               

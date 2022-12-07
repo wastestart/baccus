@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_06_223445) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_07_140810) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -19,6 +19,23 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_06_223445) do
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "employees", force: :cascade do |t|
+    t.string "first_name"
+    t.string "last_name"
+    t.string "payroll_no"
+    t.string "tel_no"
+    t.string "mobile_no"
+    t.string "email"
+    t.bigint "location_id"
+    t.bigint "employee_role_id"
+    t.boolean "agency", default: false
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
+    t.index ["location_id"], name: "index_employees_on_location_id"
   end
 
   create_table "locations", force: :cascade do |t|
@@ -92,5 +109,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_06_223445) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "employees", "employee_roles"
+  add_foreign_key "employees", "locations"
   add_foreign_key "vehicles", "locations"
 end
