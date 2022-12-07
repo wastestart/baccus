@@ -11,6 +11,7 @@ Rails.application.routes.draw do
   resources :organisations, only: [:edit, :update]
 
   # Settings
+  resources :adjustment_reasons, except: [:show, :destroy]
   resources :duty_types, except: [:show, :destroy]
   resources :locations, except: [:show, :destroy]
   resources :suppliers, except: [:show, :destroy]

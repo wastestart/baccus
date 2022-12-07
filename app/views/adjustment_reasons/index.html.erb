@@ -1,0 +1,42 @@
+
+<%= render(IndexContainerComponent.new(title: "Adjustment Reasons", frame: "adjustment_reasons", query: @query, search_field_name: :description_cont, new_path: new_adjustment_reason_path, sub_title: "Reasons for bonus and deductions and amounts paid for them")) do %>
+  <%= turbo_frame_tag "adjustment_reasons" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :description) %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :adjustment_type_description, "Type") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :amount) %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
+      <% end %>    
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @adjustment_reasons.each do |adjustment_reason| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to adjustment_reason.description, edit_adjustment_reason_path(adjustment_reason), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to adjustment_reason.adjustment_type.description, edit_adjustment_reason_path(adjustment_reason), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to adjustment_reason.amount, edit_adjustment_reason_path(adjustment_reason), class: "block" %>
+          <% end %>   
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(adjustment_reason.active) %>
+          <% end %>        
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_adjustment_reason_path(adjustment_reason), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "adjustment_reasons", pagy: @pagy) %>
+  <% end %>  
+<% end %>

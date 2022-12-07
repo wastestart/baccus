@@ -6,3 +6,6 @@
 #   movies = Movie.create([{ name: "Star Wars" }, { name: "Lord of the Rings" }])
 #   Character.create(name: "Luke", movie: movies.first)
 Organisation.create(name: "Your Organisation Name") if Organisation.count.zero?
+
+AdjustmentType.create(description: "Bonus") if AdjustmentType.where(description: "Bonus").count.zero?
+AdjustmentType.create(description: "Deduction") if AdjustmentType.where(description: "Deduction").count.zero?

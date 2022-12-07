@@ -10,9 +10,25 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_07_145719) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_07_154551) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
+
+  create_table "adjustment_reasons", force: :cascade do |t|
+    t.string "description"
+    t.bigint "adjustment_type_id", null: false
+    t.decimal "amount", precision: 10, scale: 2
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["adjustment_type_id"], name: "index_adjustment_reasons_on_adjustment_type_id"
+  end
+
+  create_table "adjustment_types", force: :cascade do |t|
+    t.string "description"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
 
   create_table "duty_types", force: :cascade do |t|
     t.string "description"
@@ -118,6 +134,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_07_145719) do
     t.datetime "updated_at", null: false
   end
 
+  add_foreign_key "adjustment_reasons", "adjustment_types"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
   add_foreign_key "vehicles", "locations"

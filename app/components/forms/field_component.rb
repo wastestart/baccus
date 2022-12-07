@@ -9,7 +9,8 @@ class Forms::FieldComponent < ApplicationComponent
       # time: ->(**args) { Forms::TextInputComponent.new(form, field, type: :time, **args) },
       email: ->(**args) { Forms::TextInputComponent.new(form, field, type: :email, **args) },    
       password: ->(**args) { Forms::TextInputComponent.new(form, field, type: :password, **args) },
-      number: ->(**args) { Forms::TextInputComponent.new(form, field, type: :number, **args) }    
+      number: ->(**args) { Forms::TextInputComponent.new(form, field, type: :number, **args) },
+      currency: ->(**args) { Forms::TextInputComponent.new(form, field, type: :currency, **args) },    
     }
   
     attr_reader :form, :field, :label, :help, :label_class

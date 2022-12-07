@@ -23,7 +23,7 @@ class MenuGroupComponent < ApplicationComponent
   private
 
   def classes
-    "#{link_classes} #{active_class} group flex items-center px-2 py-2 text-sm font-medium rounded-md"
+    "#{link_classes} #{active_class} group flex items-center px-2 py-2 text-base font-medium rounded-md"
   end
 
   def active_class 

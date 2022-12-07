@@ -16,13 +16,14 @@ class Forms::TextInputComponent < Forms::BaseComponent
     end
   
     def call
-      form.send(method, field, class: input_class, autocomplete: @autocomplete, placeholder: @placeholder, autofocus: @autofocus, data: @data, min: min, disabled: @read_only)
+      form.send(method, field, class: input_class, autocomplete: @autocomplete, placeholder: @placeholder, autofocus: @autofocus, data: @data, min: min, step: step, disabled: @read_only)
     end
   
     private
   
     def method
-      "#{@type}_field"
+      type = @type == :currency ? :number : @type
+      "#{type}_field"
     end
   
     def rounded_class 
@@ -31,6 +32,10 @@ class Forms::TextInputComponent < Forms::BaseComponent
   
     def min
       @type == :number ? 0 : nil
+    end
+
+    def step
+      @type == :currency ? 0.01 : nil
     end
   
     def input_class
