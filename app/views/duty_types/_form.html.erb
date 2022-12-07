@@ -1,37 +1,29 @@
-<%= form_with(model: duty_type) do |form| %>
-  <% if duty_type.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(duty_type.errors.count, "error") %> prohibited this duty_type from being saved:</h2>
 
-      <ul>
-        <% duty_type.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+<%= form_with(model: duty_type, autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(duty_type) %>
+  <div class="space-y-6 bg-white max-w-xl">
+    <div class="grid grid-cols-2 gap-2">
+      <div class="col-span-2" >
+        <%= render Forms::FieldComponent.new(form, :description) do |field| %>
+          <% field.with_input_text(autofocus: true) %>
         <% end %>
-      </ul>
+      </div>
+      <div class="mt-2">
+        <%= render Forms::CheckboxInputComponent.new(form, :working) %>
+      </div>         
+      <div class="mt-2">
+        <%= render Forms::CheckboxInputComponent.new(form, :authorised) %>
+      </div>                                          
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :description, style: "display: block" %>
-    <%= form.text_field :description %>
   </div>
+  <div class="bg-white py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCancelComponent.new(duty_types_path) %>         
 
-  <div>
-    <%= form.label :working, style: "display: block" %>
-    <%= form.check_box :working %>
-  </div>
-
-  <div>
-    <%= form.label :authorised, style: "display: block" %>
-    <%= form.check_box :authorised %>
-  </div>
-
-  <div>
-    <%= form.label :active, style: "display: block" %>
-    <%= form.check_box :active %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
+    </div>
+    <div class=" text-right">
+      <%= render Forms::CheckboxInputComponent.new(form, :active) %>
+    </div>
+  </div>    
 <% end %>
