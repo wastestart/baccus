@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 class IndexContainerComponent < ApplicationComponent
-  include Ransack::Helpers::FormHelper 
+  include ApplicationHelper
   attr_reader :title, :sub_title, :query, :search_field_name, :frame, :active_filter, :new_path
 
   def initialize(title:, frame:, query:, search_field_name:, new_path: nil, sub_title: "", active_filter: true)
