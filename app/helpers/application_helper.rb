@@ -1,3 +1,3 @@
 module ApplicationHelper
-  include Ransack::Helpers::FormHelper 
+  #include Ransack::Helpers::FormHelper 
 end
