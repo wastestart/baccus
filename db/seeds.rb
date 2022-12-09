@@ -9,3 +9,6 @@ Organisation.create(name: "Your Organisation Name") if Organisation.count.zero?
 
 AdjustmentType.create(description: "Bonus") if AdjustmentType.where(description: "Bonus").count.zero?
 AdjustmentType.create(description: "Deduction") if AdjustmentType.where(description: "Deduction").count.zero?
+
+FrequencyType.create(description: "Weekly", weeks: 1) if FrequencyType.where(description: "Weekly").count.zero?
+FrequencyType.create(description: "Fortnightly", weeks: 2) if FrequencyType.where(description: "Fortnightly").count.zero?

@@ -1,0 +1,82 @@
+
+<%= form_with(model: plan, autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(plan) %>
+  <div class="space-y-6 bg-white max-w-4xl">
+    <div class="grid grid-cols-3 gap-4">
+      <div class="col-span-2" >
+        <%= render Forms::FieldComponent.new(form, :name) do |field| %>
+          <% field.with_input_text(autofocus: true) %>
+        <% end %>
+      </div>
+      <div>
+        <%= render Forms::FieldComponent.new(form, :location_id, label: "Location") do |field| %>
+          <% field.with_input_select(options: locations_for_select(form.object.location_id), include_blank: true) %>
+        <% end %>
+      </div>
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :frequency_type_id, label: "Frequency") do |field| %>
+          <% field.with_input_select(options: frequency_types_for_select, include_blank: true) %>
+        <% end %>
+      </div>
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :start, label: "Start Date") do |field| %>
+          <% field.with_input_date %>
+        <% end %>        
+      </div>
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :end, label: "End Date") do |field| %>
+          <% field.with_input_date %>
+        <% end %>        
+      </div>
+      <div>
+        <%= render Forms::FieldComponent.new(form, :route_type_id, label: "Route Type") do |field| %>
+          <% field.with_input_select(options: route_types_for_select(form.object.route_type_id), include_blank: true) %>
+        <% end %>
+      </div>
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :waste_type_id, label: "Waste Type") do |field| %>
+          <% field.with_input_select(options: waste_types_for_select(form.object.waste_type_id), include_blank: true) %>
+        <% end %>
+      </div>
+      <div class="" >
+      </div>
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle") do |field| %>
+          <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
+        <% end %>
+      </div>            
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :driver_id, label: "Driver") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.driver_id), include_blank: true) %>
+        <% end %>
+      </div>
+      <div class="" >
+      </div>      
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_a_id, label: "Helper A") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_a_id), include_blank: true) %>
+        <% end %>
+      </div>  
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_b_id, label: "Helper B") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_b_id), include_blank: true) %>
+        <% end %>
+      </div>  
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_c_id, label: "Helper C") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_c_id), include_blank: true) %>
+        <% end %>
+      </div>                                            
+    </div>
+  </div>
+  <div class="bg-white py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCancelComponent.new(plans_path) %>         
+
+    </div>
+    <div class=" text-right">
+      <%= render Forms::CheckboxInputComponent.new(form, :active) %>
+    </div>
+  </div>    
+<% end %>

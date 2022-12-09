@@ -31,7 +31,7 @@
           <% row.with_cell small_visible: false do %>
             <%= link_to vehicle.notes.to_s.truncate(80), edit_vehicle_path(vehicle), class: "block" %>        
           <% end %>
-          <% row.with_cell primary: true do %>
+          <% row.with_cell do %>
             <%= link_to vehicle.location.name, edit_vehicle_path(vehicle), class: "block" %>
           <% end %>          
           <% row.with_cell do %>

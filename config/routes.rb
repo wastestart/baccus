@@ -25,4 +25,7 @@ Rails.application.routes.draw do
 
   # Employees
   resources :employees, except: [:destroy]
+
+  # Plans and Schedules
+  resources :plans, except: [:destroy]
 end

@@ -1,0 +1,69 @@
+
+<%= render(IndexContainerComponent.new(title: "Plans", new_path: new_plan_path, sub_title: "Schedule plans in your organisation, these are templates and occurences of the plan are created at the specified frequency.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "plans", placeholder: "plans", query: @query, search_field_name: :name_cont, active_filter: true %>
+  <% end %>
+  <%= turbo_frame_tag "plans" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :last_name, "Name") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :route_type_description, "Type") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :waste_type_description, "Waste") %>
+      <% end %>         
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :frequency_type_description, "Frequency") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :driver_last_name, "Driver") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :start) %>
+      <% end %>  
+      <% table.with_header small_visible: false do |header| %>
+        Day
+      <% end %>        
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
+      <% end %>           
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @plans.each do |plan| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to plan.name, edit_plan_path(plan), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.route_type&.description || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.waste_type&.description || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>          
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.frequency_type&.description || "", edit_plan_path(plan), class: "block" %>           
+          <% end %>                    
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.driver&.name || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.start.strftime("%d/%m/%y"), edit_plan_path(plan), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.start.strftime("%A"), edit_plan_path(plan), class: "block" %>        
+          <% end %>               
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(plan.active) %>
+          <% end %>        
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_plan_path(plan), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "plans", pagy: @pagy) %>
+  <% end %>  
+<% end %>

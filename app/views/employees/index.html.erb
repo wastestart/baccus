@@ -1,5 +1,5 @@
 
-<%= render(IndexContainerComponent.new(title: "Employees", new_path: new_employee_path, sub_title: "Locations in your organistion, you manage schedules from")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Employees", new_path: new_employee_path, sub_title: "Employees in your organistion")) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_form", frame: "employees", placeholder: "employees", query: @query, search_field_name: :last_name_or_first_name_cont, active_filter: true %>
   <% end %>
@@ -41,11 +41,8 @@
             <%= link_to employee.email.to_s, edit_employee_path(employee), class: "block" %>        
           <% end %>                    
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.email.to_s, edit_employee_path(employee), class: "block" %>        
-          <% end %>
-          <% row.with_cell small_visible: false do %>
             <%= link_to employee.mobile_no.to_s, edit_employee_path(employee), class: "block" %>        
-          <% end %>      
+          <% end %>
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.active) %>
           <% end %>        

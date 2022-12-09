@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_07_154551) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_09_100450) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -63,6 +63,14 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_07_154551) do
     t.index ["location_id"], name: "index_employees_on_location_id"
   end
 
+  create_table "frequency_types", force: :cascade do |t|
+    t.string "description"
+    t.integer "weeks"
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "locations", force: :cascade do |t|
     t.string "name"
     t.string "address"
@@ -77,6 +85,33 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_07_154551) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "plans", force: :cascade do |t|
+    t.string "name"
+    t.bigint "route_type_id", null: false
+    t.bigint "waste_type_id", null: false
+    t.bigint "location_id", null: false
+    t.bigint "vehicle_id"
+    t.bigint "driver_id"
+    t.bigint "helper_a_id"
+    t.bigint "helper_b_id"
+    t.bigint "helper_c_id"
+    t.boolean "active", default: true
+    t.bigint "frequency_type_id", null: false
+    t.date "start"
+    t.date "end"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["driver_id"], name: "index_plans_on_driver_id"
+    t.index ["frequency_type_id"], name: "index_plans_on_frequency_type_id"
+    t.index ["helper_a_id"], name: "index_plans_on_helper_a_id"
+    t.index ["helper_b_id"], name: "index_plans_on_helper_b_id"
+    t.index ["helper_c_id"], name: "index_plans_on_helper_c_id"
+    t.index ["location_id"], name: "index_plans_on_location_id"
+    t.index ["route_type_id"], name: "index_plans_on_route_type_id"
+    t.index ["vehicle_id"], name: "index_plans_on_vehicle_id"
+    t.index ["waste_type_id"], name: "index_plans_on_waste_type_id"
   end
 
   create_table "route_types", force: :cascade do |t|
@@ -137,5 +172,14 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_07_154551) do
   add_foreign_key "adjustment_reasons", "adjustment_types"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
+  add_foreign_key "plans", "employees", column: "driver_id"
+  add_foreign_key "plans", "employees", column: "helper_a_id"
+  add_foreign_key "plans", "employees", column: "helper_b_id"
+  add_foreign_key "plans", "employees", column: "helper_c_id"
+  add_foreign_key "plans", "frequency_types"
+  add_foreign_key "plans", "locations"
+  add_foreign_key "plans", "route_types"
+  add_foreign_key "plans", "vehicles"
+  add_foreign_key "plans", "waste_types"
   add_foreign_key "vehicles", "locations"
 end

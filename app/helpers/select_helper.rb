@@ -1,13 +1,34 @@
 module SelectHelper
-  def locations_for_select(selected = nil)
-    Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
+
+  def adjustment_types_for_select
+    AdjustmentType.all.order(:description).map { |adjustment_type| [adjustment_type.description, adjustment_type.id] }
+  end
+
+  def employees_for_select(selected = nil)
+    Employee.where(active: true).or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
   end
 
   def employee_roles_for_select(selected = nil)
     EmployeeRole.where(active: true).or(EmployeeRole.where(id: selected)).order(:description).map { |employee_role| [employee_role.description, employee_role.id] }
   end
 
-  def adjustment_types_for_select(selected = nil)
-    AdjustmentType.all.order(:description).map { |adjustment_type| [adjustment_type.description, adjustment_type.id] }
+  def frequency_types_for_select
+    FrequencyType.where(active: true).order(:weeks).map { |frequency_type| [frequency_type.description, frequency_type.id] }
+  end
+
+  def locations_for_select(selected = nil)
+    Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
+  end
+
+  def route_types_for_select(selected = nil)
+    RouteType.where(active: true).or(RouteType.where(id: selected)).order(:description).map { |route_type| [route_type.description, route_type.id] }
+  end
+
+  def vehicles_for_select(selected = nil)
+    Vehicle.where(active: true).or(Vehicle.where(id: selected)).order(:registration_no).map { |vehicle| [vehicle.registration_no, vehicle.id] }
+  end
+
+  def waste_types_for_select(selected = nil)
+    WasteType.where(active: true).or(WasteType.where(id: selected)).order(:description).map { |waste_type| [waste_type.description, waste_type.id] }
   end
 end
