@@ -13,6 +13,8 @@ class Plan < ApplicationRecord
 
   has_many :plan_occurences, dependent: :destroy
 
+  after_commit :schedule_update_plan_occurrences, on: [:create, :update]
+
   def self.update_plan_occurences
     weeks_in_advance = Organisation.first&.build_in_advance_weeks || 26
     start_date = Date.today - 1.weeks
@@ -33,6 +35,10 @@ class Plan < ApplicationRecord
         end
       end
     end
+  end
+
+  def schedule_update_plan_occurrences
+    UpdatePlanOccurrencesJob.perform_later
   end
 
   def active_on_date?(date)

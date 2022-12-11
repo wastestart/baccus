@@ -1,0 +1,22 @@
+require "test_helper"
+
+class UpdatePlanOccurrencesJobTest < ActiveJob::TestCase
+
+  def setup
+    @frequency = frequency_types(:one)
+    @waste_type = waste_types(:one)
+    @route_type = route_types(:one)
+    @location = locations(:one)
+    @orgainsation = organisations(:one)
+  end
+
+  test "should update plan occurrences" do
+    plan = Plan.new(name: "test plan", active: true, frequency_type: @frequency, waste_type: @waste_type, route_type: @route_type, location: @location, start: Time.zone.today)
+    plan.save
+    assert plan.valid?, plan.errors.full_messages
+
+    assert_difference("PlanOccurrence.count", @orgainsation.build_in_advance_weeks + 1) do
+      UpdatePlanOccurrencesJob.perform_now
+    end
+  end
+end
