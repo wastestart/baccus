@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_09_142535) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_11_174335) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -86,6 +86,14 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_09_142535) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "build_in_advance_weeks"
+  end
+
+  create_table "plan_modification_reasons", force: :cascade do |t|
+    t.string "description"
+    t.boolean "overrideable", default: false
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "plan_occurrences", force: :cascade do |t|

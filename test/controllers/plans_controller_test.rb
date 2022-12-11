@@ -40,7 +40,9 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
   test "should create plan" do
     sign_in @sarah
     assert_difference("Plan.count") do
-      post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      assert_enqueued_with(job: UpdatePlanOccurrencesJob) do
+        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      end
     end
 
     assert_redirected_to plans_path
@@ -57,7 +59,9 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
   test "should not create plan invalid" do
     sign_in @bob
     assert_no_difference("Plan.count") do
-      post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: nil, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      assert_no_enqueued_jobs do
+        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: nil, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      end
     end 
 
     assert_template :new
@@ -78,7 +82,9 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
   test "should update plan" do
     sign_in @sarah
     old_active = @plan.active
-    patch plan_path(@plan), params: { plan: { active: !@plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: "new name", route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+    assert_enqueued_with(job: UpdatePlanOccurrencesJob) do
+      patch plan_path(@plan), params: { plan: { active: !@plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: "new name", route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+    end
     assert_redirected_to plans_path 
     @plan.reload
     assert_not_equal old_active, @plan.active
