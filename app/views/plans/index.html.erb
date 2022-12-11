@@ -1,12 +1,12 @@
 
-<%= render(IndexContainerComponent.new(title: "Plans", new_path: new_plan_path, sub_title: "Schedule plans in your organisation, these are templates and occurences of the plan are created at the specified frequency.")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Plan Templates", new_path: new_plan_path, sub_title: "Schedule plan templates in your organisation, these are templates and occurrences of the plan are created at the specified frequency.")) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_form", frame: "plans", placeholder: "plans", query: @query, search_field_name: :name_cont, active_filter: true %>
   <% end %>
   <%= turbo_frame_tag "plans" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>
-        <% sort_link(@query, :last_name, "Name") %>
+        <% sort_link(@query, :name, "Name") %>
       <% end %>
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :route_type_description, "Type") %>

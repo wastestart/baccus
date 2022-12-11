@@ -1,0 +1,2 @@
+module PlanOccurrencesHelper
+end

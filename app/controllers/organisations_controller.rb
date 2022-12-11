@@ -24,6 +24,6 @@ class OrganisationsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def organisation_params
-      params.require(:organisation).permit(:name)
+      params.require(:organisation).permit(:name, :build_in_advance_weeks)
     end
 end

@@ -28,4 +28,5 @@ Rails.application.routes.draw do
 
   # Plans and Schedules
   resources :plans, except: [:destroy]
+  resources :plan_occurrences, except: [:destroy]
 end

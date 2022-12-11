@@ -1,0 +1,72 @@
+<%= form_with(model: plan_occurrence) do |form| %>
+  <% if plan_occurrence.errors.any? %>
+    <div style="color: red">
+      <h2><%= pluralize(plan_occurrence.errors.count, "error") %> prohibited this plan_occurrence from being saved:</h2>
+
+      <ul>
+        <% plan_occurrence.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= form.label :vehicle_id, style: "display: block" %>
+    <%= form.text_field :vehicle_id %>
+  </div>
+
+  <div>
+    <%= form.label :driver_id, style: "display: block" %>
+    <%= form.text_field :driver_id %>
+  </div>
+
+  <div>
+    <%= form.label :helper_a_id, style: "display: block" %>
+    <%= form.text_field :helper_a_id %>
+  </div>
+
+  <div>
+    <%= form.label :helper_b_id, style: "display: block" %>
+    <%= form.text_field :helper_b_id %>
+  </div>
+
+  <div>
+    <%= form.label :helper_c_id, style: "display: block" %>
+    <%= form.text_field :helper_c_id %>
+  </div>
+
+  <div>
+    <%= form.label :active, style: "display: block" %>
+    <%= form.check_box :active %>
+  </div>
+
+  <div>
+    <%= form.label :date, style: "display: block" %>
+    <%= form.date_field :date %>
+  </div>
+
+  <div>
+    <%= form.label :plan_id, style: "display: block" %>
+    <%= form.text_field :plan_id %>
+  </div>
+
+  <div>
+    <%= form.label :notes, style: "display: block" %>
+    <%= form.text_field :notes %>
+  </div>
+
+  <div>
+    <%= form.label :adhoc, style: "display: block" %>
+    <%= form.check_box :adhoc %>
+  </div>
+
+  <div>
+    <%= form.label :name, style: "display: block" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+<% end %>

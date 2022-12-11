@@ -12,3 +12,5 @@ AdjustmentType.create(description: "Deduction") if AdjustmentType.where(descript
 
 FrequencyType.create(description: "Weekly", weeks: 1) if FrequencyType.where(description: "Weekly").count.zero?
 FrequencyType.create(description: "Fortnightly", weeks: 2) if FrequencyType.where(description: "Fortnightly").count.zero?
+
+Organisation.where(build_in_advance_weeks: nil).update_all(build_in_advance_weeks: 26)

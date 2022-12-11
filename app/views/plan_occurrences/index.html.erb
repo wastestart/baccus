@@ -1,0 +1,69 @@
+
+<%= render(IndexContainerComponent.new(title: "Plan Occurrences", new_path: nil, sub_title: "These are the daily plans based on your plan templates. You can make changes to plan occurence on a specific date with out affecting your plans.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "ransack_search_form", frame: "plan_occurrences", placeholder: "plan occurrences", query: @query, search_field_name: :name_cont, active_filter: true %>
+  <% end %>
+  <%= turbo_frame_tag "plan_occurrences" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :date) %>
+      <% end %>        
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :plan_name, "Name") %>
+      <% end %>    
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :plan_waste_type_description, "Waste") %>
+      <% end %>         
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :driver_last_name, "Driver") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :helper_a_last_name, "Helper A") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :helper_b_last_name, "Helper B") %>
+      <% end %> 
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :helper_c_last_name, "Helper C") %>
+      <% end %>                       
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @plan_occurrences.each do |plan_occurrence| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.date.strftime("%d/%m/%y"), edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>          
+          <% row.with_cell primary: true do %>
+            <%= link_to plan_occurrence.display_name, edit_plan_occurrence_path(plan_occurrence), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.waste_type, edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>  
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.vehicle&.registration_no || "", edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>                               
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.driver&.name || "", edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.helper_a&.name || "", edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.helper_b&.name || "", edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan_occurrence.helper_c&.name || "", edit_plan_occurrence_path(plan_occurrence), class: "block" %>        
+          <% end %>                                   
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_plan_occurrence_path(plan_occurrence), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "plan_occurrences", pagy: @pagy) %>
+  <% end %>  
+<% end %>

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @plan_occurrence %>
+
+<div>
+  <%= link_to "Edit this plan occurrence", edit_plan_occurrence_path(@plan_occurrence) %> |
+  <%= link_to "Back to plan occurrences", plan_occurrences_path %>
+
+  <%= button_to "Destroy this plan occurrence", @plan_occurrence, method: :delete %>
+</div>
