@@ -1,5 +1,6 @@
 class PlanOccurrencesController < ApplicationController
-  before_action :set_plan_occurrence, only: %i[ show edit update destroy ]
+  before_action :authenticate_user!
+  before_action :set_plan_occurrence, only: %i[ edit update ]
 
   # GET /plan_occurrences or /plan_occurrences.json
   def index
@@ -8,10 +9,6 @@ class PlanOccurrencesController < ApplicationController
     @query.date_eq = Date.today if @query.date_eq.blank?
 
     @pagy, @plan_occurrences = pagy(@query.result, page: page)
-  end
-
-  # GET /plan_occurrences/1 or /plan_occurrences/1.json
-  def show
   end
 
   # GET /plan_occurrences/new
@@ -29,7 +26,7 @@ class PlanOccurrencesController < ApplicationController
 
     respond_to do |format|
       if @plan_occurrence.save
-        format.html { redirect_to plan_occurrence_url(@plan_occurrence), notice: "Plan occurrence was successfully created." }
+        format.html { redirect_to plan_occurrences_path, notice: "Plan occurrence was successfully created." }
         format.json { render :show, status: :created, location: @plan_occurrence }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -42,22 +39,12 @@ class PlanOccurrencesController < ApplicationController
   def update
     respond_to do |format|
       if @plan_occurrence.update(plan_occurrence_params)
-        format.html { redirect_to plan_occurrence_url(@plan_occurrence), notice: "Plan occurrence was successfully updated." }
+        format.html { redirect_to plan_occurrences_path, notice: "Plan occurrence was successfully updated." }
         format.json { render :show, status: :ok, location: @plan_occurrence }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @plan_occurrence.errors, status: :unprocessable_entity }
       end
-    end
-  end
-
-  # DELETE /plan_occurrences/1 or /plan_occurrences/1.json
-  def destroy
-    @plan_occurrence.destroy
-
-    respond_to do |format|
-      format.html { redirect_to plan_occurrences_url, notice: "Plan occurrence was successfully destroyed." }
-      format.json { head :no_content }
     end
   end
 
