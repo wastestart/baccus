@@ -5,6 +5,9 @@
   <% end %>
   <%= turbo_frame_tag "plan_occurrences" do %>
     <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header align: :left do %>
+        <span class="sr-only">Toggle</span>
+      <% end %>      
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :date) %>
       <% end %>        
@@ -37,6 +40,7 @@
       <% end %>
       <% @plan_occurrences.each do |plan_occurrence| %>
         <%= render "plan_occurrence", table: table, plan_occurrence: plan_occurrence %>
+        <%= render "plan", table: table, plan: plan_occurrence.plan %>
       <% end %>
     <% end %>
     <%= render PagyPaginatorComponent.new(id: "plan_occurrences", pagy: @pagy) %>

@@ -7,5 +7,9 @@ module Tables::CellClasses
   
   def align_class
     align == :right ? "text-right" : "text-left"
-  end  
+  end
+
+  def padding_class
+    tight == true ? "" : "px-6 py-2"
+  end
 end

@@ -3,16 +3,19 @@
 class Tables::CellComponent < ApplicationComponent
   include Tables::CellClasses
 
-  private attr_reader :primary, :align, :small_visible
+  private attr_reader :primary, :align, :small_visible, :tight, :col_span, :classes
 
-  def initialize(primary: false, align: :left, small_visible: true)
+  def initialize(primary: false, align: :left, small_visible: true, tight: false, col_span: 1, classes: nil)
     @primary = primary
     @align = align
     @small_visible = small_visible
+    @tight = tight
+    @col_span = col_span
+    @classes = classes
   end
 
   def call
-    tag.td content, class: class_names("px-6 py-2 whitespace-nowrap text-sm", align_class, small_visible_class, {
+    tag.td content, colspan: col_span, class: class_names("whitespace-nowrap text-sm", padding_class, align_class, small_visible_class, classes, {
       "font-medium text-gray-900": primary,
       "text-gray-500": !primary
     })

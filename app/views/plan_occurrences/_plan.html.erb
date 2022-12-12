@@ -1,0 +1,27 @@
+<% table.with_row(hidden: true, toggle_id: dom_id(plan)) do |row| %>
+  <% row.with_cell tight: true do %>
+  <% end %>                
+  <% row.with_cell primary: true, col_span: 3, classes: "italic" do %>
+    <%=  "Template Values: " %>
+  <% end %>
+
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%=  plan.vehicle&.registration_no || "" %>        
+  <% end %>                               
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%=  plan.driver&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%= plan.helper_a&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%= plan.helper_b&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%= plan.helper_c&.name || "" %>        
+  <% end %>             
+  <% row.with_cell small_visible: false do %> 
+  <% end %>                                      
+  <% row.with_cell align: :right do %>
+  <% end %>
+<% end %>
