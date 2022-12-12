@@ -3,9 +3,44 @@ require "test_helper"
 class PlanTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper # needed for assert_enqueued_with helper
   
+  def setup 
+    @start = Time.zone.today
+    @old_vehicle = vehicles(:one)
+    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), vehicle: @old_vehicle, start: @start)
+    @driver = employees(:two)
+    @helper_a = employees(:three)
+    @helper_b = employees(:four)
+    @helper_c = employees(:five)
+    @new_vehicle = vehicles(:two)
+  end
+
   test "save should enqueue UpdatePlanOccurrencesJob" do
     assert_enqueued_with(job: UpdatePlanOccurrencesJob) do
-      Plan.create(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), start: Time.zone.today)
+      @plan.save
     end
+  end
+
+  test "update should update the " do
+    @plan.save
+    assert_equal 0, @plan.plan_occurrences.count, "Plan should have no occurrences as created via job"
+    Plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.count
+
+    plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    assert_not_nil plan_occurrence, "Plan occurrence should exist for start date"
+    assert_nil plan_occurrence.driver, "Plan occurrence should not have a driver"
+    assert_nil plan_occurrence.helper_a, "Plan occurrence should not have a helper_a"
+    assert_nil plan_occurrence.helper_b, "Plan occurrence should not have a helper_b"
+    assert_nil plan_occurrence.helper_c, "Plan occurrence should not have a helper_c"
+    assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should have a vehicle"
+
+    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle)
+    Plan.update_plan_occurrences
+    plan_occurrence.reload
+    assert_equal @driver, plan_occurrence.driver, "Plan occurrence should have a driver"
+    assert_equal @helper_a, plan_occurrence.helper_a, "Plan occurrence should have a helper_a"
+    assert_equal @helper_b, plan_occurrence.helper_b, "Plan occurrence should have a helper_b"
+    assert_equal @helper_c, plan_occurrence.helper_c, "Plan occurrence should have a helper_c"
+    assert_equal @new_vehicle, plan_occurrence.vehicle, "Plan occurrence should have updated vehicle"
   end
 end

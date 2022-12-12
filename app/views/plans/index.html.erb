@@ -18,6 +18,9 @@
         <% sort_link(@query, :frequency_type_description, "Frequency") %>
       <% end %>
       <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
+      <% end %>        
+      <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :driver_last_name, "Driver") %>
       <% end %>      
       <% table.with_header small_visible: false do |header| %>
@@ -45,7 +48,10 @@
           <% end %>          
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.frequency_type&.description || "", edit_plan_path(plan), class: "block" %>           
-          <% end %>                    
+          <% end %>  
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.vehicle&.registration_no || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>                            
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.driver&.name || "", edit_plan_path(plan), class: "block" %>        
           <% end %>

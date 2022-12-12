@@ -3,6 +3,6 @@ class UpdatePlanOccurrencesJob < ApplicationJob
   queue_as :default
 
   def perform(*args)
-    Plan.update_plan_occurences
+    Plan.update_plan_occurrences
   end
 end

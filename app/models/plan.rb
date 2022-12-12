@@ -11,11 +11,11 @@ class Plan < ApplicationRecord
 
   validates :name, presence: true
 
-  has_many :plan_occurences, dependent: :destroy
+  has_many :plan_occurrences, dependent: :destroy
 
   after_commit :schedule_update_plan_occurrences, on: [:create, :update]
 
-  def self.update_plan_occurences
+  def self.update_plan_occurrences
     weeks_in_advance = Organisation.first&.build_in_advance_weeks || 26
     start_date = Date.today - 1.weeks
     end_date = Date.today + weeks_in_advance.weeks
@@ -24,14 +24,10 @@ class Plan < ApplicationRecord
       start_date.upto(end_date) do |date|
         next unless plan.active_on_date?(date)
 
-        if plan.frequency_type.description == "Weekly"
-          if date.wday == plan.start.wday
-            plan.create_plan_occurrence_for_date(date)
-          end
-        elsif plan.frequency_type.description == "Fortnightly"
-          if date.wday == plan.start.wday && date.cweek % 2 == plan.start.cweek % 2
-            plan.create_plan_occurrence_for_date(date)
-          end
+        if plan.has_plan_occurrence_for_date?(date)
+          plan.update_plan_occurrence_for_date(date)
+        else
+          plan.create_plan_occurrence_if_required(date)
         end
       end
     end
@@ -51,7 +47,23 @@ class Plan < ApplicationRecord
     else
       true
     end
-  end  
+  end
+
+  def has_plan_occurrence_for_date?(date)
+    PlanOccurrence.where(plan_id: self.id, date: date).exists?
+  end
+
+  def create_plan_occurrence_if_required(date)
+    if self.frequency_type.description == "Weekly"
+      if date.wday == self.start.wday
+        self.create_plan_occurrence_for_date(date)
+      end
+    elsif self.frequency_type.description == "Fortnightly"
+      if date.wday == self.start.wday && date.cweek % 2 == self.start.cweek % 2
+        self.create_plan_occurrence_for_date(date)
+      end
+    end  
+  end
 
   def create_plan_occurrence_for_date(date)
     return nil if PlanOccurrence.where(plan_id: self.id, date: date).exists?
@@ -63,6 +75,17 @@ class Plan < ApplicationRecord
                          helper_b_id: self.helper_b_id, 
                          helper_c_id: self.helper_c_id,
                          date: date) 
+  end
+
+  def update_plan_occurrence_for_date(date)
+    PlanOccurrence.where(plan_id: self.id, date: date).each do |plan_occurrence|
+
+      plan_occurrence.update(vehicle_id: self.vehicle_id,
+                            driver_id: self.driver_id, 
+                            helper_a_id: self.helper_a_id, 
+                            helper_b_id: self.helper_b_id, 
+                            helper_c_id: self.helper_c_id)
+    end
   end
 
 end
