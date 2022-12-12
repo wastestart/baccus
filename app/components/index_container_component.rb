@@ -4,6 +4,7 @@ class IndexContainerComponent < ApplicationComponent
   attr_reader :title, :sub_title, :new_path
 
   renders_one :search_form
+  renders_one :actions
   
   def initialize(title:, new_path: nil, sub_title: "")
     @title = title

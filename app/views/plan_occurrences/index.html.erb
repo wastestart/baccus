@@ -1,9 +1,14 @@
 
-<%= render(IndexContainerComponent.new(title: "Plan Occurrences", new_path: nil, sub_title: "These are the daily plans based on your plan templates. You can make changes to plan occurence on a specific date with out affecting your plans.")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Plan Occurrences for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the daily plans based on your plan templates. You can make changes to plan occurence on a specific date with out affecting your plans.")) do |c| %>
+
   <% c.search_form do %>
     <%= render "ransack_search_form", frame: "plan_occurrences", placeholder: "plan occurrences", query: @query, search_field_name: :name_cont, active_filter: true %>
   <% end %>
-  <%= turbo_frame_tag "plan_occurrences" do %>
+
+    <% c.actions do %>
+      <%= render "actions", date: @query.date_eq %>
+    <% end %>
+    <%= turbo_frame_tag "plan_occurrences" do %>    
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header align: :left do %>
         <span class="sr-only">Toggle</span>
@@ -34,7 +39,10 @@
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :plan_modification_reason_description, "Modifed Reason") %>
-      <% end %>                             
+      <% end %>     
+      <% table.with_header align: :left do %>
+        <span class="sr-only">Schedule?</span>
+      <% end %>                                    
       <% table.with_header align: :right do %>
         <span class="sr-only">Actions</span>
       <% end %>

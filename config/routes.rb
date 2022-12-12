@@ -29,11 +29,14 @@ Rails.application.routes.draw do
   resources :employee_roles, except: [:show, :destroy, :new]
   resources :waste_types, except: [:show, :destroy, :new]
 
-
   # Employees
   resources :employees, except: [:destroy]
 
   # Plans and Schedules
   resources :plans, except: [:destroy]
   resources :plan_occurrences, except: [:destroy]
+  namespace :plan_occurrences do 
+    resources :schedules, only: [:new, :create]
+  end
+  resources :schedules, except: [:destroy]
 end

@@ -1,0 +1,29 @@
+<% table.with_row(toggable: true, row_id: dom_id(schedule.plan)) do |row| %>   
+  <% row.with_cell small_visible: false do %>
+    <%= schedule.date.strftime("%d/%m/%y") %>        
+  <% end %>          
+  <% row.with_cell primary: true do %>
+    <%=  schedule.display_name %>
+  <% end %>
+  <% row.with_cell small_visible: false do %>
+    <%=  schedule.waste_type %>        
+  <% end %>  
+  <% row.with_cell small_visible: false do %>
+    <%=  schedule.vehicle&.registration_no || "" %>        
+  <% end %>                               
+  <% row.with_cell small_visible: false do %>
+    <%=  schedule.driver&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false do %>
+    <%= schedule.helper_a&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false do %>
+    <%= schedule.helper_b&.name || "" %>        
+  <% end %>
+  <% row.with_cell small_visible: false do %>
+    <%= schedule.helper_c&.name || "" %>        
+  <% end %>             
+  <% row.with_cell small_visible: false do %>
+    <%= schedule.plan_modification_reason&.description || "" %>        
+  <% end %>                                      
+<% end %>

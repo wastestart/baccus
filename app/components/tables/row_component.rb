@@ -12,7 +12,7 @@ class Tables::RowComponent < ApplicationComponent
   end
 
   def classes
-    @hidden ? "hidden" : ""
+    @hidden ? "hidden bg-gray-50" : ""
   end
 
   def toggable?

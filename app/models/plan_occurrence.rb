@@ -7,6 +7,8 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :plan, optional: true
   belongs_to :plan_modification_reason, optional: true
 
+  has_one :schedule, dependent: :destroy
+
   validates :date, presence: true
 
   def display_name
@@ -14,8 +16,10 @@ class PlanOccurrence < ApplicationRecord
   end
 
   def waste_type
-    waste_type = "Adhoc"
-    waste_type = plan.waste_type&.description if plan
-    waste_type    
+    if plan
+      plan.waste_type&.description
+    else
+      "Adhoc"
+    end  
   end
 end

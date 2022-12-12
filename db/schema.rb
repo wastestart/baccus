@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_12_100820) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -154,6 +154,30 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_100820) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "schedules", force: :cascade do |t|
+    t.bigint "plan_occurrence_id"
+    t.bigint "vehicle_id"
+    t.bigint "driver_id"
+    t.bigint "helper_a_id"
+    t.bigint "helper_b_id"
+    t.bigint "helper_c_id"
+    t.date "date"
+    t.string "notes"
+    t.boolean "active", default: true
+    t.boolean "adhoc", default: false
+    t.string "name"
+    t.bigint "plan_modification_reason_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["driver_id"], name: "index_schedules_on_driver_id"
+    t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
+    t.index ["helper_b_id"], name: "index_schedules_on_helper_b_id"
+    t.index ["helper_c_id"], name: "index_schedules_on_helper_c_id"
+    t.index ["plan_modification_reason_id"], name: "index_schedules_on_plan_modification_reason_id"
+    t.index ["plan_occurrence_id"], name: "index_schedules_on_plan_occurrence_id"
+    t.index ["vehicle_id"], name: "index_schedules_on_vehicle_id"
+  end
+
   create_table "suppliers", force: :cascade do |t|
     t.string "name"
     t.string "address"
@@ -221,5 +245,12 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_100820) do
   add_foreign_key "plans", "route_types"
   add_foreign_key "plans", "vehicles"
   add_foreign_key "plans", "waste_types"
+  add_foreign_key "schedules", "employees", column: "driver_id"
+  add_foreign_key "schedules", "employees", column: "helper_a_id"
+  add_foreign_key "schedules", "employees", column: "helper_b_id"
+  add_foreign_key "schedules", "employees", column: "helper_c_id"
+  add_foreign_key "schedules", "plan_modification_reasons"
+  add_foreign_key "schedules", "plan_occurrences"
+  add_foreign_key "schedules", "vehicles"
   add_foreign_key "vehicles", "locations"
 end

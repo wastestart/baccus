@@ -1,0 +1,29 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  plan_occurrence: one
+  vehicle: one
+  driver: one
+  helper_a: one
+  helper_b: one
+  helper_c: one
+  date: 2022-12-12
+  notes: MyString
+  active: false
+  adhoc: false
+  name: MyString
+  plan_modification_reason: one
+
+two:
+  plan_occurrence: two
+  vehicle: two
+  driver: two
+  helper_a: two
+  helper_b: two
+  helper_c: two
+  date: 2022-12-12
+  notes: MyString
+  active: false
+  adhoc: false
+  name: MyString
+  plan_modification_reason: two
