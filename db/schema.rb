@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_11_174335) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_12_100820) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -110,11 +110,13 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_11_174335) do
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "plan_modification_reason_id"
     t.index ["driver_id"], name: "index_plan_occurrences_on_driver_id"
     t.index ["helper_a_id"], name: "index_plan_occurrences_on_helper_a_id"
     t.index ["helper_b_id"], name: "index_plan_occurrences_on_helper_b_id"
     t.index ["helper_c_id"], name: "index_plan_occurrences_on_helper_c_id"
     t.index ["plan_id"], name: "index_plan_occurrences_on_plan_id"
+    t.index ["plan_modification_reason_id"], name: "index_plan_occurrences_on_plan_modification_reason_id"
     t.index ["vehicle_id"], name: "index_plan_occurrences_on_vehicle_id"
   end
 
@@ -207,6 +209,7 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_11_174335) do
   add_foreign_key "plan_occurrences", "employees", column: "helper_a_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_b_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_c_id"
+  add_foreign_key "plan_occurrences", "plan_modification_reasons"
   add_foreign_key "plan_occurrences", "plans"
   add_foreign_key "plan_occurrences", "vehicles"
   add_foreign_key "plans", "employees", column: "driver_id"

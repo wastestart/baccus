@@ -44,6 +44,7 @@ class PlanOccurrencesController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @plan_occurrence.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('plan-occurrence-form', partial: 'form', locals: {plan_occurrence: @plan_occurrence}), status: :unprocessable_entity }
       end
     end
   end
@@ -56,6 +57,6 @@ class PlanOccurrencesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def plan_occurrence_params
-      params.require(:plan_occurrence).permit(:vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :date, :plan_id, :notes, :adhoc, :name)
+      params.require(:plan_occurrence).permit(:vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :date, :plan_id, :notes, :adhoc, :name, :plan_modification_reason_id)
     end
 end

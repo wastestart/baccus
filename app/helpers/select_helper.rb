@@ -20,6 +20,10 @@ module SelectHelper
     Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
   end
 
+  def plan_modification_reasons_for_select(selected = nil)
+    PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: selected)).order(:description).map { |plan_modification_reason| [plan_modification_reason.description, plan_modification_reason.id] }
+  end
+
   def route_types_for_select(selected = nil)
     RouteType.where(active: true).or(RouteType.where(id: selected)).order(:description).map { |route_type| [route_type.description, route_type.id] }
   end

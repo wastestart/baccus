@@ -1,10 +1,5 @@
-<h1>Editing plan occurrence</h1>
 
-<%= render "form", plan_occurrence: @plan_occurrence %>
 
-<br>
-
-<div>
-  <%= link_to "Show this plan occurrence", @plan_occurrence %> |
-  <%= link_to "Back to plan occurrences", plan_occurrences_path %>
-</div>
+<%= turbo_frame_tag dom_id(@plan_occurrence) do %>
+  <%= render "form", plan_occurrence: @plan_occurrence %>
+<% end %>

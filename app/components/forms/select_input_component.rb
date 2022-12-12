@@ -1,9 +1,9 @@
 # frozen_string_literal: true
 
 class Forms::SelectInputComponent < Forms::BaseComponent
-    private attr_reader :options, :include_blank, :classes, :read_only, :rounded, :data
+    private attr_reader :options, :include_blank, :classes, :read_only, :rounded, :data, :required
   
-    def initialize(form, field, options:, classes: nil, include_blank: false, read_only: false, rounded: true, data: nil)
+    def initialize(form, field, options:, classes: nil, include_blank: false, read_only: false, rounded: true, data: nil, required: false)
       super(form, field)
       @options = options
       @include_blank = include_blank
@@ -11,10 +11,11 @@ class Forms::SelectInputComponent < Forms::BaseComponent
       @read_only = read_only
       @rounded = rounded
       @data = data
+      @required = required
     end
   
     def call
-      form.select field, options, {include_blank: include_blank}, {class: input_class, disabled: read_only, data: data}
+      form.select field, options, {include_blank: include_blank}, {class: input_class, disabled: read_only, data: data, required: required}
     end
   
     private 

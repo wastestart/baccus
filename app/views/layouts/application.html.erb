@@ -2,7 +2,7 @@
 <html class="h-full">
   <%= render "shared/head" %>
 
-  <body class="h-full">
+  <body class="h-full" data-controller="modal">
     <div data-controller="slideover" data-slideover-open-value="false" 
         data-slideover-invisible-class="-translate-x-full,opacity-0" 
         data-slideover-visible-class="translate-x-0,opacity-100" 
@@ -24,5 +24,6 @@
         </main>
       </div>
     </div>
+    <%= render "shared/modal" %>
   </body>
 </html>

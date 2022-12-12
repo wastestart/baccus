@@ -5,7 +5,9 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :helper_b, class_name: "Employee", optional: true
   belongs_to :helper_c, class_name: "Employee", optional: true
   belongs_to :plan, optional: true
+  belongs_to :plan_modification_reason, optional: true
 
+  validates :date, presence: true
 
   def display_name
     plan&.name || name

@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Modify occurrence of plan #{@plan_occurrence.display_name} on #{@plan_occurrence.date.strftime("%A %d %B %Y")}" %>
+<%= turbo_stream.update "modal-body", partial: "plan_occurrences/form", locals: { plan_occurrence: @plan_occurrence } %>
