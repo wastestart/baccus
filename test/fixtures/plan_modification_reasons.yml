@@ -3,9 +3,9 @@
 one:
   description: MyString
   overrideable: false
-  active: false
+  active: true
 
 two:
   description: MyString
   overrideable: false
-  active: false
+  active: true

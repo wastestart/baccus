@@ -79,6 +79,7 @@ class Plan < ApplicationRecord
 
   def update_plan_occurrence_for_date(date)
     PlanOccurrence.where(plan_id: self.id, date: date).each do |plan_occurrence|
+      next if plan_occurrence.plan_modification_reason && !plan_occurrence.plan_modification_reason.overrideable
 
       plan_occurrence.update(vehicle_id: self.vehicle_id,
                             driver_id: self.driver_id, 

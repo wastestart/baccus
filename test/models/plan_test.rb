@@ -12,6 +12,7 @@ class PlanTest < ActiveSupport::TestCase
     @helper_b = employees(:four)
     @helper_c = employees(:five)
     @new_vehicle = vehicles(:two)
+    @plan_modification_reason = plan_modification_reasons(:one)
   end
 
   test "save should enqueue UpdatePlanOccurrencesJob" do
@@ -20,7 +21,7 @@ class PlanTest < ActiveSupport::TestCase
     end
   end
 
-  test "update should update the " do
+  test "update should update the plan_occurrence" do
     @plan.save
     assert_equal 0, @plan.plan_occurrences.count, "Plan should have no occurrences as created via job"
     Plan.update_plan_occurrences
@@ -42,5 +43,24 @@ class PlanTest < ActiveSupport::TestCase
     assert_equal @helper_b, plan_occurrence.helper_b, "Plan occurrence should have a helper_b"
     assert_equal @helper_c, plan_occurrence.helper_c, "Plan occurrence should have a helper_c"
     assert_equal @new_vehicle, plan_occurrence.vehicle, "Plan occurrence should have updated vehicle"
+  end
+
+
+  test "update should not update the plane_occurrence if the occurence has not overridable reason" do
+    @plan.save
+    assert_equal 0, @plan.plan_occurrences.count, "Plan should have no occurrences as created via job"
+    Plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.count
+
+    plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    plan_occurrence.update(plan_modification_reason: @plan_modification_reason)
+    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle)
+    Plan.update_plan_occurrences
+    plan_occurrence.reload
+    assert_nil plan_occurrence.driver, "Plan occurrence should not be updated to have a driver"
+    assert_nil plan_occurrence.helper_a, "Plan occurrence should not be updated to have a helper_a"
+    assert_nil plan_occurrence.helper_b, "Plan occurrence should not be updated to have a helper_b"
+    assert_nil plan_occurrence.helper_c, "Plan occurrence should not be updated to have a helper_c"
+    assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should not be updated vehicle to new_vehicle"
   end
 end
