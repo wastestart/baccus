@@ -39,4 +39,6 @@ Rails.application.routes.draw do
     resources :schedules, only: [:new, :create]
   end
   resources :schedules, except: [:destroy]
+  resource :batch_schedule, only: [:edit]
+
 end

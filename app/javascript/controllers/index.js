@@ -8,10 +8,12 @@ import HelloController from "./hello_controller"
 import AutofocusController from "./autofocus_controller"
 import ModalController from "./modal_controller"
 import RowToggleController from "./row_toggle_controller"
+import AutosaveController from "./autosave_controller"
 application.register("hello", HelloController)
 application.register("autofocus", AutofocusController)
 application.register("modal", ModalController)
 application.register("row-toggle", RowToggleController)
+application.register("autosave", AutosaveController)
 
 // Import and register all TailwindCSS Components
 import { Alert, Dropdown, Tabs, Popover, Toggle, Slideover } from "tailwindcss-stimulus-components"

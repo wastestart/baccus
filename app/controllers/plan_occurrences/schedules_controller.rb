@@ -8,6 +8,7 @@ class PlanOccurrences::SchedulesController < ApplicationController
   # POST /schedules or /schedules.json
   def create
     @date = params[:date].to_date
+    @open = params[:open] || "false"
 
     PlanOccurrence.where(date: @date, active: true).each do |plan_occurrence|
       next if plan_occurrence.schedule.present?
@@ -23,6 +24,7 @@ class PlanOccurrences::SchedulesController < ApplicationController
       )
     end
 
-    redirect_to schedules_path(params: { query: {date_eq: @date} })
+    redirect_to schedules_path(params: { query: {date_eq: @date} }) if @open == "true"
+    redirect_to plan_occurrences_path(params: { query: {date_eq: @date} }) if @open == "false"
   end
 end

@@ -1,0 +1,9 @@
+<%= render(IndexContainerComponent.new(title: "Editing Schedules #{@date.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "Update the schedules with actual staff working on them.")) do |c| %>
+  <%= render "schedules/inline_header" %>
+  <% @schedules.each do |schedule| %>
+    <%= render "schedules/inline_form", schedule: schedule %>
+  <% end %>
+  <div class="mt-8">
+    <%= render SecondaryLinkButtonComponent.new(path: schedules_path(params: { query: {date_eq: @date} }),  title: "Back to Schedules", button_classes: "max-w-sm") %>
+  </div>
+<% end %>
