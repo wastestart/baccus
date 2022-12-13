@@ -11,6 +11,16 @@ class PlanOccurrence < ApplicationRecord
 
   validates :date, presence: true
 
+  def modified?
+    return false if plan.nil?
+
+    plan.vehicle != vehicle ||
+    plan.driver != driver ||
+    plan.helper_a != helper_a ||
+    plan.helper_b != helper_b ||
+    plan.helper_c != helper_c
+  end
+
   def display_name
     plan&.name || name
   end
