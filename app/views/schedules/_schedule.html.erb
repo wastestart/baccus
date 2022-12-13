@@ -22,7 +22,10 @@
   <% end %>
   <% row.with_cell small_visible: false do %>
     <%= schedule.helper_c&.name || "" %>        
-  <% end %>             
+  <% end %>     
+  <% row.with_cell small_visible: false do %>
+    <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
+  <% end %>          
   <% row.with_cell small_visible: false do %>
     <%= schedule.plan_modification_reason&.description || "" %>        
   <% end %>                                      
