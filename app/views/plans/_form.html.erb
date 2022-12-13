@@ -20,7 +20,7 @@
       </div>
       <div class="">
         <%= render Forms::FieldComponent.new(form, :start, label: "Start Date") do |field| %>
-          <% field.with_input_date %>
+          <% field.with_input_date read_only: form.object.id.present? %>
         <% end %>        
       </div>
       <div class="">
