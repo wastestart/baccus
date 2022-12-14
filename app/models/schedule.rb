@@ -10,12 +10,22 @@ class Schedule < ApplicationRecord
 
   validates :date, presence: true
 
+  after_commit :create_time_log_entries, on: [:create, :update]
+
+  def create_time_log_entries
+    time_log = TimeLog.find_or_create_by(date: date)
+
+    organisation = Organisation.first
+
+    create_update_time_log_entry_for(time_log, driver, organisation.driver_employee_role, organisation.working_duty_type) if driver.present?
+    create_update_time_log_entry_for(time_log, helper_a, organisation.helper_employee_role, organisation.working_duty_type) if helper_a.present?
+    create_update_time_log_entry_for(time_log, helper_b, organisation.helper_employee_role, organisation.working_duty_type) if helper_b.present?
+    create_update_time_log_entry_for(time_log, helper_c, organisation.helper_employee_role, organisation.working_duty_type) if helper_c.present?
+  end
+
   def display_name
-    if plan_occurrence && plan_occurrence.plan
-      plan_occurrence.plan.name
-    else
-      name
-    end
+    # when we create schedule now we populate name with plan_occurrence.display_name so we can use that
+    name
   end
 
   def waste_type
@@ -24,5 +34,17 @@ class Schedule < ApplicationRecord
     else
       "Adhoc"
     end  
-  end  
+  end
+
+  private 
+
+  def create_update_time_log_entry_for(time_log, employee, role, duty_type)
+    # If schedule changed date for operational reasons update the time log entry to new time log, otherwise create new time log entry
+    time_log_entry = TimeLogEntry.find_by(schedule: self, employee: employee)
+    if time_log_entry.present?
+      time_log_entry.update(time_log: time_log)
+    else
+      TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type)
+    end
+  end
 end

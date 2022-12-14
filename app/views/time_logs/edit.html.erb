@@ -1,0 +1,4 @@
+
+<%= render(FormContainerComponent.new(title: "Time Record", sub_title: "Record time worked or reason for not working for #{@time_log.date.strftime("%A %d %B %Y")}")) do %>
+  <%= render "form", time_log: @time_log, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select %>
+<% end %>

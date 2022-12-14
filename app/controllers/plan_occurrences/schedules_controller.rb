@@ -14,6 +14,7 @@ class PlanOccurrences::SchedulesController < ApplicationController
       next if plan_occurrence.schedule.present?
 
       @schedule = Schedule.create(
+        name: plan_occurrence.display_name,
         plan_occurrence: plan_occurrence,
         vehicle: plan_occurrence.vehicle,
         driver: plan_occurrence.driver,

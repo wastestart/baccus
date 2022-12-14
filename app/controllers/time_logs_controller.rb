@@ -1,0 +1,55 @@
+class TimeLogsController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_time_log, only: %i[ show edit update ]
+  before_action :set_select_options, only: %i[ edit update ]
+
+  # GET /time_logs or /time_logs.json
+  def index
+    @query, page = ransack_query(TimeLog, "date desc")
+
+    @pagy, @time_logs = pagy(@query.result, page: page)
+  end
+
+  # GET /time_logs/1 or /time_logs/1.json
+  def show
+  end
+
+  # GET /time_logs/1/edit
+  def edit
+  end
+
+  # PATCH/PUT /time_logs/1 or /time_logs/1.json
+  def update
+    respond_to do |format|
+      if @time_log.update(time_log_params)
+        format.html { redirect_to time_logs_path, notice: "Time log was successfully updated." }
+        format.json { render :show, status: :ok, location: @time_log }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.json { render json: @time_log.errors, status: :unprocessable_entity }
+      end
+    end
+  end
+
+  private
+    # Use callbacks to share common setup or constraints between actions.
+    def set_time_log
+      @time_log = TimeLog.eager_load(:time_log_entries).find(params[:id])
+    end
+
+    # do this once here as it's used in the detail form and the form is rendered multiple times
+    def set_select_options
+      @schedules_for_select = Schedule.where(date: @time_log.date).or(Schedule.where(id: @time_log.time_log_entries.pluck(:schedule_id))).order(:name).map{|s| [s.name, s.id]}
+      @employees_for_select = Employee.where(active: true).or(Employee.where(id: @time_log.time_log_entries.pluck(:employee_id))).order(:last_name).map{|e| [e.name, e.id]}
+      @duty_types_for_select = DutyType.where(active: true).or(DutyType.where(id: @time_log.time_log_entries.pluck(:duty_type_id))).order(:description).map{|d| [d.description, d.id]}
+      @employee_roles_for_select = EmployeeRole.where(active: true).or(EmployeeRole.where(id: @time_log.time_log_entries.pluck(:employee_role_id))).order(:description).map{|e| [e.description, e.id]}
+    end 
+
+    # Only allow a list of trusted parameters through.
+    def time_log_params
+      params.require(:time_log).permit(:date, :notes,
+                                        time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :_destroy])
+    end
+
+
+end

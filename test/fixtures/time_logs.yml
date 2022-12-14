@@ -1,0 +1,9 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  date: 2022-12-12
+  notes: MyString
+
+two:
+  date: 2022-12-11
+  notes: MyString

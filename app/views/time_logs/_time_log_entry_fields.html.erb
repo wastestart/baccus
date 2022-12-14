@@ -1,0 +1,44 @@
+<%= content_tag :div, class: "nested-fields", data: { new_record: form.object.new_record? } do %>
+  <div class="grid grid-cols-11">
+    <div class="col-span-2 border-b border-r border-dashed px-1">
+      <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Employee", label_class: "sr-only") do |field| %>
+        <% field.with_input_select(read_only: form.object.schedule_id.present?,options: schedules_for_select, include_blank: true) %>
+      <% end %>   
+    </div>
+    <div class="col-span-2 border-b border-r border-dashed px-1  font-semibold">
+      <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee", label_class: "sr-only") do |field| %>
+        <% field.with_input_select(read_only: form.object.persisted?, options: employees_for_select, include_blank: true) %>
+      <% end %>
+    </div>            
+    <div class="col-span-2 border-b border-r border-dashed px-1">
+      <%= render Forms::FieldComponent.new(form, :employee_role_id, label: "Role", label_class: "sr-only") do |field| %>
+        <% field.with_input_select(options: employee_roles_for_select, include_blank: true) %>
+      <% end %>
+    </div>    
+    <div class="col-span-2 border-b border-r border-dashed px-1">
+      <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Duty", label_class: "sr-only") do |field| %>
+        <% field.with_input_select(options: duty_types_for_select, include_blank: true) %>
+      <% end %>
+    </div>  
+    <div class="col-span-3 border-b border-r border-dashed px-1" data-controller="hours" >
+      <div class="grid grid-cols-3">
+        <div class="border-r border-dashed pr-1">
+          <%= render Forms::FieldComponent.new(form, :start_time, label: "Start", label_class: "sr-only") do |field| %>
+            <% field.with_input_time data: {"hours-target": "start", action: "change->hours#calculateHours" } %>
+          <% end %>
+        </div>  
+        <div class="border-r border-dashed px-1">
+          <%= render Forms::FieldComponent.new(form, :end_time, label: "End", label_class: "sr-only") do |field| %>
+            <% field.with_input_time data: {"hours-target": "end", action: "change->hours#calculateHours" } %>
+          <% end %>
+        </div> 
+        <div class="pl-1">
+          <%= form.hidden_field :hours_worked, data: {"hours-target": "hours"} %>
+          <%= render Forms::FieldComponent.new(form, :hours_worked, label: "Hours", label_class: "sr-only") do |field| %>
+            <% field.with_input_text(read_only: true, data: {"hours-target": "display"}) %>
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

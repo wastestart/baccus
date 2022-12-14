@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_14_180706) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -86,6 +86,12 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "build_in_advance_weeks"
+    t.bigint "driver_employee_role_id"
+    t.bigint "helper_employee_role_id"
+    t.bigint "working_duty_type_id"
+    t.index ["driver_employee_role_id"], name: "index_organisations_on_driver_employee_role_id"
+    t.index ["helper_employee_role_id"], name: "index_organisations_on_helper_employee_role_id"
+    t.index ["working_duty_type_id"], name: "index_organisations_on_working_duty_type_id"
   end
 
   create_table "plan_modification_reasons", force: :cascade do |t|
@@ -188,6 +194,35 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "time_log_entries", force: :cascade do |t|
+    t.bigint "time_log_id", null: false
+    t.bigint "schedule_id"
+    t.bigint "employee_id", null: false
+    t.datetime "start_time"
+    t.datetime "end_time"
+    t.bigint "employee_role_id"
+    t.bigint "duty_type_id"
+    t.decimal "hours_worked", precision: 5, scale: 2
+    t.boolean "complete", default: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["duty_type_id"], name: "index_time_log_entries_on_duty_type_id"
+    t.index ["employee_id"], name: "index_time_log_entries_on_employee_id"
+    t.index ["employee_role_id"], name: "index_time_log_entries_on_employee_role_id"
+    t.index ["schedule_id"], name: "index_time_log_entries_on_schedule_id"
+    t.index ["time_log_id"], name: "index_time_log_entries_on_time_log_id"
+  end
+
+  create_table "time_logs", force: :cascade do |t|
+    t.date "date", null: false
+    t.string "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "time_log_entries_count", default: 0, null: false
+    t.integer "completed_time_log_entries_count", default: 0, null: false
+    t.index ["date"], name: "index_time_logs_on_date"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -229,6 +264,9 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
   add_foreign_key "adjustment_reasons", "adjustment_types"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
+  add_foreign_key "organisations", "duty_types", column: "working_duty_type_id"
+  add_foreign_key "organisations", "employee_roles", column: "driver_employee_role_id"
+  add_foreign_key "organisations", "employee_roles", column: "helper_employee_role_id"
   add_foreign_key "plan_occurrences", "employees", column: "driver_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_a_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_b_id"
@@ -252,5 +290,10 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_12_151657) do
   add_foreign_key "schedules", "plan_modification_reasons"
   add_foreign_key "schedules", "plan_occurrences"
   add_foreign_key "schedules", "vehicles"
+  add_foreign_key "time_log_entries", "duty_types"
+  add_foreign_key "time_log_entries", "employee_roles"
+  add_foreign_key "time_log_entries", "employees"
+  add_foreign_key "time_log_entries", "schedules"
+  add_foreign_key "time_log_entries", "time_logs"
   add_foreign_key "vehicles", "locations"
 end

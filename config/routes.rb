@@ -40,5 +40,7 @@ Rails.application.routes.draw do
   end
   resources :schedules, except: [:destroy]
   resource :batch_schedule, only: [:edit]
+  resources :time_logs, only: [:index, :show, :edit, :update]
+  resources :time_log_entries, only: [:index]
 
 end

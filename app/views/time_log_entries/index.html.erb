@@ -1,0 +1,11 @@
+<p style="color: green"><%= notice %></p>
+
+<h1>Time log entries</h1>
+
+<div id="time_log_entries">
+  <% @time_log_entries.each do |time_log_entry| %>
+    <%= render time_log_entry %>
+    <p>
+    </p>
+  <% end %>
+</div>

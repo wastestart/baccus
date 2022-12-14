@@ -25,7 +25,7 @@ class Forms::SelectInputComponent < Forms::BaseComponent
     end
   
     def input_class
-      "#{@classes} disabled:bg-gray-200 relative block w-full appearance-none #{rounded_class} border border-gray-300 px-2 py-1 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
+      "#{@classes} disabled:bg-gray-200 disabled:font-medium relative block w-full appearance-none #{rounded_class} border border-gray-300 px-2 py-1 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
     end
   end
   

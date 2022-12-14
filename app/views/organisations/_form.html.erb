@@ -12,17 +12,32 @@
   <% end %>
 
 
-  <div class="grid grid-cols-2 gap-1">
-    <div>
+  <div class="grid grid-cols-3 gap-1">
+    <div class="col-span-2">
       <%= render Forms::FieldComponent.new(form, :name) do |field| %>
         <% field.with_input_text %>
       <% end %>
     </div>
     <div>
-    <%= render Forms::FieldComponent.new(form, :build_in_advance_weeks, label: "Build Plans In Advance Weeks") do |field| %>
-      <% field.with_input_number(classes: "max-w-md") %>
-    <% end %>  
+      <%= render Forms::FieldComponent.new(form, :build_in_advance_weeks, label: "Build Plans In Advance Weeks") do |field| %>
+        <% field.with_input_number(classes: "max-w-md") %>
+      <% end %>  
     </div>
+    <div>  
+      <%= render Forms::FieldComponent.new(form, :driver_employee_role_id, label: "Default Driver Role") do |field| %>
+        <% field.with_input_select(options: employee_roles_for_select(form.object.driver_employee_role_id), include_blank: true) %>
+      <% end %>
+    </div>
+    <div>  
+      <%= render Forms::FieldComponent.new(form, :helper_employee_role_id, label: "Default Helper Role") do |field| %>
+        <% field.with_input_select(options: employee_roles_for_select(form.object.helper_employee_role_id), include_blank: true) %>
+      <% end %>
+    </div>
+    <div>  
+      <%= render Forms::FieldComponent.new(form, :working_duty_type_id, label: "Default Working Type") do |field| %>
+        <% field.with_input_select(options: duty_types_for_select(form.object.working_duty_type_id), include_blank: true) %>
+      <% end %>
+    </div>  
   </div>
 
   <div class="pt-6">

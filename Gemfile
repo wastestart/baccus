@@ -77,6 +77,7 @@ group :test do
   gem "rails-controller-testing"
 end
 
+gem "counter_culture", '~> 3.2'
 gem "devise"
 gem "name_of_person"
 gem "pagy"

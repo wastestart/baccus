@@ -1,0 +1,36 @@
+
+<%= render(IndexContainerComponent.new(title: "Time Logs", new_path: nil, sub_title: "Daily summary of time records.")) do |c| %>
+  <%= turbo_frame_tag "time_logs" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :date) %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :time_log_entries_count, "Total Entries") %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :completed_time_log_entries_count, "Completed Entries") %>
+      <% end %>   
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @time_logs.each do |time_log| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to time_log.display_name, edit_time_log_path(time_log), class: "block" %>
+          <% end %>
+          <% row.with_cell  do %>
+            <%= link_to time_log.time_log_entries_count, edit_time_log_path(time_log), class: "block" %>        
+          <% end %>
+          <% row.with_cell do %>
+            <%= link_to time_log.completed_time_log_entries_count, edit_time_log_path(time_log), class: "block" %>        
+          <% end %>      
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_time_log_path(time_log), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "time_logs", pagy: @pagy) %>
+  <% end %>  
+<% end %>

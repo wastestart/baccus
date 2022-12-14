@@ -6,7 +6,7 @@ class Forms::FieldComponent < ApplicationComponent
       text_area: ->(**args) { Forms::TextAreaInputComponent.new(form, field, **args) },      
       select: ->(**args) { Forms::SelectInputComponent.new(form, field, **args) },
       date: ->(**args) { Forms::TextInputComponent.new(form, field, type: :date, **args) },
-      # time: ->(**args) { Forms::TextInputComponent.new(form, field, type: :time, **args) },
+      time: ->(**args) { Forms::TextInputComponent.new(form, field, type: :time, **args) },
       email: ->(**args) { Forms::TextInputComponent.new(form, field, type: :email, **args) },    
       password: ->(**args) { Forms::TextInputComponent.new(form, field, type: :password, **args) },
       number: ->(**args) { Forms::TextInputComponent.new(form, field, type: :number, **args) },
