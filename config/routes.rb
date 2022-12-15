@@ -43,4 +43,6 @@ Rails.application.routes.draw do
   resources :time_logs, only: [:index, :show, :edit, :update]
   resources :time_log_entries, only: [:index]
 
+  # Calendar
+  resources :calendar, only: [:index]
 end

@@ -1,0 +1,9 @@
+<div class="isolate grid w-full grid-cols-7 grid-rows-6 gap-px lg:hidden">
+  <% weeks.each do |week| %>
+    <% week.each do |date| %>
+      <%= render Calendars::SmallRowCellComponent.new(date: date, display_month: display_month) do |cell| %>
+     
+      <% end%>
+    <% end %>
+  <% end %>
+</div>

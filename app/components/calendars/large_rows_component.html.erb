@@ -1,0 +1,16 @@
+
+
+<div class="hidden w-full lg:grid lg:grid-cols-7 lg:grid-rows-6 lg:gap-px">
+<% weeks.each do |week| %>
+  <% week.each do |date| %>
+    <%= render Calendars::LargeRowCellComponent.new(date: date, display_month: display_month) do |cell| %>
+      <ol class="mt-2">
+        <% occurrence = plan_occurrences.select { |occurrence| occurrence.date == date }.first %>
+        <% count = occurrence.present? ? occurrence["total_count"] : 0 %>
+        <% modified_count = occurrence.present? ? occurrence["modified_count"] : 0 %>
+        <%= render Calendars::PlanOccurrenceSummaryComponent.new(date: date, count: count, modified: modified_count) %>
+      </ol>
+    <% end %>
+  <% end %>
+<% end %>
+</div>
