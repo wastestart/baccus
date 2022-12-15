@@ -11,14 +11,10 @@ class PlanOccurrence < ApplicationRecord
 
   validates :date, presence: true
 
-  def modified?
-    return false if plan.nil?
+  before_save :set_modified
 
-    plan.vehicle != vehicle ||
-    plan.driver != driver ||
-    plan.helper_a != helper_a ||
-    plan.helper_b != helper_b ||
-    plan.helper_c != helper_c
+  def set_modified
+    self.modified = occurrence_modified?
   end
 
   def display_name
@@ -31,5 +27,17 @@ class PlanOccurrence < ApplicationRecord
     else
       "Adhoc"
     end  
+  end
+
+  private 
+
+  def occurrence_modified?
+    return false if plan.nil?
+
+    plan.vehicle != vehicle ||
+    plan.driver != driver ||
+    plan.helper_a != helper_a ||
+    plan.helper_b != helper_b ||
+    plan.helper_c != helper_c
   end
 end
