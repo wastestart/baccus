@@ -1,0 +1,2 @@
+module PlannedAbsencesHelper
+end

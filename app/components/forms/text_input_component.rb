@@ -3,7 +3,7 @@
 # frozen_string_literal: true
 
 class Forms::TextInputComponent < Forms::BaseComponent
-    def initialize(form, field, classes: nil, type: :text, placeholder: nil, autocomplete: nil, autofocus: false, data: nil, read_only: false, rounded: true, oninput: nil)
+    def initialize(form, field, classes: nil, type: :text, placeholder: nil, autocomplete: nil, autofocus: false, data: nil, read_only: false, rounded: true, oninput: nil, required: false)
       super(form, field)
       @type = type
       @placeholder = placeholder
@@ -14,10 +14,11 @@ class Forms::TextInputComponent < Forms::BaseComponent
       @rounded = rounded
       @read_only = read_only
       @oninput = oninput
+      @required = required
     end
   
     def call
-      form.send(method, field, class: input_class, autocomplete: @autocomplete, placeholder: @placeholder, autofocus: @autofocus, data: @data, min: min, step: step, disabled: @read_only, oninput: @oninput)
+      form.send(method, field, class: input_class, autocomplete: @autocomplete, placeholder: @placeholder, autofocus: @autofocus, data: @data, min: min, step: step, disabled: @read_only, oninput: @oninput, required: @required)
     end
   
     private

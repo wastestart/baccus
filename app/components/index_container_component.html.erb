@@ -14,6 +14,11 @@
             <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: new_path )) %>
           </div>
         <% end %>
+        <% if new_modal_path.present? %>
+          <div class="ml-4 flex items-center md:ml-6">
+            <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: new_modal_path, data: { action: "click->modal#open", turbo_stream: "" } )) %>
+          </div>        
+        <% end %>
         <% if actions.present? %>
           <div class="ml-4 flex items-center md:ml-6">
             <%= actions %>

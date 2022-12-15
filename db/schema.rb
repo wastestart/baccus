@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_15_144613) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_15_154942) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -126,6 +126,21 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_15_144613) do
     t.index ["plan_id"], name: "index_plan_occurrences_on_plan_id"
     t.index ["plan_modification_reason_id"], name: "index_plan_occurrences_on_plan_modification_reason_id"
     t.index ["vehicle_id"], name: "index_plan_occurrences_on_vehicle_id"
+  end
+
+  create_table "planned_absences", force: :cascade do |t|
+    t.bigint "employee_id", null: false
+    t.bigint "duty_type_id", null: false
+    t.date "start", null: false
+    t.date "end", null: false
+    t.string "notes"
+    t.boolean "active", default: true, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["duty_type_id"], name: "index_planned_absences_on_duty_type_id"
+    t.index ["employee_id"], name: "index_planned_absences_on_employee_id"
+    t.index ["end"], name: "index_planned_absences_on_end"
+    t.index ["start"], name: "index_planned_absences_on_start"
   end
 
   create_table "plans", force: :cascade do |t|
@@ -277,6 +292,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_15_144613) do
   add_foreign_key "plan_occurrences", "plan_modification_reasons"
   add_foreign_key "plan_occurrences", "plans"
   add_foreign_key "plan_occurrences", "vehicles"
+  add_foreign_key "planned_absences", "duty_types"
+  add_foreign_key "planned_absences", "employees"
   add_foreign_key "plans", "employees", column: "driver_id"
   add_foreign_key "plans", "employees", column: "helper_a_id"
   add_foreign_key "plans", "employees", column: "helper_b_id"

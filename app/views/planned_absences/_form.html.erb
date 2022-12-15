@@ -1,0 +1,45 @@
+<%= form_with(model: planned_absence, id: "plan-occurrence-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(planned_absence) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
+    <div class="grid grid-cols-3 gap-4">         
+      <div>
+        <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.employee_id), include_blank: true, required: true, read_only: form.object.persisted?) %>
+        <% end %>
+      </div>
+      <div>
+        <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>
+          <% field.with_input_select(options: duty_types_for_select(form.object.duty_type_id), include_blank: true, required: true) %>
+        <% end %>
+      </div>  
+      <div>
+      </div>       
+      <div>
+        <%= render Forms::FieldComponent.new(form, :start, label: "Start Date") do |field| %>
+          <% field.with_input_date required: true %>
+        <% end %>
+      </div>  
+      <div>
+        <%= render Forms::FieldComponent.new(form, :end, label: "End Date") do |field| %>
+          <% field.with_input_date required: true %>
+        <% end %>
+      </div> 
+      <div>
+      </div>          
+      <div class="col-span-3" >
+        <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
+          <% field.with_input_text %>
+        <% end %>
+      </div>                                                  
+    </div>
+  </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>
+    <div class=" text-right">
+      <%= render Forms::CheckboxInputComponent.new(form, :active) %>
+    </div>    
+  </div>    
+<% end %>
