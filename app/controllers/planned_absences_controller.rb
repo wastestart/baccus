@@ -29,6 +29,7 @@ class PlannedAbsencesController < ApplicationController
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @planned_absence.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('planned-absence-form', partial: 'form', locals: {planned_absence: @planned_absence}), status: :unprocessable_entity }        
       end
     end
   end
@@ -42,6 +43,7 @@ class PlannedAbsencesController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @planned_absence.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('planned-absence-form', partial: 'form', locals: {planned_absence: @planned_absence}), status: :unprocessable_entity }                
       end
     end
   end

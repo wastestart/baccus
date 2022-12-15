@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_15_154942) do
+ActiveRecord::Schema[7.0].define(version: 2022_12_15_171425) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -100,6 +100,15 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_15_154942) do
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "plan_occurrence_exceptions", force: :cascade do |t|
+    t.bigint "plan_occurrence_id", null: false
+    t.bigint "planned_absence_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["plan_occurrence_id"], name: "index_plan_occurrence_exceptions_on_plan_occurrence_id"
+    t.index ["planned_absence_id"], name: "index_plan_occurrence_exceptions_on_planned_absence_id"
   end
 
   create_table "plan_occurrences", force: :cascade do |t|
@@ -285,6 +294,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_15_154942) do
   add_foreign_key "organisations", "duty_types", column: "working_duty_type_id"
   add_foreign_key "organisations", "employee_roles", column: "driver_employee_role_id"
   add_foreign_key "organisations", "employee_roles", column: "helper_employee_role_id"
+  add_foreign_key "plan_occurrence_exceptions", "plan_occurrences"
+  add_foreign_key "plan_occurrence_exceptions", "planned_absences"
   add_foreign_key "plan_occurrences", "employees", column: "driver_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_a_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_b_id"

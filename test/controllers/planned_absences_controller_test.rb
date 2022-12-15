@@ -71,4 +71,17 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     assert_equal new_end, @planned_absence.end
     assert_equal "new notes", @planned_absence.notes
   end
+
+  test "should not update planned_absence" do
+    old_active = @planned_absence.active
+    new_start = @planned_absence.start + 1.day
+    new_end = @planned_absence.end + 1.day
+    patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end: new_end, notes: "new notes", start: new_start } }
+    assert_redirected_to new_user_session_path
+    @planned_absence.reload
+    assert_equal old_active, @planned_absence.active
+    assert_not_equal new_start, @planned_absence.start
+    assert_not_equal new_end, @planned_absence.end
+    assert_not_equal "new notes", @planned_absence.notes
+  end
 end
