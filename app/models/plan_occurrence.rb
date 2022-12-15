@@ -6,7 +6,7 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :helper_c, class_name: "Employee", optional: true
   belongs_to :plan, optional: true
   belongs_to :plan_modification_reason, optional: true
-
+  has_many :plan_occurrence_exceptions, dependent: :destroy
   has_one :schedule, dependent: :destroy
 
   validates :date, presence: true
