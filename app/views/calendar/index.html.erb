@@ -4,7 +4,7 @@
   <%= turbo_frame_tag "calendar" do %>
     <%= render Calendars::CalendarComponent.new do |calendar| %>
       <%= calendar.with_header %>
-      <%= calendar.with_large_rows weeks: @weeks, display_month: @month, plan_occurrences: @plan_occurrences %>
+      <%= calendar.with_large_rows weeks: @weeks, display_month: @month, plan_occurrences: @plan_occurrences, time_logs: @time_logs, schedules: @schedules %>
       <%= calendar.with_small_rows  weeks: @weeks, display_month: @month%>
       <%= calendar.with_small_summary %>
     <% end %>

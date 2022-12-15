@@ -11,6 +11,8 @@ class CalendarController < ApplicationController
     @date = Date.new(@year, @month, 1)
     @weeks = week_split
     @plan_occurrences = PlanOccurrence.where(active: true).where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(modified or NULL) as modified_count", "COUNT(id) as total_count").group(:date)
+    @schedules = Schedule.where(active: true).where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(id) as total_count").group(:date)
+    @time_logs = TimeLog.where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last)
   end
 
   private

@@ -1,0 +1,9 @@
+<li class="bg-lime-100">
+  <%= link_to schedules_path(params: { query: {date_eq: date }}), class:"group flex"  do %>
+    <div class="flex justify-between py-1 ">
+      <span class="inline-flex items-center rounded-full py-0.5 pl-2 pr-2 text-xs font-medium text-gray-900">
+        Schedules <%= count %>    
+      </span>
+   </div>
+  <% end %>
+</li>
