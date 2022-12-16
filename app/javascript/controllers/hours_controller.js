@@ -26,7 +26,7 @@ export default class extends Controller {
         totalHours -= 1
         totalMinutes += 60
       }
-      hours.value = totalHours + "." + totalMinutes
+      hours.value = totalHours + "." + (totalMinutes/60.00).toFixed(2).split(".")[1]
       display.value = hours.value
     }
 
