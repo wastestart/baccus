@@ -6,7 +6,7 @@ class PlanTest < ActiveSupport::TestCase
   def setup 
     @start = Time.zone.today
     @old_vehicle = vehicles(:one)
-    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), vehicle: @old_vehicle, start: @start)
+    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), vehicle: @old_vehicle, start_date: @start)
     @driver = employees(:two)
     @helper_a = employees(:three)
     @helper_b = employees(:four)

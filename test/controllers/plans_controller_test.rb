@@ -41,7 +41,7 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     assert_difference("Plan.count") do
       assert_enqueued_with(job: UpdatePlanOccurrencesJob) do
-        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end_date: @plan.end_date, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start_date: @plan.start_date, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
       end
     end
 
@@ -50,7 +50,7 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
 
   test "should not create plan not logged in" do
     assert_no_difference("Plan.count") do
-      post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end_date: @plan.end_date, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: @plan.name, route_type_id: @plan.route_type_id, start_date: @plan.start_date, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
     end
 
     assert_redirected_to new_user_session_path
@@ -60,7 +60,7 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
     sign_in @bob
     assert_no_difference("Plan.count") do
       assert_no_enqueued_jobs do
-        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: nil, route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+        post plans_path, params: { plan: { active: @plan.active, driver_id: @plan.driver_id, end_date: @plan.end_date, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: nil, route_type_id: @plan.route_type_id, start_date: @plan.start_date, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
       end
     end 
 
@@ -83,7 +83,7 @@ class PlansControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     old_active = @plan.active
     assert_enqueued_with(job: UpdatePlanOccurrencesJob) do
-      patch plan_path(@plan), params: { plan: { active: !@plan.active, driver_id: @plan.driver_id, end: @plan.end, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: "new name", route_type_id: @plan.route_type_id, start: @plan.start, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
+      patch plan_path(@plan), params: { plan: { active: !@plan.active, driver_id: @plan.driver_id, end_date: @plan.end_date, frequency_type_id: @plan.frequency_type_id, helper_a_id: @plan.helper_a_id, helper_b_id: @plan.helper_b_id, helper_c_id: @plan.helper_c_id, location_id: @plan.location_id, name: "new name", route_type_id: @plan.route_type_id, start_date: @plan.start_date, vehicle_id: @plan.vehicle_id, waste_type_id: @plan.waste_type_id } }
     end
     assert_redirected_to plans_path 
     @plan.reload

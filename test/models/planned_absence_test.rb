@@ -16,7 +16,7 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
   test "planned absence and plan occurrence exceptions - adding absence" do
     assert_difference 'PlannedAbsence.count', 1 do
       assert_difference 'PlanOccurrenceException.count', 2 do
-        PlannedAbsence.create(employee: employees(:one), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+        PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
       end
     end
   end
@@ -24,7 +24,7 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
   test "planned absence and plan occurrence exceptions - adding absence and deactiviate absence" do
     assert_difference 'PlannedAbsence.count', 1 do
       assert_difference 'PlanOccurrenceException.count', 2 do
-        PlannedAbsence.create(employee: employees(:one), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+        PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
       end
     end
 
@@ -38,19 +38,19 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
   test "planned absence and plan occurrence exceptions - adding absence and change end date forward and backward" do
     assert_difference 'PlannedAbsence.count', 1 do
       assert_difference 'PlanOccurrenceException.count', 2 do
-        PlannedAbsence.create(employee: employees(:two), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+        PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
       end
     end
 
     assert_no_difference 'PlannedAbsence.count' do
       assert_difference 'PlanOccurrenceException.count', -1 do
-        PlannedAbsence.last.update(end: Date.today)
+        PlannedAbsence.last.update(end_date: Date.today)
       end
     end
 
     assert_no_difference 'PlannedAbsence.count' do
       assert_difference 'PlanOccurrenceException.count', +2 do
-        PlannedAbsence.last.update(end: Date.today + 7.days)
+        PlannedAbsence.last.update(end_date: Date.today + 7.days)
       end
     end    
   end   
@@ -58,19 +58,19 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
   test "planned absence and plan occurrence exceptions - adding absence and change start date forward and backward" do
     assert_difference 'PlannedAbsence.count', 1 do
       assert_difference 'PlanOccurrenceException.count', 2 do
-        PlannedAbsence.create(employee: employees(:two), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+        PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
       end
     end
 
     assert_no_difference 'PlannedAbsence.count' do
       assert_difference 'PlanOccurrenceException.count', -1 do
-        PlannedAbsence.last.update(start: Date.today + 1.days)
+        PlannedAbsence.last.update(start_date: Date.today + 1.days)
       end
     end
 
     assert_no_difference 'PlannedAbsence.count' do
       assert_difference 'PlanOccurrenceException.count', +1 do
-        PlannedAbsence.last.update(start: Date.today - 1.days)
+        PlannedAbsence.last.update(start_date: Date.today - 1.days)
       end
     end    
   end
@@ -78,7 +78,7 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
   test "planned absence and plan occurrence exceptions - adding absence not affecting occurrences " do
     assert_difference 'PlannedAbsence.count', 1 do
       assert_no_difference 'PlanOccurrenceException.count' do
-        PlannedAbsence.create(employee: employees(:one), start: Date.today + 8.days, end: Date.today + 15.days, active: true, duty_type: duty_types(:one))
+        PlannedAbsence.create(employee: employees(:one), start_date: Date.today + 8.days, end_date: Date.today + 15.days, active: true, duty_type: duty_types(:one))
       end
     end
   end

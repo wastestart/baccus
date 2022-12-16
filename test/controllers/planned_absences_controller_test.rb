@@ -33,7 +33,7 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
   test "should create planned_absence" do
     sign_in @sarah
     assert_difference("PlannedAbsence.count") do
-      post planned_absences_path, params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end: @planned_absence.end, notes: @planned_absence.notes, start: @planned_absence.start } }
+      post planned_absences_path, params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: @planned_absence.end_date, notes: @planned_absence.notes, start_date: @planned_absence.start_date } }
     end
 
     assert_redirected_to planned_absences_path
@@ -41,7 +41,7 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
 
   test "should not create planned_absence" do
     assert_no_difference("PlannedAbsence.count") do
-      post planned_absences_path, params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end: @planned_absence.end, notes: @planned_absence.notes, start: @planned_absence.start } }
+      post planned_absences_path, params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: @planned_absence.end_date, notes: @planned_absence.notes, start_date: @planned_absence.start_date } }
     end
 
     assert_redirected_to new_user_session_path
@@ -61,27 +61,27 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
   test "should update planned_absence" do
     sign_in @sarah
     old_active = @planned_absence.active
-    new_start = @planned_absence.start + 1.day
-    new_end = @planned_absence.end + 1.day
-    patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end: new_end, notes: "new notes", start: new_start } }
+    new_start = @planned_absence.start_date + 1.day
+    new_end = @planned_absence.end_date + 1.day
+    patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: new_end, notes: "new notes", start_date: new_start } }
     assert_redirected_to planned_absences_path
     @planned_absence.reload
     assert_equal !old_active, @planned_absence.active
-    assert_equal new_start, @planned_absence.start
-    assert_equal new_end, @planned_absence.end
+    assert_equal new_start, @planned_absence.start_date
+    assert_equal new_end, @planned_absence.end_date
     assert_equal "new notes", @planned_absence.notes
   end
 
   test "should not update planned_absence" do
     old_active = @planned_absence.active
-    new_start = @planned_absence.start + 1.day
-    new_end = @planned_absence.end + 1.day
-    patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end: new_end, notes: "new notes", start: new_start } }
+    new_start = @planned_absence.start_date + 1.day
+    new_end = @planned_absence.end_date + 1.day
+    patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: new_end, notes: "new notes", start_date: new_start } }
     assert_redirected_to new_user_session_path
     @planned_absence.reload
     assert_equal old_active, @planned_absence.active
-    assert_not_equal new_start, @planned_absence.start
-    assert_not_equal new_end, @planned_absence.end
+    assert_not_equal new_start, @planned_absence.start_date
+    assert_not_equal new_end, @planned_absence.end_date
     assert_not_equal "new notes", @planned_absence.notes
   end
 end

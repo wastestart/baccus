@@ -3,8 +3,8 @@ class PlannedAbsence < ApplicationRecord
   belongs_to :duty_type
   has_many :plan_occurrence_exceptions, dependent: :destroy
 
-  validates :start, presence: true
-  validates :end, presence: true
+  validates :start_date, presence: true
+  validates :end_date, presence: true
   validate :end_after_start
 
   after_commit :create_plan_occurrence_exceptions, on: [:create, :update]
@@ -18,7 +18,7 @@ class PlannedAbsence < ApplicationRecord
     return unless self.active? 
 
     # Get all plan occurrences in the date range
-    plan_occurrences = PlanOccurrence.where(date: start..self.end, active: true)
+    plan_occurrences = PlanOccurrence.where(date: start_date..end_date, active: true)
     plan_occurrences.each do |plan_occurrence|    
       check_and_create_plan_occurrence_exception(plan_occurrence) if self.employee_id == plan_occurrence.driver_id
       check_and_create_plan_occurrence_exception(plan_occurrence) if self.employee_id == plan_occurrence.helper_a_id
@@ -30,9 +30,9 @@ class PlannedAbsence < ApplicationRecord
   private
 
   def end_after_start
-    return if self.end.blank? || start.blank?
+    return if end_date.blank? || start_date.blank?
 
-    errors.add(:end, "must be after the start date") if self.end < start
+    errors.add(:end_date, "must be after the start date") if end_date < start_date
   end
 
   def check_and_create_plan_occurrence_exception(plan_occurrence)

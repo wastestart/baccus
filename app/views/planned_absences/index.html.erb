@@ -12,10 +12,10 @@
         <% sort_link(@query, :duty_type_description, "Type") %>
       <% end %>      
       <% table.with_header do |header| %>
-        <% sort_link(@query, :start, "Start Date") %>
+        <% sort_link(@query, :start_date, "Start Date") %>
       <% end %>         
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :end, "End Date") %>
+        <% sort_link(@query, :end_date, "End Date") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
         Notes
@@ -35,10 +35,10 @@
             <%= link_to planned_absence.duty_type.description, edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.start.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <%= link_to planned_absence.start_date.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.end.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+            <%= link_to planned_absence.end_date.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>  
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.notes.to_s.truncate(80), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        

@@ -15,12 +15,12 @@
       <div>
       </div>       
       <div>
-        <%= render Forms::FieldComponent.new(form, :start, label: "Start Date") do |field| %>
+        <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
           <% field.with_input_date required: true %>
         <% end %>
       </div>  
       <div>
-        <%= render Forms::FieldComponent.new(form, :end, label: "End Date") do |field| %>
+        <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date") do |field| %>
           <% field.with_input_date required: true %>
         <% end %>
       </div> 

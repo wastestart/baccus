@@ -12,8 +12,8 @@ one:
   helper_c: one
   active: false
   frequency_type: one
-  start: 2022-12-09
-  end: 2022-12-09
+  start_date: 2022-12-09
+  end_date: 2022-12-09
 
 two:
   name: MyString
@@ -27,5 +27,5 @@ two:
   helper_c: two
   active: false
   frequency_type: two
-  start: 2022-12-09
-  end: 2022-12-09
+  start_date: 2022-12-09
+  end_date: 2022-12-09

@@ -5,9 +5,9 @@ class PlanOccurrenceTest < ActiveSupport::TestCase
     @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
     @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
 
-    @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start: Date.today, end: Date.today, active: true, duty_type: duty_types(:one))
-    @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
-    @extra_planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:five), start: Date.today, end: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+    @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today, active: true, duty_type: duty_types(:one))
+    @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+    @extra_planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:five), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
 
     @employee_one = employees(:one)
     @employee_two = employees(:two)    

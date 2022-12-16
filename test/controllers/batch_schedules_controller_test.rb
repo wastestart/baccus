@@ -17,7 +17,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
                             helper_a: employees(:two),
                             helper_b: employees(:three),
                             helper_c: employees(:four),
-                            start: @start)
+                            start_date: @start)
     @plan_two = Plan.create(name: "test plan 2", 
                             active: true, 
                             frequency_type: frequency_types(:two), 
@@ -29,7 +29,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
                             helper_a: employees(:four),
                             helper_b: employees(:two),
                             helper_c: employees(:one),
-                            start: @start)
+                            start_date: @start)
     @plan_one.create_plan_occurrence_for_date(@start)
     @plan_two.create_plan_occurrence_for_date(@start) 
 
@@ -44,7 +44,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
                             helper_a: employees(:five),
                             helper_b: nil,
                             helper_c: nil,
-                            start: @start)    
+                            start_date: @start)    
   end
 
   test "should create schedules and time_log entries" do

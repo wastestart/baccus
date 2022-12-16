@@ -56,10 +56,10 @@
             <%= link_to plan.driver&.name || "", edit_plan_path(plan), class: "block" %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to plan.start.strftime("%d/%m/%y"), edit_plan_path(plan), class: "block" %>        
+            <%= link_to plan.start_date.strftime("%d/%m/%y"), edit_plan_path(plan), class: "block" %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to plan.start.strftime("%A"), edit_plan_path(plan), class: "block" %>        
+            <%= link_to plan.start_date.strftime("%A"), edit_plan_path(plan), class: "block" %>        
           <% end %>               
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(plan.active) %>

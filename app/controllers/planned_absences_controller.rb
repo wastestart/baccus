@@ -4,7 +4,7 @@ class PlannedAbsencesController < ApplicationController
 
   # GET /planned_absences or /planned_absences.json
   def index
-    @query, page = ransack_query(PlannedAbsence, "start desc", {active_eq: 1})
+    @query, page = ransack_query(PlannedAbsence, "start_date desc", {active_eq: 1})
 
     @pagy, @planned_absences = pagy(@query.result, page: page)    
   end
@@ -56,6 +56,6 @@ class PlannedAbsencesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def planned_absence_params
-      params.require(:planned_absence).permit(:employee_id, :duty_type_id, :start, :end, :notes, :active)
+      params.require(:planned_absence).permit(:employee_id, :duty_type_id, :start_date, :end_date, :notes, :active)
     end
 end

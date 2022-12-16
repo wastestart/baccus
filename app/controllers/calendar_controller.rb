@@ -5,7 +5,7 @@ class CalendarController < ApplicationController
     param_year = params[:date][:year].to_i if params[:date].present? 
     param_month = params[:date][:month].to_i if params[:date].present?
 
-    @start_year = Plan.minimum(:start)&.year || Time.zone.today.year
+    @start_year = Plan.minimum(:start_date)&.year || Time.zone.today.year
     @month = param_month || Time.zone.today.month
     @year = param_year || Time.zone.today.year
     @date = Date.new(@year, @month, 1)

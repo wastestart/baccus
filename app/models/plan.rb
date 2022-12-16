@@ -38,12 +38,12 @@ class Plan < ApplicationRecord
   end
 
   def active_on_date?(date)
-    if start && self.end
-      date >= start && date <= self.end
-    elsif start
-      date >= start
-    elsif self.end
-      date <= self.end
+    if start_date && end_date
+      date >= start && date <= end_date
+    elsif start_date
+      date >= start_date
+    elsif end_date
+      date <= end_date
     else
       true
     end
@@ -55,11 +55,11 @@ class Plan < ApplicationRecord
 
   def create_plan_occurrence_if_required(date)
     if self.frequency_type.description == "Weekly"
-      if date.wday == self.start.wday
+      if date.wday == self.start_date.wday
         self.create_plan_occurrence_for_date(date)
       end
     elsif self.frequency_type.description == "Fortnightly"
-      if date.wday == self.start.wday && date.cweek % 2 == self.start.cweek % 2
+      if date.wday == self.start_date.wday && date.cweek % 2 == self.start_date.cweek % 2
         self.create_plan_occurrence_for_date(date)
       end
     end  

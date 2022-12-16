@@ -38,7 +38,7 @@ class PlanOccurrence < ApplicationRecord
     return unless self.active?
 
     # Get all planned absences in the date range
-    planned_absences = PlannedAbsence.where("start <= ? AND planned_absences.end >= ?", self.date, self.date).where(active: true)
+    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", self.date, self.date).where(active: true)
 
     # Create a plan occurrence exception for each planned absence
     planned_absences.each do |planned_absence|
