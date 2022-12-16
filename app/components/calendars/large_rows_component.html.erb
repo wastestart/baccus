@@ -13,7 +13,8 @@
           <% occurrence = plan_occurrences.select { |occurrence| occurrence.date == date }.first %>
           <% count = occurrence.present? ? occurrence["total_count"] : 0 %>
           <% modified_count = occurrence.present? ? occurrence["modified_count"] : 0 %>
-          <%= render Calendars::PlanOccurrenceSummaryComponent.new(date: date, count: count, modified: modified_count) %>
+          <% exceptions_count = occurrence.present? ? occurrence["exceptions_count"] : 0 %>
+          <%= render Calendars::PlanOccurrenceSummaryComponent.new(date: date, count: count, modified: modified_count, exceptions: exceptions_count) %>
         <% end %>
 
         <% time_log = time_logs.select { |time_log| time_log.date == date }.first %>
