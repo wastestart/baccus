@@ -12,6 +12,7 @@ class PlanOccurrence < ApplicationRecord
   validates :date, presence: true
 
   before_save :set_modified
+  after_commit :update_plan_occurrence_exceptions, on: [:create, :update]
 
   def set_modified
     self.modified = occurrence_modified?
@@ -29,6 +30,26 @@ class PlanOccurrence < ApplicationRecord
     end  
   end
 
+  def update_plan_occurrence_exceptions
+    # Plan occurrence exceptions are transient and so we can delete them all and recreate them
+    PlanOccurrenceException.where(plan_occurrence: self).destroy_all
+
+    # do nothing if the occurrence is not active
+    return unless self.active?
+
+    # Get all planned absences in the date range
+    planned_absences = PlannedAbsence.where("start <= ? AND planned_absences.end >= ?", self.date, self.date).where(active: true)
+
+    # Create a plan occurrence exception for each planned absence
+    planned_absences.each do |planned_absence|
+      check_and_create_plan_occurrence_exception(planned_absence) if self.driver_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_a_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_b_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
+    end
+  end
+
+
   private 
 
   def occurrence_modified?
@@ -40,4 +61,12 @@ class PlanOccurrence < ApplicationRecord
     plan.helper_b != helper_b ||
     plan.helper_c != helper_c
   end
+
+  def check_and_create_plan_occurrence_exception(planned_absence)
+    # Check if the plan occurrence is already covered by an exception
+    return if PlanOccurrenceException.where(plan_occurrence: self, planned_absence: planned_absence).exists?
+
+    # Create the exception
+    PlanOccurrenceException.create!(plan_occurrence: self, planned_absence: planned_absence)
+  end  
 end
