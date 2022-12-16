@@ -1,6 +1,7 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  get 'plan_occurrence_exceptions/index'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -35,7 +36,9 @@ Rails.application.routes.draw do
 
   # Plans and Schedules
   resources :plans, except: [:destroy]
-  resources :plan_occurrences, except: [:destroy]
+  resources :plan_occurrences, except: [:destroy] do
+    resources :plan_occurrence_exceptions, only: [:index]
+  end
   namespace :plan_occurrences do 
     resources :schedules, only: [:new, :create]
   end

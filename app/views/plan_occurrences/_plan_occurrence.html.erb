@@ -48,12 +48,21 @@
         </div>
       <% end %>
       <% if plan_occurrence.plan_occurrence_exceptions_count > 0 %>
-        <div title="A planned absence clashes with this occurrence." class="ml-2 inline">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-red-500 w-5 h-5">
-            <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />      
-          </svg>
+        <div>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="peer text-red-500 w-5 h-5">
+              <path fill-rule="evenodd" d="M9.401 3.003c1.155-2 4.043-2 5.197 0l7.355 12.748c1.154 2-.29 4.5-2.599 4.5H4.645c-2.309 0-3.752-2.5-2.598-4.5L9.4 3.003zM12 8.25a.75.75 0 01.75.75v3.75a.75.75 0 01-1.5 0V9a.75.75 0 01.75-.75zm0 8.25a.75.75 0 100-1.5.75.75 0 000 1.5z" clip-rule="evenodd" />      
+            </svg>
+
+          <turbo-frame id="<%= dom_id plan_occurrence, :tooltip %>" target="_top" role="tooltip"
+          src="<%= plan_occurrence_plan_occurrence_exceptions_path(plan_occurrence_id: plan_occurrence.id, turbo_frame: dom_id(plan_occurrence, :tooltip)) %>"
+          class="hidden -ml-32 -mt-2  bg-green-400 text-white rounded-lg  absolute translate-y-[-150%] z-10
+                 peer-hover:block peer-focus:block hover:block focus-within:block"
+          loading="lazy"
+          >
+          <!-- The tooltip will be added here. -->
+          </turbo-frame>          
         </div>
-      <% end %>      
+      <% end %>
     </div>
   <% end %>                             
   <% row.with_cell align: :right do %>
@@ -62,3 +71,9 @@
     <% end %>
   <% end %>
 <% end %>
+
+
+<div id="<%= dom_id plan_occurrence, :tooltip %>" role="tooltip" class="-ml-24 -mt-2 hidden bg-green-400 text-white rounded-lg absolute translate-y-[-150%] z-10
+peer-hover:block peer-focus:block hover:block focus-within:block">
+  <span class="p-2"> junk Junk Junk NUN</span>
+</div>
