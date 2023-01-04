@@ -19,6 +19,10 @@ class AdjustmentReasonsController < ApplicationController
   def edit
   end
 
+  # GET /adjustment_reasons/1 or /adjustment_reasons/1.jsonß
+  def show 
+  end
+
   # POST /adjustment_reasons or /adjustment_reasons.json
   def create
     @adjustment_reason = AdjustmentReason.new(adjustment_reason_params)

@@ -1,0 +1,10 @@
+<p style="color: green"><%= notice %></p>
+
+<%= render @adjustment_reason %>
+
+<div>
+  <%= link_to "Edit this adjustment reason", edit_adjustment_reason_path(@adjustment_reason) %> |
+  <%= link_to "Back to adjustment reasons", adjustment_reasons_path %>
+
+  <%= button_to "Destroy this adjustment_reason", @adjustment_reason, method: :delete %>
+</div>

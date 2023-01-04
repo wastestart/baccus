@@ -1,0 +1,47 @@
+<%= form_with(model: adjustment, id: "adjustment-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(adjustment) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
+    <div data-controller="reason">
+      <div class="grid grid-cols-3 gap-4">
+        <div>
+          <%= render Forms::FieldComponent.new(form, :date, label: "Date") do |field| %>
+            <% field.with_input_date required: true %>
+          <% end %>
+        </div>  
+        <div class="col-span-2">
+          <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee") do |field| %>
+            <% field.with_input_select(options: employees_for_select(form.object.employee_id), include_blank: true, required: true, read_only: form.object.persisted?) %>
+          <% end %>
+        </div> 
+        <div class="col-span-2">
+          <%= render Forms::FieldComponent.new(form, :adjustment_reason_id, label: "Reason") do |field| %>
+            <% field.with_input_select(options: adjustment_reasons_for_select(form.object.adjustment_reason_id), include_blank: true, required: true, data: {action: "change->reason#change"}) %>
+          <% end %>
+        </div>  
+        <div>
+          <%= render Forms::FieldComponent.new(form, :amount) do |field| %>
+            <% field.with_input_currency(data: {"reason_target": "amountField"}) %>
+          <% end %>        
+        </div>         
+        <div class="col-span-2">
+          <%= render Forms::FieldComponent.new(form, :spoke_to, label: "Spoke To") do |field| %>
+            <% field.with_input_text %>
+          <% end %>    
+        </div>
+        <div>
+        </div>                    
+        <div class="col-span-3" >
+          <%= render Forms::FieldComponent.new(form, :details, label: "Details") do |field| %>
+            <% field.with_input_text_area %>
+          <% end %>
+        </div>                                                  
+      </div>
+    </div>
+  </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>
+  </div>    
+<% end %>

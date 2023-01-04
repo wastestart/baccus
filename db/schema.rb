@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2022_12_16_142201) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_03_173248) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -28,6 +28,19 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_16_142201) do
     t.string "description"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "adjustments", force: :cascade do |t|
+    t.bigint "employee_id", null: false
+    t.bigint "adjustment_reason_id", null: false
+    t.date "date"
+    t.decimal "amount", precision: 10, scale: 2
+    t.text "details"
+    t.string "spoke_to"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["adjustment_reason_id"], name: "index_adjustments_on_adjustment_reason_id"
+    t.index ["employee_id"], name: "index_adjustments_on_employee_id"
   end
 
   create_table "duty_types", force: :cascade do |t|
@@ -290,6 +303,8 @@ ActiveRecord::Schema[7.0].define(version: 2022_12_16_142201) do
   end
 
   add_foreign_key "adjustment_reasons", "adjustment_types"
+  add_foreign_key "adjustments", "adjustment_reasons"
+  add_foreign_key "adjustments", "employees"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
   add_foreign_key "organisations", "duty_types", column: "working_duty_type_id"

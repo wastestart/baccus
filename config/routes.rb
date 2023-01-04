@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   resources :organisations, only: [:edit, :update]
 
   # Settings
-  resources :adjustment_reasons, except: [:show, :destroy]
+  resources :adjustment_reasons, except: [:destroy]
   resources :duty_types, except: [:show, :destroy]
   resources :plan_modification_reasons, except: [:show, :destroy]  
   resources :locations, except: [:show, :destroy]
@@ -33,6 +33,8 @@ Rails.application.routes.draw do
   # Employees
   resources :employees, except: [:destroy]
   resources :planned_absences, except: [:destroy, :show]
+  resources :adjustments, except: [:destroy, :show]
+
 
   # Plans and Schedules
   resources :plans, except: [:destroy]

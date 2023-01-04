@@ -4,7 +4,7 @@
 
 import { application } from "./application"
 
-import HelloController from "./hello_controller"
+import ReasonController from "./reason_controller"
 import AutofocusController from "./autofocus_controller"
 import ModalController from "./modal_controller"
 import RowToggleController from "./row_toggle_controller"
@@ -12,7 +12,7 @@ import AutosaveController from "./autosave_controller"
 import NestedFormController from "./nested_form_controller"
 import HoursController from "./hours_controller"
 import VisibilityController from "./visibility_controller"
-application.register("hello", HelloController)
+application.register("reason", ReasonController)
 application.register("autofocus", AutofocusController)
 application.register("modal", ModalController)
 application.register("row-toggle", RowToggleController)
