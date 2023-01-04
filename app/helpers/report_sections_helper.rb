@@ -1,0 +1,2 @@
+module ReportSectionsHelper
+end

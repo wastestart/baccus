@@ -1,0 +1,8 @@
+<%= render(IndexContainerComponent.new(title: "Reports", new_path: nil, sub_title: "Select the report you want to run.")) do |c| %>
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+    <% @reports.each do |report| %>
+      <%= render report %>
+    <% end %>
+  </div>
+<% end %>
+

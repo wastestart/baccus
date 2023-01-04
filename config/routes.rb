@@ -1,7 +1,6 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
-  get 'plan_occurrence_exceptions/index'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -51,4 +50,8 @@ Rails.application.routes.draw do
 
   # Calendar
   resources :calendar, only: [:index]
+
+  # Reports
+  resources :reports, only: [:index, :show]
+  resources :report_sections, only: [:show]
 end

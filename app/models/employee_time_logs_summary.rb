@@ -1,0 +1,2 @@
+class EmployeeTimeLogsSummary < ApplicationRecord
+end

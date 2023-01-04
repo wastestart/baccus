@@ -1,0 +1,2 @@
+class EmployeeAdjustmentsSummary < ApplicationRecord
+end

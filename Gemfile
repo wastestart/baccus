@@ -77,11 +77,15 @@ group :test do
   gem "rails-controller-testing"
 end
 
+gem "caxlsx", "~> 3.2"
+gem "caxlsx_rails", "~> 0.6.0"
+gem "acts_as_list"
 gem "counter_culture", '~> 3.2'
 gem "devise"
 gem "name_of_person"
 gem "pagy"
 gem "ransack"
+gem "scenic"
 gem "sidekiq", "~> 6.2"
 gem "sidekiq-failures"
 gem "view_component"

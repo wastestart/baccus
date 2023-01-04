@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_03_173248) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_04_162701) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -193,6 +193,45 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_03_173248) do
     t.index ["waste_type_id"], name: "index_plans_on_waste_type_id"
   end
 
+  create_table "report_parameters", force: :cascade do |t|
+    t.bigint "report_id", null: false
+    t.string "name"
+    t.string "label"
+    t.string "field_type"
+    t.string "lookup"
+    t.string "default"
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["report_id"], name: "index_report_parameters_on_report_id"
+  end
+
+  create_table "report_sections", force: :cascade do |t|
+    t.bigint "report_id", null: false
+    t.string "subtitle"
+    t.integer "position"
+    t.string "fields"
+    t.string "headers"
+    t.string "group_field"
+    t.string "orientation"
+    t.boolean "break_on_group", default: true
+    t.jsonb "group_footers", default: {}
+    t.jsonb "group_headers", default: {}
+    t.integer "widths", default: [], array: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["report_id"], name: "index_report_sections_on_report_id"
+  end
+
+  create_table "reports", force: :cascade do |t|
+    t.string "title"
+    t.string "description"
+    t.boolean "active", default: true
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "route_types", force: :cascade do |t|
     t.string "description"
     t.boolean "active", default: true
@@ -330,6 +369,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_03_173248) do
   add_foreign_key "plans", "route_types"
   add_foreign_key "plans", "vehicles"
   add_foreign_key "plans", "waste_types"
+  add_foreign_key "report_parameters", "reports"
+  add_foreign_key "report_sections", "reports"
   add_foreign_key "schedules", "employees", column: "driver_id"
   add_foreign_key "schedules", "employees", column: "helper_a_id"
   add_foreign_key "schedules", "employees", column: "helper_b_id"
@@ -343,4 +384,26 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_03_173248) do
   add_foreign_key "time_log_entries", "schedules"
   add_foreign_key "time_log_entries", "time_logs"
   add_foreign_key "vehicles", "locations"
+
+  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM time_logs.date) AS time_month,
+      EXTRACT(year FROM time_logs.date) AS time_year,
+      sum(time_log_entries.hours_worked) AS total_hours
+     FROM ((employees
+       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
+       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
+    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
+  SQL
+  create_view "employee_adjustments_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM adjustments.date) AS adjustment_month,
+      EXTRACT(year FROM adjustments.date) AS adjustment_year,
+      count(adjustments.id) AS number_of_adjustments,
+      sum(adjustments.amount) AS total_adjustments
+     FROM (employees
+       JOIN adjustments ON ((employees.id = adjustments.employee_id)))
+    WHERE (adjustments.amount <> (0)::numeric)
+    GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
+  SQL
 end

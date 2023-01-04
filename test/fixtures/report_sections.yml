@@ -1,0 +1,28 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  id: 1
+  report: one
+  subtitle: MyString
+  position: 1
+  fields: name,payroll_no,total_hours,number_of_adjustments,total_adjustments
+  headers: Employee Name,Payroll #,Hours Worked,# of Adjustments,Adjustment Total
+  group_field: 
+  orientation: Landscape
+  break_on_group: false
+  group_footers: 
+  group_headers: 
+  widths: [1]
+
+two:
+  report: two
+  subtitle: MyString
+  position: 1
+  fields: MyString
+  headers: MyString
+  group_field: MyString
+  orientation: MyString
+  break_on_group: false
+  group_footers: 
+  group_headers: 
+  widths: [1]

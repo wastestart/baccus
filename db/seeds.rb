@@ -14,3 +14,29 @@ FrequencyType.create(description: "Weekly", weeks: 1) if FrequencyType.where(des
 FrequencyType.create(description: "Fortnightly", weeks: 2) if FrequencyType.where(description: "Fortnightly").count.zero?
 
 Organisation.where(build_in_advance_weeks: nil).update_all(build_in_advance_weeks: 26)
+
+
+## Reports
+
+Report.destroy_all
+
+Report.find_or_create_by(id: 1, title: "Monthly Payroll Report", 
+                                description: "Contains payroll information for the month including hours worked and adjustments.", 
+                                position: 1, active: true)
+
+ReportParameter.find_or_create_by(id: 1, report_id: 1, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")   
+
+ReportSection.find_or_create_by(id: 1, report_id: 1, subtitle: "Summary", position: 1,                    
+                                fields: "name,payroll_no,total_hours,number_of_adjustments,total_adjustments",
+                                headers: "Employee Name,Payroll #,Hours Worked,# of Adjustments,Adjustment Total",
+                                widths: [130,130,130,130,130])
+
+ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", position: 2,                 
+                                fields: "date,name,payroll_no,schedule,role,duty,start_time,end_time,hours_worked",
+                                headers: "Date,Employee Name,Payroll #,Schedule,Role,Duty,Start Time,End Time,Hours Worked",
+                                widths: [60,130,60,80,80,80,60,60,60])
+                                
+ReportSection.find_or_create_by(id: 3, report_id: 1, subtitle: "Adjustments", position: 3,                 
+                                fields: "date,name,payroll_no,type,reason,spoke_to,amount,details",
+                                headers: "Date,Employee Name,Payroll #,Type,Reason,Spoke To,Amount,Details",
+                                widths: [60,130,60,80,80,80,60,60])                                           

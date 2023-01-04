@@ -1,0 +1,34 @@
+wb = xlsx_package.workbook
+
+@report_sections.each do |report_section|
+  wb.add_worksheet(name: report_section.subtitle) do |sheet|
+    headers = if report_section.group_field.present? 
+                [report_section.group_field.titleize] + report_section.headers.split(",") 
+              else 
+                report_section.headers.split(",")
+              end
+    sheet.add_row headers
+    results = report_section.run(@params_for_excel)
+    results.each do |result|
+      row = []
+      row << result.send(report_section.group_field) if report_section.group_field.present? 
+      report_section.fields.split(",").each do |column|
+        row << result.send(column.split(".").first).send(column.split(".").last) if column.include?(".")
+        row << result.send(column) if result.respond_to?(column)
+      end
+      sheet.add_row row
+    end
+  end
+end
+
+
+wb.add_worksheet(name: "Report Details") do |sheet|
+  sheet.add_row ["Report Name:", "#{@report.title}"]
+  sheet.add_row ["Description:", "#{@report.description}"]
+  sheet.add_row ["Date Run:", "#{Time.zone.today.strftime("%d/%m/%Y")}"]
+  sheet.add_row ["Exported By:", "#{current_user.name}"]
+  sheet.add_row [""]
+  sheet.add_row ["Parameters:"]
+  sheet.add_row ["", "Month: #{@params_for_excel[:date][:month]}"] if params[:date].present? && params[:date][:month].present?
+  sheet.add_row ["", "Year: #{@params_for_excel[:date][:year]}"]  if params[:date].present? && params[:date][:year].present?
+end
