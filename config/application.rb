@@ -20,5 +20,6 @@ module Baccus
     # config.time_zone = "Central Time (US & Canada)"
     # config.eager_load_paths << Rails.root.join("extras")
     # config.autoload_paths += %W(#{config.root}/lib})
+    WeekOfMonth.configuration.monday_active = true
   end
 end

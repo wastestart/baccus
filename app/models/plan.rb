@@ -15,26 +15,23 @@ class Plan < ApplicationRecord
 
   after_commit :schedule_update_plan_occurrences, on: [:create, :update]
 
-  def self.update_plan_occurrences
+  def update_plan_occurrences
     weeks_in_advance = Organisation.first&.build_in_advance_weeks || 26
     start_date = Date.today - 1.weeks
     end_date = Date.today + weeks_in_advance.weeks
-    plans = Plan.where(active: true)
-    plans.each do |plan|
-      start_date.upto(end_date) do |date|
-        next unless plan.active_on_date?(date)
+    start_date.upto(end_date) do |date|
+      next unless active_on_date?(date)
 
-        if plan.has_plan_occurrence_for_date?(date)
-          plan.update_plan_occurrence_for_date(date)
-        else
-          plan.create_plan_occurrence_if_required(date)
-        end
+      if has_plan_occurrence_for_date?(date)
+        update_plan_occurrence_for_date(date)
+      else
+        create_plan_occurrence_if_required(date)
       end
     end
   end
 
   def schedule_update_plan_occurrences
-    UpdatePlanOccurrencesJob.perform_later
+    UpdatePlanOccurrencesJob.perform_later(self.id)
   end
 
   def active_on_date?(date)

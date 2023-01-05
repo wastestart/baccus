@@ -1,6 +1,7 @@
 class Employee < ApplicationRecord
   belongs_to :location, optional: true
   belongs_to :employee_role, optional: true
+  has_many :planned_absences, dependent: :destroy
   has_many :adjustments, dependent: :destroy
   has_many :time_log_entries, dependent: :destroy
 

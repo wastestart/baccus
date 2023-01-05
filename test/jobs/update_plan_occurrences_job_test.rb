@@ -16,7 +16,7 @@ class UpdatePlanOccurrencesJobTest < ActiveJob::TestCase
     assert plan.valid?, plan.errors.full_messages
 
     assert_difference("PlanOccurrence.count", @orgainsation.build_in_advance_weeks + 1) do
-      UpdatePlanOccurrencesJob.perform_now
+      UpdatePlanOccurrencesJob.perform_now(plan.id)
     end
   end
 end

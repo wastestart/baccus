@@ -1,5 +1,5 @@
 <li class="bg-indigo-100">
-  <% path = id.nil? ? time_logs_path(params: { query: {date_eq: date }}) : edit_time_log_path(id) %>
+  <% path = id.nil? ? time_logs_path : edit_time_log_path(id) %>
   <%= link_to  path, class:"group flex"  do %>
     <div class="flex justify-between py-1 ">
       <span class="inline-flex items-center rounded-full py-0.5 pl-2 pr-2 text-xs font-medium text-gray-900">

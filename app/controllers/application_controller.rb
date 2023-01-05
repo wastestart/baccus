@@ -52,10 +52,12 @@ class ApplicationController < ActionController::Base
       next if key == "s"
       query_key = search_hash_key(key)
       current_user.index_searches.update(query_key =>  value)
+      Rails.logger.info "[Application][Controller][Cache]: query_key: #{query_key}, value: #{value}"
     end
 
     current_user.index_searches.keys.each do |key|
       query_key = search_query_key_from_hash_key(key)
+      Rails.logger.info "[Application][Controller][Fetch]: key: #{key}, query_key: #{query_key}"
       next if query_key.nil?
       params[:query][query_key] = current_user.index_searches[key] if params[:query][query_key].nil?
     end
