@@ -1,5 +1,5 @@
 
-<%= form_with(model: time_log, autocomplete: "off") do |form| %>
+<%= form_with(model: time_log, autocomplete: "off", builder: AutoSaveBuilder, id: "#{dom_id(time_log)}_form") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(time_log) %>
   <div class="space-y-6 bg-white max-w-7xl">
     <div class="grid grid-cols-3 gap-4">
@@ -11,27 +11,20 @@
       <div>
       </div>
     </div>
-    <div data-controller="nested-form">
-      <template data-target="nested-form.template">
-        <%= form.fields_for :time_log_entries, TimeLogEntry.new, child_index: 'NEW_RECORD' do |time_log_entry| %>
-          <%= render "time_log_entry_fields", form: time_log_entry, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select %>
-        <% end %>
-      </template>
-
+    <div>
       <%= render "time_log_entry_fields_header" %>
       <%= form.fields_for :time_log_entries, form.object.time_log_entries.sort_by{ |p| [p.schedule&.name || "ZZZZZ", p.employee&.name || "ZZZZZZ" ] } do |time_log_entry| %>
         <%= render "time_log_entry_fields", form: time_log_entry, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select %>
       <% end %>
 
-      <div class="m-2" data-target="nested-form.links">
-        <%= link_to "Add Time Entry", "#", class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->nested-form#add_association" } %>
+      <div class="m-2">
+        <%= link_to "Add Time Entry", new_time_log_time_log_entry_path(time_log_id: time_log.id), class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->modal#open", turbo_stream: "" } %>
       </div>
     </div>    
   </div>
   <div class="bg-white py-3 flex justify-between max-w-lg">
     <div> 
-      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
-      <%= render Forms::ButtonCancelComponent.new(time_logs_path) %>         
+      <%= render Forms::ButtonCancelComponent.new(time_logs_path, "Close") %>         
     </div>
   </div>    
 <% end %>

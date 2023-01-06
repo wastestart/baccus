@@ -1,0 +1,49 @@
+<%= form_with(model: [time_log_entry.time_log, time_log_entry], id: "time-log-entry-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(time_log_entry) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
+    <div class="grid grid-cols-4 gap-4" data-controller="hours">         
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule") do |field| %>
+          <% field.with_input_select(read_only: form.object.schedule_id.present?, options: @schedules_for_select, include_blank: true) %>
+        <% end %>   
+      </div>
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee") do |field| %>
+          <% field.with_input_select(read_only: form.object.persisted?, options: employees_for_select, include_blank: true) %>
+        <% end %>
+      </div> 
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :employee_role_id, label: "Role") do |field| %>
+          <% field.with_input_select(options: employee_roles_for_select, include_blank: true) %>
+        <% end %>
+      </div>    
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Duty") do |field| %>
+          <% field.with_input_select(options: duty_types_for_select, include_blank: true) %>
+        <% end %>
+      </div>   
+      <div>
+        <%= render Forms::FieldComponent.new(form, :start_time, label: "Start") do |field| %>
+          <% field.with_input_time data: {"hours-target": "start", action: "change->hours#calculateHours" } %>
+        <% end %>
+      </div>  
+      <div>
+        <%= render Forms::FieldComponent.new(form, :end_time, label: "End") do |field| %>
+          <% field.with_input_time data: {"hours-target": "end", action: "change->hours#calculateHours" } %>
+        <% end %>
+      </div> 
+      <div>
+        <%= render Forms::FieldComponent.new(form, :hours_worked, label: "Hours") do |field| %>
+          <% field.with_input_text(read_only: true, data: {"hours-target": "display"}) %>
+        <% end %>
+      </div>              
+    </div>
+  </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>  
+  </div>    
+<% end %>
+

@@ -23,10 +23,11 @@ class TimeLogsController < ApplicationController
     respond_to do |format|
       if @time_log.update(time_log_params)
         format.html { redirect_to time_logs_path, notice: "Time log was successfully updated." }
-        format.json { render :show, status: :ok, location: @time_log }
+        format.turbo_stream { head :ok }
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @time_log.errors, status: :unprocessable_entity }
+        format.turbo_stream { head :unprocessable_entity }
       end
     end
   end

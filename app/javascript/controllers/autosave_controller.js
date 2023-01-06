@@ -4,7 +4,13 @@ import { Controller } from "@hotwired/stimulus"
 // Connects to data-controller="autosave"
 export default class extends Controller {
   connect() {
-    this.element.setAttribute("data-action", "change->autosave#submit")
+    if (this.element.hasAttribute("data-action")) {
+      console.log("data-action already set", this.element.getAttribute("data-action"))
+      this.element.setAttribute("data-action",`${this.element.getAttribute("data-action")} change->autosave#submit`)
+    }
+    else {
+      this.element.setAttribute("data-action", "change->autosave#submit")
+    }
   }
 
   submit() {
@@ -25,7 +31,7 @@ export default class extends Controller {
         Accept: "text/vnd.turbo-stream.html",
         "X-CSRF-Token": this.csrf_token()
       },
-      redirect: "manual",
+      //redirect: "manual",
       body: data
     })
   }

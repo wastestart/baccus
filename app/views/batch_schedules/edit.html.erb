@@ -4,6 +4,6 @@
     <%= render "schedules/inline_form", schedule: schedule %>
   <% end %>
   <div class="mt-8">
-    <%= render SecondaryLinkButtonComponent.new(path: schedules_path(params: { query: {date_eq: @date} }),  title: "Back to Schedules", button_classes: "max-w-sm") %>
+    <%= render Forms::ButtonCancelComponent.new(schedules_path(params: { query: {date_eq: @date} }), "Close") %>
   </div>
 <% end %>

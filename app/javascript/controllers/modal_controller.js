@@ -25,10 +25,11 @@ static targets = ['container'];
     this.background = document.querySelector(`#${this.backgroundId}`);
   }
 
-  close() {
+  close(event) {
     if (typeof event !== 'undefined') {
       event.preventDefault()
     }
+    document.body.classList.remove('fixed', 'inset-x-0', 'overflow-hidden');
     this.containerTarget.classList.add(this.toggleClass);
     if (this.background) { this.background.remove() }
   }

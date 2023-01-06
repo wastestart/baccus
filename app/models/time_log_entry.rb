@@ -8,9 +8,14 @@ class TimeLogEntry < ApplicationRecord
   belongs_to :duty_type, optional: true
   
   before_save :set_complete
+  before_save :set_hours_worked
 
   def set_complete
     self.complete = completed?
+  end
+
+  def set_hours_worked
+    self.hours_worked = (end_time - start_time) / 3600.0 if end_time.present? && start_time.present?
   end
 
   private

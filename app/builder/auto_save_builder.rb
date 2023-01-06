@@ -124,10 +124,10 @@ class AutoSaveBuilder < ActionView::Helpers::FormBuilder
     super(attribute, options)
   end
 
-  # def time_field(attribute, options = {})
-  #   merge_data_controller(options)
-  #   super(attribute, options)
-  # end
+  def time_field(attribute, options = {})
+    merge_data_controller(options)
+    super(attribute, options)
+  end
 
   # def time_select(attribute, options = {})
   #   merge_data_controller(options)

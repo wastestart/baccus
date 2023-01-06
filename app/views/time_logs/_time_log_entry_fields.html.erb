@@ -1,7 +1,7 @@
 <%= content_tag :div, class: "nested-fields", data: { new_record: form.object.new_record? } do %>
   <div class="grid grid-cols-11">
     <div class="col-span-2 border-b border-r border-dashed px-1">
-      <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Employee", label_class: "sr-only") do |field| %>
+      <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule", label_class: "sr-only") do |field| %>
         <% field.with_input_select(read_only: form.object.schedule_id.present?,options: schedules_for_select, include_blank: true) %>
       <% end %>   
     </div>
@@ -33,7 +33,6 @@
           <% end %>
         </div> 
         <div class="pl-1">
-          <%= form.hidden_field :hours_worked, data: {"hours-target": "hours"} %>
           <%= render Forms::FieldComponent.new(form, :hours_worked, label: "Hours", label_class: "sr-only") do |field| %>
             <% field.with_input_text(read_only: true, data: {"hours-target": "display"}) %>
           <% end %>

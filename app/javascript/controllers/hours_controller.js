@@ -1,19 +1,18 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = [ "start", "end", "hours", "display" ]
+  static targets = [ "start", "end", "display" ]
   connect() {
     console.log("Hello, Stimulus!", this.element)
   }
 
   calculateHours(event) {
-    console.log("calculate hours")
+    // calculate hours - if field is hidden then wont save so calculate in backend
     event.preventDefault()
     let start = this.startTarget.value
     let end = this.endTarget.value
-    let hours = this.hoursTarget
     let display = this.displayTarget
-    console.log(start, end, hours)
+    console.log(start, end, display)
 
     if( start  &&  end) {
       let startHour = start.split(":")[0]
@@ -26,8 +25,7 @@ export default class extends Controller {
         totalHours -= 1
         totalMinutes += 60
       }
-      hours.value = totalHours + "." + (totalMinutes/60.00).toFixed(2).split(".")[1]
-      display.value = hours.value
+      display.value = totalHours + "." + (totalMinutes/60.00).toFixed(2).split(".")[1]
     }
 
 

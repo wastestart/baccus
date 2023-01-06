@@ -12,7 +12,7 @@
         <% sort_link(@query, :date) %>
       <% end %>        
       <% table.with_header do |header| %>
-        <% sort_link(@query, :plan_name, "Name") %>
+        <% sort_link(@query, :name, "Name") %>
       <% end %>    
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :plan_waste_type_description, "Waste") %>

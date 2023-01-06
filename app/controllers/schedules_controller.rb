@@ -4,7 +4,7 @@ class SchedulesController < ApplicationController
 
   # GET /schedules or /schedules.json
   def index
-    @query, page = ransack_query(Schedule.includes(plan_occurrence: :plan), "plans.name asc", {active_eq: 1})
+    @query, page = ransack_query(Schedule.includes(plan_occurrence: :plan), "name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
@@ -41,10 +41,14 @@ class SchedulesController < ApplicationController
 
   # PATCH/PUT /schedules/1 or /schedules/1.json
   def update
-    if @schedule.update(schedule_params)
-      redirect_to schedules_path, notice: "Schedule was successfully updated." 
-    else
-      render :edit, status: :unprocessable_entity 
+    respond_to do |format|
+      if @schedule.update(schedule_params)
+        format.html { redirect_to schedules_path, notice: "Schedule was successfully updated." }
+        format.turbo_stream { head :ok }
+      else
+        format.html { render :edit, status: :unprocessable_entity }
+        format.turbo_stream { head :unprocessable_entity }
+      end
     end
   end
 
