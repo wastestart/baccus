@@ -7,8 +7,8 @@ class TimeLogEntry < ApplicationRecord
   belongs_to :employee_role, optional: true
   belongs_to :duty_type, optional: true
   
-  before_save :set_complete
   before_save :set_hours_worked
+  before_save :set_complete
 
   def set_complete
     self.complete = completed?
@@ -21,6 +21,6 @@ class TimeLogEntry < ApplicationRecord
   private
 
   def completed?
-   duty_type.present? && (!duty_type.working? || hours_worked.present?)
+   duty_type.present? && (!duty_type.working? || (start_time.present? && end_time.present?))
   end
 end
