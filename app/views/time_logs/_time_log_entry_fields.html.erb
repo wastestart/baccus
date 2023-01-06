@@ -1,5 +1,5 @@
-<%= content_tag :div, class: "nested-fields", data: { new_record: form.object.new_record? } do %>
-  <div class="grid grid-cols-11">
+<%= content_tag :div, data: { new_record: form.object.new_record? } do %>
+  <div class="grid grid-cols-12">
     <div class="col-span-2 border-b border-r border-dashed px-1">
       <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule", label_class: "sr-only") do |field| %>
         <% field.with_input_select(read_only: form.object.schedule_id.present?,options: schedules_for_select, include_blank: true) %>
@@ -39,5 +39,8 @@
         </div>
       </div>
     </div>
+    <div class="col-span-1 border-b border-r border-dashed px-1">
+      <%= render Forms::CheckboxInputComponent.new(form, :complete, supress_label: true, read_only: true, classes: "mt-2 ml-8") %>
+    </div>                                                     
   </div>
 <% end %>

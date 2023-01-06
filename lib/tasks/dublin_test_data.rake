@@ -126,7 +126,6 @@ task :dublin_test_data => :environment do |_t, args|
   Employee.find_or_create_by(first_name: 'Billy', last_name: 'Keegan', location_id: location_id, employee_role_id: helper_role_id)
   Employee.find_or_create_by(first_name: 'Ciprian', last_name: 'Ivan', location_id: location_id, employee_role_id: helper_role_id)
   Employee.find_or_create_by(first_name: 'Christopher', last_name: 'Clarke', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Chris Megraw', location_id: location_id, employee_role_id: helper_role_id)
   Employee.find_or_create_by(first_name: 'Ciprian', last_name: 'Ivan', location_id: location_id, employee_role_id: helper_role_id)
   Employee.find_or_create_by(first_name: 'Clive', last_name: 'Dowdall', location_id: location_id, employee_role_id: helper_role_id)
   Employee.find_or_create_by(first_name: 'Collins', last_name: 'Steven', location_id: location_id, employee_role_id: helper_role_id)

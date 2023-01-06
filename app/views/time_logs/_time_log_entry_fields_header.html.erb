@@ -1,4 +1,4 @@
-<div class="grid grid-cols-11 bg-gray-100">
+<div class="grid grid-cols-12 bg-gray-100">
   <div class="col-span-2 border-b border-r border-dashed py-1 px-2">
     <%= render Forms::LabelComponent.new(title: "Schedule") %>
   </div>
@@ -19,5 +19,8 @@
   </div> 
   <div class="border-b border-r border-dashed py-1 px-2">
     <%= render Forms::LabelComponent.new(title: "Hours") %>
-  </div>                                                  
+  </div>
+  <div class="border-b border-r border-dashed py-1 px-2">
+    <%= render Forms::LabelComponent.new(title: "Complete?") %>
+  </div>                                                     
 </div>

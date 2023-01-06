@@ -35,7 +35,11 @@ class TimeLogsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_time_log
-      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find(params[:id])
+      base_query = TimeLogEntry.where(time_log_id: params[:id])
+      @query = base_query.ransack(params[:query])
+      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).merge(@query.result).find_by(id: params[:id])
+      # if user selects incompatible filters, the query will return no results so return this time log instead
+      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find_by(id: params[:id]) if @time_log.nil?
     end
 
     # do this once here as it's used in the detail form and the form is rendered multiple times
@@ -44,6 +48,12 @@ class TimeLogsController < ApplicationController
       @employees_for_select = Employee.where(active: true).or(Employee.where(id: @time_log.time_log_entries.pluck(:employee_id))).order(:last_name).map{|e| [e.name, e.id]}
       @duty_types_for_select = DutyType.where(active: true).or(DutyType.where(id: @time_log.time_log_entries.pluck(:duty_type_id))).order(:description).map{|d| [d.description, d.id]}
       @employee_roles_for_select = EmployeeRole.where(active: true).or(EmployeeRole.where(id: @time_log.time_log_entries.pluck(:employee_role_id))).order(:description).map{|e| [e.description, e.id]}
+      
+      # for the filter form if someone refreshes page with query string params in the url 
+      # we won't have the time log entries loaded so we need to load them here
+      filter_time_log = TimeLog.eager_load(:time_log_entries).find_by(id: @time_log.id)
+      @schedules_for_filter = Schedule.where(id: filter_time_log.time_log_entries.pluck(:schedule_id)).order(:name).map{|s| [s.name, s.id]}
+      @employees_for_filter = Employee.where(id: filter_time_log.time_log_entries.pluck(:employee_id)).order(:last_name).map{|e| [e.name, e.id]}
     end 
 
     # Only allow a list of trusted parameters through.
