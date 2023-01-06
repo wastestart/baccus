@@ -13,7 +13,7 @@
     </div>
     <div>
       <%= render "time_log_entry_fields_header" %>
-      <%= form.fields_for :time_log_entries, form.object.time_log_entries.sort_by{ |p| [p.schedule&.name || "ZZZZZ", p.employee&.name || "ZZZZZZ" ] } do |time_log_entry| %>
+      <%= form.fields_for :time_log_entries, form.object.time_log_entries.sort_by{ |p| [p.schedule&.name || "", p.employee&.name || "" ] } do |time_log_entry| %>
         <%= render "time_log_entry_fields", form: time_log_entry, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select %>
       <% end %>
 

@@ -35,7 +35,7 @@ class TimeLogsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_time_log
-      @time_log = TimeLog.eager_load(:time_log_entries).find(params[:id])
+      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find(params[:id])
     end
 
     # do this once here as it's used in the detail form and the form is rendered multiple times
