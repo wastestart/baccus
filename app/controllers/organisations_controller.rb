@@ -10,7 +10,7 @@ class OrganisationsController < ApplicationController
   def update
     @organisation = Organisation.first
     if @organisation.update(organisation_params)
-      redirect_to dashboards_path, notice: "Organisation was successfully updated."
+      redirect_to calendar_index_path, notice: "Organisation was successfully updated."
     else
       render :edit, status: :unprocessable_entity
     end
