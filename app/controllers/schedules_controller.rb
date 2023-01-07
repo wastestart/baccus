@@ -60,6 +60,6 @@ class SchedulesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def schedule_params
-      params.require(:schedule).permit(:plan_occurrence_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :date, :notes, :active, :adhoc, :name, :plan_modification_reason_id)
+      params.require(:schedule).permit(:plan_occurrence_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :date, :notes, :active, :adhoc, :name, :plan_modification_reason_id, :schedule_weighings_total, :schedule_weighings_count)
     end
 end

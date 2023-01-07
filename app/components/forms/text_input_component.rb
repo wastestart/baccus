@@ -24,7 +24,7 @@ class Forms::TextInputComponent < Forms::BaseComponent
     private
   
     def method
-      type = @type == :currency ? :number : @type
+      type = [:currency, :weight].include?(@type) ? :number : @type
       "#{type}_field"
     end
   
@@ -37,7 +37,14 @@ class Forms::TextInputComponent < Forms::BaseComponent
     end
 
     def step
-      @type == :currency ? 0.01 : nil
+      case @type
+      when :currency 
+        0.01
+      when :weight
+        0.001
+      else
+        nil
+      end
     end
   
     def input_class

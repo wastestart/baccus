@@ -33,7 +33,7 @@ class OrganisationsControllerTest < ActionDispatch::IntegrationTest
     sign_in @bob
     @organisation.update(driver_employee_role_id: nil, helper_employee_role_id: nil, working_duty_type_id: nil)
     patch organisation_url(@organisation), params: { organisation: { name: "New Name", driver_employee_role_id: @employee_role.id, helper_employee_role_id: @employee_role_two.id, working_duty_type_id: @duty_type.id } }
-    assert_redirected_to dashboards_path
+    assert_redirected_to calendar_index_path
     @organisation.reload
     assert_equal "New Name", @organisation.name
     assert_equal @employee_role.id, @organisation.driver_employee_role_id, "Driver role set"

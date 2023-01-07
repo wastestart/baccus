@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_04_162701) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_07_110843) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -254,6 +254,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_04_162701) do
     t.bigint "plan_modification_reason_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.decimal "schedule_weighings_total", precision: 12, scale: 3, default: "0.0", null: false
+    t.integer "schedule_weighings_count", default: 0, null: false
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
