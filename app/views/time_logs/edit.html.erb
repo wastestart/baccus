@@ -1,7 +1,7 @@
 
 <%= render(FormContainerComponent.new(title: "Time Record", sub_title: "Record time worked or reason for not working for #{@time_log.date.strftime("%A %d %B %Y")}")) do %>
 
-<div class="flex flex-1 justify-between px-4 md:px-0 mb-2">
+<div class="flex flex-1 justify-between px-4 md:px-0 mb-2 max-w-7xl">
   <div class="flex flex-1">
     <p class="text-gray-900 font-semibold pr-2">Filters: </p>
     <%= search_form_for @query, method: :get, url: edit_time_log_path(@time_log), data: { turbo_frame: "#{dom_id(@time_log)}_time_log_entries", turbo_action: "advance" } do |f| %>
