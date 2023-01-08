@@ -8,8 +8,8 @@ class Employee < ApplicationRecord
   has_person_name
   validates :name, presence: true
 
-  def total_hours(year, month)
-    EmployeeTimeLogsSummary.where(id: id, time_year: year, time_month: month).sum(:total_hours)
+  def hours_summary(year, month)
+    EmployeeTimeLogsSummary.where(id: id, time_year: year, time_month: month).first
   end
 
   def adjustment_summary(year, month)

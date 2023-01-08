@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_07_110843) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_08_112320) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -387,16 +387,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_07_110843) do
   add_foreign_key "time_log_entries", "time_logs"
   add_foreign_key "vehicles", "locations"
 
-  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
-      SELECT employees.id,
-      EXTRACT(month FROM time_logs.date) AS time_month,
-      EXTRACT(year FROM time_logs.date) AS time_year,
-      sum(time_log_entries.hours_worked) AS total_hours
-     FROM ((employees
-       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
-       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
-    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
-  SQL
   create_view "employee_adjustments_summaries", sql_definition: <<-SQL
       SELECT employees.id,
       EXTRACT(month FROM adjustments.date) AS adjustment_month,
@@ -407,5 +397,30 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_07_110843) do
        JOIN adjustments ON ((employees.id = adjustments.employee_id)))
     WHERE (adjustments.amount <> (0)::numeric)
     GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
+  SQL
+  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM time_logs.date) AS time_month,
+      EXTRACT(year FROM time_logs.date) AS time_year,
+      sum(time_log_entries.hours_worked) AS total_hours,
+      sum(
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_weekday_hours,
+      sum(
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) = (6)::numeric) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_saturday_hours,
+      sum(
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) = (7)::numeric) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_sunday_hours
+     FROM ((employees
+       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
+       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
+    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
   SQL
 end

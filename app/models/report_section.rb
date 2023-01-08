@@ -24,11 +24,15 @@ class ReportSection < ApplicationRecord
     param_month = params[:date][:month].to_i
     employee_payroll_summaries = []
     Employee.where(active: true).each do |employee|
+      hours_summary = employee.hours_summary(param_year, param_month)
       adjustment_summary = employee.adjustment_summary(param_year, param_month)
       employee_payroll_summaries << Reports::EmployeePayrollSummary.new(id: employee.id, 
                                                                         name: employee.name, 
                                                                         payroll_no: employee.payroll_no, 
-                                                                        total_hours: employee.total_hours(param_year, param_month), 
+                                                                        total_hours: hours_summary&.total_hours,
+                                                                        total_weekday_hours: hours_summary&.total_weekday_hours,
+                                                                        total_saturday_hours: hours_summary&.total_saturday_hours,
+                                                                        total_sunday_hours: hours_summary&.total_sunday_hours, 
                                                                         number_of_adjustments: adjustment_summary&.number_of_adjustments, 
                                                                         total_adjustments: adjustment_summary&.total_adjustments)
     end
@@ -43,6 +47,7 @@ class ReportSection < ApplicationRecord
       time_logs << Reports::EmployeeTimeLog.new(id: time_log_entry.id, 
                                                 employee_id: time_log_entry.employee_id, 
                                                 date: time_log_entry.time_log.date.strftime("%d/%m/%Y"), 
+                                                day_of_week: time_log_entry.time_log.date.strftime("%A"),
                                                 name: time_log_entry.employee.name, 
                                                 payroll_no: time_log_entry.employee.payroll_no, 
                                                 schedule: time_log_entry.schedule&.name, 
