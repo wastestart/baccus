@@ -1,0 +1,51 @@
+
+<%= render(IndexContainerComponent.new(title: "Audit Trails", new_path: nil, sub_title: "Audit trail of all changes filter on object and or date range to see changes. (Times are UTC time).")) do |c| %>
+  <% c.search_form do %>
+    <%= search_form_for @query, method: :get, data: { turbo_frame: "audit_versions", turbo_action: "advance" } do |f| %>
+      <div class="flex">
+        <div class="relative flex ml-3">
+          <%= f.label "Item Type:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+          <%= f.select :item_type_eq, @item_types_for_select, { :include_blank => true, :placeholder => "Item Types..." }, :class => "w-48 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
+        </div>    
+        <div class="relative flex ml-3">
+          <%= f.label "User:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+          <%= f.select :user_id_eq, @users_for_select, { :include_blank => true, :placeholder => "Users..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
+        </div>              
+        <div class="relative flex ml-3">
+          <%= render Forms::FieldComponent.new(f, :created_at_gteq, label: "From", label_class:"mt-1 mr-1 text-sm text-gray-700") do |field| %>
+            <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+          <% end %>         
+        </div>
+        <div class="relative flex ml-3">
+          <%= render Forms::FieldComponent.new(f, :created_at_lteq, label: "To", label_class:"mt-1 mr-2 text-sm text-gray-700") do |field| %>
+            <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+          <% end %>    
+        </div>      
+      </div>
+    <% end %>
+  <% end %>
+  <%= turbo_frame_tag "audit_versions" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header align: :left do %>
+        <span class="sr-only">Toggle</span>
+      <% end %>         
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :created_at) %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :item_type, "Item Type") %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :event) %>
+      <% end %>   
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :last_name, "Who") %>
+      <% end %>         
+      <% @audit_versions.each do |audit_version| %>
+        <%= render "audit_version", table: table, audit_version: audit_version %>
+        <%= render "audit_object_changes", table: table, audit_version: audit_version %>        
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "audit_versions", pagy: @pagy) %>
+  <% end %>
+<% end %>

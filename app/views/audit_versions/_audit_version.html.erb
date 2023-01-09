@@ -1,0 +1,17 @@
+<% table.with_row(toggable: true, row_id: dom_id(audit_version)) do |row| %>
+  <% row.with_cell tight: true do %>
+    <%= render Tables::CellToggleRowButtonComponent.new(toggle_id: dom_id(audit_version)) %>
+  <% end %>         
+  <% row.with_cell primary: true do %>
+    <%= audit_version.created_at.strftime("%d/%m/%Y %I:%M %p") %>
+  <% end %>
+  <% row.with_cell  do %>
+    <%= audit_version.item_type %>
+  <% end %>
+  <% row.with_cell do %>
+    <%= audit_version.event %>
+  <% end %>      
+  <% row.with_cell do %>
+    <%= audit_version.name %>
+  <% end %>      
+<% end %>
