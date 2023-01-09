@@ -23,7 +23,12 @@ class TimeLogsController < ApplicationController
     respond_to do |format|
       if @time_log.update(time_log_params)
         format.html { redirect_to time_logs_path, notice: "Time log was successfully updated." }
-        format.turbo_stream { head :ok }
+        format.turbo_stream do 
+          time_log_params[:time_log_entries_attributes].each do |key, value|
+            broadcast_complete_status(value[:id])
+          end
+          head :ok 
+        end
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @time_log.errors, status: :unprocessable_entity }
@@ -62,5 +67,13 @@ class TimeLogsController < ApplicationController
                                         time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :_destroy])
     end
 
+    def broadcast_complete_status(time_log_entry_id)
+      time_log_entry = TimeLogEntry.find(time_log_entry_id)
+      return if time_log_entry.nil?
 
+      Turbo::StreamsChannel.broadcast_update_to(
+        "time_log_entry_#{time_log_entry.id}",
+        target: "time_log_entry_#{time_log_entry.id}_complete",
+        partial: "time_logs/time_log_entry_complete_status", locals: {time_log_entry: time_log_entry})
+    end
 end
