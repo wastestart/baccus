@@ -1,4 +1,5 @@
 class Employee < ApplicationRecord
+  has_paper_trail
   belongs_to :location, optional: true
   belongs_to :employee_role, optional: true
   has_many :planned_absences, dependent: :destroy

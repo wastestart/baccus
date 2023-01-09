@@ -1,4 +1,5 @@
 class TimeLogEntry < ApplicationRecord
+  has_paper_trail
   belongs_to :time_log
   counter_culture :time_log
   counter_culture :time_log, column_name: proc {|model| model.complete? ? 'completed_time_log_entries_count' : nil }, column_names: { ["time_log_entries.complete = true"] => 'completed_time_log_entries_count'}

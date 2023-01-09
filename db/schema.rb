@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_08_112320) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -336,6 +336,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_08_112320) do
     t.index ["location_id"], name: "index_vehicles_on_location_id"
   end
 
+  create_table "versions", force: :cascade do |t|
+    t.string "item_type", null: false
+    t.bigint "item_id", null: false
+    t.string "event", null: false
+    t.string "whodunnit"
+    t.jsonb "object"
+    t.datetime "created_at"
+    t.jsonb "object_changes"
+    t.index ["item_type", "item_id"], name: "index_versions_on_item_type_and_item_id"
+  end
+
   create_table "waste_types", force: :cascade do |t|
     t.string "description"
     t.boolean "active", default: true
@@ -422,5 +433,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_08_112320) do
        JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
        JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
     GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
+  SQL
+  create_view "audit_versions", sql_definition: <<-SQL
+      SELECT versions.id,
+      versions.item_type,
+      versions.item_id,
+      versions.event,
+      versions.object,
+      versions.created_at,
+      versions.object_changes,
+      users.id AS user_id,
+      users.first_name,
+      users.last_name,
+      users.email
+     FROM (versions
+       LEFT JOIN users ON (((versions.whodunnit)::integer = users.id)));
   SQL
 end

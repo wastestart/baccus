@@ -1,4 +1,5 @@
 class User < ApplicationRecord
+  has_paper_trail
   # Keep track of ransack search parameters to reset after edit for example
   kredis_hash :index_settings
   kredis_hash :index_searches

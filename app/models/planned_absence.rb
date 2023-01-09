@@ -1,4 +1,5 @@
 class PlannedAbsence < ApplicationRecord
+  has_paper_trail
   belongs_to :employee
   belongs_to :duty_type
   has_many :plan_occurrence_exceptions, dependent: :destroy

@@ -83,6 +83,7 @@ gem "acts_as_list"
 gem "counter_culture", '~> 3.2'
 gem "devise"
 gem "name_of_person"
+gem "paper_trail"
 gem "pagy"
 gem "ransack"
 gem "scenic"

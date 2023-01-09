@@ -160,6 +160,9 @@ GEM
       racc (~> 1.4)
     orm_adapter (0.5.0)
     pagy (6.0.0)
+    paper_trail (14.0.0)
+      activerecord (>= 6.0)
+      request_store (~> 1.4)
     pg (1.4.5)
     pry (0.13.1)
       coderay (~> 1.1)
@@ -213,6 +216,8 @@ GEM
     regexp_parser (2.6.1)
     reline (0.3.2)
       io-console (~> 0.5)
+    request_store (1.5.1)
+      rack (>= 1.4)
     responders (3.0.1)
       actionpack (>= 5.0)
       railties (>= 5.0)
@@ -292,6 +297,7 @@ DEPENDENCIES
   kredis
   name_of_person
   pagy
+  paper_trail
   pg (~> 1.1)
   pry (~> 0.13.1)
   pry-remote (~> 0.1.8)

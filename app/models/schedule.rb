@@ -1,4 +1,5 @@
 class Schedule < ApplicationRecord
+  has_paper_trail
   belongs_to :plan_occurrence, optional: true
   belongs_to :vehicle, optional: true
   belongs_to :driver, class_name: 'Employee', optional: true

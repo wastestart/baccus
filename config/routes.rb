@@ -1,6 +1,8 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  get 'audit_versions/index'
+  get 'audit_versions/show'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -56,4 +58,7 @@ Rails.application.routes.draw do
   # Reports
   resources :reports, only: [:index, :show]
   resources :report_sections, only: [:show]
+
+  # Audit Trail 
+  resources :audit_versions, only: [:index, :show]
 end

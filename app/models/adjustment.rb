@@ -1,4 +1,5 @@
 class Adjustment < ApplicationRecord
+  has_paper_trail
   belongs_to :employee
   belongs_to :adjustment_reason
 

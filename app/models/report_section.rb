@@ -1,4 +1,5 @@
 class ReportSection < ApplicationRecord
+  has_paper_trail
   REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY = 1
   REPORT_SECTION_TIME_LOGS = 2
   REPORT_SECTION_ADJUSTMENTS = 3

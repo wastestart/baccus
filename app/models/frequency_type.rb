@@ -1,2 +1,3 @@
 class FrequencyType < ApplicationRecord
+  has_paper_trail
 end

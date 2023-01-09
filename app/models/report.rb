@@ -1,4 +1,5 @@
 class Report < ApplicationRecord
+  has_paper_trail
   REPORT_MONTHLY_PAYROLL = 1
 
   acts_as_list

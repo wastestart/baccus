@@ -1,4 +1,5 @@
 class PlanOccurrence < ApplicationRecord
+  has_paper_trail
   belongs_to :vehicle, optional: true
   belongs_to :driver, class_name: "Employee", optional: true
   belongs_to :helper_a, class_name: "Employee", optional: true

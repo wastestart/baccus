@@ -1,4 +1,5 @@
 class Plan < ApplicationRecord
+  has_paper_trail
   belongs_to :route_type
   belongs_to :waste_type
   belongs_to :location
