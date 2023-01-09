@@ -41,7 +41,7 @@ class TimeLogsController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_time_log
       base_query = TimeLogEntry.where(time_log_id: params[:id])
-      @query = base_query.ransack(params[:query])
+      @query, page = ransack_query(base_query)
       @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).merge(@query.result).find_by(id: params[:id])
       # if user selects incompatible filters, the query will return no results so return this time log instead
       @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find_by(id: params[:id]) if @time_log.nil?
