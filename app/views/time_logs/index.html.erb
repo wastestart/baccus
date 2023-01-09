@@ -1,5 +1,21 @@
 
 <%= render(IndexContainerComponent.new(title: "Time Records", new_path: nil, sub_title: "Daily summary of time records.")) do |c| %>
+  <% c.search_form do %>
+    <%= search_form_for @query, method: :get, data: { turbo_frame: "time_logs", turbo_action: "advance" } do |f| %>
+      <div class="flex">
+        <div class="relative flex ml-3">
+          <%= render Forms::FieldComponent.new(f, :date_gteq, label: "From", label_class:"mt-1 mr-1 text-sm text-gray-700") do |field| %>
+            <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+          <% end %>         
+        </div>
+        <div class="relative flex ml-3">
+          <%= render Forms::FieldComponent.new(f, :date_lteq, label: "To", label_class:"mt-1 mr-2 text-sm text-gray-700") do |field| %>
+            <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+          <% end %>    
+        </div>      
+      </div>
+    <% end %>
+  <% end %>
   <%= turbo_frame_tag "time_logs" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>
