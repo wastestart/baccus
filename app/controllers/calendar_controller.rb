@@ -1,18 +1,25 @@
 class CalendarController < ApplicationController
   before_action :authenticate_user!
+  before_action :set_filter_ids, only: [:index]
 
   def index
-    param_year = params[:date][:year].to_i if params[:date].present? 
-    param_month = params[:date][:month].to_i if params[:date].present?
+
 
     @start_year = Plan.minimum(:start_date)&.year || Time.zone.today.year
-    @month = param_month || Time.zone.today.month
-    @year = param_year || Time.zone.today.year
+    @month = @param_month || Time.zone.today.month
+    @year = @param_year || Time.zone.today.year
     @date = Date.new(@year, @month, 1)
     @weeks = week_split
-    @plan_occurrences = PlanOccurrence.where(active: true).where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(modified or NULL) as modified_count", "COUNT(id) as total_count, SUM(plan_occurrence_exceptions_count) AS exceptions_count").group(:date)
-    @schedules = Schedule.where(active: true).where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(id) as total_count").group(:date)
-    @time_logs = TimeLog.where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last)
+    query_plan_occurrences = PlanOccurrence.where(active: true)
+    query_plan_occurrences = query_plan_occurrences.where(location: @location_id) if @location_id.present?
+    query_schedule = Schedule.where(active: true)
+    query_schedule = query_schedule.where(location: @location_id) if @location_id.present?
+    query_time_log = TimeLog
+    query_time_log = query_time_log.where(location: @location_id) if @location_id.present?
+
+    @plan_occurrences = query_plan_occurrences.where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(modified or NULL) as modified_count", "COUNT(id) as total_count, SUM(plan_occurrence_exceptions_count) AS exceptions_count").group(:date)
+    @schedules = query_schedule.where(active: true).where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last).select(:date, "COUNT(id) as total_count").group(:date)
+    @time_logs = query_time_log.where("date >= ? AND date <= ?", @weeks[0].first,  @weeks[5].last)
   end
 
   private
@@ -55,5 +62,22 @@ class CalendarController < ApplicationController
     end
 
     week_split 
-  end  
+  end
+
+  def set_filter_ids 
+    key = search_hash_key("location_id")
+    year_key = search_hash_key("year")
+    month_key = search_hash_key("month")
+
+    @location_id = params[:location_id].to_i if params[:location_id].present?
+    @location_id = current_user.index_searches[key].to_i if @location_id.nil?
+    current_user.index_searches.update(key =>  @location_id) if @location_id.present?
+
+    @param_year = params[:date][:year].to_i if params[:date].present? 
+    @param_month = params[:date][:month].to_i if params[:date].present?
+    @param_year = current_user.index_searches[year_key].to_i if @param_year.nil? && current_user.index_searches[year_key].present?
+    @param_month = current_user.index_searches[month_key].to_i if @param_month.nil? && current_user.index_searches[month_key].present?
+    current_user.index_searches.update(year_key =>  @param_year) if @param_year.present?
+    current_user.index_searches.update(month_key =>  @param_month) if @param_month.present?    
+  end
 end
