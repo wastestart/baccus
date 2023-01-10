@@ -2,6 +2,7 @@ class Schedule < ApplicationRecord
   has_paper_trail
   belongs_to :plan_occurrence, optional: true
   belongs_to :vehicle, optional: true
+  belongs_to :location
   belongs_to :driver, class_name: 'Employee', optional: true
   belongs_to :helper_a, class_name: 'Employee', optional: true
   belongs_to :helper_b, class_name: 'Employee', optional: true
@@ -14,7 +15,7 @@ class Schedule < ApplicationRecord
   after_commit :create_time_log_entries, on: [:create, :update]
 
   def create_time_log_entries
-    time_log = TimeLog.find_or_create_by(date: date)
+    time_log = TimeLog.find_or_create_by(date: date, location: location)
 
     organisation = Organisation.first
 

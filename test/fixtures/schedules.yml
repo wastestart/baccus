@@ -13,6 +13,7 @@ one:
   adhoc: false
   name: MyString
   plan_modification_reason: one
+  location: one
 
 two:
   plan_occurrence: two
@@ -27,3 +28,4 @@ two:
   adhoc: false
   name: MyString
   plan_modification_reason: two
+  location: one

@@ -2,9 +2,9 @@ require "test_helper"
 
 class PlannedAbsenceTest < ActiveSupport::TestCase
   def setup
-    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
-    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
-    @plan_occurrence_next_week = PlanOccurrence.create(date: Date.today + 7.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
+    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), vehicle: vehicles(:one))
+    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), vehicle: vehicles(:one))
+    @plan_occurrence_next_week = PlanOccurrence.create(date: Date.today + 7.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), vehicle: vehicles(:one))
   end
 
   test "planned absence and plan occurrence exceptions - set up" do

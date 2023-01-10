@@ -12,6 +12,7 @@ one:
   notes: MyString
   adhoc: false
   name: MyString
+  location: one
 
 two:
   vehicle: two
@@ -25,3 +26,4 @@ two:
   notes: MyString
   adhoc: false
   name: MyString
+  location: two

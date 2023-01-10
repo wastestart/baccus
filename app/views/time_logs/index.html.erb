@@ -3,13 +3,17 @@
   <% c.search_form do %>
     <%= search_form_for @query, method: :get, data: { turbo_frame: "time_logs", turbo_action: "advance" } do |f| %>
       <div class="flex">
+        <div class="relative flex-grow focus-within:z-10 mr-3">
+          <%= f.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
+          <%= f.select :location_id_eq, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+        </div>      
         <div class="relative flex ml-3">
-          <%= render Forms::FieldComponent.new(f, :date_gteq, label: "From", label_class:"mt-1 mr-1 text-sm text-gray-700") do |field| %>
+          <%= render Forms::FieldComponent.new(f, :date_gteq, label: "From:", label_class:"mt-2 mr-2 text-sm font-medium text-gray-700") do |field| %>
             <% field.with_input_date oninput: "this.form.requestSubmit()" %>
           <% end %>         
         </div>
         <div class="relative flex ml-3">
-          <%= render Forms::FieldComponent.new(f, :date_lteq, label: "To", label_class:"mt-1 mr-2 text-sm text-gray-700") do |field| %>
+          <%= render Forms::FieldComponent.new(f, :date_lteq, label: "To:", label_class:"mt-2 mr-2 text-sm font-medium text-gray-700") do |field| %>
             <% field.with_input_date oninput: "this.form.requestSubmit()" %>
           <% end %>    
         </div>      
@@ -21,6 +25,9 @@
       <% table.with_header do |header| %>
         <% sort_link(@query, :date) %>
       <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :location_name, "Location") %>
+      <% end %>        
       <% table.with_header do |header| %>
         <% sort_link(@query, :notes) %>
       <% end %>      
@@ -38,6 +45,9 @@
           <% row.with_cell primary: true do %>
             <%= link_to time_log.display_name, edit_time_log_path(time_log), class: "block" %>
           <% end %>
+          <% row.with_cell  do %>
+            <%= link_to time_log.location.name, edit_time_log_path(time_log), class: "block" %>        
+          <% end %>               
           <% row.with_cell  do %>
             <%= link_to time_log.notes.to_s.truncate(80), edit_time_log_path(time_log), class: "block" %>        
           <% end %>          

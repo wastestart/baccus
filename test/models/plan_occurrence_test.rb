@@ -2,8 +2,8 @@ require "test_helper"
 
 class PlanOccurrenceTest < ActiveSupport::TestCase
   def setup
-    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
-    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true)
+    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one))
+    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one))
 
     @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today, active: true, duty_type: duty_types(:one))
     @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
@@ -28,7 +28,7 @@ class PlanOccurrenceTest < ActiveSupport::TestCase
 
   test "plan occurrence exceptions - creating planned occurrence with absent staff" do
     assert_difference 'PlanOccurrenceException.count', 2 do
-      PlanOccurrence.create(date: Date.today, driver: @employee_two, helper_a: @employee_one, active: true, adhoc: true)
+      PlanOccurrence.create(date: Date.today, driver: @employee_two, helper_a: @employee_one, active: true, adhoc: true, location: locations(:one))
     end
   end
 

@@ -68,6 +68,7 @@ class Plan < ApplicationRecord
     
     PlanOccurrence.create(plan_id: self.id, 
                          vehicle_id: self.vehicle_id,
+                         location_id: self.location_id,
                          driver_id: self.driver_id, 
                          helper_a_id: self.helper_a_id, 
                          helper_b_id: self.helper_b_id, 
@@ -81,6 +82,7 @@ class Plan < ApplicationRecord
 
       plan_occurrence.update(vehicle_id: self.vehicle_id,
                             driver_id: self.driver_id, 
+                            location_id: self.location_id,                            
                             helper_a_id: self.helper_a_id, 
                             helper_b_id: self.helper_b_id, 
                             helper_c_id: self.helper_c_id)

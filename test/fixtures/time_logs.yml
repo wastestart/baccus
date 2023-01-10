@@ -2,8 +2,10 @@
 
 one:
   date: 2022-12-12
+  location: one
   notes: MyString
 
 two:
   date: 2022-12-11
+  location: two
   notes: MyString

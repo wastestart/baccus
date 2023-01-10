@@ -6,7 +6,8 @@ class PlanTest < ActiveSupport::TestCase
   def setup 
     @start = Time.zone.today
     @old_vehicle = vehicles(:one)
-    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), vehicle: @old_vehicle, start_date: @start)
+    @location = locations(:one)
+    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: @start)
     @driver = employees(:two)
     @helper_a = employees(:three)
     @helper_b = employees(:four)
@@ -34,6 +35,7 @@ class PlanTest < ActiveSupport::TestCase
     assert_nil plan_occurrence.helper_b, "Plan occurrence should not have a helper_b"
     assert_nil plan_occurrence.helper_c, "Plan occurrence should not have a helper_c"
     assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should have a vehicle"
+    assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
 
     @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle)
     @plan.update_plan_occurrences
@@ -43,6 +45,7 @@ class PlanTest < ActiveSupport::TestCase
     assert_equal @helper_b, plan_occurrence.helper_b, "Plan occurrence should have a helper_b"
     assert_equal @helper_c, plan_occurrence.helper_c, "Plan occurrence should have a helper_c"
     assert_equal @new_vehicle, plan_occurrence.vehicle, "Plan occurrence should have updated vehicle"
+    assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
   end
 
 
@@ -62,5 +65,6 @@ class PlanTest < ActiveSupport::TestCase
     assert_nil plan_occurrence.helper_b, "Plan occurrence should not be updated to have a helper_b"
     assert_nil plan_occurrence.helper_c, "Plan occurrence should not be updated to have a helper_c"
     assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should not be updated vehicle to new_vehicle"
+    assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
   end
 end

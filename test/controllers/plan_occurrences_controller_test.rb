@@ -29,10 +29,13 @@ class PlanOccurrencesControllerTest < ActionDispatch::IntegrationTest
   test "should create plan_occurrence" do
     sign_in @sarah
     assert_difference("PlanOccurrence.count") do
-      post plan_occurrences_path, params: { plan_occurrence: { active: @plan_occurrence.active, adhoc: true, date: @plan_occurrence.date, driver_id: @plan_occurrence.driver_id, helper_a_id: @plan_occurrence.helper_a_id, helper_b_id: @plan_occurrence.helper_b_id, helper_c_id: @plan_occurrence.helper_c_id, name: @plan_occurrence.name, notes: @plan_occurrence.notes, plan_id: nil, vehicle_id: @plan_occurrence.vehicle_id } }
+      post plan_occurrences_path, params: { plan_occurrence: {location_id: locations(:one).id, active: @plan_occurrence.active, adhoc: true, date: @plan_occurrence.date, driver_id: @plan_occurrence.driver_id, helper_a_id: @plan_occurrence.helper_a_id, helper_b_id: @plan_occurrence.helper_b_id, helper_c_id: @plan_occurrence.helper_c_id, name: @plan_occurrence.name, notes: @plan_occurrence.notes, plan_id: nil, vehicle_id: @plan_occurrence.vehicle_id } }
     end
 
     assert_redirected_to plan_occurrences_path
+    plan_occurrence = PlanOccurrence.last
+    assert_equal true, plan_occurrence.adhoc
+    assert_equal locations(:one), plan_occurrence.location
   end
 
   test "should get edit" do

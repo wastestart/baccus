@@ -54,14 +54,14 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 0, PlanOccurrence.where(date: @start, plan: @plan_three).count    
 
     assert_difference("Schedule.count", 2) do
-      assert_difference("TimeLog.count", 1) do
+      assert_difference("TimeLog.count", 2) do
         assert_difference("TimeLogEntry.count", 8) do
           post plan_occurrences_schedules_path, params: { date: @start }
         end
       end
     end
 
-    assert_equal 1, TimeLog.where(date: @start).count
+    assert_equal 2, TimeLog.where(date: @start).count, "should have two time logs one per location"
 
     @plan_three.create_plan_occurrence_for_date(@start)
     assert_equal 1, PlanOccurrence.where(date: @start, plan: @plan_three).count

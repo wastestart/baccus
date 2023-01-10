@@ -8,6 +8,7 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
       @schedule = Schedule.create(
         name: plan_occurrence.display_name,
         plan_occurrence: plan_occurrence,
+        location: plan_occurrence.location,
         vehicle: plan_occurrence.vehicle,
         driver: plan_occurrence.driver,
         helper_a: plan_occurrence.helper_a,

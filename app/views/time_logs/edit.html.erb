@@ -7,11 +7,11 @@
     <%= search_form_for @query, method: :get, url: edit_time_log_path(@time_log), data: { turbo_frame: "#{dom_id(@time_log)}_time_log_entries", turbo_action: "advance" } do |f| %>
     <div class="flex">
       <div class="relative flex ml-3">
-        <%= f.label "Schedules:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+        <%= f.label "Schedule:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
         <%= f.select :schedule_id_eq, @schedules_for_filter, { :include_blank => true, :placeholder => "Schedules..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
       </div>
       <div class="relative flex ml-3">
-        <%= f.label "Employees:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+        <%= f.label "Employee:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
         <%= f.select :employee_id_eq, @employees_for_filter, { :include_blank => true, :placeholder => "Employees..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
       </div>      
       <div class="relative flex-grow focus-within:z-10 ml-3 mt-2">

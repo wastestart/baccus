@@ -28,10 +28,12 @@ class SchedulesControllerTest < ActionDispatch::IntegrationTest
   test "should create schedule" do
     sign_in @sarah
     assert_difference("Schedule.count") do
-      post schedules_path, params: { schedule: { active: @schedule.active, adhoc: true, date: @schedule.date, driver_id: @schedule.driver_id, helper_a_id: @schedule.helper_a_id, helper_b_id: @schedule.helper_b_id, helper_c_id: @schedule.helper_c_id, name: @schedule.name, notes: @schedule.notes, plan_modification_reason_id: @schedule.plan_modification_reason_id, plan_occurrence_id: nil, name: "New Adhoc", vehicle_id: @schedule.vehicle_id } }
+      post schedules_path, params: { schedule: {location_id: locations(:one).id, active: @schedule.active, adhoc: true, date: @schedule.date, driver_id: @schedule.driver_id, helper_a_id: @schedule.helper_a_id, helper_b_id: @schedule.helper_b_id, helper_c_id: @schedule.helper_c_id, name: @schedule.name, notes: @schedule.notes, plan_modification_reason_id: @schedule.plan_modification_reason_id, plan_occurrence_id: nil, name: "New Adhoc", vehicle_id: @schedule.vehicle_id } }
     end
 
     assert_redirected_to schedules_path
+    schedule = Schedule.last
+    assert_equal locations(:one), schedule.location
   end
 
   test "should show schedule" do

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_10_134850) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -141,11 +141,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
     t.bigint "plan_modification_reason_id"
     t.boolean "modified", default: false
     t.integer "plan_occurrence_exceptions_count", default: 0, null: false
+    t.bigint "location_id"
     t.index ["date"], name: "index_plan_occurrences_on_date"
     t.index ["driver_id"], name: "index_plan_occurrences_on_driver_id"
     t.index ["helper_a_id"], name: "index_plan_occurrences_on_helper_a_id"
     t.index ["helper_b_id"], name: "index_plan_occurrences_on_helper_b_id"
     t.index ["helper_c_id"], name: "index_plan_occurrences_on_helper_c_id"
+    t.index ["location_id"], name: "index_plan_occurrences_on_location_id"
     t.index ["plan_id"], name: "index_plan_occurrences_on_plan_id"
     t.index ["plan_modification_reason_id"], name: "index_plan_occurrences_on_plan_modification_reason_id"
     t.index ["vehicle_id"], name: "index_plan_occurrences_on_vehicle_id"
@@ -256,11 +258,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
     t.datetime "updated_at", null: false
     t.decimal "schedule_weighings_total", precision: 12, scale: 3, default: "0.0", null: false
     t.integer "schedule_weighings_count", default: 0, null: false
+    t.bigint "location_id"
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
     t.index ["helper_b_id"], name: "index_schedules_on_helper_b_id"
     t.index ["helper_c_id"], name: "index_schedules_on_helper_c_id"
+    t.index ["location_id"], name: "index_schedules_on_location_id"
     t.index ["plan_modification_reason_id"], name: "index_schedules_on_plan_modification_reason_id"
     t.index ["plan_occurrence_id"], name: "index_schedules_on_plan_occurrence_id"
     t.index ["vehicle_id"], name: "index_schedules_on_vehicle_id"
@@ -302,7 +306,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
     t.datetime "updated_at", null: false
     t.integer "time_log_entries_count", default: 0, null: false
     t.integer "completed_time_log_entries_count", default: 0, null: false
+    t.bigint "location_id"
     t.index ["date"], name: "index_time_logs_on_date"
+    t.index ["location_id"], name: "index_time_logs_on_location_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -368,6 +374,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
   add_foreign_key "plan_occurrences", "employees", column: "helper_a_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_b_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_c_id"
+  add_foreign_key "plan_occurrences", "locations"
   add_foreign_key "plan_occurrences", "plan_modification_reasons"
   add_foreign_key "plan_occurrences", "plans"
   add_foreign_key "plan_occurrences", "vehicles"
@@ -388,6 +395,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
   add_foreign_key "schedules", "employees", column: "helper_a_id"
   add_foreign_key "schedules", "employees", column: "helper_b_id"
   add_foreign_key "schedules", "employees", column: "helper_c_id"
+  add_foreign_key "schedules", "locations"
   add_foreign_key "schedules", "plan_modification_reasons"
   add_foreign_key "schedules", "plan_occurrences"
   add_foreign_key "schedules", "vehicles"
@@ -396,6 +404,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_09_172047) do
   add_foreign_key "time_log_entries", "employees"
   add_foreign_key "time_log_entries", "schedules"
   add_foreign_key "time_log_entries", "time_logs"
+  add_foreign_key "time_logs", "locations"
   add_foreign_key "vehicles", "locations"
 
   create_view "employee_adjustments_summaries", sql_definition: <<-SQL
