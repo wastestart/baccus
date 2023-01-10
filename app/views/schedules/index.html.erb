@@ -1,7 +1,7 @@
 
 <%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Please confirm staffing on each schedule.")) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_filter: true, location_filter: true %>
+    <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true %>
   <% end %>
   <% c.actions do %>
     <%= render "actions", date: @query.date_eq %>

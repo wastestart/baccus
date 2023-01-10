@@ -1,7 +1,7 @@
 
 <%= render(IndexContainerComponent.new(title: "Plan Occurrences for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the daily plans based on your plan templates. You can make changes to plan occurence on a specific date with out affecting your plans.")) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "plan_occurrences", placeholder: "plan occurrences", query: @query, search_field_name: nil, active_filter: true, date_filter: true, location_filter: true %>
+    <%= render "shared/ransack_search_not_turbo_form", frame: "plan_occurrences", placeholder: "plan occurrences", query: @query, search_field_name: nil, active_filter: true, date_path: plan_occurrences_path, location_filter: true %>
   <% end %>
   <% c.actions do %>
     <%= render "actions", date: @query.date_eq %>
