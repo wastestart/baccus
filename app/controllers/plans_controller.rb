@@ -4,7 +4,7 @@ class PlansController < ApplicationController
 
   # GET /plans or /plans.json
   def index
-    @query, page = ransack_query(Plan, "name asc", {active_eq: 1})
+    @query, page = ransack_query(Plan.eager_load(:waste_type, :route_type, :driver, :vehicle, :frequency_type, :location), "name asc", {active_eq: 1})
 
     @pagy, @plans = pagy(@query.result, page: page)
   end

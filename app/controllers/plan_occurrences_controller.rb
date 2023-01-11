@@ -4,7 +4,7 @@ class PlanOccurrencesController < ApplicationController
 
   # GET /plan_occurrences or /plan_occurrences.json
   def index
-    @query, page = ransack_query(PlanOccurrence.includes(:plan), "plans.name asc", {active_eq: 1})
+    @query, page = ransack_query(PlanOccurrence.eager_load(:location, :vehicle, :driver, :helper_a, :helper_b, :helper_c, :schedule, plan: [:waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c]), "plans.name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 

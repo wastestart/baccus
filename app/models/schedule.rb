@@ -9,6 +9,7 @@ class Schedule < ApplicationRecord
   belongs_to :helper_c, class_name: 'Employee', optional: true
   belongs_to :plan_modification_reason, optional: true
   delegate :plan, to: :plan_occurrence, allow_nil: true
+  has_many :time_log_entries, dependent: :destroy
 
   validates :date, presence: true
 
