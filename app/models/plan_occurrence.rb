@@ -8,6 +8,7 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :helper_c, class_name: "Employee", optional: true
   belongs_to :plan, optional: true
   belongs_to :plan_modification_reason, optional: true
+  delegate :waste_type, to: :plan, allow_nil: true
   has_many :plan_occurrence_exceptions, dependent: :destroy
   has_one :schedule, dependent: :destroy
 
@@ -24,7 +25,7 @@ class PlanOccurrence < ApplicationRecord
     plan&.name || name
   end
 
-  def waste_type
+  def display_waste_type
     if plan
       plan.waste_type&.description
     else

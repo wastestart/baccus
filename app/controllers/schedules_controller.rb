@@ -4,7 +4,7 @@ class SchedulesController < ApplicationController
 
   # GET /schedules or /schedules.json
   def index
-    @query, page = ransack_query(Schedule.includes(plan_occurrence: :plan), "name asc", {active_eq: 1})
+    @query, page = ransack_query(Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]), "name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
@@ -17,7 +17,7 @@ class SchedulesController < ApplicationController
 
   # GET /schedules/new
   def new
-    @schedule = Schedule.new
+    @schedule = Schedule.new(date: params[:date])
   end
 
   # GET /schedules/1/edit
@@ -27,6 +27,7 @@ class SchedulesController < ApplicationController
   # POST /schedules or /schedules.json
   def create
     @schedule = Schedule.new(schedule_params)
+    @schedule.adhoc = true
 
     respond_to do |format|
       if @schedule.save
@@ -35,6 +36,7 @@ class SchedulesController < ApplicationController
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @schedule.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('schedule-form', partial: 'form', locals: {schedule: @schedule}), status: :unprocessable_entity }                
       end
     end
   end

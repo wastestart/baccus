@@ -9,7 +9,7 @@
     <%=  plan_occurrence.display_name %>
   <% end %>
   <% row.with_cell small_visible: false do %>
-    <%=  plan_occurrence.waste_type %>        
+    <%=  plan_occurrence.display_waste_type %>        
   <% end %>  
   <% row.with_cell small_visible: false do %>
     <%=  plan_occurrence.vehicle&.registration_no || "" %>        

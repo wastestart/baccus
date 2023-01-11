@@ -1,4 +1,4 @@
-<% table.with_row(row_id: dom_id(schedule.plan)) do |row| %>   
+<% table.with_row(row_id: dom_id(schedule)) do |row| %>   
   <% row.with_cell small_visible: false do %>
     <%= schedule.date.strftime("%d/%m/%y") %>        
   <% end %>          
@@ -6,7 +6,7 @@
     <%=  schedule.name %>
   <% end %>
   <% row.with_cell small_visible: false do %>
-    <%=  schedule.waste_type %>        
+    <%=  schedule.display_waste_type %>        
   <% end %>  
   <% row.with_cell small_visible: false do %>
     <%=  schedule.vehicle&.registration_no || "" %>        

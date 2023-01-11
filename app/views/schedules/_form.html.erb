@@ -1,77 +1,64 @@
-<%= form_with(model: schedule) do |form| %>
-  <% if schedule.errors.any? %>
-    <div style="color: red">
-      <h2><%= pluralize(schedule.errors.count, "error") %> prohibited this schedule from being saved:</h2>
-
-      <ul>
-        <% schedule.errors.each do |error| %>
-          <li><%= error.full_message %></li>
+<%= form_with(model: schedule, id: "schedule-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(schedule) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
+    <div class="grid grid-cols-3 gap-4">
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :date, label: "Date") do |field| %>
+          <% field.with_input_date read_only: form.object.id.present? %>
+        <% end %>        
+      </div>
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :name, label: "Name") do |field| %>
+          <% field.with_input_text required: true, autofocus: true %>
+        <% end %>        
+      </div>    
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :location_id, label: "Location") do |field| %>
+          <% field.with_input_select(options: locations_for_select(form.object.location_id), include_blank: true, required: true) %>
         <% end %>
-      </ul>
+      </div>        
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle") do |field| %>
+          <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
+        <% end %>
+      </div>            
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :driver_id, label: "Driver") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.driver_id), include_blank: true) %>
+        <% end %>
+      </div> 
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_a_id, label: "Helper A") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_a_id), include_blank: true) %>
+        <% end %>
+      </div>  
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_b_id, label: "Helper B") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_b_id), include_blank: true) %>
+        <% end %>
+      </div>  
+      <div class="" >
+        <%= render Forms::FieldComponent.new(form, :helper_c_id, label: "Helper C") do |field| %>
+          <% field.with_input_select(options: employees_for_select(form.object.helper_c_id), include_blank: true) %>
+        <% end %>
+      </div> 
+      <div class="col-span-2" >
+        <%= render Forms::FieldComponent.new(form, :plan_modification_reason_id, label: "Reason for adding this Schedule") do |field| %>
+          <% field.with_input_select(options: plan_modification_reasons_for_select(form.object.plan_modification_reason_id), include_blank: true, required: true) %>
+        <% end %>
+      </div>
+      <div class="col-span-3">
+        <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
+          <% field.with_input_text %>
+        <% end %>        
+      </div>                                                        
     </div>
-  <% end %>
-
-  <div>
-    <%= form.label :plan_occurrence_id, style: "display: block" %>
-    <%= form.text_field :plan_occurrence_id %>
   </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
 
-  <div>
-    <%= form.label :vehicle_id, style: "display: block" %>
-    <%= form.text_field :vehicle_id %>
-  </div>
-
-  <div>
-    <%= form.label :driver_id, style: "display: block" %>
-    <%= form.text_field :driver_id %>
-  </div>
-
-  <div>
-    <%= form.label :helper_a_id, style: "display: block" %>
-    <%= form.text_field :helper_a_id %>
-  </div>
-
-  <div>
-    <%= form.label :helper_b_id, style: "display: block" %>
-    <%= form.text_field :helper_b_id %>
-  </div>
-
-  <div>
-    <%= form.label :helper_c_id, style: "display: block" %>
-    <%= form.text_field :helper_c_id %>
-  </div>
-
-  <div>
-    <%= form.label :date, style: "display: block" %>
-    <%= form.date_field :date %>
-  </div>
-
-  <div>
-    <%= form.label :notes, style: "display: block" %>
-    <%= form.text_field :notes %>
-  </div>
-
-  <div>
-    <%= form.label :active, style: "display: block" %>
-    <%= form.check_box :active %>
-  </div>
-
-  <div>
-    <%= form.label :adhoc, style: "display: block" %>
-    <%= form.check_box :adhoc %>
-  </div>
-
-  <div>
-    <%= form.label :name, style: "display: block" %>
-    <%= form.text_field :name %>
-  </div>
-
-  <div>
-    <%= form.label :plan_modification_reason_id, style: "display: block" %>
-    <%= form.text_field :plan_modification_reason_id %>
-  </div>
-
-  <div>
-    <%= form.submit %>
-  </div>
+    </div>
+  </div>    
 <% end %>
