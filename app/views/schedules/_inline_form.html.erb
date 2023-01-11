@@ -1,52 +1,56 @@
 <%= form_with(model: schedule, builder: AutoSaveBuilder, id: "#{dom_id(schedule)}_form") do |form| %>
-  <div class="grid grid-cols-11">
-    <div class="border-b border-r border-dashed pb-2 pt-2 px-1 text-sm text-gray-700 font-semibold">
+  <div class="grid grid-cols-10">
+    <div class="border-b border-r border-dashed pb-2 pt-2 px-1 text-xs text-gray-700 font-semibold">
         <%= "#{schedule.display_name} - #{schedule.display_waste_type}" %>
     </div>
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
+        <% field.with_input_select(options: vehicles_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div>            
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :driver_id, label: "Driver", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: employees_for_select(form.object.driver_id), include_blank: true) %>
+        <% field.with_input_select(options: employees_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div>    
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :helper_a_id, label: "Helper A", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: employees_for_select(form.object.helper_a_id), include_blank: true) %>
+        <% field.with_input_select(options: employees_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div>  
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :helper_b_id, label: "Helper B", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: employees_for_select(form.object.helper_b_id), include_blank: true) %>
+        <% field.with_input_select(options: employees_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div>  
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :helper_c_id, label: "Helper C", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: employees_for_select(form.object.helper_c_id), include_blank: true) %>
+        <% field.with_input_select(options: employees_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div> 
     <div class="col-span-2 border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :notes, label: "Notes", label_class: "sr-only") do |field| %>
-        <% field.with_input_text %>
+        <% field.with_input_text classes:"md:text-xs" %>
       <% end %>
     </div>   
     <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
       <%= render Forms::FieldComponent.new(form, :plan_modification_reason_id, label: "Reason for Modifying this Occurrence", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: plan_modification_reasons_for_select(form.object.plan_modification_reason_id), include_blank: true) %>
+        <% field.with_input_select(options: plan_modification_reasons_for_select, include_blank: true,  classes:"md:text-xs") %>
       <% end %>
     </div>  
-    <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
-      <%= render Forms::FieldComponent.new(form, :schedule_weighings_total, label: "Total Weight for this Schedule", label_class: "sr-only") do |field| %>
-        <% field.with_input_weight %>
-      <% end %>   
-    </div>   
-    <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
-      <%= render Forms::FieldComponent.new(form, :schedule_weighings_count, label: "Number of weighings for this Schedule", label_class: "sr-only") do |field| %>
-        <% field.with_input_number %>
-      <% end %>   
-    </div>                                                         
+    <div>
+      <div class="grid grid-cols-2">
+        <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
+          <%= render Forms::FieldComponent.new(form, :schedule_weighings_total, label: "Total Weight for this Schedule", label_class: "sr-only") do |field| %>
+            <% field.with_input_weight classes:"md:text-xs"%>
+          <% end %>   
+        </div>   
+        <div class="border-b border-r border-dashed pb-2 pt-2 px-1">
+          <%= render Forms::FieldComponent.new(form, :schedule_weighings_count, label: "Number of weighings for this Schedule", label_class: "sr-only") do |field| %>
+            <% field.with_input_number classes:"md:text-xs"%>
+          <% end %>   
+        </div>
+      </div>
+    </div>                                                        
   </div>
 <% end %>

@@ -4,7 +4,7 @@
     <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true %>
   <% end %>
   <% c.actions do %>
-    <%= render "actions", date: @query.date_eq %>
+    <%= render "actions", date: @query.date_eq, location_id: @query.location_id_eq %>
   <% end %>
   <%= turbo_frame_tag "schedules" do %>
     <%= render Tables::TableComponent.new do |table| %>  
