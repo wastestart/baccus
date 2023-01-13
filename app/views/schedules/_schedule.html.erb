@@ -6,12 +6,14 @@
     <%=  schedule.name %>
   <% end %>
   <% row.with_cell small_visible: false do %>
-    <%=  schedule.display_waste_type %>        
+    <%= schedule.display_waste_type %>        
   <% end %>  
-  <% row.with_cell small_visible: false do %>
+  <% vehicle_background_class = schedule.vehicle.nil? ? "bg-green-300" : "" %>  
+  <% row.with_cell small_visible: false, background_class: vehicle_background_class  do %>
     <%=  schedule.vehicle&.registration_no || "" %>        
-  <% end %>                               
-  <% row.with_cell small_visible: false do %>
+  <% end %>                            
+  <% schedule_background_class = schedule.driver.nil? ? "bg-green-300" : "" %>  
+  <% row.with_cell small_visible: false, background_class: schedule_background_class do %>
     <%=  schedule.driver&.name || "" %>        
   <% end %>
   <% row.with_cell small_visible: false do %>

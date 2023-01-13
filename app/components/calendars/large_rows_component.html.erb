@@ -8,7 +8,9 @@
         <% schedule = schedules.select { |schedule| schedule.date == date }.first %>
         <% if schedule.present? %>
           <% count = schedule["total_count"] %>
-          <%= render Calendars::ScheduleSummaryComponent.new(date: date, count: count) %>
+          <% driver_count = schedule["driver_count"] %>
+          <% vehicle_count = schedule["vehicle_count"] %>
+          <%= render Calendars::ScheduleSummaryComponent.new(date: date, count: count, driver_count: driver_count, vehicle_count: vehicle_count) %>
         <% else %>
           <% occurrence = plan_occurrences.select { |occurrence| occurrence.date == date }.first %>
           <% count = occurrence.present? ? occurrence["total_count"] : 0 %>
