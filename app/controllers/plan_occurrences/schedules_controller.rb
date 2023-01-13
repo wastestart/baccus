@@ -9,8 +9,9 @@ class PlanOccurrences::SchedulesController < ApplicationController
   def create
     @date = params[:date].to_date
     @open = params[:open] || "false"
+    @location_id = params[:location_id]
 
-    CreateSchedulesFromPlanOccurrencesJob.perform_now(@date)
+    CreateSchedulesFromPlanOccurrencesJob.perform_now(@date, @location_id)
 
     redirect_to schedules_path(params: { query: {date_eq: @date} }) if @open == "true"
     redirect_to plan_occurrences_path(params: { query: {date_eq: @date} }) if @open == "false"

@@ -1,8 +1,10 @@
 class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
   queue_as :default
 
-  def perform(date)
-    PlanOccurrence.where(date: date, active: true).each do |plan_occurrence|
+  def perform(date, location_id = nil)
+    query = PlanOccurrence.where(date: date, active: true)
+    query = query.where(location_id: location_id) if location_id.present?
+    query.each do |plan_occurrence|
       next if plan_occurrence.schedule.present?
 
       @schedule = Schedule.create(

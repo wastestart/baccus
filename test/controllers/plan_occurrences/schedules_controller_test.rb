@@ -50,4 +50,31 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal @old_vehicle, schedule.vehicle
     assert_equal plan_occurrence, schedule.plan_occurrence
   end
+
+
+  test "should not create schedule not expected outlet" do
+    plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    assert_not_nil plan_occurrence
+    sign_in @sarah
+    assert_no_difference("Schedule.count") do
+      post plan_occurrences_schedules_path(params: { date: Date.today, open: "true", location_id: locations(:two).id })
+    end
+
+    assert_redirected_to schedules_path(params: { query: {date_eq: Date.today} })
+  end  
+
+  test "should create schedule expected outlet" do
+    plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    assert_not_nil plan_occurrence
+    sign_in @sarah
+    assert_difference("Schedule.count") do
+      post plan_occurrences_schedules_path(params: { date: Date.today, open: "true", location_id: locations(:one).id })
+    end
+
+    assert_redirected_to schedules_path(params: { query: {date_eq: Date.today} })
+    schedule = Schedule.last
+    assert_equal @location, schedule.location
+    assert_equal @old_vehicle, schedule.vehicle
+    assert_equal plan_occurrence, schedule.plan_occurrence
+  end  
 end
