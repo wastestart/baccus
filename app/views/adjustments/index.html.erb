@@ -1,5 +1,8 @@
 
 <%= render(IndexContainerComponent.new(title: "Adjustments", new_modal_path: new_adjustment_path, sub_title: "Records of employee bonuses and deductions.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "adjustments", placeholder: "adjustments by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: false, location_filter: true, location_filter_override: "employee_location_id_eq" %>
+  <% end %>
   <%= turbo_frame_tag "adjustments" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>
@@ -7,7 +10,10 @@
       <% end %>
       <% table.with_header do |header| %>
         <% sort_link(@query, :employee_last_name) %>
-      <% end %>      
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_location_name, "Location") %>
+      <% end %>       
       <% table.with_header do |header| %>
         <% sort_link(@query, :adjustment_reason_description, "Reason") %>
       <% end %>
@@ -31,6 +37,9 @@
           <% row.with_cell primary: true do %>
             <%= link_to adjustment.employee.name, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
           <% end %>
+          <% row.with_cell do %>
+            <%= link_to adjustment.employee.location&.name.to_s, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+          <% end %>          
           <% row.with_cell  do %>
             <%= link_to adjustment.adjustment_reason.description, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>          

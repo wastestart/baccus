@@ -2,9 +2,11 @@
   <label for="name_cont" class="sr-only">Search</label>
   <div class="flex">
     <% if local_assigns.has_key? :location_filter %>
-      <div class="relative flex-grow focus-within:z-10 mr-3">
+    <div class="relative flex-grow focus-within:z-10 mr-3">
         <%= f.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
-        <%= f.select :location_id_eq, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+        <% location_filter = "location_id_eq" %>
+        <% location_filter = local_assigns[:location_filter_override] if local_assigns.has_key? :location_filter_override %>
+        <%= f.select location_filter, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
       </div>
     <% end %>     
     <% if search_field_name %>   

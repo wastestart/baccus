@@ -3,6 +3,7 @@ class PlannedAbsence < ApplicationRecord
   belongs_to :employee
   belongs_to :duty_type
   has_many :plan_occurrence_exceptions, dependent: :destroy
+  delegate :location, to: :employee, allow_nil: true, prefix: false
 
   validates :start_date, presence: true
   validates :end_date, presence: true
