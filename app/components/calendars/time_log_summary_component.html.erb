@@ -1,22 +1,15 @@
 <li class="bg-indigo-100">
   <% path = id.nil? ? time_logs_path : edit_time_log_path(id) %>
+  <% text_color = incomplete == 0 ? "text-gray-900" : "text-red-900" %>
   <%= link_to  path, class:"group flex"  do %>
-    <div class="flex justify-between py-1 ">
-      <span class="inline-flex items-center rounded-full py-0.5 pl-2 pr-2 text-xs font-medium text-gray-900">
-        Time Records <%= count.to_i %>    
+    <div class="flex justify-between py-1 ">      
+      <span class="inline-flex items-center rounded-full py-0.5 pl-2 pr-2 text-xs font-medium <%= text_color %>">
+        <% if incomplete == 0 %>
+          Time Records <%= "#{count.to_i}" %>    
+        <% else %>
+          Time Records <%= "#{count.to_i - incomplete}/#{count.to_i}" %>    
+        <% end %>
       </span>
-
-      <% if incomplete > 0 %>
-        <span class="inline-flex items-center rounded-full bg-red-400 py-0.5 pl-2 pr-2 text-xs font-medium text-white" title="incomplete">
-            <div class="mr-0.5 inline-flex h-4 w-4 flex-shrink-0 items-center justify-center rounded-full text-white">
-              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4">
-              <path fill-rule="evenodd" d="M8.485 2.495c.673-1.167 2.357-1.167 3.03 0l6.28 10.875c.673 1.167-.17 2.625-1.516 2.625H3.72c-1.347 0-2.189-1.458-1.515-2.625L8.485 2.495zM10 5a.75.75 0 01.75.75v3.5a.75.75 0 01-1.5 0v-3.5A.75.75 0 0110 5zm0 9a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
-              </svg>
-
-            </div>
-            <%= incomplete %>
-        </span>  
-      <% end %>
    </div>
   <% end %>
 </li>
