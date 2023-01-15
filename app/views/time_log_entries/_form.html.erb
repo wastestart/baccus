@@ -8,9 +8,8 @@
         <% end %>   
       </div>
       <div class="col-span-2">
-        <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee") do |field| %>
-          <% field.with_input_select(read_only: form.object.persisted?, options: employees_for_select, include_blank: true) %>
-        <% end %>
+        <%= render Forms::LabelComponent.new(title: "Employee") %>
+        <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: true}, {disabled: form.object.persisted?, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
       </div> 
       <div class="col-span-2">
         <%= render Forms::FieldComponent.new(form, :employee_role_id, label: "Role") do |field| %>

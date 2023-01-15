@@ -8,26 +8,22 @@
         <% end %>
       </div>            
       <div class="" >
-        <%= render Forms::FieldComponent.new(form, :driver_id, label: "Driver") do |field| %>
-          <% field.with_input_select(options: employees_for_select(form.object.driver_id), include_blank: true) %>
-        <% end %>
+        <%= render Forms::LabelComponent.new(title: "Driver") %>
+        <%= form.select :driver_id, employees_for_select(form.object.driver_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
       </div>
-      <div class="" >
+      <div class="">
       </div>      
-      <div class="" >
-        <%= render Forms::FieldComponent.new(form, :helper_a_id, label: "Helper A") do |field| %>
-          <% field.with_input_select(options: employees_for_select(form.object.helper_a_id), include_blank: true) %>
-        <% end %>
+      <div class="">
+        <%= render Forms::LabelComponent.new(title: "Helper A") %>
+        <%= form.select :helper_a_id, employees_for_select(form.object.helper_a_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div>  
-      <div class="" >
-        <%= render Forms::FieldComponent.new(form, :helper_b_id, label: "Helper B") do |field| %>
-          <% field.with_input_select(options: employees_for_select(form.object.helper_b_id), include_blank: true) %>
-        <% end %>
+      <div class="">
+        <%= render Forms::LabelComponent.new(title: "Helper B") %>
+        <%= form.select :helper_b_id, employees_for_select(form.object.helper_b_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div>  
-      <div class="" >
-        <%= render Forms::FieldComponent.new(form, :helper_c_id, label: "Helper C") do |field| %>
-          <% field.with_input_select(options: employees_for_select(form.object.helper_c_id), include_blank: true) %>
-        <% end %>
+      <div class="">
+        <%= render Forms::LabelComponent.new(title: "Helper C") %>
+        <%= form.select :helper_c_id, employees_for_select(form.object.helper_c_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div> 
       <div class="col-span-2" >
         <%= render Forms::FieldComponent.new(form, :plan_modification_reason_id, label: "Reason for Modifying this Occurrence") do |field| %>
