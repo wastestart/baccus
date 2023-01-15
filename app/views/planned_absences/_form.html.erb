@@ -3,9 +3,8 @@
   <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
     <div class="grid grid-cols-3 gap-4">         
       <div>
-        <%= render Forms::FieldComponent.new(form, :employee_id, label: "Employee") do |field| %>
-          <% field.with_input_select(options: employees_for_select(form.object.employee_id), include_blank: true, required: true, read_only: form.object.persisted?) %>
-        <% end %>
+        <%= render Forms::LabelComponent.new(title: "Employee") %>
+        <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: true}, {disabled: form.object.persisted?, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
       </div>
       <div>
         <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>

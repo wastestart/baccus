@@ -7,15 +7,21 @@ class BatchSchedulesController < ApplicationController
     @location = Location.find_by(id: location_id)
     query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: @date, active: true)
     query = query.where(location_id: @location.id) if @location.present?
-    @schedules = query.order("plans.name asc")
+    @schedules = query.order("schedules.name asc")
     set_select_options
   end
 
   private
     # do this once here as it's used in the detail form and the form is rendered multiple times
     def set_select_options
-      @vehicles_for_select = Vehicle.where(active: true).or(Vehicle.where(id: @schedules.pluck(:vehicle_id))).order(:registration_no).map{|v| [v.registration_no, v.id]}
-      @plan_modification_reasons_for_select = PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: @schedules.pluck(:plan_modification_reason_id))).order(:description).map{|p| [p.description, p.id]}
-      @employees_for_select = Employee.where(active: true).or(Employee.where(id: @schedules.pluck(:driver_id))).or(Employee.where(id: @schedules.pluck(:helper_a_id))).or(Employee.where(id: @schedules.pluck(:helper_b_id))).or(Employee.where(id: @schedules.pluck(:helper_c_id))).order(:last_name).map{|e| [e.name, e.id]}   
+      vehicle_ids = @schedules.map {|s| s.vehicle_id}
+      plan_modification_ids = @schedules.map {|s| s.plan_modification_reason_id}
+      driver_ids = @schedules.map {|s| s.driver_id}
+      helper_a_ids = @schedules.map {|s| s.helper_a_id}
+      helper_b_ids = @schedules.map {|s| s.helper_b_id}
+      helper_c_ids = @schedules.map {|s| s.helper_c_id}
+      @vehicles_for_select = Vehicle.where(active: true).or(Vehicle.where(id: vehicle_ids)).order(:registration_no).map{|v| [v.registration_no, v.id]}
+      @plan_modification_reasons_for_select = PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: plan_modification_ids)).order(:description).map{|p| [p.description, p.id]}
+      @employees_for_select = Employee.where(active: true).or(Employee.where(id: driver_ids)).or(Employee.where(id: helper_a_ids)).or(Employee.where(id: helper_b_ids)).or(Employee.where(id: helper_c_ids)).order(:last_name).map{|e| [e.name, e.id]}   
     end   
 end

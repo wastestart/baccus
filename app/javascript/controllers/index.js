@@ -12,6 +12,7 @@ import AutosaveController from "./autosave_controller"
 import NestedFormController from "./nested_form_controller"
 import HoursController from "./hours_controller"
 import VisibilityController from "./visibility_controller"
+import SlimController from "./slim_controller"
 application.register("reason", ReasonController)
 application.register("autofocus", AutofocusController)
 application.register("modal", ModalController)
@@ -20,6 +21,7 @@ application.register("autosave", AutosaveController)
 application.register("nested-form", NestedFormController)
 application.register("hours", HoursController)
 application.register("visibility", VisibilityController)
+application.register("slim", SlimController)
 
 // Import and register all TailwindCSS Components
 import { Alert, Dropdown, Tabs, Popover, Toggle, Slideover } from "tailwindcss-stimulus-components"
