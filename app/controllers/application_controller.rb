@@ -13,14 +13,14 @@ class ApplicationController < ActionController::Base
     devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :admin])
   end
 
-  def ransack_query(model, default_sort = "", default_filters = {})
+  def ransack_query(model, default_sort = "", default_filters = {}, cache_filter_exclusions = [])
     page = current_page
 
     params[:query] = {} if params[:query].nil?
 
     apply_sort_to_ransack_params(default_sort)
 
-    apply_query_to_ransack_params(default_filters)
+    apply_query_to_ransack_params(default_filters, cache_filter_exclusions)
 
     # this can be expanded to have default filters applied to all queries
     # e.g.  query = model.column_names.include?("organisation_id") ? model.where(organisation_id: current_user.current_organisation.id) : model
@@ -47,7 +47,7 @@ class ApplicationController < ActionController::Base
     params[:query][:s] = current_user.index_settings[sort_key]|| default_sort
   end
 
-  def apply_query_to_ransack_params(default_filters)
+  def apply_query_to_ransack_params(default_filters, cache_filter_exclusions)
     # update kredis hash with current query if user has changed query then return query from kredis hash and apply any default filters
     params[:query].each do |key, value|
       next if key == "s"
@@ -60,6 +60,7 @@ class ApplicationController < ActionController::Base
       query_key = search_query_key_from_hash_key(key)
       Rails.logger.info "[Application][Controller][Fetch]: key: #{key}, query_key: #{query_key}"
       next if query_key.nil?
+      next if cache_filter_exclusions.include?(query_key)
       params[:query][query_key] = current_user.index_searches[key] if params[:query][query_key].nil?
     end
 
