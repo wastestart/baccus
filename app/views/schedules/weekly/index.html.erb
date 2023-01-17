@@ -33,7 +33,7 @@
           </div>
         </div>
         <div class="-mr-px grid-cols-7 divide-x divide-y divide-gray-100 border-r border-gray-100 text-sm leading-6 text-gray-500 sm:grid">
-          <%= (0..@rows-1).each do |i| %>
+          <% (0..@rows-1).each do |i| %>
             <div class="flex items-top justify-left pl-1">
               <%= render "schedules/weekly/schedule_tile", schedule: @schedules[i] if @schedules[i].present? %>
             </div>
