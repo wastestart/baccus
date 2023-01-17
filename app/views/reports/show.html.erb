@@ -9,7 +9,7 @@
   </div>  
   
   <% @report_sections.each do |section| %>
-    <%= turbo_frame_tag dom_id(section), src: report_section_path(section, params: {date: {year: @date.year, month: @date.month} }), loading: "lazy" do %>
+    <%= turbo_frame_tag dom_id(section), src: report_section_path(section, params: {date: {date: @date, year: @date.year, month: @date.month} }), loading: "lazy" do %>
       <p class="text-lg font-semibold text-green-900">loading</p>
     <% end %>
   <% end %>

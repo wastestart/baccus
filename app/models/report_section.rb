@@ -3,6 +3,7 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY = 1
   REPORT_SECTION_TIME_LOGS = 2
   REPORT_SECTION_ADJUSTMENTS = 3
+  REPORT_SECTION_WEEKLY_SCHEDULE = 4
   belongs_to :report
 
   acts_as_list scope: :report
@@ -15,6 +16,8 @@ class ReportSection < ApplicationRecord
       run_time_logs(params)
     when ReportSection::REPORT_SECTION_ADJUSTMENTS
       run_adjustments(params)
+    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE
+      run_weekly_schedule(params)
     end
   end
 
@@ -78,5 +81,13 @@ class ReportSection < ApplicationRecord
                                                      details: adjustment.details)
     end
     adjustments
+  end
+
+  def run_weekly_schedule(params)
+    date = params[:date][:date].to_date
+    rows = []
+    rows << Reports::WeeklySchedule.new(id: 1, day_1: date.strftime("%A"), day_2: (date + 1).strftime("%A"), day_3: (date + 2).strftime("%A"), day_4: (date + 3).strftime("%A"), day_5: (date + 4).strftime("%A"), day_6: (date + 5).strftime("%A"), day_7: (date + 6).strftime("%A"))
+    rows << Reports::WeeklySchedule.new(id: 2, day_1: date.strftime("%d"), day_2: (date + 1).strftime("%d"), day_3: (date + 2).strftime("%d"), day_4: (date + 3).strftime("%d"), day_5: (date + 4).strftime("%d"), day_6: (date + 5).strftime("%d"), day_7: (date + 6).strftime("%d"))
+    rows
   end
 end

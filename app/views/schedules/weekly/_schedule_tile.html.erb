@@ -1,0 +1,18 @@
+<dl class="mt-0 space-y-0">
+<div class="flex items-center justify-between">
+  <dt class="text-base text-blue-600 font-semibold"><%= "#{schedule.name} - #{schedule.waste_type&.description}"%></dt>
+</div>
+<div class="flex items-center justify-between border-t border-gray-50">
+  <dt class="flex items-center text-sm text-green-600">
+    <span>V: <%= schedule.vehicle&.registration_no %></span>
+  </dt>
+</div>
+<div class="flex items-center justify-between border-t border-gray-50">
+  <dt class="flex text-sm text-gray-800">
+    <span>D: <%= schedule.driver&.name %></span>
+  </dt>
+</div>
+<div class="flex items-center justify-between border-t border-gray-50">
+  <dt class="text-xs font-medium text-gray-600">H: <%= schedule.display_helpers %> </dt>
+</div>
+</dl>

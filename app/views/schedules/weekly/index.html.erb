@@ -1,0 +1,67 @@
+<%= render(IndexContainerComponent.new(title: "Schedules from #{@query.date_eq.strftime('%A %d %B')} to #{(@query.date_eq + 6.days).strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed from this date for the next 7 days.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "schedules/weekly/ransack_search_not_turbo_form", frame: "weekly_schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_weekly_index_path, location_filter: true %>
+  <% end %>
+
+<%= turbo_frame_tag "weekly_schedules" do %>
+<div class="flex h-full flex-col mx-auto max-w-full">
+  
+  <div class="isolate flex flex-auto flex-col overflow-auto bg-white">
+    <div style="width: 165%" class="flex max-w-full flex-none flex-col sm:max-w-none md:max-w-full">
+      <div class="sticky top-0 z-30 flex-none bg-white shadow ring-1 ring-black ring-opacity-5 sm:pr-8">
+        <div class="-mr-px grid-cols-7 divide-x divide-gray-300 border-r border-t border-b border-gray-300 text-sm leading-6 text-gray-500 sm:grid bg-gray-100 rounded-lg">
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= @query.date_eq.strftime("%A")%> <span class="<%= date_class(@query.date_eq)%>"><%= @query.date_eq.strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 1.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 1.days)%>"><%= (@query.date_eq + 1.days).strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 2.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 2.days)%>"><%= (@query.date_eq + 2.days).strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 3.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 3.days)%>"><%= (@query.date_eq + 3.days).strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 4.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 4.days)%>"><%= (@query.date_eq + 4.days).strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 5.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 5.days)%>"><%= (@query.date_eq + 5.days).strftime("%d")%></span></span>
+          </div>
+          <div class="flex items-center justify-center py-3">
+            <span class="flex items-baseline"><%= (@query.date_eq + 6.days).strftime("%A")%> <span class="<%= date_class(@query.date_eq + 6.days)%>"><%= (@query.date_eq + 6.days).strftime("%d")%></span></span>
+          </div>
+        </div>
+        <div class="-mr-px grid-cols-7 divide-x divide-y divide-gray-100 border-r border-gray-100 text-sm leading-6 text-gray-500 sm:grid">
+          <%= (0..@rows-1).each do |i| %>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules[i] if @schedules[i].present? %>
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_1[i] if @schedules_1[i].present? %>
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_2[i] if @schedules_2[i].present? %>
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_3[i] if @schedules_3[i].present? %>              
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_4[i] if @schedules_4[i].present? %>
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_5[i] if @schedules_5[i].present? %>
+            </div>
+            <div class="flex items-top justify-left pl-1">
+              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_6[i] if @schedules_6[i].present? %>
+            </div>
+          <% end %>
+        </div>        
+      </div>
+     
+    </div>
+  </div>
+</div>
+
+<% end %>
+<% end %>

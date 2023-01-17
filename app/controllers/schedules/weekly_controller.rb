@@ -1,0 +1,27 @@
+class Schedules::WeeklyController < ApplicationController
+  before_action :authenticate_user!
+
+  def index
+    @query, page = ransack_query(Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]), "name asc", {active_eq: 1})
+
+    @query.date_eq = Date.today if @query.date_eq.blank?
+    start_date = @query.date_eq
+    @schedules = @query.result
+  
+    @query.date_eq = start_date + 1.days
+    @schedules_1 = @query.result
+    @query.date_eq = start_date + 2.days
+    @schedules_2 = @query.result
+    @query.date_eq = start_date + 3.days
+    @schedules_3 = @query.result
+    @query.date_eq = start_date + 4.days
+    @schedules_4 = @query.result
+    @query.date_eq = start_date + 5.days
+    @schedules_5 = @query.result
+    @query.date_eq = start_date + 6.days
+    @schedules_6 = @query.result
+    @query.date_eq = start_date
+
+    @rows = [@schedules.count, @schedules_1.count, @schedules_2.count, @schedules_3.count, @schedules_4.count, @schedules_5.count, @schedules_6.count].max
+  end
+end

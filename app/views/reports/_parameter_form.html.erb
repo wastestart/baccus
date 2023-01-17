@@ -4,6 +4,8 @@
     <% when "month" %>
       <%= select_month(date, {}, {class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" }) %>   
       <%= select_year(@date, {:start_year => start_year, :end_year => (Time.zone.today + 8.years).year}, {class: "py-1 rounded-md shadow-sm",  oninput: "this.form.requestSubmit()" }) %>  
+    <% when "date" %>
+      <%= form.date_field :date, value: date, class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" %>
     <% when "select" %>
     <% end %>
   <% end %>

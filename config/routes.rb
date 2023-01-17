@@ -52,6 +52,10 @@ Rails.application.routes.draw do
   end
   resources :time_log_entries, only: [:index]
 
+  namespace :schedules do
+    get 'weekly/index'
+  end
+
   # Calendar
   resources :calendar, only: [:index]
 

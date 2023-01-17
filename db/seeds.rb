@@ -40,3 +40,16 @@ ReportSection.find_or_create_by(id: 3, report_id: 1, subtitle: "Adjustments", po
                                 fields: "date,name,payroll_no,type,reason,spoke_to,amount,details",
                                 headers: "Date,Employee Name,Payroll #,Type,Reason,Spoke To,Amount,Details",
                                 widths: [60,130,60,80,80,80,60,60])                                           
+
+
+
+Report.find_or_create_by(id: 2, title: "Weekly Schedule Report", 
+                                description: "Output a weekly schedule view.", 
+                                position: 2, active: true)     
+
+ReportParameter.find_or_create_by(id: 2, report_id: 2, name: "date", label: "Start Date", field_type: "date", position: 1, default: "today")                                  
+                                
+ReportSection.find_or_create_by(id: 4, report_id: 2, subtitle: "Week View", position: 1,                    
+                                fields: "day_1,day_2,day_3,day_4,day_5,day_6,day_7",
+                                headers: "Day 1, Day 2, Day 3, Day 4, Day 5, Day 6, Day 7",
+                                widths: [100,100,100,100,100,100,100])                                

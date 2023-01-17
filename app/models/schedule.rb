@@ -40,6 +40,14 @@ class Schedule < ApplicationRecord
     end  
   end
 
+  def display_helpers
+    helpers = []
+    helpers << helper_a.name if helper_a.present?
+    helpers << helper_b.name if helper_b.present?
+    helpers << helper_c.name if helper_c.present?
+    helpers.join(", ")
+  end
+
   private 
 
   def create_update_time_log_entry_for(time_log, employee, role, duty_type)

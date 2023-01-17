@@ -35,6 +35,9 @@ class ReportsController < ApplicationController
           month = param_month || Time.zone.today.month
           year = param_year || Time.zone.today.year
           @date = Date.new(year, month, 1)
+        when "date"
+          param_date = params[:date].to_date if params[:date].present?
+          @date = param_date || Time.zone.today
         end
       end
     end
