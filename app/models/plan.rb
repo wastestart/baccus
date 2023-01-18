@@ -75,24 +75,31 @@ class Plan < ApplicationRecord
     return nil if PlanOccurrence.where(plan_id: self.id, date: date).exists?
     
     PlanOccurrence.create(plan_id: self.id, 
-                         vehicle_id: self.vehicle_id,
-                         location_id: self.location_id,
-                         driver_id: self.driver_id, 
-                         helper_a_id: self.helper_a_id, 
-                         helper_b_id: self.helper_b_id, 
-                         helper_c_id: self.helper_c_id,
-                         date: date) 
+                          vehicle_id: self.vehicle_id,
+                          location_id: self.location_id,
+                          driver_id: self.driver_id, 
+                          helper_a_id: self.helper_a_id, 
+                          helper_b_id: self.helper_b_id, 
+                          helper_c_id: self.helper_c_id,
+                          position: self.position,
+                          helper_number: self.helper_number,
+                          date: date) 
   end
 
   def update_plan_occurrence_for_date(date)
     PlanOccurrence.where(plan_id: self.id, date: date).each do |plan_occurrence|
-      next if plan_occurrence.plan_modification_reason && !plan_occurrence.plan_modification_reason.overrideable
+      if plan_occurrence.plan_modification_reason && !plan_occurrence.plan_modification_reason.overrideable
+        plan_occurrence.update(position: self.position)
+        next
+      end
 
       plan_occurrence.update(vehicle_id: self.vehicle_id,
                             driver_id: self.driver_id, 
                             location_id: self.location_id,                            
                             helper_a_id: self.helper_a_id, 
                             helper_b_id: self.helper_b_id, 
+                            position: self.position,
+                            helper_number: self.helper_number,
                             helper_c_id: self.helper_c_id)
     end
   end

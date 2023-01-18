@@ -13,6 +13,7 @@ class PlanOccurrence < ApplicationRecord
   has_one :schedule, dependent: :destroy
 
   validates :date, presence: true
+  validates :helper_number, numericality: { in: 0..3 }
 
   before_save :set_modified
   after_commit :update_plan_occurrence_exceptions, on: [:create, :update]

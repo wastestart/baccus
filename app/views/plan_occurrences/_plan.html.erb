@@ -19,6 +19,9 @@
   <% end %>
   <% row.with_cell small_visible: false, classes: "italic" do %>
     <%= plan.helper_c&.name || "" %>        
+  <% end %>     
+  <% row.with_cell small_visible: false, classes: "italic" do %>
+    <%= plan.helper_number %>        
   <% end %>             
   <% row.with_cell small_visible: false do %> 
   <% end %>              

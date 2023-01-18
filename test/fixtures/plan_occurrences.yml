@@ -13,6 +13,7 @@ one:
   adhoc: false
   name: MyString
   location: one
+  helper_number: 1
 
 two:
   vehicle: two

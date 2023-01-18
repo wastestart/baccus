@@ -7,7 +7,9 @@ class PlanTest < ActiveSupport::TestCase
     @start = Time.zone.today
     @old_vehicle = vehicles(:one)
     @location = locations(:one)
-    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: @start)
+    @position = 99
+    @helper_number = 2
+    @plan = Plan.new(helper_number: @helper_number, name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: @start, position: @position)
     @driver = employees(:two)
     @helper_a = employees(:three)
     @helper_b = employees(:four)
@@ -36,8 +38,10 @@ class PlanTest < ActiveSupport::TestCase
     assert_nil plan_occurrence.helper_c, "Plan occurrence should not have a helper_c"
     assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should have a vehicle"
     assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
+    assert_equal @position, plan_occurrence.position, "Plan occurrence should have a position"
+    assert_equal @helper_number, plan_occurrence.helper_number, "Plan occurrence should have a helper_number"
 
-    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle)
+    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle, position: @position + 1, helper_number: @helper_number + 1)
     @plan.update_plan_occurrences
     plan_occurrence.reload
     assert_equal @driver, plan_occurrence.driver, "Plan occurrence should have a driver"
@@ -46,10 +50,13 @@ class PlanTest < ActiveSupport::TestCase
     assert_equal @helper_c, plan_occurrence.helper_c, "Plan occurrence should have a helper_c"
     assert_equal @new_vehicle, plan_occurrence.vehicle, "Plan occurrence should have updated vehicle"
     assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
+    assert_equal @position + 1, plan_occurrence.position, "Plan occurrence should have updated position"
+    assert_equal @helper_number + 1, plan_occurrence.helper_number, "Plan occurrence should have updated helper_number"
   end
 
 
-  test "update should not update the plane_occurrence if the occurence has not overridable reason" do
+  test "update should not update the plane_occurrence if the occurence has not overridable reason except position" do
+    # slightly debating on helper_number as well but will leave it for now as it is 50/50 on whether it should be overridable or not
     @plan.save
     assert_equal 0, @plan.plan_occurrences.count, "Plan should have no occurrences as created via job"
     @plan.update_plan_occurrences
@@ -57,7 +64,7 @@ class PlanTest < ActiveSupport::TestCase
 
     plan_occurrence = @plan.plan_occurrences.where(date: @start).first
     plan_occurrence.update(plan_modification_reason: @plan_modification_reason)
-    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle)
+    @plan.update(driver: @driver, helper_a: @helper_a, helper_b: @helper_b, helper_c: @helper_c, vehicle: @new_vehicle, position: @position + 1, helper_number: @helper_number + 1)
     @plan.update_plan_occurrences
     plan_occurrence.reload
     assert_nil plan_occurrence.driver, "Plan occurrence should not be updated to have a driver"
@@ -66,6 +73,8 @@ class PlanTest < ActiveSupport::TestCase
     assert_nil plan_occurrence.helper_c, "Plan occurrence should not be updated to have a helper_c"
     assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should not be updated vehicle to new_vehicle"
     assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
+    assert_equal @position + 1, plan_occurrence.position, "Plan occurrence should be updated position to position + 1"
+    assert_equal @helper_number, plan_occurrence.helper_number, "Plan occurrence should not be updated helper_number to helper_number + 1"
   end
 
   test "should set day of week on save plan" do
@@ -125,5 +134,21 @@ class PlanTest < ActiveSupport::TestCase
     assert_equal 3, plan_one.position, "Plan should have position of 3"
     assert_equal 2, plan_three.position, "Plan should have position of 2"
   end
+
+  test "should have between 0 and 3 helpers" do
+    @plan.helper_number = 4
+    assert_not @plan.valid?
+    @plan.helper_number = 0
+    assert @plan.valid?
+    @plan.helper_number = 3
+    assert @plan.valid?
+    @plan.helper_number = 2
+    assert @plan.valid?
+    @plan.helper_number = 1
+    assert @plan.valid?
+    @plan.helper_number = -1
+    assert_not @plan.valid?
+  end
+
 end
 

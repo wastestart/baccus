@@ -53,7 +53,7 @@
         <%= form.select :driver_id, employees_for_select(form.object.driver_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
       </div>
       <div class="" >
-        <%= render Forms::FieldComponent.new(form, :helper_number, label: "Number of Helpers Required") do |field| %>
+        <%= render Forms::FieldComponent.new(form, :helper_number, label: "# Helpers Required") do |field| %>
           <% field.with_input_number %>
         <% end %>       
       </div>      

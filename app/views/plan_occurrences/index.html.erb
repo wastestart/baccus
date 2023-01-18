@@ -36,6 +36,9 @@
         <% sort_link(@query, :helper_c_last_name, "Helper C") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :helper_number, "Helpers") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :plan_modification_reason_description, "Modifed Reason") %>
       <% end %>     
       <% table.with_header align: :left do %>

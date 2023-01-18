@@ -2,8 +2,8 @@ require "test_helper"
 
 class PlanOccurrenceTest < ActiveSupport::TestCase
   def setup
-    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one))
-    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one))
+    @plan_occurrence_today = PlanOccurrence.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), helper_number: 1)
+    @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), helper_number: 1)
 
     @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today, active: true, duty_type: duty_types(:one))
     @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
@@ -61,5 +61,20 @@ class PlanOccurrenceTest < ActiveSupport::TestCase
     end
     assert_equal 2, @plan_occurrence_today.plan_occurrence_exceptions.count
     assert_equal 1, @plan_occurrence_tomorrow.plan_occurrence_exceptions.count
+  end
+
+  test "plan occurrence should have between 0 and 3 helpers" do
+    @plan_occurrence_today.helper_number = 4
+    assert_not @plan_occurrence_today.valid?
+    @plan_occurrence_today.helper_number = 0
+    assert @plan_occurrence_today.valid?
+    @plan_occurrence_today.helper_number = 3
+    assert @plan_occurrence_today.valid?
+    @plan_occurrence_today.helper_number = 2
+    assert @plan_occurrence_today.valid?
+    @plan_occurrence_today.helper_number = 1
+    assert @plan_occurrence_today.valid?
+    @plan_occurrence_today.helper_number = -1
+    assert_not @plan_occurrence_today.valid?
   end
 end
