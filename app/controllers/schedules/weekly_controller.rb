@@ -22,6 +22,8 @@ class Schedules::WeeklyController < ApplicationController
     @schedules_6 = @query.result
     @query.date_eq = start_date
 
-    @rows = [@schedules.count, @schedules_1.count, @schedules_2.count, @schedules_3.count, @schedules_4.count, @schedules_5.count, @schedules_6.count].max
+    all_positions = @schedules.map { |s| s.position} + @schedules_1.map { |s| s.position} + @schedules_2.map { |s| s.position} + @schedules_3.map { |s| s.position} + @schedules_4.map { |s| s.position} + @schedules_5.map { |s| s.position} + @schedules_6.map { |s| s.position}
+
+    @rows = all_positions.uniq
   end
 end

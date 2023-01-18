@@ -33,27 +33,42 @@
           </div>
         </div>
         <div class="-mr-px grid-cols-7 divide-x divide-y divide-gray-100 border-r border-gray-100 text-sm leading-6 text-gray-500 sm:grid">
-          <% (0..@rows-1).each do |i| %>
+          <% @rows.sort_by! {|u| u || 0}.each do |i| %>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules[i] if @schedules[i].present? %>
+              <% @schedules.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_1[i] if @schedules_1[i].present? %>
+              <% @schedules_1.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_2[i] if @schedules_2[i].present? %>
+              <% @schedules_2.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_3[i] if @schedules_3[i].present? %>              
+              <% @schedules_3.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_4[i] if @schedules_4[i].present? %>
+              <% @schedules_4.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_5[i] if @schedules_5[i].present? %>
+              <% @schedules_5.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
             </div>
             <div class="flex items-top justify-left pl-1">
-              <%= render "schedules/weekly/schedule_tile", schedule: @schedules_6[i] if @schedules_6[i].present? %>
+              <% @schedules_6.select { |s| s.position == i }.each do |schedule| %>
+                <%= render "schedules/weekly/schedule_tile", schedule: schedule %>
+              <% end %>
+              <p class="text-xs text-gray-200"><%= i %> </p>
             </div>
           <% end %>
         </div>        
