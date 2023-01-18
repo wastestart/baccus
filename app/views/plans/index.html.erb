@@ -8,6 +8,9 @@
       <% table.with_header do |header| %>
         <% sort_link(@query, :name, "Name") %>
       <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :position, "Pos") %>
+      <% end %>      
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :location_name, "Location") %>
       <% end %>       
@@ -27,10 +30,13 @@
         <% sort_link(@query, :driver_last_name, "Driver") %>
       <% end %>      
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :start_date) %>
+        <% sort_link(@query, :helper_number, "Helpers") %>
+      <% end %>         
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :start_date, "Start") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
-        Day
+        <% sort_link(@query, :day_of_week, "Day") %>
       <% end %>        
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
@@ -43,6 +49,9 @@
           <% row.with_cell primary: true do %>
             <%= link_to plan.name, edit_plan_path(plan), class: "block" %>
           <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.position || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>               
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.location&.name || "", edit_plan_path(plan), class: "block" %>        
           <% end %>          
@@ -61,6 +70,9 @@
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.driver&.name || "", edit_plan_path(plan), class: "block" %>        
           <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.helper_number, edit_plan_path(plan), class: "block" %>        
+          <% end %>          
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.start_date.strftime("%d/%m/%y"), edit_plan_path(plan), class: "block" %>        
           <% end %>

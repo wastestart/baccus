@@ -9,12 +9,20 @@ class Plan < ApplicationRecord
   belongs_to :helper_b, class_name: "Employee", optional: true
   belongs_to :helper_c, class_name: "Employee", optional: true
   belongs_to :frequency_type
-
-  validates :name, presence: true
-
   has_many :plan_occurrences, dependent: :destroy
 
+  validates :name, presence: true
+  validates :start_date, presence: true
+  validates :helper_number, numericality: { in: 0..3 }
+
+  acts_as_list scope: [:location_id, :day_of_week]
+  
+  before_save :update_day_of_week
   after_commit :schedule_update_plan_occurrences, on: [:create, :update]
+
+  def update_day_of_week
+    self.day_of_week = self.start_date.cwday
+  end
 
   def update_plan_occurrences
     weeks_in_advance = Organisation.first&.build_in_advance_weeks || 26

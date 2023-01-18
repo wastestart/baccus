@@ -25,6 +25,12 @@ class AdjustmentReasonsControllerTest < ActionDispatch::IntegrationTest
     get adjustment_reasons_path
     assert_redirected_to root_path
   end  
+  
+  test "should not get show even if not admin" do
+    sign_in @sarah
+    get adjustment_reason_path(@adjustment_reason)
+    assert_response :success
+  end  
 
   test "should get new" do
     sign_in @bob

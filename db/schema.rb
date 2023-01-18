@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_10_134850) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_18_141950) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -184,6 +184,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_10_134850) do
     t.date "end_date"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "position"
+    t.integer "day_of_week"
+    t.integer "helper_number", default: 0
     t.index ["driver_id"], name: "index_plans_on_driver_id"
     t.index ["frequency_type_id"], name: "index_plans_on_frequency_type_id"
     t.index ["helper_a_id"], name: "index_plans_on_helper_a_id"

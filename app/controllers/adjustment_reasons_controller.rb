@@ -1,6 +1,6 @@
 class AdjustmentReasonsController < ApplicationController
   before_action :authenticate_user!
-  before_action :authenticate_admin!
+  before_action :authenticate_admin!, except: %i[ show ]
   before_action :set_adjustment_reason, only: %i[ show edit update destroy ]
 
   # GET /adjustment_reasons or /adjustment_reasons.json

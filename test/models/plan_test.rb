@@ -67,4 +67,63 @@ class PlanTest < ActiveSupport::TestCase
     assert_equal @old_vehicle, plan_occurrence.vehicle, "Plan occurrence should not be updated vehicle to new_vehicle"
     assert_equal @location, plan_occurrence.location, "Plan occurrence should have a location"
   end
+
+  test "should set day of week on save plan" do
+    start_date = "1 Jan 2023".to_date
+    plan = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 7, plan.day_of_week, "Plan should have day of week of 7"
+    start_date = "2 Jan 2023".to_date
+    plan = Plan.new(name: "test plan monday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 1, plan.day_of_week, "Plan should have day of week of 1"
+    start_date = "3 Jan 2023".to_date
+    plan = Plan.new(name: "test plan tuesday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 2, plan.day_of_week, "Plan should have day of week of 2"
+    start_date = "4 Jan 2023".to_date
+    plan = Plan.new(name: "test plan wednesday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 3, plan.day_of_week, "Plan should have day of week of 3"
+    start_date = "5 Jan 2023".to_date
+    plan = Plan.new(name: "test plan thursday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 4, plan.day_of_week, "Plan should have day of week of 4"
+    start_date = "6 Jan 2023".to_date
+    plan = Plan.new(name: "test plan friday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 5, plan.day_of_week, "Plan should have day of week of 5"
+    start_date = "7 Jan 2023".to_date
+    plan = Plan.new(name: "test plan saturday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan.save
+    assert_equal 6, plan.day_of_week, "Plan should have day of week of 6"
+  end
+
+
+  test "should maintain position within day location" do
+    start_date = "1 Jan 2023".to_date
+    plan_one = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan_one.save
+    plan_one.position = 1
+    plan_one.save
+    start_date = "8 Jan 2023".to_date
+    plan_two = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
+    plan_two.save
+    assert_equal plan_one.day_of_week, plan_two.day_of_week, "Plan should have same day of week"
+    assert_equal plan_one.location, plan_two.location, "Plan should have same location"
+    plan_two.position = 1
+    plan_two.save
+    plan_one.reload
+    plan_two.reload
+    assert_equal 2, plan_one.position, "Plan should have position of 2"
+    assert_equal 1, plan_two.position, "Plan should have position of 1"
+    plan_three = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date, position: 2)
+    plan_three.save    
+    plan_one.reload
+    plan_two.reload
+    assert_equal 1, plan_two.position, "Plan should have position of 1"
+    assert_equal 3, plan_one.position, "Plan should have position of 3"
+    assert_equal 2, plan_three.position, "Plan should have position of 2"
+  end
 end
+
