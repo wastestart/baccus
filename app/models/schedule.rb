@@ -13,6 +13,7 @@ class Schedule < ApplicationRecord
   has_many :time_log_entries, dependent: :destroy
 
   validates :date, presence: true
+  validates :helper_number, numericality: { in: 0..3 }
 
   after_commit :create_time_log_entries, on: [:create, :update]
 

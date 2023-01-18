@@ -16,7 +16,9 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
         helper_a: plan_occurrence.helper_a,
         helper_b: plan_occurrence.helper_b,
         helper_c: plan_occurrence.helper_c,
-        date: plan_occurrence.date
+        date: plan_occurrence.date,
+        position: plan_occurrence.position,
+        helper_number: plan_occurrence.helper_number
       )
     end
   end

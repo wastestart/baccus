@@ -9,7 +9,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     @start = Time.zone.today
     @old_vehicle = vehicles(:one)
     @location = locations(:one)
-    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: @start)    
+    @plan = Plan.new(name: "test plan", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: @start, position: 76, helper_number: 2)    
     @plan.save
     @plan.update_plan_occurrences    
   end
@@ -33,6 +33,8 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal @location, schedule.location
     assert_equal @old_vehicle, schedule.vehicle
     assert_equal plan_occurrence, schedule.plan_occurrence
+    assert_equal 76, schedule.position
+    assert_equal 2, schedule.helper_number
   end
 
 
@@ -49,6 +51,8 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal @location, schedule.location
     assert_equal @old_vehicle, schedule.vehicle
     assert_equal plan_occurrence, schedule.plan_occurrence
+    assert_equal 76, schedule.position
+    assert_equal 2, schedule.helper_number    
   end
 
 
