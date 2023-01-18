@@ -8,6 +8,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     @sarah = users(:sarah)
     @plan_one = Plan.create(name: "test plan 1", 
                             active: true, 
+                            position: 1, 
                             frequency_type: frequency_types(:one), 
                             waste_type: waste_types(:one), 
                             route_type: route_types(:one), 
@@ -20,6 +21,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
                             start_date: @start)
     @plan_two = Plan.create(name: "test plan 2", 
                             active: true, 
+                            position: 2, 
                             frequency_type: frequency_types(:two), 
                             waste_type: waste_types(:two), 
                             route_type: route_types(:two), 

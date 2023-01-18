@@ -14,6 +14,7 @@ class Plan < ApplicationRecord
   validates :name, presence: true
   validates :start_date, presence: true
   validates :helper_number, numericality: { in: 0..3 }
+  validates :position, presence: true
   
   before_save :update_day_of_week
   after_commit :schedule_update_plan_occurrences, on: [:create, :update]

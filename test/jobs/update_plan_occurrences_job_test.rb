@@ -11,7 +11,7 @@ class UpdatePlanOccurrencesJobTest < ActiveJob::TestCase
   end
 
   test "should update plan occurrences" do
-    plan = Plan.new(name: "test plan", active: true, frequency_type: @frequency, waste_type: @waste_type, route_type: @route_type, location: @location, start_date: Time.zone.today)
+    plan = Plan.new(position: 1, name: "test plan", active: true, frequency_type: @frequency, waste_type: @waste_type, route_type: @route_type, location: @location, start_date: Time.zone.today)
     plan.save
     assert plan.valid?, plan.errors.full_messages
 

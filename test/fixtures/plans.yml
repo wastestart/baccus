@@ -15,6 +15,7 @@ one:
   start_date: 2022-12-09
   end_date: 2022-12-09
   helper_number: 1
+  position: 1
 
 two:
   name: MyString
@@ -30,3 +31,4 @@ two:
   frequency_type: two
   start_date: 2022-12-09
   end_date: 2022-12-09
+  position: 2
