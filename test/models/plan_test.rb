@@ -109,7 +109,8 @@ class PlanTest < ActiveSupport::TestCase
   end
 
 
-  test "should maintain position within day location" do
+  test "should not maintain position within day location" do
+    # as there are gaps in days and locations using act_as_list will not work
     start_date = "1 Jan 2023".to_date
     plan_one = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date)
     plan_one.save
@@ -124,14 +125,14 @@ class PlanTest < ActiveSupport::TestCase
     plan_two.save
     plan_one.reload
     plan_two.reload
-    assert_equal 2, plan_one.position, "Plan should have position of 2"
+    assert_equal 1, plan_one.position, "Plan should have position of 1"
     assert_equal 1, plan_two.position, "Plan should have position of 1"
     plan_three = Plan.new(name: "test plan sunday", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: @location, vehicle: @old_vehicle, start_date: start_date, position: 2)
     plan_three.save    
     plan_one.reload
     plan_two.reload
     assert_equal 1, plan_two.position, "Plan should have position of 1"
-    assert_equal 3, plan_one.position, "Plan should have position of 3"
+    assert_equal 1, plan_one.position, "Plan should have position of 3"
     assert_equal 2, plan_three.position, "Plan should have position of 2"
   end
 
