@@ -12,7 +12,7 @@
         <span class="sr-only">Toggle</span>
       <% end %>      
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :date) %>
+        <% sort_link(@query, :position, "Pos") %>
       <% end %>        
       <% table.with_header do |header| %>
         <% sort_link(@query, :plan_name, "Name") %>
@@ -36,7 +36,7 @@
         <% sort_link(@query, :helper_c_last_name, "Helper C") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :helper_number, "Helpers") %>
+        <% sort_link(@query, :helper_number, "H #") %>
       <% end %>      
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :plan_modification_reason_description, "Modifed Reason") %>

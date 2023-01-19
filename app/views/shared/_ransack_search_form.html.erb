@@ -6,7 +6,7 @@
         <%= f.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
         <% location_filter = "location_id_eq" %>
         <% location_filter = local_assigns[:location_filter_override] if local_assigns.has_key? :location_filter_override %>
-        <%= f.select location_filter, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+        <%= f.select location_filter, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
       </div>
     <% end %>   
     <% if local_assigns.has_key? :route_type_filter %>
@@ -14,9 +14,15 @@
         <%= f.label "Route Type:", class: "mr-2 text-sm font-medium text-gray-700" %>
         <% route_type_filter = "route_type_id_eq" %>
         <% route_type_filter = local_assigns[:route_type_filter_override] if local_assigns.has_key? :route_type_filter_override %>
-        <%= f.select route_type_filter, route_types_for_select, { :include_blank => true, :placeholder => "Route Types..." }, :class => "w-30 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+        <%= f.select route_type_filter, route_types_for_select, { :include_blank => true, :placeholder => "Route Types..." }, class: "w-30 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
       </div>
     <% end %>       
+    <% if local_assigns.has_key? :day_filter %>
+      <div class="relative flex-grow focus-within:z-10 mr-3">
+        <%= f.label "Day:", class: "mr-2 text-sm font-medium text-gray-700" %>
+        <%= f.select :day_of_week_eq, [["Monday",1],["Tuesday",2],["Wednesday",3],["Thursday",4],["Friday",5],["Saturday",6],["Sunday",7]], { include_blank: true }, class: "w-30 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+      </div>
+    <% end %>
     <% if search_field_name %>   
       <div class="relative flex-grow focus-within:z-10">
         <div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
