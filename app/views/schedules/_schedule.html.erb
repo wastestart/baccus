@@ -25,6 +25,10 @@
   <% row.with_cell small_visible: false do %>
     <%= schedule.helper_c&.name || "" %>        
   <% end %>   
+  <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   
+  <% row.with_cell small_visible: false, background_class: helper_background_class  do %>
+    <%= schedule.helper_number %>         
+  <% end %>    
   <% row.with_cell small_visible: false do %>
     <%= schedule.schedule_weighings_total %>        
   <% end %>     
@@ -33,8 +37,5 @@
   <% end %>           
   <% row.with_cell small_visible: false do %>
     <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
-  <% end %>          
-  <% row.with_cell small_visible: false do %>
-    <%= schedule.plan_modification_reason&.description || "" %>        
-  <% end %>                                      
+  <% end %>                                              
 <% end %>

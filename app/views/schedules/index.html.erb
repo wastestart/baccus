@@ -33,17 +33,17 @@
         <% sort_link(@query, :helper_c_last_name, "Helper C") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :scheduled_weighings_total, "Total Weight") %>
+        <% sort_link(@query, :helper_number, "H #") %>
+      <% end %>      
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :scheduled_weighings_total, "Weight") %>
       <% end %>        
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :schedule_weighings_count, "# Weigh") %>
       <% end %>         
       <% table.with_header small_visible: false do |header| %>
         Notes
-      <% end %>        
-      <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :plan_modification_reason_description, "Modifed Reason") %>
-      <% end %>                             
+      <% end %>                                
       <% @schedules.each do |schedule| %>
         <%= render "schedule", table: table, schedule: schedule %>
       <% end %>

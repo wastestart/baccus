@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_01_18_173043) do
+ActiveRecord::Schema[7.0].define(version: 2023_01_19_154519) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -266,6 +266,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_01_18_173043) do
     t.bigint "location_id"
     t.integer "position"
     t.integer "helper_number", default: 0
+    t.boolean "has_helper_numbers", default: false
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"

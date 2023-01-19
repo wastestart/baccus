@@ -4,8 +4,7 @@
       <span class="inline-flex items-center rounded-full py-0.5 pl-2 pr-2 text-xs font-medium text-gray-900">
         Schedules <%= count %>
       </span>
-
-      <% if driver_count < count || vehicle_count < count %> 
+      <% if driver_count < count || vehicle_count < count || helper_exception_count > 0 %> 
         <div title="Schedule Require Action" class="inline">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="text-green-700 w-5 h-5">
             <path d="M3.375 4.5C2.339 4.5 1.5 5.34 1.5 6.375V13.5h12V6.375c0-1.036-.84-1.875-1.875-1.875h-8.25zM13.5 15h-12v2.625c0 1.035.84 1.875 1.875 1.875h.375a3 3 0 116 0h3a.75.75 0 00.75-.75V15z" />

@@ -53,7 +53,6 @@ class PlanOccurrence < ApplicationRecord
     end
   end
 
-
   private 
 
   def occurrence_modified?

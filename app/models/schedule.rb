@@ -15,7 +15,12 @@ class Schedule < ApplicationRecord
   validates :date, presence: true
   validates :helper_number, numericality: { in: 0..3 }
 
+  before_save :set_has_helper_numbers
   after_commit :create_time_log_entries, on: [:create, :update]
+
+  def set_has_helper_numbers
+    self.has_helper_numbers = self.count_of_helpers >= self.helper_number
+  end
 
   def create_time_log_entries
     time_log = TimeLog.find_or_create_by(date: date, location: location)
@@ -47,6 +52,14 @@ class Schedule < ApplicationRecord
     helpers << helper_b.name if helper_b.present?
     helpers << helper_c.name if helper_c.present?
     helpers.join(", ")
+  end
+
+  def count_of_helpers
+    helpers = 0
+    helpers+=1 if helper_a.present?
+    helpers+=1 if helper_b.present?
+    helpers+=1 if helper_c.present?
+    helpers
   end
 
   private 
