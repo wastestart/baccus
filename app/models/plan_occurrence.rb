@@ -63,7 +63,8 @@ class PlanOccurrence < ApplicationRecord
     plan.driver != driver ||
     plan.helper_a != helper_a ||
     plan.helper_b != helper_b ||
-    plan.helper_c != helper_c
+    plan.helper_c != helper_c ||
+    plan.helper_number != helper_number
   end
 
   def check_and_create_plan_occurrence_exception(planned_absence)

@@ -151,5 +151,43 @@ class PlanTest < ActiveSupport::TestCase
     assert_not @plan.valid?
   end
 
+  test "modifying plan occurrence should set the modified state" do
+    @plan.save
+    @plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.count
+
+    plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(driver: @driver, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(driver: nil, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(helper_a: @helper_a, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(helper_a: nil, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(helper_b: @helper_b, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(helper_b: nil, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(helper_c: @helper_c, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(helper_c: nil, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(vehicle: @vehicle, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(vehicle: @old_vehicle, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+
+    plan_occurrence.update(helper_number: @helper_number + 1, plan_modification_reason: @plan_modification_reason)
+    assert plan_occurrence.modified
+    plan_occurrence.update(helper_number: @helper_number, plan_modification_reason: @plan_modification_reason)
+    assert_not plan_occurrence.modified
+  end
 end
 
