@@ -6,74 +6,55 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @start = Date.today
     @sarah = users(:sarah)
-    @plan_one = Plan.create(name: "test plan 1", 
-                            active: true, 
-                            position: 1, 
-                            frequency_type: frequency_types(:one), 
-                            waste_type: waste_types(:one), 
-                            route_type: route_types(:one), 
-                            location: locations(:one), 
-                            vehicle: vehicles(:one),
-                            driver: employees(:one),
-                            helper_a: employees(:two),
-                            helper_b: employees(:three),
-                            helper_c: employees(:four),
-                            start_date: @start)
-    @plan_two = Plan.create(name: "test plan 2", 
-                            active: true, 
-                            position: 2, 
-                            frequency_type: frequency_types(:two), 
-                            waste_type: waste_types(:two), 
-                            route_type: route_types(:two), 
-                            location: locations(:two), 
-                            vehicle: vehicles(:two),
-                            driver: employees(:five),
-                            helper_a: employees(:four),
-                            helper_b: employees(:two),
-                            helper_c: employees(:one),
-                            start_date: @start)
-    @plan_one.create_plan_occurrence_for_date(@start)
-    @plan_two.create_plan_occurrence_for_date(@start) 
+    @plan_1 = Plan.create(name: "test plan 1", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:one), vehicle: vehicles(:one), start_date: @start, position: 76, helper_number: 2)
+    @plan_2 = Plan.create(name: "test plan 2", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:two), location: locations(:one), vehicle: vehicles(:one), start_date: @start, position: 75, helper_number: 2)
+    @plan_3 = Plan.create(name: "test plan 3", active: true, frequency_type: frequency_types(:one), waste_type: waste_types(:one), route_type: route_types(:one), location: locations(:two), vehicle: vehicles(:one), start_date: @start, position: 75, helper_number: 2)
 
-    @plan_three = Plan.create(name: "test plan 2", 
-                            active: true, 
-                            frequency_type: frequency_types(:one), 
-                            waste_type: waste_types(:two), 
-                            route_type: route_types(:one), 
-                            location: locations(:two), 
-                            vehicle: vehicles(:one),
-                            driver: employees(:three),
-                            helper_a: employees(:five),
-                            helper_b: nil,
-                            helper_c: nil,
-                            start_date: @start)    
+    @plan_1.update_plan_occurrences
+    @plan_2.update_plan_occurrences
+    @plan_3.update_plan_occurrences
+
+    @plan_occurrence_1 = PlanOccurrence.find_by(plan_id: @plan_1.id, date: @start)
+    @plan_occurrence_2 = PlanOccurrence.find_by(plan_id: @plan_2.id, date: @start)
+    @plan_occurrence_3 = PlanOccurrence.find_by(plan_id: @plan_3.id, date: @start)
+
+    CreateSchedulesFromPlanOccurrencesJob.perform_now(@start)
+
+    @schedule_1 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_1.id, date: @start)
+    @schedule_2 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_2.id, date: @start)
+    @schedule_3 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_3.id, date: @start)
   end
 
-  test "should create schedules and time_log entries" do
+  test "should get edit" do
     sign_in @sarah
-    assert_equal 1, PlanOccurrence.where(date: @start, plan: @plan_one).count
-    assert_equal 1, PlanOccurrence.where(date: @start, plan: @plan_two).count
-    assert_equal 0, PlanOccurrence.where(date: @start, plan: @plan_three).count    
+    get edit_batch_schedule_path(params: {date: @start, location_id: nil, route_type_id: nil})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 3, schedules.count
 
-    assert_difference("Schedule.count", 2) do
-      assert_difference("TimeLog.count", 2) do
-        assert_difference("TimeLogEntry.count", 8) do
-          post plan_occurrences_schedules_path, params: { date: @start }
-        end
-      end
-    end
+    get edit_batch_schedule_path(params: {date: @start, location_id: locations(:one).id, route_type_id: nil})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 2, schedules.count
 
-    assert_equal 2, TimeLog.where(date: @start).count, "should have two time logs one per location"
+    get edit_batch_schedule_path(params: {date: @start, location_id: nil, route_type_id: route_types(:one).id})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 2, schedules.count
 
-    @plan_three.create_plan_occurrence_for_date(@start)
-    assert_equal 1, PlanOccurrence.where(date: @start, plan: @plan_three).count
+    get edit_batch_schedule_path(params: {date: @start, location_id: locations(:one).id, route_type_id: route_types(:one).id})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 1, schedules.count
 
-    assert_difference("Schedule.count", 1) do
-      assert_no_difference("TimeLog.count") do
-        assert_difference("TimeLogEntry.count", 2) do
-          post plan_occurrences_schedules_path, params: { date: @start }
-        end
-      end
-    end
+    get edit_batch_schedule_path(params: {date: @start, location_id: locations(:two).id, route_type_id: route_types(:one).id})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 1, schedules.count
+
+    get edit_batch_schedule_path(params: {date: @start, location_id: locations(:two).id, route_type_id: route_types(:two).id})
+    assert_response :success
+    schedules = assigns(:schedules)
+    assert_equal 0, schedules.count
   end
 end

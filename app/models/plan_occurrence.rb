@@ -9,6 +9,7 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :plan, optional: true
   belongs_to :plan_modification_reason, optional: true
   delegate :waste_type, to: :plan, allow_nil: true
+  delegate :route_type, to: :plan, allow_nil: true
   has_many :plan_occurrence_exceptions, dependent: :destroy
   has_one :schedule, dependent: :destroy
 

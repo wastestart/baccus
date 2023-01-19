@@ -4,10 +4,16 @@ one:
   name: MyString
   address: MyString
   post_code: MyString
-  active: false
+  active: true
 
 two:
   name: MyString
   address: MyString
   post_code: MyString
-  active: false
+  active: true
+
+three:
+  name: MyString3
+  address: MyString3
+  post_code: MyString3
+  active: true

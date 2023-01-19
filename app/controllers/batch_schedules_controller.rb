@@ -4,10 +4,13 @@ class BatchSchedulesController < ApplicationController
   def edit
     @date = params[:date].present? ? Date.parse(params[:date]) : Date.today
     location_id = params[:location_id].present? ? params[:location_id] : nil
+    route_type_id = params[:route_type_id].present? ? params[:route_type_id] : nil
     @location = Location.find_by(id: location_id)
+    @route_type = RouteType.find_by(id: route_type_id)
     query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: @date, active: true)
     query = query.where(location_id: @location.id) if @location.present?
-    @schedules = query.order("schedules.name asc")
+    query = query.where("plans.route_type_id = ?", route_type_id) if route_type_id.present?
+    @schedules = query.order("schedules.position")
     set_select_options
   end
 

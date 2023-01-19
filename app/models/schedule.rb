@@ -10,6 +10,7 @@ class Schedule < ApplicationRecord
   belongs_to :plan_modification_reason, optional: true
   delegate :plan, to: :plan_occurrence, allow_nil: true
   delegate :waste_type, to: :plan, allow_nil: true
+  delegate :route_type, to: :plan, allow_nil: true
   has_many :time_log_entries, dependent: :destroy
 
   validates :date, presence: true
