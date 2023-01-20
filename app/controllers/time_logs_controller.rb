@@ -49,7 +49,7 @@ class TimeLogsController < ApplicationController
 
     # do this once here as it's used in the detail form and the form is rendered multiple times
     def set_select_options
-      @schedules_for_select = Schedule.where(date: @time_log.date).or(Schedule.where(id: @time_log.time_log_entries.pluck(:schedule_id))).order(:name).map{|s| [s.name, s.id]}
+      @schedules_for_select = Schedule.eager_load(plan_occurrence: [plan: :waste_type]).where(date: @time_log.date).or(Schedule.eager_load(plan_occurrence: [plan: :waste_type]).where(id: @time_log.time_log_entries.pluck(:schedule_id))).order(:name).map{|s| ["#{s.name} (#{s.waste_type&.description})", s.id]}
       @employees_for_select = Employee.where(active: true).or(Employee.where(id: @time_log.time_log_entries.pluck(:employee_id))).order(:last_name).map{|e| [e.name, e.id]}
       @duty_types_for_select = DutyType.where(active: true).or(DutyType.where(id: @time_log.time_log_entries.pluck(:duty_type_id))).order(:description).map{|d| [d.description, d.id]}
       @employee_roles_for_select = EmployeeRole.where(active: true).or(EmployeeRole.where(id: @time_log.time_log_entries.pluck(:employee_role_id))).order(:description).map{|e| [e.description, e.id]}
@@ -57,7 +57,7 @@ class TimeLogsController < ApplicationController
       # for the filter form if someone refreshes page with query string params in the url 
       # we won't have the time log entries loaded so we need to load them here
       filter_time_log = TimeLog.eager_load(:time_log_entries).find_by(id: @time_log.id)
-      @schedules_for_filter = Schedule.where(id: filter_time_log.time_log_entries.pluck(:schedule_id)).order(:name).map{|s| [s.name, s.id]}
+      @schedules_for_filter = Schedule.eager_load(plan_occurrence: [plan: :waste_type]).where(id: filter_time_log.time_log_entries.pluck(:schedule_id)).order(:name).map{|s| ["#{s.name} (#{s.waste_type&.description})", s.id]}
       @employees_for_filter = Employee.where(id: filter_time_log.time_log_entries.pluck(:employee_id)).order(:last_name).map{|e| [e.name, e.id]}
     end 
 

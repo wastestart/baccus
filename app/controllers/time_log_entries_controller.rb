@@ -36,6 +36,6 @@ class TimeLogEntriesController < ApplicationController
 
   def set_schedules_for_select
     time_log = TimeLog.find(params[:time_log_id])
-    @schedules_for_select = Schedule.where(date: time_log.date).or(Schedule.where(id: time_log.time_log_entries.pluck(:schedule_id))).order(:name).map{|s| [s.name, s.id]}
+    @schedules_for_select = Schedule.eager_load(plan_occurrence: [plan: :waste_type]).where(date: time_log.date).or(Schedule.eager_load(plan_occurrence: [plan: :waste_type]).where(id: time_log.time_log_entries.pluck(:schedule_id))).order(:name).map{|s| ["#{s.name} (#{s.waste_type&.description})", s.id]}
   end
 end
