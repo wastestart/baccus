@@ -1,12 +1,22 @@
 <%= form_for :report_parameters, method: :get, url: report_path(report) do |form| %>
-  <% report.report_parameters.each do |parameter| %>
-    <% case parameter.field_type %>
-    <% when "month" %>
-      <%= select_month(date, {}, {class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" }) %>   
-      <%= select_year(@date, {:start_year => start_year, :end_year => (Time.zone.today + 8.years).year}, {class: "py-1 rounded-md shadow-sm",  oninput: "this.form.requestSubmit()" }) %>  
-    <% when "date" %>
-      <%= form.date_field :date, value: date, class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" %>
-    <% when "select" %>
+  <div class="flex ">
+    <% report.report_parameters.each do |parameter| %>
+      <% case parameter.field_type %>
+      <% when "month" %>
+        <%= select_month(date, {}, {class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" }) %>   
+        <%= select_year(@date, {:start_year => start_year, :end_year => (Time.zone.today + 8.years).year}, {class: "py-1 rounded-md shadow-sm",  oninput: "this.form.requestSubmit()" }) %>  
+      <% when "date" %>
+        <%= form.date_field :date, value: date, class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" %>
+      <% when "date_range" %>
+          <p class="pr-1">From</p>    
+          <%= form.date_field :start_date, value: start_date, class: "py-1 rounded-md shadow-sm text-sm" %>  
+          <p class="px-1">to</p>    
+          <%= form.date_field :end_date, value: end_date, class: "py-1 rounded-md shadow-sm text-sm" %>    
+      <% when "location_select" %>
+          <p class="px-1"> Location </p>
+          <%= form.select :location_id, locations_for_select, { selected: location_id, include_blank: true }, {class: "py-1 rounded-md shadow-sm text-sm"} %> 
+      <% end %>
     <% end %>
-  <% end %>
+    <%= form.submit "Run Report", class: "ml-4 py-1 px-2 rounded-md shadow-sm text-sm bg-green-500 hover:bg-green-700 text-white" %>
+  </div>
 <% end %> 

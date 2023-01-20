@@ -82,9 +82,12 @@ gem "caxlsx_rails", "~> 0.6.0"
 gem "acts_as_list"
 gem "counter_culture", '~> 3.2'
 gem "devise"
+gem "matrix", '~> 0.4.2'
 gem "name_of_person"
 gem "paper_trail"
 gem "pagy"
+gem "prawn", "~> 2.4.0"
+gem "prawn-table", "~> 0.2"
 gem "ransack"
 gem "scenic"
 gem "sidekiq", "~> 6.2"

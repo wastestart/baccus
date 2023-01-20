@@ -15,6 +15,10 @@ class ReportsController < ApplicationController
     respond_to do |format|
       format.html
       format.xlsx { render xlsx: "show", filename: @report.title }
+      format.pdf do 
+        pdf = report_pdf 
+        send_data pdf.render, filename: @report.title, type: "application/pdf", disposition: "inline"
+      end      
     end      
   end
 
@@ -36,9 +40,105 @@ class ReportsController < ApplicationController
           year = param_year || Time.zone.today.year
           @date = Date.new(year, month, 1)
         when "date"
-          param_date = params[:date].to_date if params[:date].present?
+          param_date = params[:report_parameters][:date].to_date if params[:date].present?
           @date = param_date || Time.zone.today
+        when "date_range"
+          param_start_date = params[:report_parameters][:start_date].to_date if params[:report_parameters].present?
+          param_end_date = params[:report_parameters][:end_date].to_date if params[:report_parameters].present?
+          @start_date = param_start_date || Time.zone.today
+          @end_date = param_end_date || Time.zone.today + 6.days
+          @date = @start_date
+        when "location_select"
+          @location_id = params[:report_parameters][:location_id] if params[:report_parameters].present?
         end
       end
     end
+
+    def report_pdf
+      pdf = Prawn::Document.new(page_size: "A4", page_layout: (@report.page_layout || "landscape").to_sym )
+      
+
+      @report.report_sections.each do |section|
+        @results = section.run(params)
+        unless section.surpress_title
+          pdf.float { pdf.text "#{@report.title} - #{section.subtitle}", size: 25 }
+          pdf.move_down 2
+          pdf.line_width = 3
+          pdf.stroke_horizontal_rule
+          pdf.line_width = 1
+        end
+    
+        groups = report_groups(section)
+  
+        groups.each do |group|          
+          pdf.move_down 10
+  
+          if section.surpress_title
+            pdf.text "#{@report.title} - #{section.subtitle} - #{group}", size: 20, style: :bold
+            pdf.line_width = 3
+            pdf.stroke_horizontal_rule
+            pdf.line_width = 1
+            pdf.move_down 10
+          end
+      
+          if section.display_group_title
+            pdf.move_down 10
+            pdf.text "#{group}", size: 18, style: :bold
+          end
+      
+          array = []
+    
+          if section.group_headers[group].present?
+            array << section.group_headers[group].split(",")
+          else
+            array << section.headers.split(",")
+          end
+      
+          table_data(group, section).each do |result|
+            row = []
+            section.fields.split(",").each do |column|
+              row << if column.include?(".") 
+                        result.send(column.split(".").first).send(column.split(".").last) 
+                    else 
+                        result.send(column) unless column.include?(".")
+                    end
+            end
+            array << row
+          end
+      
+          pdf.table(array, column_widths: section.widths, cell_style: { size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true }) do
+            row(0).size = 11
+            row(0).font_style = :bold
+            row(0).border_color = "000000"
+            row(0).border_width = 2
+          end
+      
+          if section.group_footers[group].present?
+            pdf.move_down 5
+            pdf.text "#{section.group_footers[group]}", size: 9, style: :bold, align: :left
+          end
+      
+          pdf.start_new_page unless group == "**ALL**" || group == groups.last || section.break_on_group == false
+        end
+      end
+
+      pdf.number_pages "Printed: #{Time.zone.now.strftime("%d %B %Y")}. Page <page> of <total>.", { :start_count_at => 0, :page_filter => :all, :at => [- 50, 0], :align => :right, :size => 9 }
+      pdf
+    end
+  
+    def report_groups(section)
+      if section.group_field.present? 
+        @results.map { |r| r.send(section.group_field) }.uniq
+      else 
+        ["**ALL**"]
+      end
+    end
+  
+    def table_data(group, section)
+      if group == "**ALL**" 
+        @results
+      else
+        @results.select { |r| r.send(section.group_field) == group }
+      end
+    end    
 end
