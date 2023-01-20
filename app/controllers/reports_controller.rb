@@ -17,7 +17,7 @@ class ReportsController < ApplicationController
       format.xlsx { render xlsx: "show", filename: @report.title }
       format.pdf do 
         pdf = report_pdf 
-        send_data pdf.render, filename: @report.title, type: "application/pdf", disposition: "inline"
+        send_data pdf.render, filename: "#{@report.title}.pdf", type: "application/pdf", disposition: "inline"
       end      
     end      
   end
@@ -40,7 +40,7 @@ class ReportsController < ApplicationController
           year = param_year || Time.zone.today.year
           @date = Date.new(year, month, 1)
         when "date"
-          param_date = params[:report_parameters][:date].to_date if params[:date].present?
+          param_date = params[:report_parameters][:date].to_date if params[:report_parameters].present?
           @date = param_date || Time.zone.today
         when "date_range"
           param_start_date = params[:report_parameters][:start_date].to_date if params[:report_parameters].present?
@@ -50,6 +50,8 @@ class ReportsController < ApplicationController
           @date = @start_date
         when "location_select"
           @location_id = params[:report_parameters][:location_id] if params[:report_parameters].present?
+        when "route_type_select"
+          @route_type_id = params[:report_parameters][:route_type_id] if params[:report_parameters].present?
         end
       end
     end
@@ -61,10 +63,10 @@ class ReportsController < ApplicationController
       @report.report_sections.each do |section|
         @results = section.run(params)
         unless section.surpress_title
-          pdf.float { pdf.text "#{@report.title} - #{section.subtitle}", size: 25 }
+          pdf.float { pdf.text "#{@report.title} - #{section.display_subtitle(params)}", size: 20 }
           pdf.move_down 2
           pdf.line_width = 3
-          pdf.stroke_horizontal_rule
+         # pdf.stroke_horizontal_rule
           pdf.line_width = 1
         end
     

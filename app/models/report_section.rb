@@ -24,6 +24,21 @@ class ReportSection < ApplicationRecord
     end
   end
 
+  def display_subtitle(params)
+    case id
+    when ReportSection::REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY
+      self.subtitle
+    when ReportSection::REPORT_SECTION_TIME_LOGS
+      self.subtitle
+    when ReportSection::REPORT_SECTION_ADJUSTMENTS
+      self.subtitle
+    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE
+      subtitle_weekly_schedule(params)
+    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
+      self.subtitle
+    end  
+  end
+
   def surpress_title 
     group_field.present? && break_on_group
   end
@@ -95,26 +110,77 @@ class ReportSection < ApplicationRecord
   end
 
   def run_weekly_schedule(params)
-    date = params[:date][:date].to_date
+    date = params[:report_parameters][:date].to_date
+    location = Location.find_by(id: params[:report_parameters][:location_id]) 
+    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
+    schedules = []
+    7.times do |i|
+      query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: date + i.days)
+      query = query.where(location_id: location.id) if location.present?
+      query = query.where("plans.route_type_id = ?", route_type.id) if route_type.present?
+      schedules << query.order(:position)
+    end      
+
+    days = []
+    7.times do |i|
+      days << "<b>#{(date + i.days).strftime("%A %d")}</b>"
+    end
+
     rows = []
-    rows << Reports::WeeklySchedule.new(id: 1, day_1: date.strftime("%A"), day_2: (date + 1).strftime("%A"), day_3: (date + 2).strftime("%A"), day_4: (date + 3).strftime("%A"), day_5: (date + 4).strftime("%A"), day_6: (date + 5).strftime("%A"), day_7: (date + 6).strftime("%A"))
-    rows << Reports::WeeklySchedule.new(id: 2, day_1: date.strftime("%d"), day_2: (date + 1).strftime("%d"), day_3: (date + 2).strftime("%d"), day_4: (date + 3).strftime("%d"), day_5: (date + 4).strftime("%d"), day_6: (date + 5).strftime("%d"), day_7: (date + 6).strftime("%d"))
+    rows << Reports::WeeklySchedule.new(id: 1, day_1: days[0], day_2: days[1], day_3: days[2], day_4: days[3], day_5: days[4], day_6: days[5], day_7: days[6])
+    unless schedules.flatten.empty?
+      positions = schedules.flatten.map(&:position).uniq
+      positions.sort_by! {|u| u || 0}.each do |position| 
+        rows << Reports::WeeklySchedule.new(id: 2, 
+                                            day_1: weekly_schedule_cell(schedules[0], position),
+                                            day_2: weekly_schedule_cell(schedules[1], position),
+                                            day_3: weekly_schedule_cell(schedules[2], position),
+                                            day_4: weekly_schedule_cell(schedules[3], position),
+                                            day_5: weekly_schedule_cell(schedules[4], position),
+                                            day_6: weekly_schedule_cell(schedules[5], position),
+                                            day_7: weekly_schedule_cell(schedules[6], position))
+      end  
+    end                                     
     rows
   end
 
+  def weekly_schedule_cell(schedules, position)
+    cell = ""
+    schedules.select { |s| s.position == position }.each do |schedule|
+      cell += "<color rgb='4772ED'><b>#{schedule.name} - #{schedule.waste_type&.description}</b></color>
+      <color rgb='047229'>V: #{schedule.vehicle&.registration_no}</color>
+      D: #{schedule.driver&.name}
+      H: #{schedule.display_helpers}
+      "      
+    end
+    cell.strip
+  end
+
+  def subtitle_weekly_schedule(params)
+    date = params[:report_parameters][:date].to_date
+    location = Location.find_by(id: params[:report_parameters][:location_id])
+    location_name = location.present? ? location.name : "All Locations"
+    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
+    route_type_name = route_type.present? ? "(#{route_type.description})" : ""
+    "#{date.strftime("%d/%m/%Y")} to #{(date + 6.days).strftime("%d/%m/%Y")} for #{location_name} #{route_type_name}"
+  end
 
   def run_daily_schedule(params)
     start_date = params[:report_parameters][:start_date].to_date
     end_date = params[:report_parameters][:end_date].to_date
+    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
     schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type])
     schedules = schedules.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
+    schedules = schedules.where("plans.route_type_id = ?", route_type.id) if route_type.present?
     schedules = schedules.where("schedules.date >= ? AND schedules.date <= ?", start_date, end_date).order(:date, :position)
     rows = []
 
     schedules.each do |schedule|
       waste_type = schedule.plan_occurrence.present? ? schedule.plan_occurrence.plan.waste_type.description : "Ad Hoc"
+      schedule_date = "#{schedule.date.strftime("%A %d %B %Y")} - #{schedule.location&.name}"
+      schedule_date = "#{schedule_date} (#{route_type.description})" if route_type.present?
       rows << Reports::DailySchedule.new(id: 1, 
-                                         schedule_date: "#{schedule.date.strftime("%A %d %B %Y")} - #{schedule.location&.name}", 
+                                         schedule_date: schedule_date, 
                                          name: schedule.name,
                                          vehicle: schedule.vehicle&.registration_no,
                                          driver: schedule.driver&.name,

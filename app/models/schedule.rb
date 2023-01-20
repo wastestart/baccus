@@ -19,6 +19,7 @@ class Schedule < ApplicationRecord
   before_save :set_has_helper_numbers
   after_commit :create_time_log_entries, on: [:create, :update]
 
+
   def set_has_helper_numbers
     self.has_helper_numbers = self.count_of_helpers >= self.helper_number
   end

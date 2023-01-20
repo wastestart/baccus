@@ -1,16 +1,16 @@
 <%= render(IndexContainerComponent.new(title: @report.title, new_path: nil, sub_title: @report.description)) do |c| %>
   <div class="border-b border-gray-200 pb-1 sm:flex sm:items-center sm:justify-between">
     <div class="mt-3 sm:mt-0 sm:ml-4 flex">
-      <%= render "parameter_form", report: @report, date: @date, start_year: @start_year, start_date: @start_date, end_date: @end_date, location_id: @location_id %>
+      <%= render "parameter_form", report: @report, date: @date, start_year: @start_year, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id %>
     </div>
     <div class="mt-3 flex sm:mt-0 sm:ml-4">
-      <%= render SecondaryLinkButtonComponent.new(title: "PDF", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month }, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id} }, format: :pdf), button_classes: "mr-3", target: "_blank") if @report.report_sections.count == 1%>  
-      <%= render PrimaryLinkButtonComponent.new(title: "Excel", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id} }, format: :xlsx)) %>  
+      <%= render PrimaryLinkButtonComponent.new(title: "PDF", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month }, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :pdf), button_classes: "mr-3", target: "_blank") if @report.report_sections.count == 1%>  
+      <%= render PrimaryLinkButtonComponent.new(title: "Excel", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :xlsx)) if @report.report_sections.count != 1 %>  
     </div>
   </div>  
   
   <% @report_sections.each do |section| %>
-    <%= turbo_frame_tag dom_id(section), src: report_section_path(section, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id} }), loading: "lazy" do %>
+    <%= turbo_frame_tag dom_id(section), src: report_section_path(section, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }), loading: "lazy" do %>
       <p class="text-lg font-semibold text-green-900">loading</p>
     <% end %>
   <% end %>

@@ -1,18 +1,19 @@
 # frozen_string_literal: true
 
 class PrimaryLinkButtonComponent < ApplicationComponent
-  private attr_reader :title, :path, :button_classes, :small, :data
+  private attr_reader :title, :path, :button_classes, :small, :data, :target
 
-  def initialize(path:, title:, button_classes: nil, small: false, data: nil)
+  def initialize(path:, title:, button_classes: nil, small: false, data: nil, target: nil)
     @title = title
     @path = path
     @button_classes = button_classes
     @small = small
     @data = data
+    @target = target
   end
 
   def call
-    link_to title, path, class: classes, data: data
+    link_to title, path, class: classes, data: data, target: target
   end
 
   private

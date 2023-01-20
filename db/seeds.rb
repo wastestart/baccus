@@ -42,23 +42,26 @@ ReportSection.find_or_create_by(id: 3, report_id: 1, subtitle: "Adjustments", po
                                 widths: [60,130,60,80,80,80,60,60])                                           
 
 
-# Report.find_or_create_by(id: 2, title: "Weekly Schedule Report", 
-#                                 description: "Output a weekly schedule view.", 
-#                                 position: 2, active: true)     
+Report.find_or_create_by(id: 2, title: "Weekly Worksheet", 
+                         description: "Weekly view of schedules, one column per day.", 
+                         position: 3, active: true)     
 
-# ReportParameter.find_or_create_by(report_id: 2, name: "date", label: "Start Date", field_type: "date", position: 1, default: "today")                                  
+ReportParameter.find_or_create_by(report_id: 2, name: "date", label: "Start Date", field_type: "date", position: 1, default: "today")   
+ReportParameter.find_or_create_by(report_id: 2, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)   
+ReportParameter.find_or_create_by(report_id: 2, name: "route_type", label: "Route Type", field_type: "route_type_select", position: 3, default: nil)                                      
                                 
-# ReportSection.find_or_create_by(id:4, report_id: 2, subtitle: "Week View", position: 1,                    
-#                                 fields: "day_1,day_2,day_3,day_4,day_5,day_6,day_7",
-#                                 headers: "Day 1, Day 2, Day 3, Day 4, Day 5, Day 6, Day 7",
-#                                 widths: [100,100,100,100,100,100,100])           
+ReportSection.find_or_create_by(id: 4, report_id: 2, subtitle: "Weekly", position: 1,                    
+                                fields: "day_1,day_2,day_3,day_4,day_5,day_6,day_7",
+                                headers: ", , , , , , ",
+                                widths: [109,109,109,109,109,109,109])           
                        
 Report.find_or_create_by(id: 3, title: "Schedule Worksheet", 
                          description: "Schedule workseet with page per day.", 
-                         position: 3, active: true)     
+                         position: 2, active: true)     
 
 ReportParameter.find_or_create_by(report_id: 3, name: "date_range", label: "From/To", field_type: "date_range", position: 1, default: "today+7")      
-ReportParameter.find_or_create_by(report_id: 3, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)      
+ReportParameter.find_or_create_by(report_id: 3, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+ReportParameter.find_or_create_by(report_id: 3, name: "route_type", label: "Route Type", field_type: "route_type_select", position: 3, default: nil)    
 
 ReportSection.find_or_create_by(id: 5, report_id: 3, subtitle: "Day", position: 1,                    
                                 fields: "name,waste_type,vehicle,driver,helper_a,helper_b,helper_c",
