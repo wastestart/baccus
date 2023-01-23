@@ -25,9 +25,9 @@ class AuditVersionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end   
 
-  test "should get show" do
-    sign_in @bob    
-    get audit_versions_show_path
-    assert_response :success
-  end
+  # test "should get show" do
+  #   sign_in @bob    
+  #   get audit_versions_show_path
+  #   assert_response :success
+  # end
 end

@@ -1,8 +1,6 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
-  get 'audit_versions/index'
-  get 'audit_versions/show'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -14,6 +12,7 @@ Rails.application.routes.draw do
   get 'about/index'
   
   resources :dashboards, only: [:index]
+  resources :users, only: [:index]
 
   # Only allow one organisation to be created
   resources :organisations, only: [:edit, :update]

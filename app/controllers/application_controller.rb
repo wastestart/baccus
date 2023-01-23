@@ -11,6 +11,7 @@ class ApplicationController < ActionController::Base
 
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:name, :admin])
+    devise_parameter_sanitizer.permit(:accept_invitation, keys: [:name])
   end
 
   def ransack_query(model, default_sort = "", default_filters = {}, cache_filter_exclusions = [])
@@ -29,6 +30,10 @@ class ApplicationController < ActionController::Base
     ransack_query = query.ransack(params[:query])
     
     return ransack_query, page
+  end
+
+  def after_invite_path_for(resource)
+    users_path
   end
 
   private

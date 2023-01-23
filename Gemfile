@@ -67,6 +67,7 @@ group :development do
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
+  gem "letter_opener"
 end
 
 group :test do
@@ -82,6 +83,7 @@ gem "caxlsx_rails", "~> 0.6.0"
 gem "acts_as_list"
 gem "counter_culture", '~> 3.2'
 gem "devise"
+gem "devise_invitable", "~> 2.0.0"
 gem "matrix", '~> 0.4.2'
 gem "name_of_person"
 gem "paper_trail"
