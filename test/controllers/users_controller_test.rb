@@ -46,7 +46,9 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not create user if active user" do
-    post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    assert_no_difference('User.count') do
+      post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    end
     assert_response :redirect
     assert_redirected_to new_user_session_path
   end
