@@ -33,5 +33,29 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     assert_nil response
   end 
 
+  test "should not be able to create an account if active user" do
+    get new_user_registration_path
+    assert_response :redirect
+    assert_redirected_to new_user_session_path
+  end
 
+  test "should not be able to create an account no active users" do
+    User.update_all(active: false)
+    get new_user_registration_path
+    assert_response :success
+  end
+
+  test "should not create user if active user" do
+    post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    assert_response :redirect
+    assert_redirected_to new_user_session_path
+  end
+
+  test "should create user if active user" do
+    User.update_all(active: false)
+    assert_difference('User.count') do
+      post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    end
+    assert_redirected_to root_path
+  end  
 end
