@@ -15,7 +15,8 @@
           </div>
         <% else %>
           <%= render(PrimaryLinkButtonComponent.new(title: "Log In", path: new_user_session_path )) %>
-          <%= render(SecondaryLinkButtonComponent.new(title: "Request Access", path: "#" )) %>        
+          <%= mail_to "itsupport@citybin.com", "Request Access", subject: "Baccus Access Request", class: "flex items-center justify-center rounded-md border border-gray-200 bg-white px-4 py-3 text-base font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8" %>
+          
         <% end %>
       </div>
     </div>
