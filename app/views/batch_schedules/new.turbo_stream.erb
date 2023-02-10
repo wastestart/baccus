@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Create schedules for the date range" %>
+<%= turbo_stream.update "modal-body", partial: "batch_schedules/form", locals: { location_id: @location_id, start_date: @start_date, end_date: @end_date } %>

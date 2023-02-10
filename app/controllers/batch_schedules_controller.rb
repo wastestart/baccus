@@ -1,6 +1,12 @@
 class BatchSchedulesController < ApplicationController
   before_action :authenticate_user!
 
+  def new
+    @start_date = params[:date].present? ? Date.parse(params[:date]) : Date.today + 1.days
+    @end_date = @start_date + 1.weeks
+    @location_id = params[:location_id].present? ? params[:location_id] : nil
+  end
+
   def edit
     @date = params[:date].present? ? Date.parse(params[:date]) : Date.today
     location_id = params[:location_id].present? ? params[:location_id] : nil
@@ -12,6 +18,22 @@ class BatchSchedulesController < ApplicationController
     query = query.where("plans.route_type_id = ?", route_type_id) if route_type_id.present?
     @schedules = query.order("schedules.position")
     set_select_options
+  end
+
+  def create 
+    start_date = Date.parse(params[:new_batch_schedule][:start_date])
+    end_date = Date.parse(params[:new_batch_schedule][:end_date])
+    location_id = params[:new_batch_schedule][:location_id]
+
+    CreateSchedulesFromPlanOccurrencesJob.perform_now(start_date, location_id)
+
+    if end_date > start_date
+      (start_date + 1.days).upto(end_date) do |date|
+        CreateSchedulesFromPlanOccurrencesJob.perform_later(date, location_id)
+      end
+    end
+
+    redirect_to schedules_path(params: { query: {date_eq: start_date} })
   end
 
   private
@@ -26,5 +48,5 @@ class BatchSchedulesController < ApplicationController
       @vehicles_for_select = Vehicle.where(active: true).or(Vehicle.where(id: vehicle_ids)).order(:registration_no).map{|v| [v.registration_no, v.id]}
       @plan_modification_reasons_for_select = PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: plan_modification_ids)).order(:description).map{|p| [p.description, p.id]}
       @employees_for_select = Employee.where(active: true).or(Employee.where(id: driver_ids)).or(Employee.where(id: helper_a_ids)).or(Employee.where(id: helper_b_ids)).or(Employee.where(id: helper_c_ids)).order(:last_name).map{|e| [e.name, e.id]}   
-    end   
+    end
 end

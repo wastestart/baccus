@@ -17,6 +17,7 @@
     <div class="py-1" role="none">      
       <%= link_to "New Adhoc Schedule", new_schedule_path(params: {date: date}), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", data: { action: "click->modal#open", turbo_stream: "" }%>
       <%= link_to "Create Schedules for #{date.strftime('%d/%m/%y')}", plan_occurrences_schedules_path(params: {date: date, open: true, location_id: location_id }), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "POST"  %>
+      <%= link_to "Create Schedules for...", new_batch_schedule_path(params: {date: date, location_id: location_id }), data: { action: "click->modal#open", turbo_stream: "" }, class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1" %> 
     </div>   
     <div class="py-1" role="none">      
       <%= link_to "Worksheet", report_path(Report::REPORT_DAILY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      

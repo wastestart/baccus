@@ -1,6 +1,6 @@
 
 
-<%= form_for :date, method: :get, data: { turbo_frame: "calendar", turbo_action: "advance" }, class: "mb-2" do |form| %>
+<%= form_for :date, method: :get, class: "mb-1 mt-1" do |form| %>
   <%= form.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
   <%= select_tag "location_id", options_from_collection_for_select(Location.where(active:true).order(:name), "id", "name", @location_id), { include_blank: true,  onchange: "this.form.requestSubmit()", class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"} %>
   

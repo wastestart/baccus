@@ -57,4 +57,43 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     schedules = assigns(:schedules)
     assert_equal 0, schedules.count
   end
+
+  test "should get new" do
+    sign_in @sarah
+    get new_batch_schedule_path(params: {date: @start, location_id: nil})
+    assert_response :success
+    location_id = assigns(:location_id)
+    assert_nil location_id
+    start_date = assigns(:start_date)
+    assert_equal @start, start_date
+    end_date = assigns(:end_date)
+    assert_equal @start + 1.weeks, end_date
+  end
+
+  test "should enqueue jobs to create schedules" do
+    # the create should create first date straight away remove these created in set up for other tests
+    assert_difference('Schedule.count', -2) do
+      @schedule_1.destroy
+      @schedule_2.destroy
+    end
+    sign_in @sarah
+    location = locations(:one)
+    start = @start
+    
+    assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 1.days , location.id.to_s]) do
+      assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 2.days , location.id.to_s]) do
+        assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 3.days , location.id.to_s]) do
+          assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 4.days , location.id.to_s]) do
+            assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 5.days , location.id.to_s]) do
+              assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 6.days , location.id.to_s]) do
+               assert_difference('Schedule.count', 2) do
+                post batch_schedule_path(params: { new_batch_schedule: {start_date: start, end_date: start + 1.weeks, location_id: location.id}})
+               end
+              end
+            end
+          end
+        end
+      end
+    end
+  end
 end

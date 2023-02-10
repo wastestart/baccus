@@ -45,7 +45,7 @@ Rails.application.routes.draw do
     resources :schedules, only: [:new, :create]
   end
   resources :schedules, except: [:destroy]
-  resource :batch_schedule, only: [:edit]
+  resource :batch_schedule, only: [:edit, :new, :create]
   resources :time_logs, only: [:index, :show, :edit, :update] do
     resources :time_log_entries, only: [:new, :create]
   end
