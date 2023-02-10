@@ -12,7 +12,7 @@ Rails.application.routes.draw do
   get 'about/index'
   
   resources :dashboards, only: [:index]
-  resources :users, only: [:index]
+  resources :users, only: [:index, :update]
 
   # Only allow one organisation to be created
   resources :organisations, only: [:edit, :update]

@@ -59,5 +59,38 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
       post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
     end
     assert_redirected_to root_path
+  end
+
+  test "should update user to admin and remove admin" do
+    sign_in @bob
+    patch user_path(@sarah), params: {  user: { admin: true } }
+    assert_redirected_to users_path
+    assert @sarah.reload.admin?
+    patch user_path(@sarah), params: {  user: { admin: false } }
+    assert_redirected_to users_path   
+    assert_not @sarah.reload.admin?     
+  end
+
+  test "should update user to not active and make active" do
+    sign_in @bob
+    patch user_path(@sarah), params: {  user: { active: false } }
+    assert_redirected_to users_path
+    assert_not @sarah.reload.active?
+    patch user_path(@sarah), params: {  user: { active: true } }
+    assert_redirected_to users_path   
+    assert @sarah.reload.active?     
   end  
+
+  test "should not update user to admin" do
+    sign_in @sarah
+    patch user_path(@sarah), params: {  user: { admin: true } }
+    assert_redirected_to root_path
+    assert_not @sarah.reload.admin?
+  end
+
+  test "should not update user to admin - not signed in " do
+    patch user_path(@sarah), params: {  user: { admin: true } }
+    assert_redirected_to new_user_session_path
+    assert_not @sarah.reload.admin?
+  end
 end
