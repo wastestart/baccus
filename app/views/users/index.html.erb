@@ -1,6 +1,6 @@
 <%= render(IndexContainerComponent.new(title: "User Management", new_path: new_user_invitation_path, sub_title: "Manage user access, admin status and invite new users.")) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "users", placeholder: "users", query: @query, search_field_name: :last_name_or_first_name_or_email_cont, active_filter: false %>
+    <%= render "shared/ransack_search_form", frame: "users", placeholder: "users", query: @query, search_field_name: :last_name_or_first_name_or_email_cont, active_filter: true %>
   <% end %>
   <%= turbo_frame_tag "users" do %>
     <%= render Tables::TableComponent.new do |table| %>
@@ -12,6 +12,9 @@
       <% end %>      
       <% table.with_header do |header| %>
         <% sort_link(@query, :admin) %>
+      <% end %>       
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :active) %>
       <% end %>          
       <% table.with_header align: :right do %>
         <span class="sr-only">Status</span>
@@ -29,7 +32,10 @@
           <% end %>
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.admin) %>  
-          <% end %>        
+          <% end %>      
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(user.active) %>  
+          <% end %>              
           <% row.with_cell small_visible: false do %>
             <% if user.invitation_created_at.present? && user.invitation_accepted_at.nil? %>
               <span class="text-gray-500 italic">Invited</span>

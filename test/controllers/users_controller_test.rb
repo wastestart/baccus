@@ -24,4 +24,14 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
     get users_path
     assert_response :redirect
   end
+
+  test "should not be able to log in if not active" do
+    @bob.active = false
+    @bob.save
+
+    sign_in @bob
+    assert_nil response
+  end 
+
+
 end
