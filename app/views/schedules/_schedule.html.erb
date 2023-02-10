@@ -12,17 +12,20 @@
   <% row.with_cell small_visible: false, background_class: vehicle_background_class  do %>
     <%=  schedule.vehicle&.registration_no || "" %>        
   <% end %>                            
-  <% schedule_background_class = schedule.driver.nil? ? "bg-green-300" : "" %>  
+  <% schedule_background_class = schedule.driver_absent? ? "bg-red-200 italic font-bold" : schedule.driver.nil? ? "bg-green-300" : "" %>  
   <% row.with_cell small_visible: false, background_class: schedule_background_class do %>
     <%=  schedule.driver&.name || "" %>        
   <% end %>
-  <% row.with_cell small_visible: false do %>
+  <% helper_a_background_class = schedule.helper_a_absent? ? "bg-red-200 italic font-bold" : "" %>  
+  <% row.with_cell small_visible: false, background_class: helper_a_background_class do %>
     <%= schedule.helper_a&.name || "" %>        
   <% end %>
-  <% row.with_cell small_visible: false do %>
+  <% helper_b_background_class = schedule.helper_b_absent? ? "bg-red-200 italic font-bold" : "" %>    
+  <% row.with_cell small_visible: false, background_class: helper_b_background_class do %>
     <%= schedule.helper_b&.name || "" %>        
   <% end %>
-  <% row.with_cell small_visible: false do %>
+  <% helper_c_background_class = schedule.helper_c_absent? ? "bg-red-200 italic font-bold" : "" %>    
+  <% row.with_cell small_visible: false, background_class: helper_c_background_class do %>
     <%= schedule.helper_c&.name || "" %>        
   <% end %>   
   <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   

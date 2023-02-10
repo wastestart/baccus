@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_10_103917) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_10_174609) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -247,6 +247,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_103917) do
     t.datetime "updated_at", null: false
   end
 
+  create_table "schedule_exceptions", force: :cascade do |t|
+    t.bigint "schedule_id", null: false
+    t.bigint "planned_absence_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["planned_absence_id"], name: "index_schedule_exceptions_on_planned_absence_id"
+    t.index ["schedule_id"], name: "index_schedule_exceptions_on_schedule_id"
+  end
+
   create_table "schedules", force: :cascade do |t|
     t.bigint "plan_occurrence_id"
     t.bigint "vehicle_id"
@@ -268,6 +277,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_103917) do
     t.integer "position"
     t.integer "helper_number", default: 0
     t.boolean "has_helper_numbers", default: false
+    t.integer "schedule_exceptions_count", default: 0, null: false
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
@@ -412,6 +422,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_10_103917) do
   add_foreign_key "plans", "waste_types"
   add_foreign_key "report_parameters", "reports"
   add_foreign_key "report_sections", "reports"
+  add_foreign_key "schedule_exceptions", "planned_absences"
+  add_foreign_key "schedule_exceptions", "schedules"
   add_foreign_key "schedules", "employees", column: "driver_id"
   add_foreign_key "schedules", "employees", column: "helper_a_id"
   add_foreign_key "schedules", "employees", column: "helper_b_id"

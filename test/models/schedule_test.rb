@@ -5,6 +5,19 @@ class ScheduleTest < ActiveSupport::TestCase
   def setup
     @new_schedule = Schedule.new(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), helper_number: 1)
     @schedule = schedules(:one)
+
+    @schedule_today = Schedule.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
+    @schedule_tomorrow = Schedule.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
+ 
+    @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today, active: true, duty_type: duty_types(:one))
+    @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+    @extra_planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:five), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
+
+    @employee_one = employees(:one)
+    @employee_two = employees(:two)    
+    @employee_three = employees(:three)
+    @employee_four = employees(:four)
+    @employee_five = employees(:five)    
   end
 
   test "helper number between 0 and 3 inclusive" do
@@ -47,4 +60,51 @@ class ScheduleTest < ActiveSupport::TestCase
     @schedule.update(helper_number: 3, helper_a: employees(:one), helper_b: employees(:two), helper_c: employees(:three))
     assert @schedule.has_helper_numbers
   end
+
+  test "schedule exceptions - set up" do
+    assert @schedule_today.valid?
+    assert @schedule_tomorrow.valid?
+    assert @planned_absence_today.valid?
+    assert @planned_absence_today_and_tomorrow.valid?
+    assert @extra_planned_absence_today_and_tomorrow.valid?
+    assert_equal 2, @schedule_today.schedule_exceptions.count
+    assert_equal 1, @schedule_tomorrow.schedule_exceptions.count
+  end
+
+  test "schedule exceptions - creating schedule with absent staff" do
+    assert_difference 'ScheduleException.count', 2 do
+      Schedule.create(date: Date.today, driver: @employee_two, helper_a: @employee_one, active: true, adhoc: true, location: locations(:one))
+    end
+  end
+
+  test "schedule exceptions - changing driver" do
+    assert_difference 'ScheduleException.count', -1 do
+      @schedule_today.update(driver: @employee_three)
+    end
+    assert_equal 1, @schedule_today.schedule_exceptions.count
+    assert_equal 1, @schedule_tomorrow.schedule_exceptions.count
+  end
+
+  test "schedule exceptions - changing helper_a" do
+    assert_difference 'ScheduleException.count', -1 do
+      @schedule_today.update(helper_a: @employee_four)
+    end
+    assert_equal 1, @schedule_today.schedule_exceptions.count
+    assert_equal 1, @schedule_tomorrow.schedule_exceptions.count
+  end  
+
+  test "schedule exceptions - changing helper_b to absent employee" do
+    assert_difference 'ScheduleException.count', +1 do
+      @schedule_today.update(helper_b: @employee_five)
+    end
+    assert_equal 3, @schedule_today.schedule_exceptions.count
+  end
+
+  test "schedule exceptions - changing helper_b to present employee" do
+    assert_no_difference 'ScheduleException.count' do
+      @schedule_today.update(helper_b: @employee_three)
+    end
+    assert_equal 2, @schedule_today.schedule_exceptions.count
+    assert_equal 1, @schedule_tomorrow.schedule_exceptions.count
+  end  
 end

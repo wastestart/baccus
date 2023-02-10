@@ -3,6 +3,7 @@ class PlannedAbsence < ApplicationRecord
   belongs_to :employee
   belongs_to :duty_type
   has_many :plan_occurrence_exceptions, dependent: :destroy
+  has_many :schedule_exceptions, dependent: :destroy
   delegate :location, to: :employee, allow_nil: true, prefix: false
 
   validates :start_date, presence: true
@@ -10,6 +11,7 @@ class PlannedAbsence < ApplicationRecord
   validate :end_after_start
 
   after_commit :create_plan_occurrence_exceptions, on: [:create, :update]
+  after_commit :create_schedule_exceptions, on: [:create, :update]
 
 
   def create_plan_occurrence_exceptions
@@ -29,6 +31,23 @@ class PlannedAbsence < ApplicationRecord
     end
   end
 
+  def create_schedule_exceptions
+    # Schedule exceptions are transient and so we can delete them all and recreate them
+    ScheduleException.where(planned_absence: self).destroy_all
+
+    # do nothing if the absence is not active
+    return unless self.active?
+
+    # Get all schedules in the date range
+    schedules = Schedule.where(date: start_date..end_date, active: true)
+    schedules.each do |schedule|
+      check_and_create_schedule_exception(schedule) if self.employee_id == schedule.driver_id
+      check_and_create_schedule_exception(schedule) if self.employee_id == schedule.helper_a_id
+      check_and_create_schedule_exception(schedule) if self.employee_id == schedule.helper_b_id
+      check_and_create_schedule_exception(schedule) if self.employee_id == schedule.helper_c_id
+    end
+  end
+
   private
 
   def end_after_start
@@ -45,4 +64,11 @@ class PlannedAbsence < ApplicationRecord
     PlanOccurrenceException.create!(plan_occurrence: plan_occurrence, planned_absence: self)
   end
 
+  def check_and_create_schedule_exception(schedule)
+    # Check if the schedule is already covered by an exception
+    return if ScheduleException.where(schedule: schedule, planned_absence: self).exists?
+
+    # Create the exception
+    ScheduleException.create!(schedule: schedule, planned_absence: self)
+  end
 end

@@ -12,12 +12,14 @@ class Schedule < ApplicationRecord
   delegate :waste_type, to: :plan, allow_nil: true
   delegate :route_type, to: :plan, allow_nil: true
   has_many :time_log_entries, dependent: :destroy
+  has_many :schedule_exceptions, dependent: :destroy
 
   validates :date, presence: true
   validates :helper_number, numericality: { in: 0..3 }
 
   before_save :set_has_helper_numbers
   after_commit :create_time_log_entries, on: [:create, :update]
+  after_commit :update_schedule_exceptions, on: [:create, :update]
 
 
   def set_has_helper_numbers
@@ -64,6 +66,38 @@ class Schedule < ApplicationRecord
     helpers
   end
 
+  def driver_absent?
+    schedule_exceptions.any? { |sc| sc.planned_absence.employee_id == driver_id }
+  end
+
+  def helper_a_absent?
+    schedule_exceptions.any? { |sc| sc.planned_absence.employee_id == helper_a_id }
+  end
+
+  def helper_b_absent?
+    schedule_exceptions.any? { |sc| sc.planned_absence.employee_id == helper_b_id }
+  end
+
+  def helper_c_absent?
+    schedule_exceptions.any? { |sc| sc.planned_absence.employee_id == helper_c_id }
+  end
+
+  def update_schedule_exceptions
+    ScheduleException.where(schedule: self).destroy_all
+
+    return unless self.active?
+
+    # Get all planned absences in the date range
+    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", self.date, self.date).where(active: true)
+
+    planned_absences.each do |planned_absence|
+      check_and_create_schedule_exception(planned_absence) if self.driver_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if self.helper_a_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if self.helper_b_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
+    end
+  end  
+
   private 
 
   def create_update_time_log_entry_for(time_log, employee, role, duty_type)
@@ -74,5 +108,13 @@ class Schedule < ApplicationRecord
     else
       TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type)
     end
+  end
+
+  def check_and_create_schedule_exception(planned_absence)
+    # Check if the plan occurrence is already covered by an exception
+    return if ScheduleException.where(schedule: self, planned_absence: planned_absence).exists?
+
+    # Create the exception
+    ScheduleException.create!(schedule: self, planned_absence: planned_absence)
   end
 end
