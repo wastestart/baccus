@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   resources :adjustment_reasons, except: [:destroy]
   resources :duty_types, except: [:show, :destroy]
   resources :plan_modification_reasons, except: [:show, :destroy]  
+  resources :public_holidays, except: [:show, :destroy]
   resources :locations, except: [:show, :destroy]
   resources :suppliers, except: [:show, :destroy]
   resources :vehicles, except: [:show, :destroy]
