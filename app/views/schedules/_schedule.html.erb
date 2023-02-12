@@ -1,44 +1,39 @@
 <% table.with_row(row_id: dom_id(schedule)) do |row| %>   
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.position %>        
   <% end %>          
-  <% row.with_cell primary: true do %>
+  <% row.with_cell primary: true, tight: false do %>
     <%=  schedule.name %>
   <% end %>
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.display_waste_type %>        
   <% end %>  
-  <% vehicle_background_class = schedule.vehicle.nil? ? "bg-green-300" : "" %>  
-  <% row.with_cell small_visible: false, background_class: vehicle_background_class  do %>
-    <%=  schedule.vehicle&.registration_no || "" %>        
+  <% row.with_cell small_visible: false, tight: false  do %>
+    <%= render "schedules/vehicle/vehicle", schedule: schedule %> 
   <% end %>                            
-  <% schedule_background_class = schedule.driver_absent? ? "bg-red-200 italic font-bold" : schedule.driver.nil? ? "bg-green-300" : "" %>  
-  <% row.with_cell small_visible: false, background_class: schedule_background_class do %>
-    <%=  schedule.driver&.name || "" %>        
+  <% row.with_cell small_visible: false, tight: false do %>
+     <%= render "schedules/driver/driver", schedule: schedule %>
   <% end %>
-  <% helper_a_background_class = schedule.helper_a_absent? ? "bg-red-200 italic font-bold" : "" %>  
-  <% row.with_cell small_visible: false, background_class: helper_a_background_class do %>
-    <%= schedule.helper_a&.name || "" %>        
+  <% row.with_cell small_visible: false, tight: false do %>
+    <%= render "schedules/helper_a/helper", schedule: schedule %> 
   <% end %>
-  <% helper_b_background_class = schedule.helper_b_absent? ? "bg-red-200 italic font-bold" : "" %>    
-  <% row.with_cell small_visible: false, background_class: helper_b_background_class do %>
-    <%= schedule.helper_b&.name || "" %>        
+  <% row.with_cell small_visible: false, tight: false do %>
+    <%= render "schedules/helper_b/helper", schedule: schedule %>      
   <% end %>
-  <% helper_c_background_class = schedule.helper_c_absent? ? "bg-red-200 italic font-bold" : "" %>    
-  <% row.with_cell small_visible: false, background_class: helper_c_background_class do %>
-    <%= schedule.helper_c&.name || "" %>        
+  <% row.with_cell small_visible: false, tight: false do %>
+    <%= render "schedules/helper_c/helper", schedule: schedule %>      
   <% end %>   
   <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   
-  <% row.with_cell small_visible: false, background_class: helper_background_class  do %>
+  <% row.with_cell small_visible: false, background_class: helper_background_class, tight: false  do %>
     <%= schedule.helper_number %>         
   <% end %>    
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.schedule_weighings_total %>        
   <% end %>     
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.schedule_weighings_count %>         
   <% end %>           
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell small_visible: false, tight: false do %>
     <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
   <% end %>                                              
 <% end %>

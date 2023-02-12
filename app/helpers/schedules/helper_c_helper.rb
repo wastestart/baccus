@@ -1,0 +1,2 @@
+module Schedules::HelperCHelper
+end

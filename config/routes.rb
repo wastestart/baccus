@@ -44,7 +44,13 @@ Rails.application.routes.draw do
   namespace :plan_occurrences do 
     resources :schedules, only: [:new, :create]
   end
-  resources :schedules, except: [:destroy]
+  resources :schedules, except: [:destroy] do 
+    resource :driver, only: [:edit, :update, :show], controller: "schedules/driver"
+    resource :vehicle, only: [:edit, :update, :show], controller: "schedules/vehicle"
+    resource :helper_a, only: [:edit, :update, :show], controller: "schedules/helper_a"
+    resource :helper_b, only: [:edit, :update, :show], controller: "schedules/helper_b"
+    resource :helper_c, only: [:edit, :update, :show], controller: "schedules/helper_c"        
+  end
   resource :batch_schedule, only: [:edit, :new, :create]
   resources :time_logs, only: [:index, :show, :edit, :update] do
     resources :time_log_entries, only: [:new, :create]

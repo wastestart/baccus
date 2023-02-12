@@ -1,0 +1,14 @@
+<%= form_with(model: schedule, url: schedule_vehicle_path(schedule.id), id: "schedule-form", autocomplete: "off") do |form| %>
+  <div class="bg-white w-full">
+    <div class="flex">
+      <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle", label_class: "sr-only") do |field| %>
+        <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true, onchange: "this.form.requestSubmit()", data: {controller: "autofocus"}) %>
+      <% end %>                                         
+      <%= link_to schedule_vehicle_path(schedule.id), class: "pt-1" do %>
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>          
+      <% end %>
+    </div>
+  </div> 
+<% end %>

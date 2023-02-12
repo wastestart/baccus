@@ -1,5 +1,5 @@
 
-<%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Please confirm staffing on each schedule.")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Please confirm staffing on each schedule. You can edit vehicle, driver and helpers from this screen click on the name you want to change.")) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true, route_type_filter: true, route_type_filter_override: "plan_occurrence_plan_route_type_id_eq" %>
   <% end %>
@@ -8,40 +8,40 @@
   <% end %>
   <%= turbo_frame_tag "schedules" do %>
     <%= render Tables::TableComponent.new do |table| %>  
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :position, "Pos") %>
       <% end %>        
-      <% table.with_header do |header| %>
+      <% table.with_header tight: true do |header| %>
         <% sort_link(@query, :name, "Name") %>
       <% end %>    
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :plan_occurrence_plan_waste_type_description, "Waste") %>
       <% end %>         
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
       <% end %>
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :driver_last_name, "Driver") %>
       <% end %>
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :helper_a_last_name, "Helper A") %>
       <% end %>      
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :helper_b_last_name, "Helper B") %>
       <% end %> 
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :helper_c_last_name, "Helper C") %>
       <% end %>  
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :helper_number, "H #") %>
       <% end %>      
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :scheduled_weighings_total, "Weight") %>
       <% end %>        
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         <% sort_link(@query, :schedule_weighings_count, "# Weigh") %>
       <% end %>         
-      <% table.with_header small_visible: false do |header| %>
+      <% table.with_header small_visible: false, tight: true do |header| %>
         Notes
       <% end %>                                
       <% @schedules.each do |schedule| %>

@@ -10,6 +10,6 @@ module Tables::CellClasses
   end
 
   def padding_class
-    tight == true ? "" : "px-6 py-2"
+    tight == true ? "px-1" : "px-3 py-1"
   end
 end
