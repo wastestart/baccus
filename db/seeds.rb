@@ -27,13 +27,13 @@ Report.find_or_create_by(id: 1, title: "Monthly Payroll Report",
 ReportParameter.find_or_create_by(report_id: 1, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")   
 
 ReportSection.find_or_create_by(id:1, report_id: 1, subtitle: "Summary", position: 1,                    
-                                fields: "name,payroll_no,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_hours,number_of_adjustments,total_adjustments",
-                                headers: "Employee Name,Payroll #,Weekday Hours,Saturday Hours,Sunday Hours,Hours Worked,# of Adjustments,Adjustment Total",
+                                fields: "name,payroll_no,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_public_holiday_hours,total_hours,number_of_adjustments,total_adjustments",
+                                headers: "Employee Name,Payroll #,Weekday Hours,Saturday Hours,Sunday Hours,Public Holiday Hours,Hours Worked,# of Adjustments,Adjustment Total",
                                 widths: [130,130,130,130,130])
 
 ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", position: 2,                 
-                                fields: "date,day_of_week,name,payroll_no,schedule,role,duty,start_time,end_time,hours_worked",
-                                headers: "Date,Day,Employee Name,Payroll #,Schedule,Role,Duty,Start Time,End Time,Hours Worked",
+                                fields: "date,day_of_week,name,payroll_no,schedule,role,duty,public_holiday,start_time,end_time,hours_worked",
+                                headers: "Date,Day,Employee Name,Payroll #,Schedule,Role,Duty,Public Holiday,Start Time,End Time,Hours Worked",
                                 widths: [60,60,60,60,80,80,80,60,60,60])
                                 
 ReportSection.find_or_create_by(id: 3, report_id: 1, subtitle: "Adjustments", position: 3,                 

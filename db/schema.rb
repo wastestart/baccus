@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_12_165001) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_12_174730) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -459,31 +459,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_12_165001) do
     WHERE (adjustments.amount <> (0)::numeric)
     GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
   SQL
-  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
-      SELECT employees.id,
-      EXTRACT(month FROM time_logs.date) AS time_month,
-      EXTRACT(year FROM time_logs.date) AS time_year,
-      sum(time_log_entries.hours_worked) AS total_hours,
-      sum(
-          CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_weekday_hours,
-      sum(
-          CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) = (6)::numeric) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_saturday_hours,
-      sum(
-          CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) = (7)::numeric) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_sunday_hours
-     FROM ((employees
-       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
-       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
-    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
-  SQL
   create_view "audit_versions", sql_definition: <<-SQL
       SELECT versions.id,
       versions.item_type,
@@ -498,5 +473,38 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_12_165001) do
       users.email
      FROM (versions
        LEFT JOIN users ON (((versions.whodunnit)::integer = users.id)));
+  SQL
+  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM time_logs.date) AS time_month,
+      EXTRACT(year FROM time_logs.date) AS time_year,
+      sum(time_log_entries.hours_worked) AS total_hours,
+      sum(
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) < (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_weekday_hours,
+      sum(
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_saturday_hours,
+      sum(
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_sunday_hours,
+      sum(
+          CASE
+              WHEN (public_holiday_dates.date IS NOT NULL) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_public_holiday_hours
+     FROM (((employees
+       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
+       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
+       LEFT JOIN ( SELECT DISTINCT public_holidays.date
+             FROM public_holidays
+            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
+    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
   SQL
 end

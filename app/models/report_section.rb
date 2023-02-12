@@ -63,6 +63,7 @@ class ReportSection < ApplicationRecord
                                                                         total_weekday_hours: hours_summary&.total_weekday_hours,
                                                                         total_saturday_hours: hours_summary&.total_saturday_hours,
                                                                         total_sunday_hours: hours_summary&.total_sunday_hours, 
+                                                                        total_public_holiday_hours: hours_summary&.total_public_holiday_hours,
                                                                         number_of_adjustments: adjustment_summary&.number_of_adjustments, 
                                                                         total_adjustments: adjustment_summary&.total_adjustments)
     end
@@ -73,7 +74,9 @@ class ReportSection < ApplicationRecord
     param_year = params[:date][:year].to_i
     param_month = params[:date][:month].to_i
     time_logs = []
+    public_holidays = PublicHoliday.where("extract(year from date) = ? AND extract(month from date) = ? AND active = true", param_year, param_month)
     TimeLogEntry.joins(:time_log).eager_load(:employee, :schedule, :employee_role, :duty_type).where("extract(year from time_logs.date) = ? AND extract(month from time_logs.date) = ?", param_year, param_month).order("time_logs.date").each do |time_log_entry|
+      public_holiday = public_holidays.find { |ph| ph.date == time_log_entry.time_log.date }
       time_logs << Reports::EmployeeTimeLog.new(id: time_log_entry.id, 
                                                 employee_id: time_log_entry.employee_id, 
                                                 date: time_log_entry.time_log.date.strftime("%d/%m/%Y"), 
@@ -83,6 +86,7 @@ class ReportSection < ApplicationRecord
                                                 schedule: time_log_entry.schedule&.name, 
                                                 role: time_log_entry.employee_role&.description, 
                                                 duty: time_log_entry.duty_type&.description, 
+                                                public_holiday: public_holiday&.description,
                                                 start_time: time_log_entry.start_time&.strftime("%H:%M"), 
                                                 end_time: time_log_entry.end_time&.strftime("%H:%M"), 
                                                 hours_worked: time_log_entry.hours_worked)
