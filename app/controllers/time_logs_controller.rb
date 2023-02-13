@@ -64,7 +64,7 @@ class TimeLogsController < ApplicationController
     # Only allow a list of trusted parameters through.
     def time_log_params
       params.require(:time_log).permit(:date, :notes,
-                                        time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :_destroy])
+                                        time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :break_minutes, :_destroy])
     end
 
     def broadcast_complete_status(time_log_entry_id)

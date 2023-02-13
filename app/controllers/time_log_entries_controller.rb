@@ -8,7 +8,8 @@ class TimeLogEntriesController < ApplicationController
   end
 
   def new
-    @time_log_entry = TimeLogEntry.new(time_log_id: params[:time_log_id])
+    organisation = Organisation.first
+    @time_log_entry = TimeLogEntry.new(time_log_id: params[:time_log_id], break_minutes: organisation&.default_break_minutes)
   end
 
   def create
@@ -31,7 +32,7 @@ class TimeLogEntriesController < ApplicationController
   private 
 
   def time_log_entry_params
-    params.require(:time_log_entry).permit(:schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :time_log_id)
+    params.require(:time_log_entry).permit(:schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :time_log_id, :break_minutes)
   end
 
   def set_schedules_for_select

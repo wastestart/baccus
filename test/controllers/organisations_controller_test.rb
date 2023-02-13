@@ -31,14 +31,15 @@ class OrganisationsControllerTest < ActionDispatch::IntegrationTest
 
   test "should update organisation" do
     sign_in @bob
-    @organisation.update(driver_employee_role_id: nil, helper_employee_role_id: nil, working_duty_type_id: nil)
-    patch organisation_url(@organisation), params: { organisation: { name: "New Name", driver_employee_role_id: @employee_role.id, helper_employee_role_id: @employee_role_two.id, working_duty_type_id: @duty_type.id } }
+    @organisation.update(driver_employee_role_id: nil, helper_employee_role_id: nil, working_duty_type_id: nil, default_break_minutes: nil)
+    patch organisation_url(@organisation), params: { organisation: { name: "New Name", driver_employee_role_id: @employee_role.id, helper_employee_role_id: @employee_role_two.id, working_duty_type_id: @duty_type.id, default_break_minutes: 30 } }
     assert_redirected_to calendar_index_path
     @organisation.reload
     assert_equal "New Name", @organisation.name
     assert_equal @employee_role.id, @organisation.driver_employee_role_id, "Driver role set"
     assert_equal @employee_role_two.id, @organisation.helper_employee_role_id, "Helper role set"
     assert_equal @duty_type.id, @organisation.working_duty_type_id, "Duty type set"
+    assert_equal 30, @organisation.default_break_minutes, "Default break set"
   end
 
   test "should not update organisation invalid input" do

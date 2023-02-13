@@ -31,10 +31,10 @@ class Schedule < ApplicationRecord
 
     organisation = Organisation.first
 
-    create_update_time_log_entry_for(time_log, driver, organisation.driver_employee_role, organisation.working_duty_type) if driver.present?
-    create_update_time_log_entry_for(time_log, helper_a, organisation.helper_employee_role, organisation.working_duty_type) if helper_a.present?
-    create_update_time_log_entry_for(time_log, helper_b, organisation.helper_employee_role, organisation.working_duty_type) if helper_b.present?
-    create_update_time_log_entry_for(time_log, helper_c, organisation.helper_employee_role, organisation.working_duty_type) if helper_c.present?
+    create_update_time_log_entry_for(time_log, driver, organisation.driver_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if driver.present?
+    create_update_time_log_entry_for(time_log, helper_a, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_a.present?
+    create_update_time_log_entry_for(time_log, helper_b, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_b.present?
+    create_update_time_log_entry_for(time_log, helper_c, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_c.present?
   end
 
   def display_name
@@ -100,13 +100,13 @@ class Schedule < ApplicationRecord
 
   private 
 
-  def create_update_time_log_entry_for(time_log, employee, role, duty_type)
+  def create_update_time_log_entry_for(time_log, employee, role, duty_type, break_minutes)
     # If schedule changed date for operational reasons update the time log entry to new time log, otherwise create new time log entry
     time_log_entry = TimeLogEntry.find_by(schedule: self, employee: employee)
     if time_log_entry.present?
       time_log_entry.update(time_log: time_log)
     else
-      TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type)
+      TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type, break_minutes: break_minutes)
     end
   end
 

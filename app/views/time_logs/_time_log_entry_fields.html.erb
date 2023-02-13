@@ -1,7 +1,7 @@
 
   <%= content_tag :div, data: { new_record: form.object.new_record? } do %>
     <%= turbo_stream_from "time_log_entry_#{form.object.id}"%>
-    <div class="grid grid-cols-12">
+    <div class="grid grid-cols-11">
       <div class="col-span-2 border-b border-r border-dashed px-1">
         <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule", label_class: "sr-only") do |field| %>
           <% field.with_input_select(read_only: form.object.schedule_id.present?,options: schedules_for_select, include_blank: true) %>
@@ -12,18 +12,18 @@
           <% field.with_input_select(read_only: form.object.persisted?, options: employees_for_select, include_blank: true) %>
         <% end %>
       </div>            
-      <div class="col-span-2 border-b border-r border-dashed px-1">
+      <div class="border-b border-r border-dashed px-1">
         <%= render Forms::FieldComponent.new(form, :employee_role_id, label: "Role", label_class: "sr-only") do |field| %>
           <% field.with_input_select(options: employee_roles_for_select, include_blank: true) %>
         <% end %>
       </div>    
-      <div class="col-span-2 border-b border-r border-dashed px-1">
+      <div class="border-b border-r border-dashed px-1">
         <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Duty", label_class: "sr-only") do |field| %>
           <% field.with_input_select(options: duty_types_for_select, include_blank: true) %>
         <% end %>
       </div>  
-      <div class="col-span-3 border-b border-r border-dashed px-1" data-controller="hours" >
-        <div class="grid grid-cols-3">
+      <div class="col-span-4 border-b border-r border-dashed px-1" >
+        <div class="grid grid-cols-4" data-controller="hours" >
           <div class="border-r border-dashed pr-1">
             <%= render Forms::FieldComponent.new(form, :start_time, label: "Start", label_class: "sr-only") do |field| %>
               <% field.with_input_time data: {"hours-target": "start", action: "change->hours#calculateHours" } %>
@@ -34,15 +34,22 @@
               <% field.with_input_time data: {"hours-target": "end", action: "change->hours#calculateHours" } %>
             <% end %>
           </div> 
+          <div class="border-r border-dashed px-1">
+            <%= render Forms::FieldComponent.new(form, :break_minutes, label: "Break (mins)", label_class: "sr-only") do |field| %>
+              <% field.with_input_number data: {"hours-target": "break", action: "input->hours#calculateHours" } %>
+            <% end %>
+          </div>     
           <div class="pl-1">
             <%= render Forms::FieldComponent.new(form, :hours_worked, label: "Hours", label_class: "sr-only") do |field| %>
               <% field.with_input_text(read_only: true, data: {"hours-target": "display"}) %>
             <% end %>
-          </div>
+          </div>                  
         </div>
       </div>
-      <div class="col-span-1 border-b border-r border-dashed px-1" id="<%= "time_log_entry_#{form.object.id}_complete" %>">
-        <%= render "time_log_entry_complete_status", time_log_entry: form.object %>  
+      <div class="col-span-1 border-b border-r border-dashed px-1">
+        <div id="<%= "time_log_entry_#{form.object.id}_complete" %>">
+          <%= render "time_log_entry_complete_status", time_log_entry: form.object %>  
+        </div>
       </div>
     </div>
   <% end %>

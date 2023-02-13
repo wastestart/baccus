@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_12_174730) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -102,6 +102,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_12_174730) do
     t.bigint "driver_employee_role_id"
     t.bigint "helper_employee_role_id"
     t.bigint "working_duty_type_id"
+    t.integer "default_break_minutes"
     t.index ["driver_employee_role_id"], name: "index_organisations_on_driver_employee_role_id"
     t.index ["helper_employee_role_id"], name: "index_organisations_on_helper_employee_role_id"
     t.index ["working_duty_type_id"], name: "index_organisations_on_working_duty_type_id"
@@ -319,6 +320,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_12_174730) do
     t.boolean "complete", default: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "break_minutes"
     t.index ["duty_type_id"], name: "index_time_log_entries_on_duty_type_id"
     t.index ["employee_id"], name: "index_time_log_entries_on_employee_id"
     t.index ["employee_role_id"], name: "index_time_log_entries_on_employee_role_id"

@@ -16,7 +16,10 @@ class TimeLogEntry < ApplicationRecord
   end
 
   def set_hours_worked
-    self.hours_worked = (end_time - start_time) / 3600.0 if end_time.present? && start_time.present?
+    if end_time.present? && start_time.present?
+      self.hours_worked = (end_time - start_time) / 3600.0 
+      self.hours_worked = self.hours_worked - (break_minutes / 60.0) if break_minutes.present?
+    end
   end
 
   private

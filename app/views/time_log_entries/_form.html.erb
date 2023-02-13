@@ -32,6 +32,11 @@
         <% end %>
       </div> 
       <div>
+        <%= render Forms::FieldComponent.new(form, :break_minutes, label: "Break (mins)") do |field| %>
+          <% field.with_input_number data: {"hours-target": "break", action: "input->hours#calculateHours" } %> %>
+        <% end %>
+      </div>        
+      <div>
         <%= render Forms::FieldComponent.new(form, :hours_worked, label: "Hours") do |field| %>
           <% field.with_input_text(read_only: true, data: {"hours-target": "display"}) %>
         <% end %>
