@@ -46,7 +46,7 @@
       <% end %>
     </div>  
     <div>  
-      <%= render Forms::FieldComponent.new(form, :trainee_employee_role_id, label: "Default Trainner Role") do |field| %>
+      <%= render Forms::FieldComponent.new(form, :trainee_employee_role_id, label: "Default Trainee Role") do |field| %>
         <% field.with_input_select(options: employee_roles_for_select(form.object.trainee_employee_role_id), include_blank: true) %>
       <% end %>
     </div>  
