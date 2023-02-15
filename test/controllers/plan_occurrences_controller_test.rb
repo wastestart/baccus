@@ -7,6 +7,7 @@ class PlanOccurrencesControllerTest < ActionDispatch::IntegrationTest
     @plan_occurrence = plan_occurrences(:one)
     @sarah = users(:sarah)
     @plan_modification_reason = plan_modification_reasons(:two)
+    @trainee = employees(:trainee)
   end
 
   test "should get index" do
@@ -53,4 +54,13 @@ class PlanOccurrencesControllerTest < ActionDispatch::IntegrationTest
     assert_equal @plan_modification_reason, @plan_occurrence.plan_modification_reason
     assert_equal 2, @plan_occurrence.helper_number
   end
+
+
+  test "should update plan_occurrence to add trainee" do
+    sign_in @sarah
+    patch plan_occurrence_path(@plan_occurrence), params: { plan_occurrence: { trainee_id: @trainee.id, plan_modification_reason_id: @plan_modification_reason.id } }
+    assert_redirected_to plan_occurrences_path
+    @plan_occurrence.reload
+    assert_equal @trainee, @plan_occurrence.trainee
+  end  
 end

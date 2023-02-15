@@ -6,6 +6,7 @@ class PlanOccurrence < ApplicationRecord
   belongs_to :helper_a, class_name: "Employee", optional: true
   belongs_to :helper_b, class_name: "Employee", optional: true
   belongs_to :helper_c, class_name: "Employee", optional: true
+  belongs_to :trainee, class_name: "Employee", optional: true
   belongs_to :plan, optional: true
   belongs_to :plan_modification_reason, optional: true
   delegate :waste_type, to: :plan, allow_nil: true

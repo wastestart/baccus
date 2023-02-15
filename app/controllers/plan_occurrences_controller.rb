@@ -4,7 +4,7 @@ class PlanOccurrencesController < ApplicationController
 
   # GET /plan_occurrences or /plan_occurrences.json
   def index
-    @query, page = ransack_query(PlanOccurrence.eager_load(:location, :vehicle, :driver, :helper_a, :helper_b, :helper_c, :schedule, plan: [:waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c]), "plans.name asc", {active_eq: 1})
+    @query, page = ransack_query(PlanOccurrence.eager_load(:location, :vehicle, :driver, :helper_a, :helper_b, :helper_c, :trainee, :schedule, plan: [:waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c]), "plans.name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
@@ -57,6 +57,6 @@ class PlanOccurrencesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def plan_occurrence_params
-      params.require(:plan_occurrence).permit(:location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :date, :plan_id, :notes, :adhoc, :name, :plan_modification_reason_id, :helper_number)
+      params.require(:plan_occurrence).permit(:location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :trainee_id, :active, :date, :plan_id, :notes, :adhoc, :name, :plan_modification_reason_id, :helper_number)
     end
 end

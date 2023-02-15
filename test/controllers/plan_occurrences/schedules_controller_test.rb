@@ -64,6 +64,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
 
   test "should create schedule" do
     plan_occurrence = @plan.plan_occurrences.where(date: @start).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
     assert_not_nil plan_occurrence
     sign_in @sarah
     assert_difference("Schedule.count") do
@@ -77,6 +78,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal plan_occurrence, schedule.plan_occurrence
     assert_equal 76, schedule.position
     assert_equal 2, schedule.helper_number
+    assert_equal employees(:trainee), schedule.trainee
   end
 
 
@@ -130,11 +132,14 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_one).count
     assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_two).count
-    assert_equal 0, PlanOccurrence.where(date: start_date, plan: @plan_three).count    
+    assert_equal 0, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_two).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
 
     assert_difference("Schedule.count", 2) do
       assert_difference("TimeLog.count", 2) do
-        assert_difference("TimeLogEntry.count", 8) do
+        assert_difference("TimeLogEntry.count", 9) do
           post plan_occurrences_schedules_path, params: { date: start_date }
         end
       end
@@ -144,10 +149,12 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
 
     @plan_three.create_plan_occurrence_for_date(start_date)
     assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_three).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
 
     assert_difference("Schedule.count", 1) do
       assert_no_difference("TimeLog.count") do
-        assert_difference("TimeLogEntry.count", 2) do
+        assert_difference("TimeLogEntry.count", 3) do
           post plan_occurrences_schedules_path, params: { date: start_date }
         end
       end

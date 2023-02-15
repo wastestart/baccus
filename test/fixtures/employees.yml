@@ -60,4 +60,14 @@ five:
   agency: false
   active: true
 
-
+trainee:
+  first_name: Nicola
+  last_name: Trainee
+  payroll_no: MyString
+  tel_no: MyString
+  mobile_no: MyString
+  email: MyString
+  location: one
+  employee_role: one
+  agency: false
+  active: true

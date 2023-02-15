@@ -45,6 +45,16 @@
         <% field.with_input_select(options: duty_types_for_select(form.object.working_duty_type_id), include_blank: true) %>
       <% end %>
     </div>  
+    <div>  
+      <%= render Forms::FieldComponent.new(form, :trainee_employee_role_id, label: "Default Trainner Role") do |field| %>
+        <% field.with_input_select(options: employee_roles_for_select(form.object.trainee_employee_role_id), include_blank: true) %>
+      <% end %>
+    </div>  
+    <div>  
+      <%= render Forms::FieldComponent.new(form, :trainee_duty_type_id, label: "Default Trainee Duty Type") do |field| %>
+        <% field.with_input_select(options: duty_types_for_select(form.object.trainee_duty_type_id), include_blank: true) %>
+      <% end %>
+    </div>        
   </div>
 
   <div class="pt-6">

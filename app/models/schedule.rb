@@ -7,6 +7,7 @@ class Schedule < ApplicationRecord
   belongs_to :helper_a, class_name: 'Employee', optional: true
   belongs_to :helper_b, class_name: 'Employee', optional: true
   belongs_to :helper_c, class_name: 'Employee', optional: true
+  belongs_to :trainee, class_name: 'Employee', optional: true
   belongs_to :plan_modification_reason, optional: true
   delegate :plan, to: :plan_occurrence, allow_nil: true
   delegate :waste_type, to: :plan, allow_nil: true
@@ -35,6 +36,7 @@ class Schedule < ApplicationRecord
     create_update_time_log_entry_for(time_log, helper_a, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_a.present?
     create_update_time_log_entry_for(time_log, helper_b, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_b.present?
     create_update_time_log_entry_for(time_log, helper_c, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_c.present?
+    create_update_time_log_entry_for(time_log, trainee, organisation.trainee_employee_role, organisation.trainee_duty_type, organisation.default_break_minutes) if trainee.present?
   end
 
   def display_name

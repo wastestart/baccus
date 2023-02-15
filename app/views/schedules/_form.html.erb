@@ -43,11 +43,29 @@
           <% field.with_input_number %>
         <% end %>       
       </div>  
-      <div class="col-span-2" >
-        <%= render Forms::FieldComponent.new(form, :plan_modification_reason_id, label: "Reason for adding this Schedule") do |field| %>
-          <% field.with_input_select(options: plan_modification_reasons_for_select(form.object.plan_modification_reason_id), include_blank: true, required: true) %>
+      <div class="">
+        <%= render Forms::LabelComponent.new(title: "Trainee") %>
+        <%= form.select :trainee_id, employees_for_select(form.object.trainee_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
+      </div>       
+      <div class="" >
+        <% if form.object.new_record? %>
+          <%= render Forms::FieldComponent.new(form, :plan_modification_reason_id, label: "Add Schedule Reason") do |field| %>
+            <% field.with_input_select(options: plan_modification_reasons_for_select(form.object.plan_modification_reason_id), include_blank: true, required: true) %>
+          <% end %>
         <% end %>
       </div>
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :schedule_weighings_total, label: "Total Weight") do |field| %>
+          <% field.with_input_weight%>
+        <% end %>   
+      </div>   
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :schedule_weighings_count, label: "# of weighings") do |field| %>
+          <% field.with_input_number%>
+        <% end %>   
+      </div>
+      <div>
+      </div>      
       <div class="col-span-3">
         <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
           <% field.with_input_text %>

@@ -4,7 +4,7 @@ class SchedulesController < ApplicationController
 
   # GET /schedules or /schedules.json
   def index
-    @query, page = ransack_query(Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]), "name asc", {active_eq: 1})
+    @query, page = ransack_query(Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]), "name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
@@ -46,10 +46,11 @@ class SchedulesController < ApplicationController
     respond_to do |format|
       if @schedule.update(schedule_params)
         format.html { redirect_to schedules_path, notice: "Schedule was successfully updated." }
-        format.turbo_stream { head :ok }
+        format.json { render :show, status: :created, location: @schedule }
       else
         format.html { render :edit, status: :unprocessable_entity }
-        format.turbo_stream { head :unprocessable_entity }
+        format.json { render json: @schedule.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('schedule-form', partial: 'form', locals: {schedule: @schedule}), status: :unprocessable_entity }        
       end
     end
   end
@@ -62,6 +63,6 @@ class SchedulesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def schedule_params
-      params.require(:schedule).permit(:plan_occurrence_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :date, :notes, :active, :adhoc, :name, :plan_modification_reason_id, :schedule_weighings_total, :schedule_weighings_count, :helper_number)
+      params.require(:schedule).permit(:plan_occurrence_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :trainee_id, :date, :notes, :active, :adhoc, :name, :plan_modification_reason_id, :schedule_weighings_total, :schedule_weighings_count, :helper_number)
     end
 end

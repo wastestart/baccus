@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_15_120111) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -103,8 +103,12 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
     t.bigint "helper_employee_role_id"
     t.bigint "working_duty_type_id"
     t.integer "default_break_minutes"
+    t.bigint "trainee_employee_role_id"
+    t.bigint "trainee_duty_type_id"
     t.index ["driver_employee_role_id"], name: "index_organisations_on_driver_employee_role_id"
     t.index ["helper_employee_role_id"], name: "index_organisations_on_helper_employee_role_id"
+    t.index ["trainee_duty_type_id"], name: "index_organisations_on_trainee_duty_type_id"
+    t.index ["trainee_employee_role_id"], name: "index_organisations_on_trainee_employee_role_id"
     t.index ["working_duty_type_id"], name: "index_organisations_on_working_duty_type_id"
   end
 
@@ -145,6 +149,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
     t.bigint "location_id"
     t.integer "position"
     t.integer "helper_number", default: 0
+    t.bigint "trainee_id"
     t.index ["date"], name: "index_plan_occurrences_on_date"
     t.index ["driver_id"], name: "index_plan_occurrences_on_driver_id"
     t.index ["helper_a_id"], name: "index_plan_occurrences_on_helper_a_id"
@@ -153,6 +158,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
     t.index ["location_id"], name: "index_plan_occurrences_on_location_id"
     t.index ["plan_id"], name: "index_plan_occurrences_on_plan_id"
     t.index ["plan_modification_reason_id"], name: "index_plan_occurrences_on_plan_modification_reason_id"
+    t.index ["trainee_id"], name: "index_plan_occurrences_on_trainee_id"
     t.index ["vehicle_id"], name: "index_plan_occurrences_on_vehicle_id"
   end
 
@@ -287,6 +293,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
     t.integer "helper_number", default: 0
     t.boolean "has_helper_numbers", default: false
     t.integer "schedule_exceptions_count", default: 0, null: false
+    t.bigint "trainee_id"
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
@@ -295,6 +302,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
     t.index ["location_id"], name: "index_schedules_on_location_id"
     t.index ["plan_modification_reason_id"], name: "index_schedules_on_plan_modification_reason_id"
     t.index ["plan_occurrence_id"], name: "index_schedules_on_plan_occurrence_id"
+    t.index ["trainee_id"], name: "index_schedules_on_trainee_id"
     t.index ["vehicle_id"], name: "index_schedules_on_vehicle_id"
   end
 
@@ -406,15 +414,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
   add_foreign_key "adjustments", "employees"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
+  add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"
   add_foreign_key "organisations", "duty_types", column: "working_duty_type_id"
   add_foreign_key "organisations", "employee_roles", column: "driver_employee_role_id"
   add_foreign_key "organisations", "employee_roles", column: "helper_employee_role_id"
+  add_foreign_key "organisations", "employee_roles", column: "trainee_employee_role_id"
   add_foreign_key "plan_occurrence_exceptions", "plan_occurrences"
   add_foreign_key "plan_occurrence_exceptions", "planned_absences"
   add_foreign_key "plan_occurrences", "employees", column: "driver_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_a_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_b_id"
   add_foreign_key "plan_occurrences", "employees", column: "helper_c_id"
+  add_foreign_key "plan_occurrences", "employees", column: "trainee_id"
   add_foreign_key "plan_occurrences", "locations"
   add_foreign_key "plan_occurrences", "plan_modification_reasons"
   add_foreign_key "plan_occurrences", "plans"
@@ -438,6 +449,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_13_182131) do
   add_foreign_key "schedules", "employees", column: "helper_a_id"
   add_foreign_key "schedules", "employees", column: "helper_b_id"
   add_foreign_key "schedules", "employees", column: "helper_c_id"
+  add_foreign_key "schedules", "employees", column: "trainee_id"
   add_foreign_key "schedules", "locations"
   add_foreign_key "schedules", "plan_modification_reasons"
   add_foreign_key "schedules", "plan_occurrences"
