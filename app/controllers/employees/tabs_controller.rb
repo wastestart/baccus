@@ -1,0 +1,27 @@
+class Employees::TabsController < ApplicationController
+  include EmployeeConcern
+  before_action :authenticate_user!
+  before_action :set_employee
+
+  def index
+    @tab = params[:tab]
+
+    case @tab
+    when "edit"
+      @path = edit_employee_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_edit"
+    when "absences"
+      @path = @employee
+      @target_frame = "absences"
+    when "times"
+      @path = employee_time_log_entries_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_times"
+    when "adjustments"
+      @path = @employee
+      @target_frame = "adjustments"
+    else
+      @path = employee_details_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_details"
+    end
+  end
+end

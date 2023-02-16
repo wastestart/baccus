@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_15_120111) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_15_175505) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -520,5 +520,50 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_120111) do
              FROM public_holidays
             WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
     GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
+  SQL
+  create_view "employee_plans_summaries", sql_definition: <<-SQL
+      SELECT plans.driver_id AS employee_id,
+      plans.id AS plan_id,
+      plans.name AS plan_name,
+      plans.start_date,
+      EXTRACT(isodow FROM plans.start_date) AS day_of_week,
+      frequency_types.description AS frequency,
+      'Driver'::text AS role_type
+     FROM (plans
+       JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+    WHERE ((plans.active = true) AND (plans.driver_id IS NOT NULL))
+  UNION
+   SELECT plans.helper_a_id AS employee_id,
+      plans.id AS plan_id,
+      plans.name AS plan_name,
+      plans.start_date,
+      EXTRACT(isodow FROM plans.start_date) AS day_of_week,
+      frequency_types.description AS frequency,
+      'Helper'::text AS role_type
+     FROM (plans
+       JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+    WHERE ((plans.active = true) AND (plans.helper_a_id IS NOT NULL))
+  UNION
+   SELECT plans.helper_b_id AS employee_id,
+      plans.id AS plan_id,
+      plans.name AS plan_name,
+      plans.start_date,
+      EXTRACT(isodow FROM plans.start_date) AS day_of_week,
+      frequency_types.description AS frequency,
+      'Helper'::text AS role_type
+     FROM (plans
+       JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+    WHERE ((plans.active = true) AND (plans.helper_b_id IS NOT NULL))
+  UNION
+   SELECT plans.helper_c_id AS employee_id,
+      plans.id AS plan_id,
+      plans.name AS plan_name,
+      plans.start_date,
+      EXTRACT(isodow FROM plans.start_date) AS day_of_week,
+      frequency_types.description AS frequency,
+      'Helper'::text AS role_type
+     FROM (plans
+       JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+    WHERE ((plans.active = true) AND (plans.helper_c_id IS NOT NULL));
   SQL
 end

@@ -1,11 +1,62 @@
-<p style="color: green"><%= notice %></p>
 
-<h1>Time log entries</h1>
-
-<div id="time_log_entries">
-  <% @time_log_entries.each do |time_log_entry| %>
-    <%= render time_log_entry %>
-    <p>
-    </p>
+<%= turbo_frame_tag "#{dom_id(@employee)}_times" do %>
+  <%= render(IndexContainerComponent.new(title: "Time Records", new_path: nil, sub_title: "Daily summary of time records.", embedded: true)) do |c| %>
+    <%= turbo_frame_tag "time_log_entries" do %>
+      <%= render Tables::TableComponent.new do |table| %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :time_log_date, "Date") %>
+        <% end %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :schedule_name, "Schedule") %>
+        <% end %>        
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :employee_role_desciption, "Role") %>
+        <% end %>      
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :duty_type_description, "Duty") %>
+        <% end %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :start_time, "Start") %>
+        <% end %>   
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :end_time, "End") %>
+        <% end %>  
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :break_minutes, "Break") %>
+        <% end %>        
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :hours_worked, "Hrs") %>
+        <% end %>        
+        <% @time_log_entries.each do |time_log_entry| %>
+          <% table.with_row do |row| %>
+            <% row.with_cell primary: true do %>
+              <%= time_log_entry.time_log.date.strftime("%d/%m/%Y") %>
+            <% end %>
+            <% row.with_cell  do %>
+              <%= time_log_entry.schedule.name %>       
+            <% end %>               
+            <% row.with_cell  do %>
+              <%= time_log_entry.employee_role&.description %>  
+            <% end %>          
+            <% row.with_cell  do %>
+              <%= time_log_entry.duty_type&.description %>       
+            <% end %>
+            <% row.with_cell do %>
+              <%= time_log_entry.start_time&.strftime("%H:%M") %>    
+            <% end %>      
+            <% row.with_cell do %>
+              <%= time_log_entry.end_time&.strftime("%H:%M") %>    
+            <% end %>   
+            <% row.with_cell do %>
+              <%= time_log_entry.break_minutes %>    
+            <% end %>   
+            <% row.with_cell do %>
+              <%= time_log_entry.hours_worked %>    
+            <% end %>                      
+          <% end %>
+        <% end %>
+      <% end %>
+      <%= render PagyPaginatorComponent.new(id: "time_log_entries", pagy: @pagy) %>
+    <% end %>  
   <% end %>
-</div>
+<% end %>

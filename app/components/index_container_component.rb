@@ -1,15 +1,24 @@
 # frozen_string_literal: true
 
 class IndexContainerComponent < ApplicationComponent
-  attr_reader :title, :sub_title, :new_path, :new_modal_path
+  attr_reader :title, :sub_title, :new_path, :new_modal_path, :embedded
 
   renders_one :search_form
   renders_one :actions
   
-  def initialize(title:, new_path: nil, new_modal_path: nil, sub_title: "")
+  def initialize(title:, new_path: nil, new_modal_path: nil, sub_title: "", embedded: false)
     @title = title
     @sub_title = sub_title
     @new_path = new_path
     @new_modal_path = new_modal_path
+    @embedded = embedded
+  end
+
+  def outer_padding 
+    embedded ? "" : "py-6 px-6"
+  end
+
+  def inner_padding
+    embedded ? "pr-8" : "px-4 sm:px-6 md:px-8"
   end
 end

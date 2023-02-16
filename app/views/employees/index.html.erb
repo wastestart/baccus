@@ -29,25 +29,25 @@
       <% @employees.each do |employee| %>
         <% table.with_row do |row| %>
           <% row.with_cell primary: true do %>
-            <%= link_to employee.name, edit_employee_path(employee), class: "block" %>
+            <%= link_to employee.name, employee_path(employee), class: "block" %>
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.employee_role&.description || "", edit_employee_path(employee), class: "block" %>        
+            <%= link_to employee.employee_role&.description || "", employee_path(employee), class: "block" %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.location&.name || "", edit_employee_path(employee), class: "block" %>        
+            <%= link_to employee.location&.name || "", employee_path(employee), class: "block" %>        
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.email.to_s, edit_employee_path(employee), class: "block" %>        
+            <%= link_to employee.email.to_s, employee_path(employee), class: "block" %>        
           <% end %>                    
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.mobile_no.to_s, edit_employee_path(employee), class: "block" %>        
+            <%= link_to employee.mobile_no.to_s, employee_path(employee), class: "block" %>        
           <% end %>
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.active) %>
           <% end %>        
           <% row.with_cell align: :right do %>
-            <%= render LinkComponent.new("Edit", edit_employee_path(employee), data: { turbo_frame: :_top }) %>
+            <%= render LinkComponent.new("Open", employee_path(employee), data: { turbo_frame: :_top }) %>
           <% end %>
         <% end %>
       <% end %>

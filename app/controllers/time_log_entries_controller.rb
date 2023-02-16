@@ -1,10 +1,16 @@
 class TimeLogEntriesController < ApplicationController
+  include EmployeeConcern
   before_action :authenticate_user!
   before_action :set_schedules_for_select, only: %i[ new create ]
+  before_action :set_employee, only: %i[ index ]
 
   # GET /time_log_entries or /time_log_entries.json
   def index
-    @time_log_entries = TimeLogEntry.all
+    query = TimeLogEntry.eager_load(:time_log, :schedule, :employee_role, :duty_type)
+    query = query.where(employee_id: @employee_id) if @employee_id.present?
+    @query, page = ransack_query(query, "time_logs.date asc")
+
+    @pagy, @time_log_entries = pagy(@query.result, page: page)
   end
 
   def new

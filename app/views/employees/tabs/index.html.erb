@@ -1,0 +1,9 @@
+<%= turbo_frame_tag "employee_tabs" do %>
+  <% unless @tab == "edit" %>
+    <%= render "tabs", employee: @employee, tab: @tab %>
+  <% end %>
+  <div class="pt-2">
+    <%= turbo_frame_tag @target_frame, src: @path do %>
+    <% end %>
+  </div>
+<% end %>

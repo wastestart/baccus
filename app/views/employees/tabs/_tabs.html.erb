@@ -1,0 +1,27 @@
+
+<div>
+  <div class="sm:hidden">
+    <label for="tabs" class="sr-only">Select a tab</label>
+    <!-- Use an "onChange" listener to redirect the user to the selected tab URL. -->
+    <select id="tabs" name="tabs" class="block w-full rounded-md border-gray-300 py-2 pl-3 pr-10 text-base focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm">
+      <option>Details</option>
+
+      <option>Time Logs</option>
+
+      <option>Planned Absences</option>
+
+      <option>Adjustments</option>
+    </select>
+  </div>
+  <div class="hidden sm:block">
+    <div class="border-b border-gray-200">
+      <nav class="-mb-px flex space-x-8" aria-label="Tabs">
+        <!-- Current: "border-indigo-500 text-indigo-600", Default: "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" -->
+        <%= link_to "Details", employee_tabs_path(employee, params: {tab: "details"}), class: detail_tab_class(tab == "details") %>
+        <%= link_to "Time Logs", employee_tabs_path(employee, params: {tab: "times"}), class: detail_tab_class(tab == "times") %>
+        <%= link_to "Planned Absences", employee_tabs_path(employee, params: {tab: "abscences"}), class: detail_tab_class(tab == "abscences") %>
+        <%= link_to "Adjustments", employee_tabs_path(employee, params: {tab: "adjustments"}), class: detail_tab_class(tab == "adjustments") %>
+      </nav>
+    </div>
+  </div>
+</div>

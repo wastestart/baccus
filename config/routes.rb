@@ -32,10 +32,13 @@ Rails.application.routes.draw do
   resources :waste_types, except: [:show, :destroy, :new]
 
   # Employees
-  resources :employees, except: [:destroy]
+  resources :employees, except: [:destroy] do
+    resources :tabs, only: [:index], controller: "employees/tabs"
+    resources :details, only: [:index], controller: "employees/details"
+    resources :time_log_entries, only: [:index]
+  end
   resources :planned_absences, except: [:destroy, :show]
   resources :adjustments, except: [:destroy, :show]
-
 
   # Plans and Schedules
   resources :plans, except: [:destroy]
