@@ -1,2 +1,2 @@
 <%= turbo_stream.update "modal-title", "Modify this adjustment" %>
-<%= turbo_stream.update "modal-body", partial: "adjustments/form", locals: { adjustment: @adjustment } %>
+<%= turbo_stream.update "modal-body", partial: "adjustments/form", locals: { adjustment: @adjustment, url: @url } %>

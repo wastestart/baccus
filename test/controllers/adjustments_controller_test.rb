@@ -6,12 +6,25 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
   setup do
     @adjustment = adjustments(:one)
     @sarah = users(:sarah)
+    @employee = employees(:five)
   end
 
   test "should get index" do
     sign_in @sarah
     get adjustments_path
     assert_response :success
+    adjustments = assigns(:adjustments)
+    assert_equal 2, adjustments.count
+    assert_select "a[href=?]", "/adjustments/#{@adjustment.id}/edit"
+  end
+
+  test "should get index - employee" do
+    sign_in @sarah
+    get employee_adjustments_path(@adjustment.employee)
+    assert_response :success
+    adjustments = assigns(:adjustments)
+    assert_equal 1, adjustments.count
+    assert_select "a[href=?]", "/employees/#{@adjustment.employee.id}/adjustments/#{@adjustment.id}/edit"
   end
 
   test "should not get index" do
@@ -23,7 +36,19 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get new_adjustment_path
     assert_response :success
+    url = assigns(:url)
+    assert_equal adjustments_path, url
   end
+
+  test "should get new employee" do
+    sign_in @sarah
+    get new_employee_adjustment_path(@employee)
+    assert_response :success
+    adjustment = assigns(:adjustment)
+    url = assigns(:url)
+    assert_equal employee_adjustments_path(@employee), url
+    assert_equal @employee, adjustment.employee
+  end  
 
   test "should not get new" do
     get new_adjustment_path
@@ -39,6 +64,15 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to adjustments_path
   end
 
+  test "should create adjustment - employee" do
+    sign_in @sarah
+    assert_difference("Adjustment.count") do
+      post employee_adjustments_path(@adjustment.employee), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: @adjustment.amount, date: @adjustment.date, details: @adjustment.details, employee_id: @adjustment.employee_id, spoke_to: @adjustment.spoke_to } }
+    end
+
+    assert_redirected_to employee_path(@adjustment.employee, {tab: "adjustments"})
+  end  
+
   test "should not create adjustment" do
     assert_no_difference("Adjustment.count") do
       post adjustments_path, params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: @adjustment.amount, date: @adjustment.date, details: @adjustment.details, employee_id: @adjustment.employee_id, spoke_to: @adjustment.spoke_to } }
@@ -49,13 +83,34 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get edit_adjustment_path(@adjustment)
     assert_response :success
+    url = assigns(:url)
+    assert_equal adjustment_path(@adjustment), url
   end
+
+  test "should get edit - employee" do
+    sign_in @sarah
+    get edit_employee_adjustment_path(@adjustment.employee, @adjustment)
+    assert_response :success
+    url = assigns(:url)
+    assert_equal employee_adjustment_path(@adjustment.employee, @adjustment), url
+  end  
 
   test "should update adjustment" do
     sign_in @sarah
     new_amount = @adjustment.amount + 1.55
     patch adjustment_path(@adjustment), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: new_amount, date: @adjustment.date, details: "new details", employee_id: @adjustment.employee_id, spoke_to: "new spoke to" } }
-    assert_redirected_to adjustment_path(@adjustment)
+    assert_redirected_to adjustments_path
+    @adjustment.reload
+    assert_equal new_amount, @adjustment.amount
+    assert_equal "new details", @adjustment.details
+    assert_equal "new spoke to", @adjustment.spoke_to
+  end
+
+  test "should update adjustment - employee" do
+    sign_in @sarah
+    new_amount = @adjustment.amount + 1.55
+    patch employee_adjustment_path(@adjustment.employee, @adjustment), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: new_amount, date: @adjustment.date, details: "new details", employee_id: @adjustment.employee_id, spoke_to: "new spoke to" } }
+    assert_redirected_to employee_path(@adjustment.employee, {tab: "adjustments"})
     @adjustment.reload
     assert_equal new_amount, @adjustment.amount
     assert_equal "new details", @adjustment.details

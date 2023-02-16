@@ -1,25 +1,28 @@
 class AdjustmentsController < ApplicationController
+  include EmployeeConcern
   before_action :authenticate_user!
   before_action :set_adjustment, only: %i[ show edit update destroy ]
+  before_action :set_employee, only: %i[ index new create edit update]
 
   # GET /adjustments or /adjustments.json
   def index
-    @query, page = ransack_query(Adjustment, "date desc")
+    query = Adjustment
+    query = query.where(employee_id: @employee.id) if @employee.present?    
+    @query, page = ransack_query(query, "date desc")
 
     @pagy, @adjustments = pagy(@query.result, page: page)
-  end
-
-  # GET /adjustments/1 or /adjustments/1.json
-  def show
   end
 
   # GET /adjustments/new
   def new
     @adjustment = Adjustment.new
+    @adjustment.employee_id = @employee.id if @employee.present?
+    @url = @employee.present? ? employee_adjustments_path(@employee) : adjustments_path    
   end
 
   # GET /adjustments/1/edit
   def edit
+    @url = @employee.present? ? employee_adjustment_path(@employee, @adjustment) : adjustment_path(@adjustment)    
   end
 
   # POST /adjustments or /adjustments.json
@@ -28,7 +31,7 @@ class AdjustmentsController < ApplicationController
 
     respond_to do |format|
       if @adjustment.save
-        format.html { redirect_to adjustments_path, notice: "Adjustment was successfully created." }
+        format.html { redirect_to save_redirect_path, notice: "Adjustment was successfully created." }
         format.json { render :show, status: :created, location: @adjustment }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -42,7 +45,7 @@ class AdjustmentsController < ApplicationController
   def update
     respond_to do |format|
       if @adjustment.update(adjustment_params)
-        format.html { redirect_to adjustment_url(@adjustment), notice: "Adjustment was successfully updated." }
+        format.html { redirect_to save_redirect_path, notice: "Adjustment was successfully updated." }
         format.json { render :show, status: :ok, location: @adjustment }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -77,4 +80,8 @@ class AdjustmentsController < ApplicationController
     def adjustment_params
       params.require(:adjustment).permit(:employee_id, :adjustment_reason_id, :date, :amount, :details, :spoke_to)
     end
+
+    def save_redirect_path 
+      @employee.present? ? employee_path(@employee, {tab: "adjustments"}) : adjustments_path
+    end    
 end

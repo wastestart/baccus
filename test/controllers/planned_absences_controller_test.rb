@@ -13,6 +13,18 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get planned_absences_path
     assert_response :success
+    planned_absences = assigns(:planned_absences)
+    assert_equal 2, planned_absences.count    
+    assert_select "a[href=?]", "/planned_absences/#{@planned_absence.id}/edit"
+  end
+
+  test "should get index - employee" do
+    sign_in @sarah
+    get employee_planned_absences_path(@planned_absence.employee)
+    assert_response :success
+    planned_absences = assigns(:planned_absences)
+    assert_equal 1, planned_absences.count
+    assert_select "a[href=?]", "/employees/#{@planned_absence.employee.id}/planned_absences/#{@planned_absence.id}/edit"    
   end
 
   test "should not get index" do

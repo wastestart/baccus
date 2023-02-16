@@ -17,8 +17,8 @@ class Employees::TabsController < ApplicationController
       @path = employee_time_log_entries_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_times"
     when "adjustments"
-      @path = @employee
-      @target_frame = "adjustments"
+      @path = employee_adjustments_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_adjustments"
     else
       @path = employee_details_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_details"

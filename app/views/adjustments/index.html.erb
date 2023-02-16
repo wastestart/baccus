@@ -1,63 +1,68 @@
 
-<%= render(IndexContainerComponent.new(title: "Adjustments", new_modal_path: new_adjustment_path, sub_title: "Records of employee bonuses and deductions.")) do |c| %>
-  <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "adjustments", placeholder: "adjustments by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: false, location_filter: true, location_filter_override: "employee_location_id_eq" %>
-  <% end %>
-  <%= turbo_frame_tag "adjustments" do %>
-    <%= render Tables::TableComponent.new do |table| %>
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :date) %>
-      <% end %>
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :employee_last_name) %>
-      <% end %>
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :employee_location_name, "Location") %>
-      <% end %>       
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :adjustment_reason_description, "Reason") %>
-      <% end %>
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :amount) %>
-      <% end %>   
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :details) %>
-      <% end %>      
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :spoke_to) %>
-      <% end %>            
-      <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
-      <% end %>
-      <% @adjustments.each do |adjustment| %>
-        <% table.with_row do |row| %>
-          <% row.with_cell primary: true do %>
-            <%= link_to adjustment.date.strftime("%d/%m/%y"), edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
-          <% end %>          
-          <% row.with_cell primary: true do %>
-            <%= link_to adjustment.employee.name, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
-          <% end %>
-          <% row.with_cell do %>
-            <%= link_to adjustment.employee.location&.name.to_s, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
-          <% end %>          
-          <% row.with_cell  do %>
-            <%= link_to adjustment.adjustment_reason.description, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-          <% end %>          
-          <% row.with_cell  do %>
-            <%= link_to adjustment.amount, edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-          <% end %>
-          <% row.with_cell  do %>
-            <%= link_to adjustment.details.to_s.truncate(80), edit_adjustment_path(adjustment), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-          <% end %>          
-          <% row.with_cell do %>
-            <%= link_to adjustment.spoke_to.to_s, edit_adjustment_path(adjustment), class: "block" %>        
-          <% end %>      
-          <% row.with_cell align: :right do %>
-            <%= render LinkComponent.new("Edit", edit_adjustment_path(adjustment), data: { action: "click->modal#open", turbo_stream: "" }) %>
+<%= turbo_frame_tag "#{dom_id(@employee || Employee.new)}_adjustments" do %>
+  <% embedded = @employee.present? %>
+  <% embedded_new_modal_path = @employee.present? ? new_employee_adjustment_path(@employee) : nil %>
+  <%= render(IndexContainerComponent.new(title: "Adjustments", new_modal_path: new_adjustment_path, embedded_new_modal_path: embedded_new_modal_path, sub_title: "Records of employee bonuses and deductions.", embedded: embedded)) do |c| %>
+    <% c.search_form do %>
+      <%= render "shared/ransack_search_form", frame: "adjustments", placeholder: "adjustments by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: false, location_filter: true, location_filter_override: "employee_location_id_eq" %>
+    <% end %>
+    <%= turbo_frame_tag "adjustments" do %>
+      <%= render Tables::TableComponent.new do |table| %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :date) %>
+        <% end %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :employee_last_name) %>
+        <% end %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :employee_location_name, "Location") %>
+        <% end %>       
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :adjustment_reason_description, "Reason") %>
+        <% end %>
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :amount) %>
+        <% end %>   
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :details) %>
+        <% end %>      
+        <% table.with_header do |header| %>
+          <% sort_link(@query, :spoke_to) %>
+        <% end %>            
+        <% table.with_header align: :right do %>
+          <span class="sr-only">Actions</span>
+        <% end %>
+        <% @adjustments.each do |adjustment| %>
+          <% edit_path = embedded ? edit_employee_adjustment_path(@employee, adjustment) : edit_adjustment_path(adjustment) %>
+          <% table.with_row do |row| %>
+            <% row.with_cell primary: true do %>
+              <%= link_to adjustment.date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <% end %>          
+            <% row.with_cell primary: true do %>
+              <%= link_to adjustment.employee.name, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <% end %>
+            <% row.with_cell do %>
+              <%= link_to adjustment.employee.location&.name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <% end %>          
+            <% row.with_cell  do %>
+              <%= link_to adjustment.adjustment_reason.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <% end %>          
+            <% row.with_cell  do %>
+              <%= link_to adjustment.amount, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <% end %>
+            <% row.with_cell  do %>
+              <%= link_to adjustment.details.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <% end %>          
+            <% row.with_cell do %>
+              <%= link_to adjustment.spoke_to.to_s, edit_path, class: "block" %>        
+            <% end %>      
+            <% row.with_cell align: :right do %>
+              <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>
-    <% end %>
-    <%= render PagyPaginatorComponent.new(id: "adjustments", pagy: @pagy) %>
-  <% end %>  
+      <%= render PagyPaginatorComponent.new(id: "adjustments", pagy: @pagy) %>
+    <% end %>  
+  <% end %>
 <% end %>
