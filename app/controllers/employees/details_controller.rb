@@ -4,6 +4,6 @@ class Employees::DetailsController < ApplicationController
   before_action :set_employee
   
   def index
-    @templates = EmployeePlansSummary.where(employee_id: @employee.id).order("day_of_week desc")
+    @templates = EmployeePlansSummary.where(employee_id: @employee.id).order("day_of_week asc")
   end
 end

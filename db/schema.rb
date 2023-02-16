@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_15_175505) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_16_130624) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -525,45 +525,53 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_15_175505) do
       SELECT plans.driver_id AS employee_id,
       plans.id AS plan_id,
       plans.name AS plan_name,
+      locations.name AS location_name,
       plans.start_date,
       EXTRACT(isodow FROM plans.start_date) AS day_of_week,
       frequency_types.description AS frequency,
       'Driver'::text AS role_type
-     FROM (plans
+     FROM ((plans
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+       JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.driver_id IS NOT NULL))
   UNION
    SELECT plans.helper_a_id AS employee_id,
       plans.id AS plan_id,
       plans.name AS plan_name,
+      locations.name AS location_name,
       plans.start_date,
       EXTRACT(isodow FROM plans.start_date) AS day_of_week,
       frequency_types.description AS frequency,
       'Helper'::text AS role_type
-     FROM (plans
+     FROM ((plans
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+       JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.helper_a_id IS NOT NULL))
   UNION
    SELECT plans.helper_b_id AS employee_id,
       plans.id AS plan_id,
       plans.name AS plan_name,
+      locations.name AS location_name,
       plans.start_date,
       EXTRACT(isodow FROM plans.start_date) AS day_of_week,
       frequency_types.description AS frequency,
       'Helper'::text AS role_type
-     FROM (plans
+     FROM ((plans
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+       JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.helper_b_id IS NOT NULL))
   UNION
    SELECT plans.helper_c_id AS employee_id,
       plans.id AS plan_id,
       plans.name AS plan_name,
+      locations.name AS location_name,
       plans.start_date,
       EXTRACT(isodow FROM plans.start_date) AS day_of_week,
       frequency_types.description AS frequency,
       'Helper'::text AS role_type
-     FROM (plans
+     FROM ((plans
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
+       JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.helper_c_id IS NOT NULL));
   SQL
 end
