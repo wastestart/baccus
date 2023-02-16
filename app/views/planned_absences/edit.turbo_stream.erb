@@ -1,2 +1,2 @@
 <%= turbo_stream.update "modal-title", "Modify this planned absence" %>
-<%= turbo_stream.update "modal-body", partial: "planned_absences/form", locals: { planned_absence: @planned_absence } %>
+<%= turbo_stream.update "modal-body", partial: "planned_absences/form", locals: { planned_absence: @planned_absence, url: @url } %>

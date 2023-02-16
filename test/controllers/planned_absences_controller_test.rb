@@ -6,6 +6,7 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @planned_absence = planned_absences(:one)
     @sarah = users(:sarah)
+    @employee = employees(:five)
   end
 
   test "should get index" do
@@ -23,6 +24,18 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get new_planned_absence_path
     assert_response :success
+    url = assigns(:url)
+    assert_equal planned_absences_path, url
+  end
+
+  test "should get new for employee" do
+    sign_in @sarah
+    get new_employee_planned_absence_path(@employee)
+    assert_response :success
+    planned_absence = assigns(:planned_absence)
+    url = assigns(:url)
+    assert_equal @employee, planned_absence.employee
+    assert_equal employee_planned_absences_path(@employee), url
   end
 
   test "should not get new" do
@@ -39,6 +52,15 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to planned_absences_path
   end
 
+  test "should create planned_absence for employee" do
+    sign_in @sarah
+    assert_difference("PlannedAbsence.count") do
+      post employee_planned_absences_path(@planned_absence.employee), params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: @planned_absence.end_date, notes: @planned_absence.notes, start_date: @planned_absence.start_date } }
+    end
+
+    assert_redirected_to employee_path(@planned_absence.employee, {tab: "absences"}) 
+  end
+
   test "should not create planned_absence" do
     assert_no_difference("PlannedAbsence.count") do
       post planned_absences_path, params: { planned_absence: { duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: @planned_absence.end_date, notes: @planned_absence.notes, start_date: @planned_absence.start_date } }
@@ -51,6 +73,18 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get edit_planned_absence_path(@planned_absence)
     assert_response :success
+    url = assigns(:url)
+    assert_equal planned_absence_path(@planned_absence), url
+  end
+
+  test "should get edit for employee" do
+    sign_in @sarah
+    get edit_employee_planned_absence_path(@planned_absence.employee, @planned_absence)
+    assert_response :success
+    employee = assigns(:employee)
+    url = assigns(:url)
+    assert_equal @planned_absence.employee, employee
+    assert_equal employee_planned_absence_path(@planned_absence.employee, @planned_absence), url
   end
 
   test "should not get edit" do
@@ -65,6 +99,20 @@ class PlannedAbsencesControllerTest < ActionDispatch::IntegrationTest
     new_end = @planned_absence.end_date + 1.day
     patch planned_absence_path(@planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: new_end, notes: "new notes", start_date: new_start } }
     assert_redirected_to planned_absences_path
+    @planned_absence.reload
+    assert_equal !old_active, @planned_absence.active
+    assert_equal new_start, @planned_absence.start_date
+    assert_equal new_end, @planned_absence.end_date
+    assert_equal "new notes", @planned_absence.notes
+  end
+
+  test "should update planned_absence for employee" do
+    sign_in @sarah
+    old_active = @planned_absence.active
+    new_start = @planned_absence.start_date + 1.day
+    new_end = @planned_absence.end_date + 1.day
+    patch employee_planned_absence_path(@planned_absence.employee, @planned_absence), params: { planned_absence: {active: !@planned_absence.active, duty_type_id: @planned_absence.duty_type_id, employee_id: @planned_absence.employee_id, end_date: new_end, notes: "new notes", start_date: new_start } }
+    assert_redirected_to employee_path(@planned_absence.employee, {tab: "absences"}) 
     @planned_absence.reload
     assert_equal !old_active, @planned_absence.active
     assert_equal new_start, @planned_absence.start_date

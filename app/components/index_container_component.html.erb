@@ -28,8 +28,15 @@
         </div>       
       </div>
     <% end %>
+    <% if embedded && embedded_new_modal_path.present? %>
+      <div class="flex flex-1 justify-between">
+        <div class="flex items-center">
+          <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: embedded_new_modal_path, data: { action: "click->modal#open", turbo_stream: "" } )) %>
+        </div>
+      </div>
+    <% end %>
     <div class="<%= "mx-auto max-w-full #{inner_padding}" %>">
-      <div class="py-4">
+      <div class="py-1">
         <%= content %>
       </div>
     </div>

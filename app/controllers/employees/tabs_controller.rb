@@ -11,8 +11,8 @@ class Employees::TabsController < ApplicationController
       @path = edit_employee_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_edit"
     when "absences"
-      @path = @employee
-      @target_frame = "absences"
+      @path = employee_planned_absences_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_absences"
     when "times"
       @path = employee_time_log_entries_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_times"

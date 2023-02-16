@@ -79,7 +79,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     old_active = @employee.active
     old_agency = @employee.agency
     patch employee_path(@employee), params: { employee: { active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
-    assert_redirected_to employees_path
+    assert_redirected_to employee_path(@employee)
     @employee.reload
     assert_not_equal old_active, @employee.active
     assert_not_equal old_agency, @employee.agency

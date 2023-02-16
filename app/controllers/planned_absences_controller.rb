@@ -1,10 +1,14 @@
 class PlannedAbsencesController < ApplicationController
+  include EmployeeConcern
   before_action :authenticate_user!
   before_action :set_planned_absence, only: %i[ edit update ]
+  before_action :set_employee, only: %i[ index new create edit update]
 
   # GET /planned_absences or /planned_absences.json
   def index
-    @query, page = ransack_query(PlannedAbsence, "start_date desc", {active_eq: 1})
+    query = PlannedAbsence
+    query = query.where(employee_id: @employee.id) if @employee.present?
+    @query, page = ransack_query(query, "start_date desc", {active_eq: 1})
 
     @pagy, @planned_absences = pagy(@query.result, page: page)    
   end
@@ -12,10 +16,13 @@ class PlannedAbsencesController < ApplicationController
   # GET /planned_absences/new
   def new
     @planned_absence = PlannedAbsence.new
+    @planned_absence.employee_id = @employee.id if @employee.present?
+    @url = @employee.present? ? employee_planned_absences_path(@employee) : planned_absences_path
   end
 
   # GET /planned_absences/1/edit
   def edit
+    @url = @employee.present? ? employee_planned_absence_path(@employee, @planned_absence) : planned_absence_path(@planned_absence)
   end
 
   # POST /planned_absences or /planned_absences.json
@@ -24,7 +31,7 @@ class PlannedAbsencesController < ApplicationController
 
     respond_to do |format|
       if @planned_absence.save
-        format.html { redirect_to planned_absences_path, notice: "Planned absence was successfully created." }
+        format.html { redirect_to save_redirect_path, notice: "Planned absence was successfully created." }
         format.json { render :show, status: :created, location: @planned_absence }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -38,7 +45,7 @@ class PlannedAbsencesController < ApplicationController
   def update
     respond_to do |format|
       if @planned_absence.update(planned_absence_params)
-        format.html { redirect_to planned_absences_path, notice: "Planned absence was successfully updated." }
+        format.html { redirect_to save_redirect_path, notice: "Planned absence was successfully updated." }
         format.json { render :show, status: :ok, location: @planned_absence }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -57,5 +64,9 @@ class PlannedAbsencesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def planned_absence_params
       params.require(:planned_absence).permit(:employee_id, :duty_type_id, :start_date, :end_date, :notes, :active)
+    end
+
+    def save_redirect_path 
+      @employee.present? ? employee_path(@employee, {tab: "absences"}) : planned_absences_path
     end
 end

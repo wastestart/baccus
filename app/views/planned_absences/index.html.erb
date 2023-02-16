@@ -1,5 +1,8 @@
 
-<%= render(IndexContainerComponent.new(title: "Planned Absences", new_modal_path: new_planned_absence_path, sub_title: "Enter in any employee absences that are known about in advance. These will be checked against plans to see if any clashes.")) do |c| %>
+<%= turbo_frame_tag "#{dom_id(@employee || Employee.new)}_absences" do %>
+<% embedded = @employee.present? %>
+<% embedded_new_modal_path = @employee.present? ? new_employee_planned_absence_path(@employee) : nil %>
+<%= render(IndexContainerComponent.new(title: "Planned Absences", new_modal_path: new_planned_absence_path, embedded_new_modal_path: embedded_new_modal_path, sub_title: "Enter in any employee absences that are known about in advance. These will be checked against plans to see if any clashes.", embedded: embedded)) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_form", frame: "planned_absences", placeholder: "planned absences by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: true, location_filter: true, location_filter_override: "employee_location_id_eq" %>
   <% end %>
@@ -30,34 +33,36 @@
         <span class="sr-only">Actions</span>
       <% end %>
       <% @planned_absences.each do |planned_absence| %>
+        <% edit_path = embedded ? edit_employee_planned_absence_path(@employee, planned_absence) : edit_planned_absence_path(planned_absence) %>
         <% table.with_row do |row| %>
           <% row.with_cell primary: true do %>
-            <%= link_to planned_absence.employee.name, edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <%= link_to planned_absence.employee.name, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
           <% end %>
           <% row.with_cell do %>
-            <%= link_to planned_absence.employee.location&.name.to_s, edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <%= link_to planned_absence.employee.location&.name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.duty_type.description, edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <%= link_to planned_absence.duty_type.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.start_date.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <%= link_to planned_absence.start_date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.end_date.strftime("%d/%m/%y"), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+            <%= link_to planned_absence.end_date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>  
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.notes.to_s.truncate(80), edit_planned_absence_path(planned_absence), class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <%= link_to planned_absence.notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>                                       
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(planned_absence.active) %>
           <% end %>        
           <% row.with_cell align: :right do %>
-            <%= render LinkComponent.new("Edit", edit_planned_absence_path(planned_absence), data: { action: "click->modal#open", turbo_stream: "" }) %>
+            <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) %>
           <% end %>
         <% end %>
       <% end %>
     <% end %>
     <%= render PagyPaginatorComponent.new(id: "planned_absences", pagy: @pagy) %>
   <% end %>  
+<% end %>
 <% end %>
