@@ -7,9 +7,11 @@ export default class extends Controller {
   static values = { placeholder: String }
   connect() {
     console.log("Slim Connected", this.placeholderValue)
+    console.log("Slim Connected2", this.element.multiple)
+    let closeOnSelect = this.element.multiple ? false : true
     new SlimSelect({
       select: this.element,
-      closeOnSelect: true,
+      closeOnSelect: closeOnSelect,
       placeholder: this.placeholderValue
     })
   }

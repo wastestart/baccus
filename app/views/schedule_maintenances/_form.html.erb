@@ -1,0 +1,46 @@
+<%= form_with(model: schedule_maintenance, id: "schedule-maintenance-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(schedule_maintenance) %>
+  <div class="space-y-2 bg-white max-w-4xl px-4 py-2">
+    <div class="grid grid-cols-4 gap-2">
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :date, label: "Date") do |field| %>
+          <% field.with_input_date read_only: true %>
+        <% end %>        
+      </div>
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :location_id, label: "Location") do |field| %>
+          <% field.with_input_select(options: locations_for_select(form.object.location_id), read_only: true) %>
+        <% end %>      
+      </div>  
+      <div>
+      </div>
+      <div class="col-span-4">
+        <%= render Forms::LabelComponent.new(title: "Off Road Vehicles") %>
+        <%= form.select :off_road_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>
+      <div class="col-span-4">
+        <%= render Forms::LabelComponent.new(title: "Spare Commercial Vehicles") %>
+        <%= form.select :spare_commercial_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>
+      <div class="col-span-4">
+        <%= render Forms::LabelComponent.new(title: "Spare Domestic Vehicles") %>
+        <%= form.select :spare_domestic_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>
+      <div class="col-span-4">
+        <%= render Forms::LabelComponent.new(title: "Spare Drivers") %>
+        <%= form.select :spare_drivers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>
+      <div class="col-span-4">
+        <%= render Forms::LabelComponent.new(title: "Spare Helpers") %>
+        <%= form.select :spare_helpers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>                   
+    </div>  
+  </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+
+    </div>
+  </div>    
+<% end %>

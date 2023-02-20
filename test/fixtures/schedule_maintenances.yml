@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  date: 2023-02-20
+  location: one
+  off_road_vehicles: []
+  spare_commercial_vehicles: []
+  spare_domestic_vehicles: []
+  spare_drivers: []
+  spare_helpers: []
+
+two:
+  date: 2023-02-20
+  location: two
+  off_road_vehicles: []
+  spare_commercial_vehicles: []
+  spare_domestic_vehicles: []
+  spare_drivers: []
+  spare_helpers: []

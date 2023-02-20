@@ -8,7 +8,9 @@ class SchedulesController < ApplicationController
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
-    @pagy, @schedules = pagy(@query.result, page: page)    
+    @pagy, @schedules = pagy(@query.result, page: page)   
+    
+    set_maintenance_paths
   end
 
   # GET /schedules/1 or /schedules/1.json
@@ -64,5 +66,24 @@ class SchedulesController < ApplicationController
     # Only allow a list of trusted parameters through.
     def schedule_params
       params.require(:schedule).permit(:plan_occurrence_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :trainee_id, :date, :notes, :active, :adhoc, :name, :plan_modification_reason_id, :schedule_weighings_total, :schedule_weighings_count, :helper_number)
+    end
+
+    def set_maintenance_paths
+      @maintenance_paths = []
+      location_id = @query.location_id_eq
+      date = @query.date_eq 
+      if location_id.present?
+        locations = Location.where(id: location_id).order(:name)
+      else 
+        locations = Location.where(active: true).order(:name)
+      end
+      locations.each do |location|
+        schedule_maintenance = ScheduleMaintenance.find_by(location_id: location.id, date: date)
+        if schedule_maintenance.present?
+          @maintenance_paths << {title: "#{location.name} Maintenance Details" , path: edit_schedule_maintenance_path(schedule_maintenance)}
+        else
+          @maintenance_paths << {title: "#{location.name} Maintenance Details" , path: new_schedule_maintenance_path(date: date, location_id: location.id)}
+        end
+      end
     end
 end

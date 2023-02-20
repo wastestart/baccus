@@ -61,6 +61,7 @@ Rails.application.routes.draw do
     resource :helper_c, only: [:edit, :update, :show], controller: "schedules/helper_c"        
   end
   resource :batch_schedule, only: [:edit, :new, :create]
+  resources :schedule_maintenances, only: [:new, :edit, :update]
   resources :time_logs, only: [:index, :show, :edit, :update] do
     resources :time_log_entries, only: [:new, :create]
   end

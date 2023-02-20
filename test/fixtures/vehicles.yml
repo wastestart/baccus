@@ -4,12 +4,26 @@ one:
   registration_no: MyString
   notes: MyString
   location: one
-  active: false
+  active: true
   hired: false
 
 two:
   registration_no: MyString
   notes: MyString
   location: two
-  active: false
+  active: true
   hired: false
+
+three:
+  registration_no: three
+  notes: MyString
+  location: two
+  active: true
+  hired: false  
+
+four:
+  registration_no: four
+  notes: MyString
+  location: two
+  active: true
+  hired: false  

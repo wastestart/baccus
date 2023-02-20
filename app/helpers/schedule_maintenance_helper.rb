@@ -1,0 +1,2 @@
+module ScheduleMaintenanceHelper
+end

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_16_130624) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_20_142509) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -271,6 +271,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_16_130624) do
     t.index ["schedule_id"], name: "index_schedule_exceptions_on_schedule_id"
   end
 
+  create_table "schedule_maintenances", force: :cascade do |t|
+    t.date "date"
+    t.bigint "location_id", null: false
+    t.integer "off_road_vehicles", default: [], array: true
+    t.integer "spare_commercial_vehicles", default: [], array: true
+    t.integer "spare_domestic_vehicles", default: [], array: true
+    t.integer "spare_drivers", default: [], array: true
+    t.integer "spare_helpers", default: [], array: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["date", "location_id"], name: "index_schedule_maintenances_on_date_and_location_id", unique: true
+    t.index ["location_id"], name: "index_schedule_maintenances_on_location_id"
+  end
+
   create_table "schedules", force: :cascade do |t|
     t.bigint "plan_occurrence_id"
     t.bigint "vehicle_id"
@@ -445,6 +459,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_16_130624) do
   add_foreign_key "report_sections", "reports"
   add_foreign_key "schedule_exceptions", "planned_absences"
   add_foreign_key "schedule_exceptions", "schedules"
+  add_foreign_key "schedule_maintenances", "locations"
   add_foreign_key "schedules", "employees", column: "driver_id"
   add_foreign_key "schedules", "employees", column: "helper_a_id"
   add_foreign_key "schedules", "employees", column: "helper_b_id"

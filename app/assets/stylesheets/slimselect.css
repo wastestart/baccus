@@ -3,7 +3,8 @@
 	display: inline-block;
 	user-select: none;
 	color: rgb(17, 25, 39);
-	width: 100%
+	width: 100%;
+  border-radius: 6px;
 }
 
 .ss-main .ss-single-selected {
@@ -107,11 +108,11 @@
 	display: flex;
 	flex-direction: row;
 	cursor: pointer;
-	min-height: 38px;
+	min-height: 30px;
 	width: 100%;
 	padding: 0 0 0 3px;
 	border: 1px solid #dcdee2;
-	border-radius: 0px;
+	border-radius: 6px;
 	background-color: #fff;
 	outline: 0;
 	box-sizing: border-box;
