@@ -1,6 +1,7 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  get 'planned_absence_exceptions/index'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -39,7 +40,9 @@ Rails.application.routes.draw do
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create]
   end
-  resources :planned_absences, except: [:destroy, :show]
+  resources :planned_absences, except: [:destroy, :show] do
+    resources :planned_absence_exceptions, only: [:index]
+  end
   resources :adjustments, except: [:destroy, :show]
 
   # Plans and Schedules

@@ -6,7 +6,7 @@ class PlannedAbsencesController < ApplicationController
 
   # GET /planned_absences or /planned_absences.json
   def index
-    query = PlannedAbsence
+    query = PlannedAbsence.eager_load(:plan_occurrence_exceptions, :schedule_exceptions, :duty_type, employee: [:location])
     query = query.where(employee_id: @employee.id) if @employee.present?
     @query, page = ransack_query(query, "start_date desc", {active_eq: 1})
 

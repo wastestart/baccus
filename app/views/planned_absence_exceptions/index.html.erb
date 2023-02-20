@@ -1,0 +1,8 @@
+<turbo-frame id="<%= params.fetch :turbo_frame, dom_id(@planned_absence) %>" target="_top">
+  <% @planned_absence.plan_occurrence_exceptions.each do |poe| %>
+    <p class="px-3">Plan: <%= poe.plan_occurrence.name || poe.plan_occurrence.plan.name %> - <%= poe.plan_occurrence.date.strftime("%d/%m") %> </p>
+  <% end %>
+  <% @planned_absence.schedule_exceptions.each do |sc| %>
+    <p class="px-3">Schedule: <%= sc.schedule.name %> - <%= sc.schedule.date.strftime("%d/%m") %> </p>
+  <% end %>
+</turbo-frame>
