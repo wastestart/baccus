@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_20_142509) do
+ActiveRecord::Schema[7.0].define(version: 2023_02_20_160824) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -281,6 +281,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_20_142509) do
     t.integer "spare_helpers", default: [], array: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.text "on_call_notes"
     t.index ["date", "location_id"], name: "index_schedule_maintenances_on_date_and_location_id", unique: true
     t.index ["location_id"], name: "index_schedule_maintenances_on_location_id"
   end

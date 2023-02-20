@@ -33,7 +33,12 @@
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Helpers") %>
         <%= form.select :spare_helpers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
-      </div>                   
+      </div>  
+      <div class="col-span-4" >
+        <%= render Forms::FieldComponent.new(form, :on_call_notes, label: "On Call Details") do |field| %>
+          <% field.with_input_text_area rows: 4 %>
+        <% end %>
+      </div>                           
     </div>  
   </div>
   <div class="bg-white px-4 py-3 flex justify-between max-w-lg">

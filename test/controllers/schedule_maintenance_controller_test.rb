@@ -64,6 +64,7 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     patch schedule_maintenance_path(@schedule_maintenance), params: { schedule_maintenance: { date: @schedule_maintenance.date, 
                                                                                               location_id: @schedule_maintenance.location_id,
+                                                                                              on_call_notes: "Joey is on call",
                                                                                               off_road_vehicles: [@vehicle_1.id.to_s],
                                                                                               spare_commercial_vehicles: [@vehicle_2.id.to_s, @vehicle_3.id.to_s ],
                                                                                               spare_domestic_vehicles: [@vehicle_4.id.to_s ],
@@ -77,6 +78,7 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
     assert_equal [@vehicle_4.id], @schedule_maintenance.spare_domestic_vehicles
     assert_equal [@employee_1.id], @schedule_maintenance.spare_drivers
     assert_equal [@employee_2.id, @employee_3.id, @employee_4.id], @schedule_maintenance.spare_helpers
+    assert_equal "Joey is on call", @schedule_maintenance.on_call_notes
 
     patch schedule_maintenance_path(@schedule_maintenance), params: { schedule_maintenance: { date: @schedule_maintenance.date, 
                                                                                               location_id: @schedule_maintenance.location_id,

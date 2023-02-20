@@ -28,6 +28,6 @@ class ScheduleMaintenancesController < ApplicationController
     end
 
     def schedule_maintenance_params
-      params.require(:schedule_maintenance).permit(:date, :location_id, spare_commercial_vehicles: [], spare_domestic_vehicles: [], spare_drivers: [], spare_helpers: [], off_road_vehicles: [])
+      params.require(:schedule_maintenance).permit(:date, :location_id, :on_call_notes, spare_commercial_vehicles: [], spare_domestic_vehicles: [], spare_drivers: [], spare_helpers: [], off_road_vehicles: [])
     end
 end
