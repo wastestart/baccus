@@ -5,6 +5,7 @@ one:
   address: MyString
   post_code: MyString
   active: true
+  default_on_call_notes: Default On Call Notes
 
 two:
   name: MyString

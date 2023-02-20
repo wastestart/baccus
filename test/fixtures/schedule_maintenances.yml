@@ -8,6 +8,7 @@ one:
   spare_domestic_vehicles: []
   spare_drivers: []
   spare_helpers: []
+  on_call_notes: notes for on call
 
 two:
   date: 2023-02-20

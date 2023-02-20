@@ -6,7 +6,8 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
   setup do
     @sarah = users(:sarah)
     @schedule_maintenance = schedule_maintenances(:one)
-    @schedule_maintenance_new = ScheduleMaintenance.new(date: "2021-01-01", location_id: locations(:one).id)
+    @location = locations(:one)
+    @schedule_maintenance_new = ScheduleMaintenance.new(date: "2021-01-01", location_id: @location.id)
     @vehicle_1 = vehicles(:one)
     @vehicle_2 = vehicles(:two)
     @vehicle_3 = vehicles(:three)
@@ -26,6 +27,7 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
 
     schedule_maintenance = assigns(:schedule_maintenance)
     assert_equal @schedule_maintenance.date, schedule_maintenance.date
+    assert_equal @schedule_maintenance.on_call_notes, schedule_maintenance.on_call_notes
   
     assert_response :success
   end
@@ -38,6 +40,7 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
   
     schedule_maintenance = assigns(:schedule_maintenance)
     assert_equal @schedule_maintenance_new.date, schedule_maintenance.date
+    assert_equal @location.default_on_call_notes, schedule_maintenance.on_call_notes
     assert_response :success
   end  
 

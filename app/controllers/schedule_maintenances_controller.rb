@@ -3,7 +3,10 @@ class ScheduleMaintenancesController < ApplicationController
   before_action :set_schedule_maintenance, only: %i[ edit update ]
 
   def new
-    @schedule_maintenance = ScheduleMaintenance.find_or_create_by(date: params[:date], location_id: params[:location_id])
+    location = Location.find(params[:location_id])
+    @schedule_maintenance = ScheduleMaintenance.find_or_create_by(date: params[:date], location_id: location.id) do |schedule_maintenance|
+      schedule_maintenance.on_call_notes = location.default_on_call_notes
+    end
   end
 
   def edit

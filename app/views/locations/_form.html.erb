@@ -22,7 +22,12 @@
         <%= render Forms::FieldComponent.new(form, :tel_no, label: "Tel No.") do |field| %>
           <% field.with_input_text %>
         <% end %>        
-      </div>                      
+      </div>    
+      <div class="col-span-2" >
+        <%= render Forms::FieldComponent.new(form, :default_on_call_notes) do |field| %>
+          <% field.with_input_text_area rows: 4 %>
+        <% end %>
+      </div>                        
     </div>
   </div>
   <div class="bg-white py-3 flex justify-between max-w-lg">

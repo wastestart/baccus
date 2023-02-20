@@ -55,6 +55,6 @@ class LocationsController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def location_params
-      params.require(:location).permit(:name, :address, :post_code, :tel_no, :active)
+      params.require(:location).permit(:name, :address, :post_code, :tel_no, :active, :default_on_call_notes)
     end
 end
