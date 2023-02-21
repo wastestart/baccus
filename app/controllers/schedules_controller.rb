@@ -1,4 +1,5 @@
 class SchedulesController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_schedule, only: %i[ show edit update ]
 
@@ -11,6 +12,7 @@ class SchedulesController < ApplicationController
     @pagy, @schedules = pagy(@query.result, page: page)   
     
     set_maintenance_paths
+    set_off_road_vehicles(@query.date_eq)
   end
 
   # GET /schedules/1 or /schedules/1.json
@@ -61,6 +63,7 @@ class SchedulesController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_schedule
       @schedule = Schedule.find(params[:id])
+      set_off_road_vehicles(@schedule.date)
     end
 
     # Only allow a list of trusted parameters through.

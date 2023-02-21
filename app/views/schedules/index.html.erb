@@ -48,7 +48,7 @@
         Notes
       <% end %>                                
       <% @schedules.each do |schedule| %>
-        <%= render "schedule", table: table, schedule: schedule %>
+        <%= render "schedule", table: table, schedule: schedule, off_road_vehicles: @off_road_vehicles %>
       <% end %>
     <% end %>
     <%= render PagyPaginatorComponent.new(id: "schedules", pagy: @pagy) %>

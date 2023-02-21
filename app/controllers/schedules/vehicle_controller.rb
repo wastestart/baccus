@@ -1,4 +1,5 @@
 class Schedules::VehicleController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_schedule, only: [:edit, :update, :show]
 
@@ -22,6 +23,7 @@ class Schedules::VehicleController < ApplicationController
 
   def set_schedule
     @schedule = Schedule.find(params[:schedule_id])
+    set_off_road_vehicles(@schedule.date)
   end
 
   def schedule_params

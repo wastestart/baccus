@@ -1,6 +1,6 @@
 <div id="<%= "#{dom_id(schedule)}_vehicle_container"%>">
   <%= turbo_frame_tag "#{dom_id(schedule)}_vehicle_edit" do %>
-    <% schedule_background_class = schedule.vehicle.nil? ? "bg-green-300" : "" %>  
+    <% schedule_background_class = schedule.vehicle.nil? ? "bg-green-300" : off_road_vehicles.include?(schedule.vehicle_id) ? "bg-red-200 italic font-bold" : ""  %>  
     <div class="<%= schedule_background_class %>">
       <%= link_to edit_schedule_vehicle_path(schedule.id) do %>
         <% if schedule.vehicle.present? %>
