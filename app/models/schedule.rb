@@ -62,9 +62,9 @@ class Schedule < ApplicationRecord
 
   def count_of_helpers
     helpers = 0
-    helpers+=1 if helper_a.present?
-    helpers+=1 if helper_b.present?
-    helpers+=1 if helper_c.present?
+    helpers+=1 if helper_a_id.present?
+    helpers+=1 if helper_b_id.present?
+    helpers+=1 if helper_c_id.present?
     helpers
   end
 

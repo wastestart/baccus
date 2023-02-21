@@ -11,10 +11,12 @@
   <% row.with_cell small_visible: false do %>
     <%=  plan_occurrence.display_waste_type %>        
   <% end %>  
-  <% row.with_cell small_visible: false do %>
+  <% vehicle_background_class = plan_occurrence.vehicle_id.present? ? "" : "bg-green-300" %>      
+  <% row.with_cell small_visible: false, background_class: vehicle_background_class do %>
     <%=  plan_occurrence.vehicle&.registration_no || "" %>        
-  <% end %>                               
-  <% row.with_cell small_visible: false do %>
+  <% end %>            
+  <% driver_background_class = plan_occurrence.driver_id.present? ? "" : "bg-green-300" %>                        
+  <% row.with_cell small_visible: false, background_class: driver_background_class do %>
     <%=  plan_occurrence.driver&.name || "" %>        
   <% end %>
   <% row.with_cell small_visible: false do %>
@@ -26,7 +28,8 @@
   <% row.with_cell small_visible: false do %>
     <%= plan_occurrence.helper_c&.name || "" %>        
   <% end %>           
-  <% row.with_cell small_visible: false do %>
+  <% helper_background_class = plan_occurrence.has_helper_numbers ? "" : "bg-green-300" %>   
+  <% row.with_cell small_visible: false, background_class: helper_background_class do %>
     <%= plan_occurrence.helper_number %>        
   <% end %>   
   <% row.with_cell small_visible: false do %>

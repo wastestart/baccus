@@ -16,9 +16,12 @@
         <% else %>
           <% occurrence = plan_occurrences.select { |occurrence| occurrence.date == date }.first %>
           <% count = occurrence.present? ? occurrence["total_count"] : 0 %>
+          <% driver_count = occurrence.present? ? occurrence["driver_count"] : 0 %>
+          <% vehicle_count = occurrence.present? ? occurrence["vehicle_count"] : 0 %>
+          <% helper_exception_count = occurrence.present? ? occurrence["helper_exception_count"] : 0 %>          
           <% modified_count = occurrence.present? ? occurrence["modified_count"] : 0 %>
           <% exceptions_count = occurrence.present? ? occurrence["exceptions_count"] : 0 %>
-          <%= render Calendars::PlanOccurrenceSummaryComponent.new(date: date, count: count, modified: modified_count, exceptions: exceptions_count) %>
+          <%= render Calendars::PlanOccurrenceSummaryComponent.new(date: date, count: count, modified: modified_count, exceptions: exceptions_count, driver_count: driver_count, vehicle_count: vehicle_count, helper_exception_count: helper_exception_count) %>
         <% end %>
 
         <% time_log = time_logs.select { |time_log| time_log.date == date }.first %>

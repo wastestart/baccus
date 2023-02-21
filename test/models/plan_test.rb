@@ -196,5 +196,23 @@ class PlanTest < ActiveSupport::TestCase
     @plan.update_plan_occurrences
     assert_equal 2, @plan.plan_occurrences.count
   end
+
+  test "plan occurrence has_helper_numbers should be set appropriately" do
+    @plan.helper_number = @helper_number
+    @plan.helper_a = @helper_a
+    @plan.save
+    @plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.where(has_helper_numbers: false).count
+    @plan.helper_number = 1
+    @plan.save
+    @plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.where(has_helper_numbers: true).count
+    assert_equal 0, @plan.plan_occurrences.where(has_helper_numbers: false).count
+    @plan.helper_number = 3
+    @plan.save
+    @plan.update_plan_occurrences
+    assert_equal 3, @plan.plan_occurrences.where(has_helper_numbers: false).count
+    assert_equal 0, @plan.plan_occurrences.where(has_helper_numbers: true).count
+  end
 end
 

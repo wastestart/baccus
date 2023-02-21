@@ -93,13 +93,13 @@ class Plan < ApplicationRecord
       end
 
       plan_occurrence.update(vehicle_id: self.vehicle_id,
-                            driver_id: self.driver_id, 
-                            location_id: self.location_id,                            
-                            helper_a_id: self.helper_a_id, 
-                            helper_b_id: self.helper_b_id, 
-                            position: self.position,
-                            helper_number: self.helper_number,
-                            helper_c_id: self.helper_c_id)
+                             driver_id: self.driver_id, 
+                             location_id: self.location_id,                            
+                             helper_a_id: self.helper_a_id, 
+                             helper_b_id: self.helper_b_id, 
+                             position: self.position,
+                             helper_number: self.helper_number,
+                             helper_c_id: self.helper_c_id)
     end
   end
 

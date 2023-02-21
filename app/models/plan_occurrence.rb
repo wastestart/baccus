@@ -18,11 +18,16 @@ class PlanOccurrence < ApplicationRecord
   validates :helper_number, numericality: { in: 0..3 }
 
   before_save :set_modified
+  before_save :set_has_helper_numbers
   after_commit :update_plan_occurrence_exceptions, on: [:create, :update]
 
   def set_modified
     self.modified = occurrence_modified?
   end
+
+  def set_has_helper_numbers
+    self.has_helper_numbers = self.count_of_helpers >= self.helper_number
+  end  
 
   def display_name
     plan&.name || name
@@ -54,6 +59,14 @@ class PlanOccurrence < ApplicationRecord
       check_and_create_plan_occurrence_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
     end
   end
+
+  def count_of_helpers
+    helpers = 0
+    helpers+=1 if helper_a_id.present?
+    helpers+=1 if helper_b_id.present?
+    helpers+=1 if helper_c_id.present?
+    helpers
+  end  
 
   private 
 
