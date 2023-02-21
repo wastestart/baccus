@@ -44,7 +44,7 @@ class Plan < ApplicationRecord
 
   def active_on_date?(date)
     if start_date && end_date
-      date >= start && date <= end_date
+      date >= start_date && date <= end_date
     elsif start_date
       date >= start_date
     elsif end_date

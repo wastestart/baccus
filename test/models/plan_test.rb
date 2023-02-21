@@ -189,5 +189,12 @@ class PlanTest < ActiveSupport::TestCase
     plan_occurrence.update(helper_number: @helper_number, plan_modification_reason: @plan_modification_reason)
     assert_not plan_occurrence.modified
   end
+
+  test "should create plan when end date is set if in range - BUG BD64" do
+    @plan.end_date = @plan.start_date + 1.week
+    @plan.save
+    @plan.update_plan_occurrences
+    assert_equal 2, @plan.plan_occurrences.count
+  end
 end
 
