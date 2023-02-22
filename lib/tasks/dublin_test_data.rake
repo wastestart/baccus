@@ -10,6 +10,7 @@ task :dublin_test_data => :environment do |_t, args|
 
   # Clean up the database
   TimeLogEntry.delete_all
+  ScheduleException.delete_all
   Schedule.delete_all
   PlanOccurrenceException.delete_all
   PlanOccurrence.delete_all
@@ -19,420 +20,397 @@ task :dublin_test_data => :environment do |_t, args|
   Adjustment.delete_all
   Employee.delete_all
   Vehicle.delete_all
+  WasteType.delete_all
+  RouteType.delete_all
 
   location_id = Location.where(name: "Dublin").first.id
-  # Vehicle.find_or_create_by(registration_no: '01 D 28928', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '04 G 4975', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '04 G 16862', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '05 D 73726', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '05 D 9291', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '05 G 10706', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '06 D 50001', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '06 D 50002', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '07 G 8005', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '08 D 74065' , location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '08 D 127647', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '08 D 50416', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '09 D 129340', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 130689', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 132292', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 132293', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 132294', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 132295', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 D 132837', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '10 TN 6841', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '12 D 56124', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '12 D 62550', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '131 D 1006', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '131 D 1015', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '131 D 1016', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '131 D 19135', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '131 D 8005', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 12994', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 11816', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 12507', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 12761', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 12946', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '132 D 13059', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 1243', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 1246', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 3533', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 3535', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 9263', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '141 D 9265', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '151 D 14839', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '151 D 14856', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '151 D 14865', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '151 D 43281', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '161 D 27073', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '161 D 27075', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '161 D 27076', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '162 G 722', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '171 D 16516', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '171 D 16518', location_id: location_id)
-  # Vehicle.find_or_create_by(registration_no: '171 D 4841', location_id: location_id)
 
   helper_role_id = EmployeeRole.find_or_create_by(description: 'Helper').id
   driver_role_id = EmployeeRole.find_or_create_by(description: 'Driver').id
-
-  Employee.find_or_create_by(first_name: 'Adam', last_name: 'McCabe', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Alan', last_name: 'Dunne', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Alan', last_name: 'Walsh', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Andrei', last_name: 'Juc', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Brian', last_name: 'ODwyer', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Chris', last_name: 'Megraw', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Ciaran', last_name: 'Weldon', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Constantin', last_name: 'Dascal', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Cristian', last_name: 'Antal', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Boldojar', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Hooper', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Nica', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'David', last_name: 'Brennan', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Derek', last_name: 'Tierney', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Iulian', last_name: 'Oruz', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'John', last_name: 'Deveraux', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Kacper', last_name: 'Zdrojewski', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Karol', last_name: 'Baczysnki', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Kenton', last_name: 'Mayon', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Leo', last_name: 'Aungier', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Marios', last_name: 'Epure Catalin', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Marius', last_name: 'Vaskevicius', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Michael', last_name: 'Nolan', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Mikolaj', last_name: 'Zelazny', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Nechko', last_name: 'Chobanov', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Noel', last_name: 'Moran', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Patrick', last_name: 'Lawlor', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Paul', last_name: 'Foster', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Philip', last_name: 'Shanahan', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Przemyslaw', last_name: 'Procner', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Richard', last_name: 'Larkin', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Roman', last_name: 'Savan', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Sandeep', last_name: 'Sharma', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Sergiu', last_name: 'Cautisanu ', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Steven', last_name: 'Byrne', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Steven', last_name: 'Flynn', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Thomas', last_name: 'OSullivan', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Tito', last_name: 'Holandes', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Tomislav', last_name: 'Hodalj', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Trevor', last_name: 'Cross', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Vadimas', last_name: 'Tukaciauskas', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Vasile', last_name: 'Malik', location_id: location_id, employee_role_id: driver_role_id)
-  Employee.find_or_create_by(first_name: 'Vitalie', last_name: 'Nicula', location_id: location_id, employee_role_id: driver_role_id)
-
-  Employee.find_or_create_by(first_name: 'Andres', last_name: 'Clemenger', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Albert', last_name: 'Manescu', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Carl', last_name: 'Fay', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Bryan', last_name: 'Mason', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Billy', last_name: 'Keegan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ciprian', last_name: 'Ivan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Christopher', last_name: 'Clarke', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ciprian', last_name: 'Ivan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Clive', last_name: 'Dowdall', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Collins', last_name: 'Steven', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Colm', last_name: 'Meagher', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Conor', last_name: 'Callis', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Conor', last_name: 'Doyle', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Corey', last_name: 'Cramp', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Corey', last_name: 'Grehan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Cyril', last_name: 'Cogan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Gonzalez', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'David', last_name: 'Fitzmaurice', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ilas', last_name: 'Marcuta', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Dwayne', last_name: 'Armstrong', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Eoin', last_name: 'Ferriter', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Eric', last_name: 'Daly', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Erik', last_name: 'Diaz', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Evan', last_name: 'Metcalfe', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Florin', last_name: 'Lazor', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Gary', last_name: 'Russell', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Hayden', last_name: 'Frazer', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ivan', last_name: 'Ciprian', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Jack', last_name: 'Walsh', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Jamie', last_name: 'Knowles', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Jamie', last_name: 'Moore', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Janko', last_name: 'Knezevic', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Jason', last_name: 'Clarke', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Jason', last_name: 'Fenlon', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Joe', last_name: 'Merriman', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Josh', last_name: 'Hall', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Karl', last_name: 'Smullen', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Adam', last_name: 'Murphy', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Andrew', last_name: 'Egan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Graham', last_name: 'Colliton', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Kevin', last_name: 'Oswell', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Krzysztof', last_name: 'Kufel', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Liam', last_name: 'Walsh', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Luke', last_name: 'Dalton', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Mark', last_name: 'Linehan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Martin', last_name: 'Jess', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Michael', last_name: 'Nolan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Mircea', last_name: 'Draghici', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Nathan', last_name: 'Dillon', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Noel', last_name: 'Daly', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Patrick', last_name: 'Cullen', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Patrick', last_name: 'Donoghue', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Patrick', last_name: 'Stewart', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Paul', last_name: 'Murphy', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Robert', last_name: 'Carolan', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ronan', last_name: 'Barry', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Richard', last_name: 'Slevin', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ruben', last_name: 'Villa', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ryan', last_name: 'Crowley', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Ryan', last_name: 'Mooney', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Shehzaad', last_name: 'Summun', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Coey', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Dargle', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Walsh', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Steven', last_name: 'Kearney', location_id: location_id, employee_role_id: helper_role_id)
-  Employee.find_or_create_by(first_name: 'Trevor', last_name: 'Walsh', location_id: location_id, employee_role_id: helper_role_id)
+  
+  Employee.find_or_create_by(first_name: 'Aaron', last_name: 'Gabbett', payroll_no: 'EE1663', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Adam', last_name: 'Woods', payroll_no: 'EE1593', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Alan', last_name: 'Dunne', payroll_no: 'EE1560', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Alan', last_name: 'Walsh', payroll_no: 'EE1177', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Albert', last_name: 'Manescu', payroll_no: 'EE1154', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'John', last_name: 'Deveraux', payroll_no: 'EE1508', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Andrei', last_name: 'Juc', payroll_no: 'EE1431', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Andres', last_name: 'Clemenger', payroll_no: 'EE1437', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Andrew', last_name: 'Egan', payroll_no: 'EE1273', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Arifeldo', last_name: 'Chobanov', payroll_no: 'EE1674', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Murphy', payroll_no: 'EE1677', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Carl', last_name: 'Fay', payroll_no: 'EE1359', location_id: location_id, employee_role_id: helper_role_id) 
+  Employee.find_or_create_by(first_name: 'Ciprian', last_name: 'Ivan', payroll_no: 'EE1534', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Collin', last_name: 'Stevens', payroll_no: 'EE1240', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Colm', last_name: 'Meagher', payroll_no: 'EE1557', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Conor', last_name: 'Callis', payroll_no: 'EE1123', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Conor', last_name: 'Doyle', payroll_no: 'EE1430', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Constantin', last_name: 'Hreniuc', payroll_no: 'EE1639', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Corey', last_name: 'Grehan', payroll_no: 'EE1444', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Cristian', last_name: 'Antal', payroll_no: 'EE1290', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Marin', payroll_no: 'EE1680', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Cyril', last_name: 'Cogan', payroll_no: 'EE1421', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Boldojar', payroll_no: 'EE1245', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Gonzalez', payroll_no: 'EE1155', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Ionut', last_name: 'Stan', payroll_no: 'EE1682', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Mereuta', payroll_no: 'EE1617', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Daniel', last_name: 'Nica', payroll_no: 'EE1319', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Darren', last_name: 'Hyland', payroll_no: 'EE1623', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'David', last_name: 'Brennan', payroll_no: 'EE1072', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'David', last_name: 'Fitzmaurice', payroll_no: 'EE1095', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'David', last_name: 'O''Brien', payroll_no: 'EE1598', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Desmond', last_name: 'Crowley', payroll_no: 'EE1638', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Dominick', last_name: 'Gaughan', payroll_no: 'EE1125', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Edgar', last_name: 'Hinojosa', payroll_no: 'EE1589', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Mark', last_name: 'Coogan', payroll_no: 'EE1683', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Eric', last_name: 'Daly', payroll_no: 'EE1569', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Erik', last_name: 'Diaz', payroll_no: 'EE1146', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Florin', last_name: 'Lazar', payroll_no: 'EE1616', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Bogdan', last_name: 'Anghelescu', payroll_no: 'EE1685', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Graham', last_name: 'Colliton', payroll_no: 'EE1277', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Joshua', last_name: 'Culverwell', payroll_no: 'EE1687', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Iulian', last_name: 'Oruz', payroll_no: 'EE1349', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Alin', last_name: 'Vaduva', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Jack', last_name: 'Walsh', payroll_no: 'EE1112', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Janko', last_name: 'Knezevic', payroll_no: 'EE1397', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Jason', last_name: 'Clarke', payroll_no: 'EE1467', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Jason', last_name: 'Fenlon', payroll_no: 'EE1205', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Cristian', last_name: 'David', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Eoin', last_name: 'Ferriter', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Gerard', last_name: 'Carroll', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Jack', last_name: 'Brady', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Kacper', last_name: 'Zdrojewski', payroll_no: 'EE1141', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Kenton', last_name: 'Mayon', payroll_no: 'EE1435', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Marek', last_name: 'Dolata', payroll_no: 'EE1586', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Marian', last_name: 'Carbunura', payroll_no: 'EE1670', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Marius', last_name: 'Vaskevicius', payroll_no: 'EE1194', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Jian', last_name: 'Ciu', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Martin', last_name: 'Roche', payroll_no: 'EE1632', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Michael', last_name: 'Nolan', payroll_no: 'EE1527', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Mikolaj', last_name: 'Zelazny', payroll_no: 'EE1034', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Mircea', last_name: 'Draghici', payroll_no: 'EE1548', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Nathan', last_name: 'Dillon', payroll_no: 'EE1398', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Nechko', last_name: 'Chobanov', payroll_no: 'EE1481', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Noel', last_name: 'Daly', payroll_no: 'EE1310', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'John', last_name: 'Guilfoyle', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Patrick', last_name: 'Cullen', payroll_no: 'EE1049', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Philippe', last_name: 'Solal', payroll_no: 'EE1658', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Noel', last_name: 'Moran', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Richard', last_name: 'Larkin', payroll_no: 'EE1483', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Robert', last_name: 'Carolan', payroll_no: 'EE1042', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Roman', last_name: 'Savan', payroll_no: 'EE1495', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Ruben', last_name: 'Villa', payroll_no: 'EE1187', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Ryan', last_name: 'Wilson', payroll_no: 'EE1666', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Sam', last_name: 'Dunne', payroll_no: 'EE1643', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Sergiu', last_name: 'Cautisanu', payroll_no: 'EE1054', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Shehzaad', last_name: 'Summun', payroll_no: 'EE1175', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Przemyslaw', last_name: 'Procner', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Slawomir', last_name: 'Nowicki', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Hayes', payroll_no: '', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Steven', last_name: 'Byrne', payroll_no: 'EE1292', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Steven', last_name: 'Flynn', payroll_no: 'EE1031', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Stephen', last_name: 'Kearney', payroll_no: 'EE1080', location_id: location_id, employee_role_id: helper_role_id)
+  Employee.find_or_create_by(first_name: 'Tito', last_name: 'Holandes', payroll_no: 'EE1067', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Trevor', last_name: 'Cross', payroll_no: 'EE1028', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Vadimas', last_name: 'Tukaciauskas', payroll_no: 'EE1135', location_id: location_id, employee_role_id: driver_role_id)
+  Employee.find_or_create_by(first_name: 'Vlad', last_name: 'Grzibovskis', payroll_no: 'EE1664', location_id: location_id, employee_role_id: helper_role_id)
 
   routes = []
-  routes << ['DW1', 'WASTE', '212 D 14960', 'Daniel Boldojar', 'Liam Walsh', 'Andrew Egan', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW2', 'WASTE', '132 D 12994', 'Thomas OSullivan', 'Patrick Cullen', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW3', 'WASTE', '142 D 26784', 'Sergiu Cautisanu ', 'Erik Diaz', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW4', 'WASTE', 'TBC', 'Vitalie Nicula', 'Bryan Mason', 'Ciprian Ivan', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5', 'WASTE', 'TBC', 'Tomislav Hodalj', 'Daniel Gonzalez', 'TBC', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW6', 'WASTE', '212 D 14962', 'Trevor Cross', 'Jason Fenlon', 'Martin Jess', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1', 'MDR', '08 D 74065', 'Constantin Dascal', 'Steven Kearney', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2', 'MDR', '142 D 26894', 'Philip Shanahan', 'David Brennan', 'Mircea Draghici', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR5', 'MDR', 'TBC', 'Przemyslaw Procner', 'Karol Baczysnki', 'Ruben Villa', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DO1', 'ORG', '171 D 4841', 'Marios Epure Catalin', 'Albert Manescu', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DF1', 'Skip waste', '132 D 20777', 'Steven Flynn', '', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM1/DB1', 'BALES', '12 D 56124', 'Ciaran Weldon', 'Karl Smullen', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM2/DB2', 'BALES', '10 D 132837', 'Noel Moran', 'Collins Steven', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1', 'WASTE', '132 D 21455', 'Robert Carolan', 'Gary Russell', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB2', 'WASTE', '161 D 54901', 'Chris Megraw', '', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DCJ1', 'WASTE', '211 D 14193', 'Kenton Mayon', '', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU1', 'Ramps', '151 D 44481', 'Leo Aungier', 'Stephen Coey', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU2', 'Ramps', '191 D 37593', 'Michael Nolan', '', '', ''] + ['5 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip waste','142 D 27737','Andrei Juc','Paul Foster','',''] + ['5 December 2022', 'Weekly', 'Skip']
-  routes << ['I-WASTE','WASTE','10 D 132295','Tito Holandes ','Colm Meagher','Graham Colliton',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-WASTE','WASTE','11 D 60471','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-WASTE','WASTE','10 D 132293','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-WASTE','WASTE','132 D 13059','Sandeep Sharma','Cyril Cogan','Shehzaad Summun',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-WASTE','WASTE','10 D 132292','Patrick Lawlor','Andres Clemenger','Evan Metcalfe',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-MDR & ORG','MDR & ORG','12 LK 4310','Marius Vaskevicius','Corey Grehan','Kevin Oswell',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-ORG','ORG','172 G 1758','Alan Walsh','Hayden Frazer','Eric Daly',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-MDR','MDR','201 D 23423','Steven Byrne','Adam Murphy','Patrick Donoghue',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-MDR & ORG','MDR & ORG','12 D 61182','Daniel Nica','Jamie Moore','Noel Daly',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-MDR & ORG','MDR & ORG','131 D 36336','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-ORG','ORG','201 D 23422','Alan Dunne','Conor Callis','Josh Hall',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-MDR','MDR','10 D 132294','Iulian Oruz','Trevor Walsh','Dwayne Armstrong',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Luke Dalton',''] + ['5 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['DW1','WASTE','212 D 14960','Daniel Boldojar','Liam Walsh','Andrew Egan',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW2','WASTE','132 D 12994','Thomas OSullivan','Patrick Cullen','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW3','WASTE','142 D 26784','Sergiu Cautisanu ','Erik Diaz','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW4','WASTE','TBC','Vitalie Nicula','Bryan Mason','Ciprian Ivan',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5','WASTE','TBC','Tomislav Hodalj','Daniel Gonzalez','Janko Knezevic',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR6','MDR','212 D 14962','Trevor Cross','Jason Fenlon','Martin Jess',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1','MDR','08 D 74065','Vasile Malik','Steven Kearney','Graham Colliton',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2','MDR','142 D 26894','Philip Shanahan','David Brennan','Mircea Draghici',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR5','MDR','TBC','Przemyslaw Procner','Karol Baczysnki','Ruben Villa',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DO1','ORG','171 D 4841','Marios Epure Catalin','Albert Manescu','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DF1','Skip waste','132 D 20777','Steven Flynn','','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM1/DB1','BALES','12 D 56124','Ciaran Weldon','Karl Smullen','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM2/DB2','BALES','10 D 132837','Noel Moran','Collins Steven','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1','WASTE','132 D 21455','Robert Carolan','Gary Russell','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB2','WASTE','161 D 54901','Chris Megraw','','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DCJ1','WASTE','211 D 14193','Kenton Mayon','','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU1','Ramps','151 D 44481','Leo Aungier','Stephen Coey','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU2','Ramps','191 D 37593','Michael Nolan','','',''] + ['6 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip waste','142 D 27737','Andrei Juc','Paul Foster','',''] + ['6 December 2022', 'Weekly', 'Skip']
-  routes << ['I-WASTE','WASTE','10 D 132295','Tito Holandes ','Colm Meagher','Ryan Crowley ',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-WASTE','WASTE','11 D 60471','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-WASTE','WASTE','161 D 27076','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-WASTE','WASTE','10 D 132294','Sandeep Sharma','Cyril Cogan','Shehzaad Summun',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-WASTE','WASTE','10 D 132292','Patrick Lawlor','Andres Clemenger','Evan Metcalfe',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-MDR & ORG','MDR & ORG','12 LK 4310','Marius Vaskevicius','Corey Grehan','Kevin Oswell',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-ORG','ORG','172 G 1758','Alan Walsh','Hayden Frazer','Eric Daly',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-MDR','MDR','201 D 23423','Steven Byrne','Adam Murphy','Paul Murphy',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-MDR & ORG','MDR & ORG','12 D 61182','Daniel Nica','Jamie Moore','Noel Daly',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-MDR & ORG','MDR & ORG','131 D 36336','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-ORG','ORG','201 D 23422','Alan Dunne','Conor Callis','Josh Hall',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-MDR','MDR','132 D 13059','Iulian Oruz','Nathan Dillon','Dwayne Armstrong',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Luke Dalton',''] + ['6 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['DW1','WASTE','212 D 14960','Daniel Boldojar','Liam Walsh','Trevor Walsh',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW2','WASTE','132 D 12994','Thomas OSullivan','Patrick Cullen','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW3','WASTE','142 D 26784','Sergiu Cautisanu ','Erik Diaz','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW4','WASTE','TBC','Vitalie Nicula','Bryan Mason','Ciprian Ivan',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5','WASTE','TBC','Tomislav Hodalj','Daniel Gonzalez','Janko Knezevic',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR6','MDR','212 D 14962','Trevor Cross','Jason Fenlon','Martin Jess',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1','MDR','08 D 74065','Constantin Dascal','Steven Kearney','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2','MDR','142 D 26894','Philip Shanahan','David Brennan','Mircea Draghici',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR5','MDR','TBC','Przemyslaw Procner','Karol Baczysnki','Ruben Villa',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DO1','ORG','171 D 4841','Marios Epure Catalin','Albert Manescu','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DF1','Skip waste','132 D 20777','Steven Flynn','','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM1/DB1','BALES','12 D 56124','Adam McCabe','Karl Smullen','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM2/DB2','BALES','10 D 132837','Noel Moran','Collins Steven','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1','WASTE','132 D 21455','Robert Carolan','Gary Russell','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB2','WASTE','161 D 54901','Chris Megraw','','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DCJ1','WASTE','211 D 14193','Kenton Mayon','Leo Aungier','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU1','Ramps','151 D 44481','Stephen Coey','','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU2','Ramps','191 D 37593','Michael Nolan','','',''] + ['7 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip waste','142 D 27737','Andrei Juc','Paul Foster','',''] + ['7 December 2022', 'Weekly', 'Skip']
-  routes << ['I-WASTE','WASTE','10 D 132295','Tito Holandes ','Colm Meagher','Mark Linehan','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-WASTE','WASTE','11 D 60471','Nechko Chobanov','Carl Fay ','Jack Walsh','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-WASTE','WASTE','161 D 27076','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-WASTE','WASTE','10 D 132294','Sandeep Sharma','Stephen Dargle','Shehzaad Summun','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-WASTE','WASTE','10 D 132292','Patrick Lawlor','Graham Colliton','Evan Metcalfe','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-MDR & ORG','MDR & ORG','12 LK 4310','Marius Vaskevicius','Corey Grehan','Kevin Oswell','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-ORG','ORG','172 G 1758','Alan Walsh','Paul Murphy','Eric Daly','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-MDR','MDR','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Patrick Donoghue']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-MDR & ORG','MDR & ORG','12 D 61182','Daniel Nica','Jamie Moore','Noel Daly','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-MDR & ORG','MDR & ORG','131 D 36336','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-ORG','ORG','201 D 23422','Alan Dunne','Andrew Egan','Josh Hall','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-MDR','MDR','132 D 13059','Cristian Antal','Nathan Dillon','Dwayne Armstrong','']+ ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Luke Dalton',''] + ['7 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['DW1','WASTE','212 D 14960','Daniel Boldojar','Liam Walsh','Andrew Egan',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW2','WASTE','132 D 12994','Thomas OSullivan','Patrick Cullen','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW3','WASTE','142 D 26784','Sergiu Cautisanu ','Erik Diaz','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW4','WASTE','TBC','Vitalie Nicula','Bryan Mason','Ciprian Ivan',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5','WASTE','TBC','Tomislav Hodalj','Daniel Gonzalez','Janko Knezevic',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR6','MDR','212 D 14962','Trevor Cross','Jason Fenlon','Martin Jess',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1','MDR','08 D 74065','Constantin Dascal','Steven Kearney','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2','MDR','142 D 26894','Philip Shanahan','David Brennan','Mircea Draghici',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR5','MDR','TBC','Przemyslaw Procner','Karol Baczysnki','Ruben Villa',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DO1','ORG','171 D 4841','Marios Epure Catalin','Albert Manescu','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DF1','Skip waste','132 D 20777','Steven Flynn','','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM1/DB1','BALES','12 D 56124','Adam McCabe','Karl Smullen','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM2/DB2','BALES','10 D 132837','Noel Moran','Collins Steven','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1','WASTE','132 D 21455','Robert Carolan','','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB2','WASTE','161 D 54901','Chris Megraw','','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DCJ1','WASTE','211 D 14193','Kenton Mayon','','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU1','Ramps','151 D 44481','Leo Aungier','Stephen Coey','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU2','Ramps','191 D 37593','Michael Nolan','Gary Russell','',''] + ['8 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip waste','142 D 27737','Andrei Juc','Paul Foster','',''] + ['8 December 2022', 'Weekly', 'Skip']
-  routes << ['I-WASTE','WASTE','10 D 132295','Tito Holandes ','Colm Meagher','Mark Linehan',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-WASTE','WASTE','11 D 60471','Nechko Chobanov','Paul Murphy','Jack Walsh',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-WASTE','WASTE','161 D 27076','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-WASTE','WASTE','10 D 132294','Sandeep Sharma','Shehzaad Summun','Cyril Cogan',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-WASTE','WASTE','10 D 132292','Patrick Lawlor','Andres Clemenger','Evan Metcalfe',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-MDR & ORG','MDR & ORG','12 LK 4310','Marius Vaskevicius','Corey Grehan','Stephen Dargle',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-ORG','ORG','172 G 1758','Alan Walsh','Carl Fay','Eric Daly',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-MDR','MDR','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Patrick Donoghue'] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-MDR & ORG','MDR & ORG','12 D 61182','Daniel Nica','Jamie Moore','Noel Daly',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-MDR & ORG','MDR & ORG','131 D 36336','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-ORG','ORG','201 D 23422','Kacper Zdrojewski','Conor Callis','',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-MDR','MDR','132 D 13059','Iulian Oruz','Nathan Dillon','Dwayne Armstrong',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Ryan Crowley','Luke Dalton',''] + ['8 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['DW1','WASTE','212 D 14960','Daniel Boldojar','Liam Walsh','Andrew Egan',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW2','WASTE','132 D 12994','Thomas OSullivan','Patrick Cullen','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW3','WASTE','142 D 26784','Sergiu Cautisanu ','Erik Diaz','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW4','WASTE','TBC','Vitalie Nicula','Bryan Mason','Ciprian Ivan',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5','WASTE','TBC','Tomislav Hodalj','Daniel Gonzalez','Janko Knezevic',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR6','MDR','212 D 14962','Trevor Cross','Jason Fenlon','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1','MDR','08 D 74065','Constantin Dascal','Martin Jess','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2','MDR','142 D 26894','Philip Shanahan','David Brennan','Mircea Draghici',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR5','MDR','TBC','Przemyslaw Procner','Karol Baczysnki','Ruben Villa',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DO1','ORG','171 D 4841','Marios Epure Catalin','Albert Manescu','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DF1','Skip waste','132 D 20777','Steven Flynn','','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM1/DB1','BALES','12 D 56124','Adam McCabe','Karl Smullen','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DM2/DB2','BALES','10 D 132837','Noel Moran','Collins Steven','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1','WASTE','132 D 21455','Robert Carolan','','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB2','WASTE','161 D 54901','Chris Megraw','','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DCJ1','WASTE','211 D 14193','Kenton Mayon','','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU1','Ramps','151 D 44481','Leo Aungier','Stephen Coey','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DU2','Ramps','182 D 25614','Michael Nolan','Gary Russell','',''] + ['9 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip waste','142 D 27737','Andrei Juc','','',''] + ['9 December 2022', 'Weekly', 'Skip']
-  routes << ['DS2','Skip waste','142 D 27738','Paul Foster','','',''] + ['9 December 2022', 'Weekly', 'Skip']
-  routes << ['I-WASTE','WASTE','10 D 132295','Tito Holandes ','Colm Meagher','Mark Linehan',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-WASTE','WASTE','11 D 60471','Nechko Chobanov','Billy Keegan','',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-WASTE','WASTE','161 D 27076','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-WASTE','WASTE','10 D 132294','Sandeep Sharma','Cyril Cogan','Shehzaad Summun',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-WASTE','WASTE','10 D 132292','Patrick Lawlor','Andres Clemenger','Evan Metcalfe',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-MDR & ORG','MDR & ORG','12 LK 4310','Marius Vaskevicius','Corey Grehan','Ryan Crowley',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-ORG','ORG','172 G 1758','Alan Walsh','Hayden Frazer','Eric Daly',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-MDR','MDR','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Patrick Donoghue'] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-MDR & ORG','MDR & ORG','12 D 61182','Daniel Nica','Jamie Moore','Noel Daly',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-MDR & ORG','MDR & ORG','131 D 36336','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-ORG','ORG','201 D 23422','Kacper Zdrojewski','Conor Callis','',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-MDR','MDR','132 D 13059','Iulian Oruz','Nathan Dillon','Dwayne Armstrong',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Jack Walsh','Josh Hall',''] + ['9 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['DW1','Waste ','11 D 60471','Daniel Nica','Noel Daly','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR1','MDR','142 D 26784','Sergiu Cautisanu ','Mircea Draghici','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DR2','MDR','212 D 14960','Daniel Boldojar','Erik Diaz','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DLB1','Waste','132 D 21455','Robert Carolan','','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DS1','Skip','142 D 27738','Steven Flynn','','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DUBR CM 1','Waste','212 D 14962','Cristian Antal','Billy Keegan','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DUBR 1','Waste','201 D 23422','Iulian Oruz','','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DUBR 2','Waste','10 D 132292','Roman Savan','','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DBA','Bins','211 D 21003','Collin Stevens','','',''] + ['10 December 2022', 'Weekly', 'Commercial']
-  routes << ['DW5','Waste','201 D 23422','Marios Epure Catalin','Erik Diaz','',''] + ['11 December 2022', 'Weekly', 'Commercial']
-  routes << ['I-ORG','ORG','10 D 132295','Tito Holandes','Colm Meagher','Ryan Crowley',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-MDR','MDR','201 D 23422','Kacper Zdrojewski','Josh Hall','Conor Callis',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-MDR & ORG','MDR & ORG','131 D 36336','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-MDR & ORG','MDR & ORG','12 D 61182','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-ORG','ORG','10 D 132294','Sandeep Sharma','Cyril Cogan','Mark Linehan',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-MDR','MDR','172 G 1758','Alan Walsh','Eric Daly','Hayden Frazer',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-MDR & ORG','MDR & ORG','12 LK 4310','Patrick Lawlor','Andres Clemenger','Nathan Dillon',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-WASTE','WASTE','132 D 13059','Marius Vaskevicius','Corey Grehan','Paul Murphy',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-WASTE','WASTE','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Jamie Knowles '] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-WASTE','WASTE','161 D 27076','Daniel Nica','Jamie Moore','Noel Daly',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-WASTE','WASTE','11 D 60471','Vadimas Tukaciauskas','Conor Doyle','Stephen Dargle',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-WASTE','WASTE','161 D 27073','Iulian Oruz','Ronan Barry','Dwayne Armstrong',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Luke Dalton',''] + ['12 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-ORG','ORG','10 D 132295','Tito Holandes','Colm Meagher','Ryan Crowley',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-MDR','MDR','201 D 23422','Kacper Zdrojewski','Josh Hall','Conor Callis',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-MDR & ORG','MDR & ORG','12 LK 4310','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-MDR & ORG','MDR & ORG','12 D 61182','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-ORG','ORG','10 D 132294','Sandeep Sharma','Cyril Cogan','Mark Linehan',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-MDR','MDR','172 G 1758','Alan Walsh','Carl Fay','Shehzaad Summun',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-MDR & ORG','MDR & ORG','131 D 36336','Patrick Lawlor','Eric Daly','Evan Metcalfe',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-WASTE','WASTE','132 D 13059','Marius Vaskevicius','Corey Grehan','Paul Murphy',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-WASTE','WASTE','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Patrick Donoghue'] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-WASTE','WASTE','10 D 132293','Daniel Nica','Jamie Moore','Noel Daly',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-WASTE','WASTE','11 D 60471','Vadimas Tukaciauskas','Conor Doyle','',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-WASTE','WASTE','161 D 27073','Iulian Oruz','Nathan Dillon','',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Dwayne Armstrong',''] + ['13 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-ORG','ORG','10 D 132295','Tito Holandes','Colm Meagher','Ryan Crowley',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-MDR','MDR','201 D 23422','Kacper Zdrojewski','Josh Hall','Conor Callis',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-MDR & ORG','MDR & ORG','12 LK 4310','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-MDR & ORG','MDR & ORG','12 D 61182','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-ORG','ORG','10 D 132294','Sandeep Sharma','Cyril Cogan','Mark Linehan',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-MDR','MDR','172 G 1758','Alan Walsh','Eric Daly','Shehzaad Summun',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-MDR & ORG','MDR & ORG','131 D 36336','Alan Dunne','Andres Clemenger','Evan Metcalfe',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-WASTE','WASTE','132 D 13059','Marius Vaskevicius','Corey Grehan','Mircea Draghici',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-WASTE','WASTE','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Marius Durca'] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-WASTE','WASTE','10 D 132293','Daniel Nica','Jamie Moore','Noel Daly',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-WASTE','WASTE','11 D 60471','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-WASTE','WASTE','161 D 27073','Iulian Oruz','Nathan Dillon','Hayden Frazer',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Stephen Walsh','Luke Dalton',''] + ['14 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-ORG','ORG','10 D 132295','Tito Holandes','Colm Meagher','Ryan Crowley','Jamie Corcoran'] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-MDR','MDR','201 D 23422','Kacper Zdrojewski','Josh Hall','Conor Callis',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-MDR & ORG','MDR & ORG','12 LK 4310','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-MDR & ORG','MDR & ORG','12 D 61182','Mikolaj Zelazny','David Fitzmaurice','Krzysztof Kufel',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-ORG','ORG','10 D 132294','Sandeep Sharma','Cyril Cogan','Shehzaad Summun',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-MDR','MDR','172 G 1758','Alan Walsh','Eric Daly','Hayden Frazer',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-MDR & ORG','MDR & ORG','131 D 36336','Alan Dunne','Andres Clemenger','Evan Metcalfe',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-WASTE','WASTE','132 D 13059','Marius Vaskevicius','Corey Grehan','Kevin Oswell',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-WASTE','WASTE','201 D 23423','Steven Byrne','Ciaran Weldon','Adam Murphy','Trevor Walsh '] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-WASTE','WASTE','10 D 132293','Daniel Nica','Jamie Moore','Noel Daly',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-WASTE','WASTE','11 D 60471','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-WASTE','WASTE','10 D 135981','Iulian Oruz','Nathan Dillon','Mircea Draghici',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Marius Druga','Luke Dalton',''] + ['15 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-ORG','ORG','10 D 132295','Tito Holandes','Colm Meagher','',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['I-MDR','MDR','201 D 23422','Kacper Zdrojewski','Conor Callis','Lee OKeeffe',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['J-MDR & ORG','MDR & ORG','12 LK 4310','Nechko Chobanov','Billy Keegan','Jack Walsh',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['K-MDR & ORG','MDR & ORG','12 D 61182','Mikolaj Zelazny','Kevin Oswell','Krzysztof Kufel',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-ORG','ORG','10 D 132294','Sandeep Sharma','Cyril Cogan','',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['L-MDR','MDR','172 G 1758','Alan Walsh','Eric Daly','Hayden Frazer',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['M-MDR & ORG','MDR & ORG','131 D 36336','Alan Dunne','Andres Clemenger','',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['N-WASTE','WASTE','132 D 13059','Marius Vaskevicius','Corey Grehan','',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['O-WASTE','WASTE','201 D 23423','Ciaran Weldon','Steven Byrne','Trevor Walsh',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['P-WASTE','WASTE','10 D 132293','Daniel Nica','Jamie Moore','Noel Daly',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['Q-WASTE','WASTE','11 D 60471','Vadimas Tukaciauskas','Conor Doyle','Jason Clarke',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['R-WASTE','WASTE','10 D 135981','Iulian Oruz','Patrick Donoghue','',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
-  routes << ['X-MDR & ORG','MDR & ORG','132 D 12761','Roman Savan','Mircea Draghici','Marius Druga',''] + ['16 December 2022', 'Fortnightly', 'Domestic']
+  routes << ['Zone I', 'ORG', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '310']
+routes << ['Zone I', 'MDR', '10 D 132294', 'Martin Roche', 'Stephen Murphy', 'Conor Callis', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '320']
+routes << ['Zone J', 'MDR & ORG', '10 TN 6841', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '330']
+routes << ['Zone K', 'MDR & ORG', '12 D 61182', 'Mikolaj Zelazny', 'Florin Lazar', 'Marian Carbunura', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '340']
+routes << ['Zone L', 'MDR', '221 D 31714', 'John Deveraux', 'Jack Walsh', 'Darren Hyland', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '350']
+routes << ['Zone L', 'ORG', '171 D 16518', 'David O''Brien', 'Shehzaad Summun', 'Aaron Gabbett', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '360']
+routes << ['Zone M', 'MDR & ORG', '131 D 36336', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '370']
+routes << ['Zone N', 'GW', '132 D 13059', 'Marius Vaskevicius', 'Sam Dunne', 'Vlad Grzibovskis', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '380']
+routes << ['Zone O', 'GW', '172 G 1758', 'Steven Byrne', 'Edgar Hinojosa', 'Joshua Culverwell', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '390']
+routes << ['Zone P', 'GW', '212 D 14960', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '400']
+routes << ['Zone Q', 'GW', '221 D 31710', 'Alan Dunne', 'Conor Doyle', 'Jason Clarke', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '410']
+routes << ['Zone R', 'GW', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Daniel Marin', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '420']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Mircea Draghici', 'Ionut Stan', '', '13 Feb 2023', 'Fortnightly', 'Household', '2', '430']
+routes << ['Zone I', 'ORG', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', '', '', '14 Feb 2023', 'Fortnightly', 'Household', '1', '310']
+routes << ['Zone I', 'MDR', '10 D 132294', 'Martin Roche', 'Stephen Murphy', 'Conor Callis', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '320']
+routes << ['Zone J', 'MDR & ORG', '10 TN 6841', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '330']
+routes << ['Zone K', 'MDR & ORG', '12 D 61182', 'Mikolaj Zelazny', 'Florin Lazar', 'Marian Carbunura', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '340']
+routes << ['Zone L', 'MDR', '221 D 31714', 'Bogdan Anghelescu', 'Jack Walsh', 'Darren Hyland', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '350']
+routes << ['Zone L', 'ORG', '171 D 16518', 'David O''Brien', 'Shehzaad Summun', 'Aaron Gabbett', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '360']
+routes << ['Zone M', 'MDR & ORG', '131 D 36336', 'Marek Dolata', 'Philippe Solal', 'Corey Grehan', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '370']
+routes << ['Zone N', 'GW', '132 D 13059', 'Marius Vaskevicius', 'Sam Dunne', 'Vlad Grzibovskis', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '380']
+routes << ['Zone O', 'GW', '172 G 1758', 'Steven Byrne', 'Edgar Hinojosa', 'Joshua Culverwell', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '390']
+routes << ['Zone P', 'GW', '212 D 14960', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '400']
+routes << ['Zone Q', 'GW', '221 D 31710', 'Alan Dunne', 'Conor Doyle', 'Jason Clarke', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '410']
+routes << ['Zone R', 'GW', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Andres Clemenger', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '420']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Mircea Draghici', 'Ionut Stan', '', '14 Feb 2023', 'Fortnightly', 'Household', '2', '430']
+routes << ['Zone I', 'ORG', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '310']
+routes << ['Zone I', 'MDR', '10 D 132292', 'Martin Roche', 'Stephen Murphy', 'Conor Callis', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '320']
+routes << ['Zone J', 'MDR & ORG', '10 TN 6841', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '330']
+routes << ['Zone K', 'MDR & ORG', '12 D 61182', 'Mikolaj Zelazny', 'Florin Lazar', 'Andres Clemenger', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '340']
+routes << ['Zone L', 'MDR', '221 D 31714', 'Bogdan Anghelescu', 'Jack Walsh', 'Darren Hyland', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '350']
+routes << ['Zone L', 'ORG', '171 D 16518', 'David O''Brien', 'Arifeldo Chobanov', 'Marian Carbunura', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '360']
+routes << ['Zone M', 'MDR & ORG', '131 D 36336', 'Marek Dolata', 'Philippe Solal', 'Corey Grehan', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '370']
+routes << ['Zone N', 'GW', '132 D 13059', 'Marius Vaskevicius', 'Sam Dunne', 'Vlad Grzibovskis', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '380']
+routes << ['Zone O', 'GW', '172 G 1758', 'John Deveraux', 'Edgar Hinojosa', 'Shehzaad Summun', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '390']
+routes << ['Zone P', 'GW', '212 D 14960', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '400']
+routes << ['Zone Q', 'GW', '221 D 31710', 'Alan Dunne', 'Conor Doyle', 'Jason Clarke', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '410']
+routes << ['Zone R', 'GW', '11 D 60471', 'Iulian Oruz', 'Mircea Draghici', 'Daniel Marin', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '420']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Joshua Culverwell', 'Ionut Stan', '', '15 Feb 2023', 'Fortnightly', 'Household', '2', '430']
+routes << ['Zone I', 'ORG', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '310']
+routes << ['Zone I', 'MDR', '10 D 132292', 'Martin Roche', 'Stephen Murphy', 'Conor Callis', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '320']
+routes << ['Zone J', 'MDR & ORG', '10 TN 6841', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '330']
+routes << ['Zone K', 'MDR & ORG', '12 D 61182', 'Mikolaj Zelazny', 'Florin Lazar', 'Andres Clemenger', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '340']
+routes << ['Zone L', 'MDR', '221 D 31714', 'Bogdan Anghelescu', 'Jack Walsh', 'Darren Hyland', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '350']
+routes << ['Zone L', 'ORG', '171 D 16518', 'David O''Brien', 'Arifeldo Chobanov', 'Marian Carbunura', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '360']
+routes << ['Zone M', 'MDR & ORG', '131 D 36336', 'Marek Dolata', 'Philippe Solal', 'Corey Grehan', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '370']
+routes << ['Zone N', 'GW', '132 D 13059', 'Marius Vaskevicius', 'Sam Dunne', 'Vlad Grzibovskis', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '380']
+routes << ['Zone O', 'GW', '172 G 1758', 'John Deveraux', 'Edgar Hinojosa', 'Shehzaad Summun', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '390']
+routes << ['Zone P', 'GW', '212 D 14960', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '400']
+routes << ['Zone Q', 'GW', '221 D 31710', 'Alan Dunne', 'Conor Doyle', 'Jason Clarke', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '410']
+routes << ['Zone R', 'GW', '11 D 60471', 'Iulian Oruz', 'Mircea Draghici', 'Daniel Marin', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '420']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Joshua Culverwell', 'Ionut Stan', '', '16 Feb 2023', 'Fortnightly', 'Household', '2', '430']
+routes << ['Zone I', 'ORG', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '310']
+routes << ['Zone I', 'MDR', '10 D 132292', 'Martin Roche', 'Stephen Murphy', 'Conor Callis', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '320']
+routes << ['Zone J', 'MDR & ORG', '10 TN 6841', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '330']
+routes << ['Zone K', 'MDR & ORG', '12 D 61182', 'Mikolaj Zelazny', 'Florin Lazar', 'Andres Clemenger', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '340']
+routes << ['Zone L', 'MDR', '221 D 31714', 'Bogdan Anghelescu', 'Jack Walsh', 'Darren Hyland', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '350']
+routes << ['Zone L', 'ORG', '171 D 16518', 'David O''Brien', 'Arifeldo Chobanov', 'Marian Carbunura', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '360']
+routes << ['Zone M', 'MDR & ORG', '131 D 36336', 'Marek Dolata', 'Philippe Solal', 'Corey Grehan', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '370']
+routes << ['Zone N', 'GW', '132 D 13059', 'Marius Vaskevicius', 'Sam Dunne', 'Vlad Grzibovskis', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '380']
+routes << ['Zone O', 'GW', '172 G 1758', 'John Deveraux', 'Edgar Hinojosa', 'Shehzaad Summun', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '390']
+routes << ['Zone P', 'GW', '212 D 14960', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '400']
+routes << ['Zone Q', 'GW', '221 D 31710', 'Alan Dunne', 'Conor Doyle', 'Jason Clarke', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '410']
+routes << ['Zone R', 'GW', '11 D 60471', 'Iulian Oruz', 'Mircea Draghici', 'Daniel Marin', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '420']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Joshua Culverwell', 'Ionut Stan', '', '17 Feb 2023', 'Fortnightly', 'Household', '2', '430']
+routes << ['DUBR', 'GW', '201 D 23422', 'Bogdan Anghelescu', '', '', '', '18 Feb 2023', 'Weekly', 'Household', '0', '480']
+routes << ['Zone I', 'GW', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '510']
+routes << ['Zone J', 'GW', '132 D 13059', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '520']
+routes << ['Zone K', 'GW', '221 D 25656', 'Mikolaj Zelazny', 'Jack Walsh', 'Florin Lazar', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '530']
+routes << ['Zone L', 'GW', '171 D 16518', 'David O''Brien', 'Aaron Gabbett', 'Shehzaad Summun', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '540']
+routes << ['Zone M', 'GW', '221 D 31710', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '550']
+routes << ['Zone N', 'MDR & ORG', '10 TN 6841', 'Marius Vaskevicius', 'Vlad Grzibovskis', 'Eoin Ferriter', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '560']
+routes << ['Zone O', 'ORG', '10 D 132294', 'Carl Fay', 'Steven Byrne', 'Darren Hyland', 'Marian Carbunura', '20 Feb 2023', 'Fortnightly', 'Household', '3', '570']
+routes << ['Zone O', 'MDR', '172 G 1758', 'Jason Fenlon', 'Edgar Hinojosa', 'Cyril Cogan', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '580']
+routes << ['Zone P', 'MDR & ORG', '12 D 61182', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '590']
+routes << ['Zone Q', 'MDR & ORG', '131 D 36336', 'Vadimas Tukaciauskas', 'Conor Doyle', 'Jason Clarke', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '600']
+routes << ['Zone R', 'MDR', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Joshua Culverwell', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '610']
+routes << ['Zone R', 'ORG', '221 D 31714', 'Kacper Zdrojewski', 'Conor Callis', 'Stephen Murphy', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '620']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Andres Clemenger', 'Ionut Stan', '', '20 Feb 2023', 'Fortnightly', 'Household', '2', '630']
+routes << ['Zone I', 'GW', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '510']
+routes << ['Zone J', 'GW', '132 D 13059', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '520']
+routes << ['Zone K', 'GW', '221 D 25656', 'Mikolaj Zelazny', 'Jack Walsh', 'Florin Lazar', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '530']
+routes << ['Zone L', 'GW', '171 D 16518', 'David O''Brien', 'Aaron Gabbett', 'Shehzaad Summun', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '540']
+routes << ['Zone M', 'GW', '221 D 31710', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '550']
+routes << ['Zone N', 'MDR & ORG', '10 TN 6841', 'Marius Vaskevicius', 'Vlad Grzibovskis', 'Eoin Ferriter', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '560']
+routes << ['Zone O', 'ORG', '10 D 132294', 'Carl Fay', 'Steven Byrne', 'Darren Hyland', 'Marian Carbunura', '21 Feb 2023', 'Fortnightly', 'Household', '3', '570']
+routes << ['Zone O', 'MDR', '172 G 1758', 'Jason Fenlon', 'Edgar Hinojosa', 'Cyril Cogan', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '580']
+routes << ['Zone P', 'MDR & ORG', '12 D 61182', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '590']
+routes << ['Zone Q', 'MDR & ORG', '131 D 36336', 'Vadimas Tukaciauskas', 'Conor Doyle', 'Jason Clarke', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '600']
+routes << ['Zone R', 'MDR', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Joshua Culverwell', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '610']
+routes << ['Zone R', 'ORG', '221 D 31714', 'Kacper Zdrojewski', 'Conor Callis', 'Stephen Murphy', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '620']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Andres Clemenger', 'Ionut Stan', '', '21 Feb 2023', 'Fortnightly', 'Household', '2', '630']
+routes << ['Zone I', 'GW', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '510']
+routes << ['Zone J', 'GW', '132 D 13059', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '520']
+routes << ['Zone K', 'GW', '221 D 25656', 'Mikolaj Zelazny', 'Jack Walsh', 'Florin Lazar', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '530']
+routes << ['Zone L', 'GW', '171 D 16518', 'David O''Brien', 'Aaron Gabbett', 'Shehzaad Summun', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '540']
+routes << ['Zone M', 'GW', '221 D 31710', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '550']
+routes << ['Zone N', 'MDR & ORG', '10 TN 6841', 'Marius Vaskevicius', 'Vlad Grzibovskis', 'Eoin Ferriter', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '560']
+routes << ['Zone O', 'ORG', '10 D 132294', 'Carl Fay', 'Steven Byrne', 'Darren Hyland', 'Marian Carbunura', '22 Feb 2023', 'Fortnightly', 'Household', '3', '570']
+routes << ['Zone O', 'MDR', '172 G 1758', 'Jason Fenlon', 'Edgar Hinojosa', 'Cyril Cogan', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '580']
+routes << ['Zone P', 'MDR & ORG', '12 D 61182', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '590']
+routes << ['Zone Q', 'MDR & ORG', '131 D 36336', 'Vadimas Tukaciauskas', 'Conor Doyle', 'Jason Clarke', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '600']
+routes << ['Zone R', 'MDR', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Joshua Culverwell', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '610']
+routes << ['Zone R', 'ORG', '221 D 31714', 'Kacper Zdrojewski', 'Conor Callis', 'Stephen Murphy', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '620']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Andres Clemenger', 'Ionut Stan', '', '22 Feb 2023', 'Fortnightly', 'Household', '2', '630']
+routes << ['Zone I', 'GW', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '510']
+routes << ['Zone J', 'GW', '132 D 13059', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '520']
+routes << ['Zone K', 'GW', '221 D 25656', 'Mikolaj Zelazny', 'Jack Walsh', 'Florin Lazar', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '530']
+routes << ['Zone L', 'GW', '171 D 16518', 'David O''Brien', 'Aaron Gabbett', 'Shehzaad Summun', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '540']
+routes << ['Zone M', 'GW', '221 D 31710', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '550']
+routes << ['Zone N', 'MDR & ORG', '10 TN 6841', 'Marius Vaskevicius', 'Vlad Grzibovskis', 'Eoin Ferriter', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '560']
+routes << ['Zone O', 'ORG', '10 D 132294', 'Carl Fay', 'Steven Byrne', 'Darren Hyland', 'Marian Carbunura', '23 Feb 2023', 'Fortnightly', 'Household', '3', '570']
+routes << ['Zone O', 'MDR', '172 G 1758', 'Jason Fenlon', 'Edgar Hinojosa', 'Cyril Cogan', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '580']
+routes << ['Zone P', 'MDR & ORG', '12 D 61182', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '590']
+routes << ['Zone Q', 'MDR & ORG', '131 D 36336', 'Vadimas Tukaciauskas', 'Conor Doyle', 'Jason Clarke', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '600']
+routes << ['Zone R', 'MDR', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Joshua Culverwell', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '610']
+routes << ['Zone R', 'ORG', '221 D 31714', 'Kacper Zdrojewski', 'Conor Callis', 'Stephen Murphy', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '620']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Andres Clemenger', 'Ionut Stan', '', '23 Feb 2023', 'Fortnightly', 'Household', '2', '630']
+routes << ['Zone I', 'GW', '201 D 23422', 'Tito Holandes', 'Desmond Crowley', 'Ryan Wilson', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '510']
+routes << ['Zone J', 'GW', '132 D 13059', 'Nechko Chobanov', 'Colm Meagher', 'Adam Woods', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '520']
+routes << ['Zone K', 'GW', '221 D 25656', 'Mikolaj Zelazny', 'Jack Walsh', 'Florin Lazar', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '530']
+routes << ['Zone L', 'GW', '171 D 16518', 'David O''Brien', 'Aaron Gabbett', 'Shehzaad Summun', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '540']
+routes << ['Zone M', 'GW', '221 D 31710', 'Marek Dolata', 'Philippe Solal', 'Arifeldo Chobanov', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '550']
+routes << ['Zone N', 'MDR & ORG', '10 TN 6841', 'Marius Vaskevicius', 'Vlad Grzibovskis', 'Eoin Ferriter', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '560']
+routes << ['Zone O', 'ORG', '10 D 132294', 'Carl Fay', 'Steven Byrne', 'Darren Hyland', 'Marian Carbunura', '24 Feb 2023', 'Fortnightly', 'Household', '3', '570']
+routes << ['Zone O', 'MDR', '172 G 1758', 'Jason Fenlon', 'Edgar Hinojosa', 'Cyril Cogan', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '580']
+routes << ['Zone P', 'MDR & ORG', '12 D 61182', 'Daniel Nica', 'Noel Daly', 'Mark Coogan', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '590']
+routes << ['Zone Q', 'MDR & ORG', '131 D 36336', 'Vadimas Tukaciauskas', 'Conor Doyle', 'Jason Clarke', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '600']
+routes << ['Zone R', 'MDR', '11 D 60471', 'Iulian Oruz', 'Eric Daly', 'Joshua Culverwell', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '610']
+routes << ['Zone R', 'ORG', '221 D 31714', 'Kacper Zdrojewski', 'Conor Callis', 'Stephen Murphy', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '620']
+routes << ['Zone X/Y', 'MDR & ORG', '132 D 12761', 'Roman Savan', 'Andres Clemenger', 'Ionut Stan', '', '24 Feb 2023', 'Fortnightly', 'Household', '2', '630']
+routes << ['DBA', 'Bins', '211 D 14193', 'Daniel Mereuta', '', '', '', '27 Feb 2023', 'Weekly', 'Bin Movements', '0', '190']
+routes << ['DBA', 'Bins', '211 D 14193', 'Daniel Mereuta', '', '', '', '28 Feb 2023', 'Weekly', 'Bin Movements', '0', '190']
+routes << ['DBA', 'Bins', '211 D 14193', 'Daniel Mereuta', '', '', '', '01 Mar 2023', 'Weekly', 'Bin Movements', '0', '190']
+routes << ['DBA', 'Bins', '211 D 14193', 'Daniel Mereuta', '', '', '', '02 Mar 2023', 'Weekly', 'Bin Movements', '0', '190']
+routes << ['DBA', 'Bins', '211 D 14193', 'Daniel Mereuta', '', '', '', '03 Mar 2023', 'Weekly', 'Bin Movements', '0', '190']
+routes << ['DCJ1', 'Junk', '161 D 54901', 'Kenton Mayon', 'Arifeldo Chobanov', '', '', '28 Feb 2023', 'Weekly', 'Junk', '1', '240']
+routes << ['DF1', 'FEL', '182 D 26866', 'Steven Flynn', '', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '70']
+routes << ['DF1', 'FEL', '182 D 26866', 'Steven Flynn', '', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '70']
+routes << ['DF1', 'FEL', '182 D 26866', 'Steven Flynn', '', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '70']
+routes << ['DF1', 'FEL', '182 D 26866', 'Steven Flynn', '', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '70']
+routes << ['DF1', 'FEL', '182 D 26866', 'Steven Flynn', '', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '70']
+routes << ['DLB1', 'Bookies', '132 D 24155', 'Robert Carolan', '', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB1', 'Bookies', '132 D 24155', 'Robert Carolan', '', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB1', 'Bookies', '132 D 24155', 'Robert Carolan', '', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB1', 'Bookies', '132 D 24155', 'Robert Carolan', '', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB1', 'Bookies', '132 D 24155', 'Robert Carolan', '', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB1', 'Bookies', '132 D 21455', 'Robert Carolan', '', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '0', '170']
+routes << ['DLB2', 'Bookies', '161 D 54901', 'Collin Stevens', 'Kenton Mayon', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '180']
+routes << ['DLB2', 'Bookies', '141 D 29116', 'Collin Stevens', '', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '180']
+routes << ['DLB2', 'Bookies', '141 D 29116', 'Collin Stevens', 'Kenton Mayon', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '180']
+routes << ['DLB2', 'Bookies', '141 D 29116', 'Collin Stevens', 'Kenton Mayon', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '180']
+routes << ['DLB2', 'Bookies', '141 D 29116', 'Collin Stevens', 'Kenton Mayon', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '180']
+routes << ['DM1', 'Bins', '12 D 56124', 'Bogdan Anghelescu', 'Nathan Dillon', '', '', '27 Feb 2023', 'Weekly', 'Bin Movements', '1', '200']
+routes << ['DM1', 'Bins', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '28 Feb 2023', 'Weekly', 'Bin Movements', '1', '200']
+routes << ['DM1', 'Bins', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '01 Mar 2023', 'Weekly', 'Bin Movements', '1', '200']
+routes << ['DM1', 'Bins', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '02 Mar 2023', 'Weekly', 'Bin Movements', '1', '200']
+routes << ['DM1', 'Bins', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '03 Mar 2023', 'Weekly', 'Bin Movements', '1', '200']
+routes << ['DB1', 'Bales', '12 D 56124', 'Bogdan Anghelescu', 'Nathan Dillon', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '80']
+routes << ['DB1', 'Bales', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '80']
+routes << ['DB1', 'Bales', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '80']
+routes << ['DB1', 'Bales', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '80']
+routes << ['DB1', 'Bales', '12 D 56124', 'Gerard Carroll', 'Nathan Dillon', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '80']
+routes << ['DM2', 'Bins', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '27 Feb 2023', 'Weekly', 'Bin Movements', '1', '210']
+routes << ['DM2', 'Bins', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '28 Feb 2023', 'Weekly', 'Bin Movements', '1', '210']
+routes << ['DM2', 'Bins', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '01 Mar 2023', 'Weekly', 'Bin Movements', '1', '210']
+routes << ['DM2', 'Bins', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '02 Mar 2023', 'Weekly', 'Bin Movements', '1', '210']
+routes << ['DM2', 'Bins', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '03 Mar 2023', 'Weekly', 'Bin Movements', '1', '210']
+routes << ['DB2', 'Bales', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '90']
+routes << ['DB2', 'Bales', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '90']
+routes << ['DB2', 'Bales', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '90']
+routes << ['DB2', 'Bales', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '90']
+routes << ['DB2', 'Bales', '10 D 132837', 'Noel Moran', 'Jack Brady', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '90']
+routes << ['DO1', 'ORG', '171 D 4841', 'Alan Walsh', 'Graham Colliton', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '100']
+routes << ['DO1', 'ORG', '171 D 4841', 'Alan Walsh', 'Eoin Ferriter', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '100']
+routes << ['DO1', 'ORG', '171 D 4841', 'Alan Walsh', 'Graham Colliton', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '100']
+routes << ['DO1', 'ORG', '171 D 4841', 'Alan Walsh', 'Graham Colliton', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '100']
+routes << ['DO1', 'ORG', '171 D 4841', 'Alan Walsh', 'Graham Colliton', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '100']
+routes << ['DR1', 'MDR', '10 D 132293', 'Slawomir Nowicki', 'Stephen Kearney', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR1', 'MDR', '10 D 132293', 'Slawomir Nowicki', 'Stephen Kearney', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR1', 'MDR', '132 D 12946', 'Slawomir Nowicki', 'Steven Byrne', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR1', 'MDR', '132 D 12946', 'Slawomir Nowicki', 'Steven Byrne', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR1', 'MDR', '132 D 12946', 'Slawomir Nowicki', 'Steven Byrne', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR1', 'MDR', '221 D 31714', 'Sergiu Cautisanu', 'Mircea Draghici', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '1', '110']
+routes << ['DR2', 'MDR', '12 D 62550', 'Constantin Hreniuc', 'Dominick Gaughan', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR2', 'MDR', '12 D 62550', 'Constantin Hreniuc', 'Dominick Gaughan', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR2', 'MDR', '12 D 62550', 'Constantin Hreniuc', 'Dominick Gaughan', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR2', 'MDR', '12 D 62550', 'Constantin Hreniuc', 'Dominick Gaughan', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR2', 'MDR', '12 D 62550', 'Constantin Hreniuc', 'Dominick Gaughan', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR2', 'MDR', '212 D 14960', 'Daniel Boldojar', 'Erik Diaz', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '1', '120']
+routes << ['DR5', 'MDR', '', 'Cristian David', 'Daniel Gonzalez', 'John Guilfoyle', '', '27 Feb 2023', 'Weekly', 'Commercial', '2', '130']
+routes << ['DR5', 'MDR', '132 D 12946', 'Cristian David', 'Daniel Gonzalez', 'John Guilfoyle', '', '28 Feb 2023', 'Weekly', 'Commercial', '2', '130']
+routes << ['DR5', 'MDR', '', 'Cristian David', 'Ruben Villa', 'John Guilfoyle', '', '01 Mar 2023', 'Weekly', 'Commercial', '2', '130']
+routes << ['DR5', 'MDR', '', 'Cristian David', 'Ruben Villa', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '130']
+routes << ['DR5', 'MDR', '', 'Cristian David', 'Ruben Villa', 'John Guilfoyle', '', '03 Mar 2023', 'Weekly', 'Commercial', '2', '130']
+routes << ['DR6', 'MDR', '201 D 23423', 'Trevor Cross', 'David Fitzmaurice', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '140']
+routes << ['DR6', 'MDR', '201 D 23423', 'Trevor Cross', 'David Fitzmaurice', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '140']
+routes << ['DS1', 'Skip Waste', '222 D 2710', 'Andrei Juc', '', '', '', '27 Feb 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS1', 'Skip Waste', '222 D 2387', 'Andrei Juc', '', '', '', '28 Feb 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS1', 'Skip Waste', '222 D 2387', 'Andrei Juc', '', '', '', '01 Mar 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS1', 'Skip Waste', '222 D 2387', 'Andrei Juc', '', '', '', '02 Mar 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS1', 'Skip Waste', '222 D 2387', 'Andrei Juc', '', '', '', '03 Mar 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS1', 'Skip Waste', '222 D 2710', 'Steven Flynn', '', '', '', '04 Mar 2023', 'Weekly', 'Skip', '0', '220']
+routes << ['DS2', 'Skip Waste', '222 D 2387', 'Iulian Oruz', '', '', '', '04 Mar 2023', 'Weekly', 'Skip', '0', '230']
+routes << ['DU1', 'Ramps', '151 D 43281', 'Michael Nolan', '', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '150']
+routes << ['DU1', 'Ramps', '151 D 43281', 'Michael Nolan', '', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '150']
+routes << ['DU1', 'Ramps', '151 D 43281', 'Michael Nolan', '', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '150']
+routes << ['DU1', 'Ramps', '151 D 43281', 'Michael Nolan', '', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '150']
+routes << ['DU1', 'Ramps', '151 D 43281', 'Michael Nolan', '', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '150']
+routes << ['DU2', 'Ramps', '182 D 25614', 'Albert Manescu', '', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '160']
+routes << ['DU2', 'Ramps', '182 D 25614', 'Albert Manescu', '', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '160']
+routes << ['DU2', 'Ramps', '182 D 25614', 'Albert Manescu', '', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '160']
+routes << ['DU2', 'Ramps', '182 D 25614', 'Albert Manescu', '', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '160']
+routes << ['DU2', 'Ramps', '182 D 25614', 'Albert Manescu', '', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '160']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Boldojar', 'Andrew Egan', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '10']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Boldojar', 'Andrew Egan', 'Daniel Marin', '', '28 Feb 2023', 'Weekly', 'Commercial', '2', '10']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Boldojar', 'Andrew Egan', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '10']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Boldojar', 'Andrew Egan', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '10']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Boldojar', 'Andrew Egan', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '10']
+routes << ['DW1', 'GW', '221 D 29656', 'Daniel Nica', 'Noel Daly', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '1', '10']
+routes << ['DW2', 'GW', '161 D 27073', 'David Brennan', 'Richard Larkin', 'Patrick Cullen', '', '27 Feb 2023', 'Weekly', 'Commercial', '2', '20']
+routes << ['DW2', 'GW', '161 D 27073', 'David Brennan', 'Richard Larkin', 'Patrick Cullen', '', '28 Feb 2023', 'Weekly', 'Commercial', '2', '20']
+routes << ['DW2', 'GW', '161 D 27073', 'David Brennan', 'Richard Larkin', 'Patrick Cullen', '', '01 Mar 2023', 'Weekly', 'Commercial', '2', '20']
+routes << ['DW2', 'GW', '161 D 27073', 'David Brennan', 'Richard Larkin', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '20']
+routes << ['DW2', 'GW', '161 D 27073', 'David Brennan', 'Richard Larkin', 'Patrick Cullen', '', '03 Mar 2023', 'Weekly', 'Commercial', '2', '20']
+routes << ['DW2', 'GW', '201 D 23423', 'Roman Savan', 'Desmond Crowley', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '1', '20']
+routes << ['DW3', 'GW', '10 D 135981', 'Sergiu Cautisanu', 'Erik Diaz', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '30']
+routes << ['DW3', 'GW', '10 D 135981', 'Sergiu Cautisanu', 'Erik Diaz', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '30']
+routes << ['DW3', 'GW', '10 D 135981', 'Sergiu Cautisanu', 'Erik Diaz', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '30']
+routes << ['DW3', 'GW', '10 D 135981', 'Sergiu Cautisanu', 'Erik Diaz', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '30']
+routes << ['DW3', 'GW', '10 D 135981', 'Sergiu Cautisanu', 'Erik Diaz', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '30']
+routes << ['DW4', 'GW', '', '', 'Ciprian Ivan', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '40']
+routes << ['DW4', 'GW', '10 D 132295', 'Vadimas Tukaciauskas', 'Ciprian Ivan', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '1', '40']
+routes << ['DW4', 'GW', '10 D 132295', 'Vadimas Tukaciauskas', 'Ciprian Ivan', 'Stephen Hayes', '', '01 Mar 2023', 'Weekly', 'Commercial', '2', '40']
+routes << ['DW4', 'GW', '10 D 132295', 'Vadimas Tukaciauskas', 'Ciprian Ivan', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '40']
+routes << ['DW4', 'GW', '10 D 132295', 'Vadimas Tukaciauskas', 'Ciprian Ivan', 'Stephen Hayes', '', '03 Mar 2023', 'Weekly', 'Commercial', '2', '40']
+routes << ['DW5', 'GW', '', 'Przemyslaw Procner', 'Jian Ciu ', 'Janko Knezevic', 'Stephen Hayes', '27 Feb 2023', 'Weekly', 'Commercial', '3', '50']
+routes << ['DW5', 'GW', '201 D 23422', 'Przemyslaw Procner', 'Jian Ciu ', 'Janko Knezevic', 'Stephen Hayes', '28 Feb 2023', 'Weekly', 'Commercial', '3', '50']
+routes << ['DW5', 'GW', '', 'Przemyslaw Procner', 'Jian Ciu ', 'Janko Knezevic', 'Daniel Gonzalez', '01 Mar 2023', 'Weekly', 'Commercial', '3', '50']
+routes << ['DW5', 'GW', '', 'Przemyslaw Procner', 'Jian Ciu ', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '1', '50']
+routes << ['DW5', 'GW', '', 'Przemyslaw Procner', 'Jian Ciu ', 'Janko Knezevic', 'Daniel Gonzalez', '03 Mar 2023', 'Weekly', 'Commercial', '3', '50']
+routes << ['DW5', 'GW', '221 D 31710', 'Cristian Antal', 'Ionut Stan', '', '', '04 Mar 2023', 'Weekly', 'Commercial', '1', '50']
+routes << ['DW5', 'GW', '221 D 31710', 'Cristian David', 'Ruben Villa', '', '', '05 Jun 2023', 'Weekly', 'Commercial', '1', '50']
+routes << ['DW6', 'GW', '201 D 23423', 'Trevor Cross', 'David Fitzmaurice', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '1', '60']
+routes << ['DW6', 'GW', '201 D 23423', 'Trevor Cross', 'David Fitzmaurice', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '1', '60']
+routes << ['DW6', 'GW', '201 D 23423', 'Trevor Cross', 'David Fitzmaurice', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '1', '60']
+routes << ['Yard', 'Misc', 'NA', 'Eoin Ferriter', 'Alin Vaduva', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '250']
+routes << ['Yard', 'Misc', 'NA', 'Eoin Ferriter', 'Alin Vaduva', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '250']
+routes << ['Yard', 'Misc', 'NA', 'Eoin Ferriter', 'Alin Vaduva', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '250']
+routes << ['Yard', 'Misc', 'NA', 'Eoin Ferriter', 'Alin Vaduva', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '250']
+routes << ['Yard', 'Misc', 'NA', 'Eoin Ferriter', 'Alin Vaduva', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '250']
+routes << ['Shunting', 'Misc', 'NA', 'Cristian Antal', 'Cristian Antal', '', '', '27 Feb 2023', 'Weekly', 'Commercial', '0', '260']
+routes << ['Shunting', 'Misc', 'NA', 'Cristian Antal', 'Cristian Antal', '', '', '28 Feb 2023', 'Weekly', 'Commercial', '0', '260']
+routes << ['Shunting', 'Misc', 'NA', 'Cristian Antal', 'Cristian Antal', '', '', '01 Mar 2023', 'Weekly', 'Commercial', '0', '260']
+routes << ['Shunting', 'Misc', 'NA', 'Cristian Antal', 'Cristian Antal', '', '', '02 Mar 2023', 'Weekly', 'Commercial', '0', '260']
+routes << ['Shunting', 'Misc', 'NA', 'Cristian Antal', 'Cristian Antal', '', '', '03 Mar 2023', 'Weekly', 'Commercial', '0', '260']
 
   routes.each do |route|
+    print "."
     waste = WasteType.find_or_create_by(description: route[1])
     vehicle = Vehicle.find_or_create_by(registration_no: route[2], location_id: location_id)
     frequency_id = FrequencyType.find_by(description: route[8]).id
-    route_type_id = RouteType.find_by(description: route[9]).id
+    route_type_id = RouteType.find_or_create_by(description: route[9]).id
     driver = Employee.find_by(first_name: route[3].split(' ')[0], last_name: route[3].split(' ')[1])
     helper1 = Employee.find_by(first_name: route[4].split(' ')[0], last_name: route[4].split(' ')[1])
     helper2 = Employee.find_by(first_name: route[5].split(' ')[0], last_name: route[5].split(' ')[1])
     helper3 = Employee.find_by(first_name: route[6].split(' ')[0], last_name: route[6].split(' ')[1])
-    Plan.find_or_create_by(start_date: route[7].to_date, route_type_id: route_type_id, name: route[0], location_id: location_id, waste_type_id: waste.id, frequency_type_id: frequency_id, vehicle_id: vehicle&.id, driver_id: driver&.id, helper_a_id: helper1&.id, helper_b_id: helper2&.id, helper_c_id: helper3&.id)
+
+    if driver.nil? && !route[3].empty?
+      puts "Driver not found: #{route[3]}"
+    end
+    if helper1.nil? && !route[4].empty?
+      puts "Helper1 not found: #{route[4]}"
+    end
+    if helper2.nil? && !route[5].empty?
+      puts "Helper2 not found: #{route[5]}"
+    end
+    if helper3.nil? && !route[6].empty?
+      puts "Helper3 not found: #{route[6]}"
+    end
+        
+    pos = route[11].to_i
+    helper_number = route[10].to_i
+    Plan.find_or_create_by(start_date: route[7].to_date, 
+                           route_type_id: route_type_id, 
+                           name: route[0], 
+                           location_id: location_id, 
+                           waste_type_id: waste.id, 
+                           frequency_type_id: frequency_id, 
+                           vehicle_id: vehicle&.id, 
+                           driver_id: driver&.id, 
+                           helper_a_id: helper1&.id, 
+                           helper_b_id: helper2&.id, 
+                           helper_c_id: helper3&.id,
+                           position: pos, 
+                           helper_number: helper_number)
   end
 end
