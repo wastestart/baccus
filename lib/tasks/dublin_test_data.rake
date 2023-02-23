@@ -1,7 +1,11 @@
 
 
 # Basic Job to Clean Up database and install dublin test data
+#Routes Excel formula:
+#=CONCAT("routes << ['",B3,"', '",C3,"', '",G3,"', '",H3,"', '",I3,"', '",J3,"', '",K3,"', '",TEXT(F3,"dd mmm yyyy"),"', '",E3,"', '",D3,"', '",L3,"', '",M3,"']")
 
+# Employees (Split name using Data -> Text to Columns + add formula for role) Excel Formula:
+# =CONCAT("Employee.find_or_create_by(first_name: '",A2,"', last_name: '", B2,"', payroll_no: '",C2,"', location_id: location_id, employee_role_id: ", G2, ")")
 
 # on zsh shell need to escape the [ ] with \[ \]
 desc "Test Building Test Data."
