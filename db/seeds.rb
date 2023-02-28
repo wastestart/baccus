@@ -64,7 +64,7 @@ ReportParameter.find_or_create_by(report_id: 4, name: "date_range", label: "From
 ReportParameter.find_or_create_by(report_id: 4, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
 ReportParameter.find_or_create_by(report_id: 4, name: "route_type", label: "Route Type", field_type: "route_type_select", position: 3, default: nil)    
 
-ReportSection.find_or_create_by(id: 6, report_id: 4, subtitle: "Day", position: 1,                    
+ReportSection.find_or_create_by(id: 6, report_id: 4, subtitle: "", position: 1,                    
                                 fields: "name,waste_type,vehicle,driver,helper_a,helper_b,helper_c",
                                 headers: "Route, Waste, Vehicle, Driver, Helper A, Helper B, Helper C",
                                 group_field: "schedule_date",

@@ -77,7 +77,11 @@ class ReportsController < ApplicationController
           pdf.move_down 10
   
           if section.surpress_title
-            pdf.text "#{@report.title} - #{section.subtitle} - #{group}", size: 20, style: :bold
+            if section.subtitle.present?
+              pdf.text "#{@report.title} - #{section.subtitle} - #{group}", size: 20, style: :bold
+            else
+              pdf.text "#{@report.title} - #{group}", size: 20, style: :bold
+            end
             pdf.line_width = 3
             pdf.stroke_horizontal_rule
             pdf.line_width = 1
