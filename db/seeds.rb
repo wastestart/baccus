@@ -95,3 +95,15 @@ ReportSection.find_or_create_by(id: 7, report_id: 5, subtitle: "Weekly", positio
                                 fields: "day_1,day_2,day_3,day_4,day_5,day_6,day_7",
                                 headers: ", , , , , , ",
                                 widths: [109,109,109,109,109,109,109])                                    
+
+Report.find_or_create_by(id: 6, title: "Upcoming Absences", page_size: "A4", page_layout: "portrait",
+                         description: "Report on absences that are upcoming with optional filter by location.", 
+                         position: 6, active: true)     
+
+ReportParameter.find_or_create_by(report_id: 6, name: "date", label: "Start", field_type: "date", position: 1, default: "today")      
+ReportParameter.find_or_create_by(report_id: 6, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+
+ReportSection.find_or_create_by(id: 8, report_id: 6, subtitle: "Absences", position: 1,                    
+                                fields: "name,location,absence_type,start_date,end_date",
+                                headers: "Employee, Location, Absence, Start, End",
+                                widths: [100,100,100,110,110])                                  

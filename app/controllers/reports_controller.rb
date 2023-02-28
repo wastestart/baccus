@@ -65,7 +65,7 @@ class ReportsController < ApplicationController
         @footers = section.footers(params)
         unless section.surpress_title
           pdf.float { pdf.text "#{@report.title} - #{section.display_subtitle(params)}", size: 20 }
-          pdf.move_down 2
+          pdf.move_down 8
           pdf.line_width = 3
          # pdf.stroke_horizontal_rule
           pdf.line_width = 1

@@ -7,6 +7,7 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_DAILY_SCHEDULE = 5
   REPORT_SECTION_DAILY_SCHEDULE_LARGE = 6
   REPORT_SECTION_WEEKLY_SCHEDULE_LARGE = 7
+  REPORT_SECTION_UPCOMING_ABSENCES = 8
   belongs_to :report
 
   acts_as_list scope: :report
@@ -26,7 +27,9 @@ class ReportSection < ApplicationRecord
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
       run_daily_schedule(params)    
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
-      run_weekly_schedule(params)        
+      run_weekly_schedule(params)
+    when ReportSection::REPORT_SECTION_UPCOMING_ABSENCES
+      run_upcoming_absences(params)
     end
   end
 
@@ -47,7 +50,9 @@ class ReportSection < ApplicationRecord
       run_daily_schedule(params) unless @footers.present?
       @footers
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
-      nil    
+      nil
+    when ReportSection::REPORT_SECTION_UPCOMING_ABSENCES
+      nil
     end
   end
 
@@ -67,6 +72,8 @@ class ReportSection < ApplicationRecord
       self.subtitle
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
       subtitle_weekly_schedule(params)
+    when ReportSection::REPORT_SECTION_UPCOMING_ABSENCES
+      subtitle_upcoming_absences(params)
     end      
   end
 
@@ -200,6 +207,13 @@ class ReportSection < ApplicationRecord
     "#{date.strftime("%d/%m/%Y")} to #{(date + 6.days).strftime("%d/%m/%Y")} for #{location_name} #{route_type_name}"
   end
 
+  def subtitle_upcoming_absences(params)
+    date = params[:report_parameters][:date].to_date
+    location = Location.find_by(id: params[:report_parameters][:location_id])
+    location_name = location.present? ? location.name : "All Locations"
+    "From #{date.strftime("%d/%m/%Y")} for #{location_name}"
+  end
+
   def run_daily_schedule(params)
     @footers = []
     start_date = params[:report_parameters][:start_date].to_date
@@ -247,4 +261,24 @@ class ReportSection < ApplicationRecord
     end
     rows
   end
+
+  def run_upcoming_absences(params)
+    date = params[:report_parameters][:date].to_date
+    location = Location.find_by(id: params[:report_parameters][:location_id]) 
+    upcoming_absences = PlannedAbsence.eager_load(:duty_type, employee: [:location]).where("end_date >= ?", date)
+    upcoming_absences = upcoming_absences.where("employees.location_id = ?", location.id) if location.present?
+    upcoming_absences = upcoming_absences.order(:start_date)
+
+    rows = []
+    upcoming_absences.each do |absence|
+      rows << Reports::Absence.new(id: absence.id, 
+                                  name: absence.employee.name,
+                                  start_date: absence.start_date.strftime("%d/%m/%Y"),
+                                  end_date: absence.end_date.strftime("%d/%m/%Y"),
+                                  location: absence.employee.location&.name,
+                                  absence_type: absence.duty_type.description)
+    end
+    rows
+  end
+
 end
