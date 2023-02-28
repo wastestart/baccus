@@ -20,10 +20,10 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to new_user_session_path
   end
 
-  test "should not get index not admin" do
+  test "should get index not admin" do
     sign_in @sarah
     get vehicles_path
-    assert_redirected_to root_path
+    assert_response :success
   end  
 
   test "should get new" do
@@ -35,7 +35,7 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
   test "should create vehicle" do
     sign_in @bob
     assert_difference("Vehicle.count") do
-      post vehicles_path, params: { vehicle: { active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: @vehicle.registration_no } }
+      post vehicles_path, params: { vehicle: { active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: "brand new registration" } }
     end
 
     assert_redirected_to vehicles_path
