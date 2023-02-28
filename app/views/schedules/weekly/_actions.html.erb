@@ -12,6 +12,7 @@
   <div data-dropdown-target="menu" class="hidden absolute right-0 z-10 mt-2 w-64 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
     <div class="py-1" role="none">      
       <%= link_to "Weekly Worksheet", report_path(Report::REPORT_WEEKLY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      
+      <%= link_to "Weekly Worksheet (Large)", report_path(Report::REPORT_WEEKLY_SCHEDULE_LARGE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>            
     </div>         
   </div>
 </div>

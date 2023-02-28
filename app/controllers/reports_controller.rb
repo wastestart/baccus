@@ -57,7 +57,7 @@ class ReportsController < ApplicationController
     end
 
     def report_pdf
-      pdf = Prawn::Document.new(page_size: "A4", page_layout: (@report.page_layout || "landscape").to_sym )
+      pdf = Prawn::Document.new(page_size: (@report.page_size || "A4"), page_layout: (@report.page_layout || "landscape").to_sym )
       
 
       @report.report_sections.each do |section|

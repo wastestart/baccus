@@ -3,6 +3,8 @@ class Report < ApplicationRecord
   REPORT_MONTHLY_PAYROLL = 1
   REPORT_WEEKLY_SCHEDULE = 2
   REPORT_DAILY_SCHEDULE = 3
+  REPORT_DAILY_SCHEDULE_LARGE = 4
+  REPORT_WEEKLY_SCHEDULE_LARGE = 5
 
   acts_as_list
   has_many :report_sections, dependent: :destroy

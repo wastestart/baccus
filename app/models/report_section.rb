@@ -5,6 +5,8 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_ADJUSTMENTS = 3
   REPORT_SECTION_WEEKLY_SCHEDULE = 4
   REPORT_SECTION_DAILY_SCHEDULE = 5
+  REPORT_SECTION_DAILY_SCHEDULE_LARGE = 6
+  REPORT_SECTION_WEEKLY_SCHEDULE_LARGE = 7
   belongs_to :report
 
   acts_as_list scope: :report
@@ -21,6 +23,10 @@ class ReportSection < ApplicationRecord
       run_weekly_schedule(params)
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
       run_daily_schedule(params)
+    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
+      run_daily_schedule(params)    
+    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
+      run_weekly_schedule(params)        
     end
   end
 
@@ -37,6 +43,11 @@ class ReportSection < ApplicationRecord
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
       run_daily_schedule(params) unless @footers.present?
       @footers
+    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
+      run_daily_schedule(params) unless @footers.present?
+      @footers
+    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
+      nil    
     end
   end
 
@@ -52,7 +63,11 @@ class ReportSection < ApplicationRecord
       subtitle_weekly_schedule(params)
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
       self.subtitle
-    end  
+    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
+      self.subtitle
+    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
+      subtitle_weekly_schedule(params)
+    end      
   end
 
   def surpress_title 
@@ -220,12 +235,13 @@ class ReportSection < ApplicationRecord
         @footers << {name: schedule_date, 
                      title: "Maintenance Details for #{schedule_date}", 
                      widths: [100, 659],
-                     array: [["<b>Off Road:</b>", off_roads], 
+                     array: [["<b>On Call:</b>", schedule_maintenance&.on_call_notes],
+                            ["<b>Off Road:</b>", off_roads], 
                             ["<b>Spare Commercial:</b>", spare_commercials],
                             ["<b>Spare Domestic:</b>", spare_domestics],                          
                             ["<b>Spare Drivers:</b>", spare_drivers],                          
-                            ["<b>Spare Helpers:</b>", spare_helpers],
-                            ["<b>On Call:</b>", schedule_maintenance&.on_call_notes]]}
+                            ["<b>Spare Helpers:</b>", spare_helpers]]
+                            }
       
       end                                                                  
     end
