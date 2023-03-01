@@ -12,6 +12,7 @@ export default class extends Controller {
     new SlimSelect({
       select: this.element,
       closeOnSelect: closeOnSelect,
+      allowDeselect: true,
       placeholder: this.placeholderValue
     })
   }
