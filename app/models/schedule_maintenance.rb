@@ -1,4 +1,5 @@
-class ScheduleMaintenance < ApplicationRecord      
+class ScheduleMaintenance < ApplicationRecord    
+  has_paper_trail  
   belongs_to :location
 
   def off_road_vehicle_registration_nos
