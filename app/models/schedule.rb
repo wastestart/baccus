@@ -37,6 +37,8 @@ class Schedule < ApplicationRecord
     create_update_time_log_entry_for(time_log, helper_b, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_b.present?
     create_update_time_log_entry_for(time_log, helper_c, organisation.helper_employee_role, organisation.working_duty_type, organisation.default_break_minutes) if helper_c.present?
     create_update_time_log_entry_for(time_log, trainee, organisation.trainee_employee_role, organisation.trainee_duty_type, organisation.default_break_minutes) if trainee.present?
+
+    remove_unused_time_log_entries_for_schedule
   end
 
   def display_name
@@ -84,6 +86,10 @@ class Schedule < ApplicationRecord
     schedule_exceptions.any? { |sc| sc.planned_absence.employee_id == helper_c_id }
   end
 
+  def employee_on_schedule?(employee)
+    driver_id == employee.id || helper_a_id == employee.id || helper_b_id == employee.id || helper_c_id == employee.id
+  end
+
   def update_schedule_exceptions
     ScheduleException.where(schedule: self).destroy_all
 
@@ -108,9 +114,39 @@ class Schedule < ApplicationRecord
     if time_log_entry.present?
       time_log_entry.update(time_log: time_log)
     else
-      TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type, break_minutes: break_minutes)
+      time_log_entry = TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type, break_minutes: break_minutes)
+      # if this employee has time log entries on different schedules on same day and no time recorded then we might remove them 
+      remove_unused_time_log_entries_for_employee(time_log_entry)
     end
   end
+
+  def remove_unused_time_log_entries_for_employee(time_log_entry)
+    # If this employee has time log entries on different schedules on same day and no time recorded then we might remove them 
+    time_log_entries = TimeLogEntry.eager_load(:schedule).where(employee: time_log_entry.employee_id, time_log: time_log_entry.time_log_id).where.not(id: time_log_entry.id)
+    time_log_entries.each do |t|
+      next if t.start_time.present? || t.start_time.present? || t.complete
+
+      t.destroy unless t.schedule.driver_id == time_log_entry.employee_id || t.schedule.helper_a_id == time_log_entry.employee_id || t.schedule.helper_b_id == time_log_entry.employee_id || t.schedule.helper_c_id == time_log_entry.employee_id || t.schedule.trainee_id == time_log_entry.employee_id
+    end
+  end
+
+  def remove_unused_time_log_entries_for_schedule
+    # If this schedule has time log entries on different schedules on same day and no time recorded then we might remove them
+
+    time_log_entries = TimeLogEntry.eager_load(:time_log).eager_load(:schedule).where(schedule: self)
+    time_log_entries.each do |t|
+
+      next if self.employee_on_schedule?(t.employee)
+      next if t.start_time.present? || t.start_time.present? || t.complete
+      
+      on_other_schedule = Schedule.where(date: t.time_log.date).where("driver_id = ? OR helper_a_id = ? OR helper_b_id = ? OR helper_c_id = ? OR trainee_id = ?", t.employee_id, t.employee_id, t.employee_id, t.employee_id, t.employee_id).exists?
+      
+      t.destroy if on_other_schedule
+    end
+  end
+
+
+
 
   def check_and_create_schedule_exception(planned_absence)
     # Check if the plan occurrence is already covered by an exception

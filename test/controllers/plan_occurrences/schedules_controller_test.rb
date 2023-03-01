@@ -26,6 +26,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
                             helper_b: employees(:three),
                             helper_c: employees(:four),
                             start_date: @start + 1.day)
+
     @plan_two = Plan.create(name: "test plan 2", 
                             active: true, 
                             position: 2, 
@@ -42,8 +43,9 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     @plan_one.create_plan_occurrence_for_date(@start + 1.day)
     @plan_two.create_plan_occurrence_for_date(@start + 1.day) 
 
-    @plan_three = Plan.create(name: "test plan 2", 
+    @plan_three = Plan.create(name: "test plan 3", 
                               active: true, 
+                              position: 3,
                               frequency_type: frequency_types(:one), 
                               waste_type: waste_types(:two), 
                               route_type: route_types(:one), 
@@ -53,7 +55,23 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
                               helper_a: employees(:five),
                               helper_b: nil,
                               helper_c: nil,
-                              start_date: @start)        
+                              start_date: @start)   
+                              
+    @plan_four = Plan.create(name: "test plan 4", 
+                             active: true, 
+                             position: 4,
+                             frequency_type: frequency_types(:one), 
+                             waste_type: waste_types(:two), 
+                             route_type: route_types(:one), 
+                             location: locations(:two), 
+                             vehicle: vehicles(:one),
+                             driver: employees(:three),
+                             helper_a: employees(:five),
+                             helper_b: nil,
+                             helper_c: nil,
+                             start_date: @start)    
+
+     assert @plan_four.valid?, @plan_four.errors.full_messages                          
   end
 
   test "should get new" do
@@ -139,7 +157,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
 
     assert_difference("Schedule.count", 2) do
       assert_difference("TimeLog.count", 2) do
-        assert_difference("TimeLogEntry.count", 9) do
+        assert_difference("TimeLogEntry.count", 8) do
           post plan_occurrences_schedules_path, params: { date: start_date }
         end
       end
@@ -150,7 +168,9 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     @plan_three.create_plan_occurrence_for_date(start_date)
     assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_three).count
     plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_three).first
+    debbie = employees(:four)
     plan_occurrence.update(trainee_id: employees(:trainee).id)
+    plan_occurrence.update(helper_c_id: debbie.id)
 
     assert_difference("Schedule.count", 1) do
       assert_no_difference("TimeLog.count") do
@@ -160,4 +180,66 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
       end
     end
   end  
+
+  test "should remove unused time log entry if move to another schedule" do
+    sign_in @sarah
+    assert_not PlanOccurrence.where(plan_id: @plan_three.id, date: @start).exists?
+    assert_not PlanOccurrence.where(plan_id: @plan_four.id, date: @start).exists?
+
+    @plan_three.create_plan_occurrence_for_date(@start)
+    @plan_four.create_plan_occurrence_for_date(@start)   
+    @plan_three.reload
+    @plan_four.reload
+    plan_occurrence_three = @plan_four.plan_occurrences.where(date: @start).first
+    assert_not_nil plan_occurrence_three    
+    plan_occurrence_four = @plan_three.plan_occurrences.where(date: @start).first
+    assert_not_nil plan_occurrence_four
+
+
+    assert_difference("Schedule.count", 3) do
+      assert_difference("TimeLog.count", 2) do
+        assert_difference("TimeLogEntry.count", 4) do
+          post plan_occurrences_schedules_path, params: { date: @start }
+        end
+      end
+    end    
+
+    plan_occurrence_three.reload
+    plan_occurrence_four.reload
+    schedule_three = plan_occurrence_three.schedule
+    schedule_four = plan_occurrence_four.schedule
+    assert_not_nil plan_occurrence_three.schedule
+    assert_not_nil plan_occurrence_four.schedule
+
+    jessica = employees(:three)
+    debbie = employees(:four)
+
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "on this schedule"
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "on this schedule"
+    
+    schedule_three.update(driver_id: nil)
+    assert_equal 0, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "comes off on cause not on other schedule"
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "stays on cause still on schedule update does not affect this schedule"
+
+    schedule_four.update(driver_id: nil)
+    assert_equal 0, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "still off after previous update"
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "stays on cause not on other schedule"
+
+    schedule_three.update(driver_id: jessica.id)
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "goes on cause added to this schedule"
+    assert_equal 0, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "comes on cause not on other schedule"   
+    
+    schedule_three.update(driver_id: debbie.id)
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: debbie).count, "stays on cause not on another schedule"    
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "stays on cause not on another schedule"
+    assert_equal 0, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "not affected by change"   
+    
+    time_log_entry = TimeLogEntry.where(schedule: schedule_three, employee: jessica)
+    time_log_entry.update(start_time: Time.now, end_time: Time.now + 1.hour)
+    schedule_four.update(driver_id: jessica.id)
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: debbie).count, "stays on cause not on another schedule"    
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "stays on cause time recorded"
+    assert_equal 1, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "added cause added to the schedule"       
+  end 
+
 end
