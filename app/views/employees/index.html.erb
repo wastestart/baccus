@@ -53,7 +53,7 @@
             <%= link_to employee.mobile_no.to_s, employee_path(employee), class: "block" %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.created_at.strftime("%d/%m/%y"), employee_path(employee), class: "block" %>        
+            <%= link_to employee.created_at.strftime("%d/%m/%Y"), employee_path(employee), class: "block" %>        
           <% end %>             
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.active) %>

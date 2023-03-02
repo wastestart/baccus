@@ -87,7 +87,7 @@ class Schedule < ApplicationRecord
   end
 
   def employee_on_schedule?(employee)
-    driver_id == employee.id || helper_a_id == employee.id || helper_b_id == employee.id || helper_c_id == employee.id
+    driver_id == employee.id || helper_a_id == employee.id || helper_b_id == employee.id || helper_c_id == employee.id || trainee_id == employee.id
   end
 
   def update_schedule_exceptions

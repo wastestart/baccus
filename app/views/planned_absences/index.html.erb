@@ -51,13 +51,13 @@
             <%= link_to planned_absence.duty_type.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.start_date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+            <%= link_to planned_absence.start_date.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.end_date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+            <%= link_to planned_absence.end_date.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>  
           <% row.with_cell small_visible: false do %>
-            <%= link_to planned_absence.created_at.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+            <%= link_to planned_absence.created_at.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>            
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
