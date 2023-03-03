@@ -157,7 +157,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
 
     assert_difference("Schedule.count", 2) do
       assert_difference("TimeLog.count", 2) do
-        assert_difference("TimeLogEntry.count", 8) do
+        assert_difference("TimeLogEntry.count", 9) do
           post plan_occurrences_schedules_path, params: { date: start_date }
         end
       end
@@ -174,7 +174,7 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
 
     assert_difference("Schedule.count", 1) do
       assert_no_difference("TimeLog.count") do
-        assert_difference("TimeLogEntry.count", 3) do
+        assert_difference("TimeLogEntry.count", 4) do
           post plan_occurrences_schedules_path, params: { date: start_date }
         end
       end

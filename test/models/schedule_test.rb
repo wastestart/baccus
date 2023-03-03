@@ -107,4 +107,37 @@ class ScheduleTest < ActiveSupport::TestCase
     assert_equal 2, @schedule_today.schedule_exceptions.count
     assert_equal 1, @schedule_tomorrow.schedule_exceptions.count
   end  
+
+  test "employee on schedule" do
+    assert @schedule_today.employee_on_schedule?(@employee_one)
+    assert_not @schedule_today.employee_on_schedule?(@employee_three)
+    assert_not @schedule_today.employee_on_schedule?(@employee_four)
+    assert_not @schedule_today.employee_on_schedule?(@employee_five)
+
+    @schedule_today.update(helper_b: @employee_three)
+    assert @schedule_today.employee_on_schedule?(@employee_three)
+
+    @schedule_today.update(helper_b: @employee_five)
+    assert @schedule_today.employee_on_schedule?(@employee_five)
+    assert_not @schedule_today.employee_on_schedule?(@employee_three)
+
+    @schedule_today.update(driver: nil)
+    assert_not @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_a: @employee_one)
+    assert @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_a: nil)
+    assert_not @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_b: @employee_one)
+    assert @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_b: nil)
+    assert_not @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_c: @employee_one)
+    assert @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(helper_c: nil)
+    assert_not @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(trainee: @employee_one)
+    assert @schedule_today.employee_on_schedule?(@employee_one)
+    @schedule_today.update(trainee: nil)
+    assert_not @schedule_today.employee_on_schedule?(@employee_one)
+  end
 end
