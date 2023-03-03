@@ -15,22 +15,27 @@ class TimeLogEntriesController < ApplicationController
 
   def new
     organisation = Organisation.first
-    @time_log_entry = TimeLogEntry.new(time_log_id: params[:time_log_id], break_minutes: organisation&.default_break_minutes)
+    schedule_id = params[:schedule_id]
+    @path = schedule_id.present? ? schedule_time_log_time_log_entries_path(schedule_id) : time_log_time_log_entries_path
+    @time_log_entry = TimeLogEntry.new(time_log_id: params[:time_log_id], break_minutes: organisation&.default_break_minutes, schedule_id: schedule_id)
   end
 
   def create
     @time_log_entry = TimeLogEntry.new(time_log_entry_params)
     @time_log_entry.time_log_id = params[:time_log_id]
+    schedule_id = params[:schedule_id]
+    post_path = schedule_id.present? ? schedule_time_log_time_log_entries_path(schedule_id) : time_log_time_log_entries_path
+    redirect_path = schedule_id.present? ? edit_schedule_time_log_path(schedule_id, @time_log_entry.time_log_id) : edit_time_log_path(@time_log_entry.time_log_id)
 
     respond_to do |format| 
       if @time_log_entry.save
-        format.html { redirect_to edit_time_log_path(@time_log_entry.time_log_id), notice: "Time log entry was successfully created." }
+        format.html { redirect_to redirect_path, notice: "Time log entry was successfully created." }
         format.json { render :show, status: :created, location: @time_log_entry }
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @time_log_entry.errors, status: :unprocessable_entity }
         # add this line...
-        format.turbo_stream { render turbo_stream: turbo_stream.replace('time-log-entry-form', partial: 'form', locals: {time_log_entry: @time_log_entry}), status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('time-log-entry-form', partial: 'form', locals: {time_log_entry: @time_log_entry, path: post_path}), status: :unprocessable_entity }
       end
     end
   end

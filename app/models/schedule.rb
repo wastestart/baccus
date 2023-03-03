@@ -13,6 +13,7 @@ class Schedule < ApplicationRecord
   delegate :waste_type, to: :plan, allow_nil: true
   delegate :route_type, to: :plan, allow_nil: true
   has_many :time_log_entries, dependent: :destroy
+  has_many :time_logs, through: :time_log_entries
   has_many :schedule_exceptions, dependent: :destroy
 
   validates :date, presence: true

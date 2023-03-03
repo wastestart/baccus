@@ -32,3 +32,19 @@ two:
   start_date: 2022-12-09
   end_date: 2022-12-09
   position: 2
+
+three:
+  name: MyString
+  route_type: two
+  waste_type: two
+  location: one
+  vehicle: 
+  driver: 
+  helper_a: 
+  helper_b: 
+  helper_c: 
+  active: false
+  frequency_type: two
+  start_date: 2022-12-09
+  end_date: 2022-12-09
+  position: 3  

@@ -16,6 +16,7 @@ class TimeLogsController < ApplicationController
 
   # GET /time_logs/1/edit
   def edit
+    @close_path = @schedule.present? ? schedules_path : time_logs_path
   end
 
   # PATCH/PUT /time_logs/1 or /time_logs/1.json
@@ -40,11 +41,19 @@ class TimeLogsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_time_log
-      base_query = TimeLogEntry.where(time_log_id: params[:id])
-      @query, page = ransack_query(base_query, "", {}, ["complete_not_eq"])
-      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).merge(@query.result).find_by(id: params[:id])
-      # if user selects incompatible filters, the query will return no results so return this time log instead
-      @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find_by(id: params[:id]) if @time_log.nil?
+      schedule_id = params[:schedule_id]
+
+      if schedule_id.present?
+        @schedule = Schedule.find_by(id: schedule_id)
+        base_query = TimeLogEntry.where(time_log_id: params[:id]).where(schedule_id: schedule_id)
+        @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).merge(base_query).find_by(id: params[:id])
+      else 
+        base_query = TimeLogEntry.where(time_log_id: params[:id])
+        @query, page = ransack_query(base_query, "", {}, ["complete_not_eq"])
+        @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).merge(@query.result).find_by(id: params[:id])
+        # if user selects incompatible filters, the query will return no results so return this time log instead
+        @time_log = TimeLog.eager_load(time_log_entries: [:employee, :schedule]).find_by(id: params[:id]) if @time_log.nil?
+      end
     end
 
     # do this once here as it's used in the detail form and the form is rendered multiple times

@@ -5,7 +5,7 @@ class SchedulesController < ApplicationController
 
   # GET /schedules or /schedules.json
   def index
-    @query, page = ransack_query(Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]), "name asc", {active_eq: 1})
+    @query, page = ransack_query(Schedule.includes(:time_logs).eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]), "name asc", {active_eq: 1})
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 

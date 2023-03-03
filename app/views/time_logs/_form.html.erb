@@ -7,11 +7,10 @@
       <%= render "time_log_entry_fields_header" %>
       <%= turbo_frame_tag "#{dom_id(time_log)}_time_log_entries" do %>
         <!-- if user selects filter that results in nothing then do not display this --> 
-        <% unless query.result.length == 0 %>
+
           <%= form.fields_for :time_log_entries, form.object.time_log_entries.sort_by{ |p| [p.schedule&.name || "", p.employee&.name || "" ] } do |time_log_entry| %>
             <%= render "time_log_entry_fields", form: time_log_entry, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select %>
           <% end %>
-        <% end %>
       <% end %>
       <div class="grid grid-cols-3 gap-4 mt-2">
         <div class="col-span-2" >
@@ -26,7 +25,7 @@
   </div>
   <div class="bg-white py-3 flex justify-between max-w-lg">
     <div> 
-      <%= render Forms::ButtonCancelComponent.new(time_logs_path, "Close") %>         
+      <%= render Forms::ButtonCancelComponent.new(close_path, "Close") %>         
     </div>
   </div>    
 <% end %>

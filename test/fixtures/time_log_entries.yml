@@ -19,3 +19,13 @@ two:
   employee_role: two
   duty_type: two
   hours_worked: 9.99
+
+three:
+  time_log: one
+  schedule: three
+  employee: three
+  start_time: 2022-12-13 14:45:01
+  end_time: 2022-12-13 14:45:01
+  employee_role: one
+  duty_type: one
+  hours_worked: 9.99

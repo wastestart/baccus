@@ -1,10 +1,10 @@
-<%= form_with(model: [time_log_entry.time_log, time_log_entry], id: "time-log-entry-form", autocomplete: "off") do |form| %>
+<%= form_with(model: [time_log_entry.time_log, time_log_entry], url: path, id: "time-log-entry-form", autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(time_log_entry) %>
   <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
     <div class="grid grid-cols-4 gap-4" data-controller="hours">         
       <div class="col-span-2">
         <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule") do |field| %>
-          <% field.with_input_select(read_only: form.object.schedule_id.present?, options: @schedules_for_select, include_blank: true) %>
+          <% field.with_input_select(read_only: form.object.persisted?, options: @schedules_for_select, include_blank: true) %>
         <% end %>   
       </div>
       <div class="col-span-2">

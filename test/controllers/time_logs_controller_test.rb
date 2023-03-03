@@ -5,6 +5,7 @@ class TimeLogsControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     @time_log = time_logs(:one)
+    @schedule = schedules(:one)
     @sarah = users(:sarah)
   end
 
@@ -23,7 +24,22 @@ class TimeLogsControllerTest < ActionDispatch::IntegrationTest
   test "should get edit" do
     sign_in @sarah
     get edit_time_log_path(@time_log)
+    time_log = assigns(:time_log)
+    assert_equal 2, time_log.time_log_entries.length
     assert_response :success
+    assert_select "form[action=?]", "/time_logs/#{@time_log.id}/edit"
+    assert_select "a[href=?]", "/time_logs"
+  end
+
+  test "should get edit from schedule" do
+    sign_in @sarah
+    get edit_schedule_time_log_path(@schedule, @time_log)
+    time_log = assigns(:time_log)
+    assert_equal 1, time_log.time_log_entries.length    
+    assert_response :success
+    # no search on this form
+    assert_select "form[action=?]", "/time_logs/#{@time_log.id}/edit", false
+    assert_select "a[href=?]", "/schedules"
   end
 
   test "should update time_log" do

@@ -58,7 +58,10 @@ Rails.application.routes.draw do
     resource :vehicle, only: [:edit, :update, :show], controller: "schedules/vehicle"
     resource :helper_a, only: [:edit, :update, :show], controller: "schedules/helper_a"
     resource :helper_b, only: [:edit, :update, :show], controller: "schedules/helper_b"
-    resource :helper_c, only: [:edit, :update, :show], controller: "schedules/helper_c"        
+    resource :helper_c, only: [:edit, :update, :show], controller: "schedules/helper_c"     
+    resources :time_logs, only: [:edit] do
+      resources :time_log_entries, only: [:new, :create]
+    end
   end
   resource :batch_schedule, only: [:edit, :new, :create]
   resources :schedule_maintenances, only: [:new, :edit, :update]
