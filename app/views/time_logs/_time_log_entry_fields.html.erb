@@ -1,7 +1,7 @@
 
   <%= content_tag :div, data: { new_record: form.object.new_record? } do %>
     <%= turbo_stream_from "time_log_entry_#{form.object.id}"%>
-    <div class="grid grid-cols-11">
+    <div class="grid grid-cols-12">
       <div class="col-span-2 border-b border-r border-dashed px-1">
         <%= render Forms::FieldComponent.new(form, :schedule_id, label: "Schedule", label_class: "sr-only") do |field| %>
           <% field.with_input_select(read_only: form.object.schedule_id.present?,options: schedules_for_select, include_blank: true) %>
@@ -17,7 +17,7 @@
           <% field.with_input_select(options: employee_roles_for_select, include_blank: true) %>
         <% end %>
       </div>    
-      <div class="border-b border-r border-dashed px-1">
+      <div class="col-span-2 border-b border-r border-dashed px-1">
         <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Duty", label_class: "sr-only") do |field| %>
           <% field.with_input_select(options: duty_types_for_select, include_blank: true) %>
         <% end %>
