@@ -7,6 +7,8 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     @adjustment = adjustments(:one)
     @sarah = users(:sarah)
     @employee = employees(:five)
+    @date = Date.today
+    @date_as_i = @date.to_time.to_i
   end
 
   test "should get index" do
@@ -50,6 +52,16 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     assert_equal @employee, adjustment.employee
   end  
 
+  test "should get new date" do
+    sign_in @sarah
+    get new_date_adjustment_path(@date_as_i)
+    assert_response :success
+    adjustment = assigns(:adjustment)
+    url = assigns(:url)
+    assert_equal date_adjustments_path, url
+    assert_equal @date, adjustment.date
+  end
+
   test "should not get new" do
     get new_adjustment_path
     assert_redirected_to new_user_session_path
@@ -71,7 +83,16 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     end
 
     assert_redirected_to employee_path(@adjustment.employee, {tab: "adjustments"})
-  end  
+  end
+  
+  test "should create adjustment - date" do
+    sign_in @sarah
+    assert_difference("Adjustment.count") do
+      post date_adjustments_path(@date_as_i), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: @adjustment.amount, date: @date, details: @adjustment.details, employee_id: @adjustment.employee_id, spoke_to: @adjustment.spoke_to } }
+    end
+
+    assert_redirected_to schedules_path
+  end
 
   test "should not create adjustment" do
     assert_no_difference("Adjustment.count") do
@@ -93,7 +114,20 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
     url = assigns(:url)
     assert_equal employee_adjustment_path(@adjustment.employee, @adjustment), url
-  end  
+  end
+
+  test "should get edit - date" do
+    sign_in @sarah
+    get edit_date_adjustment_path(@date_as_i, @adjustment)
+    assert_response :success
+    url = assigns(:url)
+    assert_equal date_adjustment_path(@date_as_i, @adjustment), url
+  end
+  
+  test "should not get edit" do
+    get edit_adjustment_path(@adjustment)
+    assert_redirected_to new_user_session_path
+  end
 
   test "should update adjustment" do
     sign_in @sarah
@@ -111,6 +145,17 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     new_amount = @adjustment.amount + 1.55
     patch employee_adjustment_path(@adjustment.employee, @adjustment), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: new_amount, date: @adjustment.date, details: "new details", employee_id: @adjustment.employee_id, spoke_to: "new spoke to" } }
     assert_redirected_to employee_path(@adjustment.employee, {tab: "adjustments"})
+    @adjustment.reload
+    assert_equal new_amount, @adjustment.amount
+    assert_equal "new details", @adjustment.details
+    assert_equal "new spoke to", @adjustment.spoke_to
+  end
+
+  test "should update adjustment - date" do
+    sign_in @sarah
+    new_amount = @adjustment.amount + 1.55
+    patch date_adjustment_path(@date_as_i, @adjustment), params: { adjustment: { adjustment_reason_id: @adjustment.adjustment_reason_id, amount: new_amount, date: @adjustment.date, details: "new details", employee_id: @adjustment.employee_id, spoke_to: "new spoke to" } }
+    assert_redirected_to schedules_path
     @adjustment.reload
     assert_equal new_amount, @adjustment.amount
     assert_equal "new details", @adjustment.details

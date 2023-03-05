@@ -1,5 +1,6 @@
 class PlannedAbsencesController < ApplicationController
   include EmployeeConcern
+  include DateParamsConcern
   before_action :authenticate_user!
   before_action :set_planned_absence, only: %i[ edit update ]
   before_action :set_employee, only: %i[ index new create edit update]
@@ -15,14 +16,29 @@ class PlannedAbsencesController < ApplicationController
 
   # GET /planned_absences/new
   def new
-    @planned_absence = PlannedAbsence.new
+    @date = date_from_date_id
+    @planned_absence = PlannedAbsence.new(start_date: @date, end_date: @date)
     @planned_absence.employee_id = @employee.id if @employee.present?
-    @url = @employee.present? ? employee_planned_absences_path(@employee) : planned_absences_path
+    @url = case 
+              when @employee.present?
+                employee_planned_absences_path(@employee)
+              when @date.present?
+                date_planned_absences_path(params[:date_id])
+              else
+                planned_absences_path
+           end
   end
 
   # GET /planned_absences/1/edit
   def edit
-    @url = @employee.present? ? employee_planned_absence_path(@employee, @planned_absence) : planned_absence_path(@planned_absence)
+    @url = case 
+             when @employee.present?
+               employee_planned_absence_path(@employee, @planned_absence)
+             when params[:date_id].present?
+               date_planned_absence_path(params[:date_id], @planned_absence)
+             else
+               planned_absence_path(@planned_absence)
+          end    
   end
 
   # POST /planned_absences or /planned_absences.json
@@ -67,6 +83,13 @@ class PlannedAbsencesController < ApplicationController
     end
 
     def save_redirect_path 
-      @employee.present? ? employee_path(@employee, {tab: "absences"}) : planned_absences_path
+      case 
+        when @employee.present?
+          employee_path(@employee, {tab: "absences"})
+        when params[:date_id].present?
+          schedules_path
+        else
+          planned_absences_path
+      end
     end
 end

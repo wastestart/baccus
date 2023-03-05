@@ -1,0 +1,44 @@
+<%= turbo_frame_tag "day_adjustments" do %>
+  <div class="sm:rounded-lg">
+    <div class="mt-6 ml-1">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold leading-6 text-gray-900">Adjustments - <%= @date.strftime("%d/%m/%Y") %></h3>
+        <%= render(PrimaryExtraSmallButtonComponent.new(title: "New", path: new_date_adjustment_path(@date.to_time.to_i), data: { action: "click->modal#open", turbo_stream: "" } )) %>
+      </div>
+      <div class="mt-1">
+        <div class="relative z-0 overflow-hidden">
+          <%= render Tables::TableComponent.new do |table| %>  
+            <% table.with_header small_visible: false, tight: true do |header| %>
+              Employee
+            <% end %>   
+            <% table.with_header small_visible: false, tight: true do |header| %>
+              Reason
+            <% end %>   
+            <% table.with_header small_visible: false, tight: true do |header| %>
+              Amount
+            <% end %>               
+            <% table.with_header align: :right do %>
+              <span class="sr-only">Actions</span>
+            <% end %>            
+            <% @adjustments.each do |adjustment| %>
+              <% table.with_row do |row| %>   
+                <% row.with_cell primary: true, tight: true do %>
+                  <%= adjustment.employee.name %>        
+                <% end %>          
+                <% row.with_cell tight: true do %>
+                  <%= adjustment.adjustment_reason.description %>        
+                <% end %>
+                <% row.with_cell tight: true do %>
+                  <%= adjustment.amount %>        
+                <% end %>                
+                <% row.with_cell tight: true do %>
+                  <%= render LinkComponent.new("Edit", edit_date_adjustment_path(@date.to_time.to_i, adjustment.id), data: { action: "click->modal#open", turbo_stream: "" }) %>  
+                <% end %>                
+              <% end %>
+            <% end %>            
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>

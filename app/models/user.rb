@@ -1,8 +1,10 @@
 class User < ApplicationRecord
+  SCHEDULE_ABSENCE_TOGGLE = "schedule_absence_toggle"
   has_paper_trail
   # Keep track of ransack search parameters to reset after edit for example
   kredis_hash :index_settings
   kredis_hash :index_searches
+  kredis_hash :page_toggles, typed: :boolean
 
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
@@ -17,5 +19,14 @@ class User < ApplicationRecord
     #then put our own check to determine "active" state using 
     #the "active" column we added
     super and self.active?
-  end  
+  end
+
+  def get_toggle_setting(key)
+    page_toggles[key] || false
+  end
+
+  def update_toggle_setting(key)
+    value = get_toggle_setting(key)
+    page_toggles.update(key => !value)
+  end
 end

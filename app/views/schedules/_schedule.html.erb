@@ -27,7 +27,7 @@
   <% row.with_cell small_visible: false, background_class: helper_background_class, tight: false  do %>
     <%= schedule.helper_number %>         
   <% end %>    
-  <% row.with_cell small_visible: false do %>
+  <% row.with_cell toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <% if schedule.trainee_id.present? %>
       <div title="<%= schedule.trainee.name %>" class="inline">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
@@ -36,13 +36,13 @@
       </div>
     <% end %>
   <% end %>  
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <%= schedule.schedule_weighings_total %>        
   <% end %>     
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <%= schedule.schedule_weighings_count %>         
   <% end %>           
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
   <% end %>       
   <% row.with_cell small_visible: false, tight: false do %>

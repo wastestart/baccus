@@ -1,59 +1,86 @@
 
-<%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Please confirm staffing on each schedule. You can edit vehicle, driver and helpers from this screen click on the name you want to change.")) do |c| %>
-  <% c.search_form do %>
-    <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true, route_type_filter: true, route_type_filter_override: "plan_occurrence_plan_route_type_id_eq" %>
-  <% end %>
-  <% c.actions do %>
-    <%= render "actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.plan_occurrence_plan_route_type_id_eq, maintenance_paths: @maintenance_paths %>
-  <% end %>
-  <%= turbo_frame_tag "schedules" do %>
-    <%= render Tables::TableComponent.new do |table| %>  
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :position, "Pos") %>
-      <% end %>        
-      <% table.with_header tight: false do |header| %>
-        <% sort_link(@query, :name, "Name") %>
-      <% end %>    
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :plan_occurrence_plan_waste_type_description, "Waste") %>
-      <% end %>         
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
-      <% end %>
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :driver_last_name, "Driver") %>
-      <% end %>
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :helper_a_last_name, "Helper A") %>
-      <% end %>      
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :helper_b_last_name, "Helper B") %>
-      <% end %> 
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :helper_c_last_name, "Helper C") %>
-      <% end %>  
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :helper_number, "H #") %>
-      <% end %>      
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :trainee_id, "T") %>
-      <% end %>         
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :scheduled_weighings_total, "Weight") %>
-      <% end %>        
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <% sort_link(@query, :schedule_weighings_count, "# Weigh") %>
-      <% end %>         
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        Notes
-      <% end %>     
-      <% table.with_header small_visible: false, tight: false do |header| %>
-        <span class="sr-only">Edit Time</span>
-      <% end %>                                   
-      <% @schedules.each do |schedule| %>
-        <%= render "schedule", table: table, schedule: schedule, off_road_vehicles: @off_road_vehicles %>
+<div data-controller='toggle' class="m-2">
+  <%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Please confirm staffing on each schedule. You can edit vehicle, driver and helpers from this screen click on the name you want to change.")) do |c| %>
+
+    <% c.search_form do %>
+      <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true, route_type_filter: true, route_type_filter_override: "plan_occurrence_plan_route_type_id_eq" %>
+    <% end %>
+    <% c.actions do %>
+      <%= render "actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.plan_occurrence_plan_route_type_id_eq, maintenance_paths: @maintenance_paths %>
+      <%= button_to user_toggles_path(current_user, {key: User::SCHEDULE_ABSENCE_TOGGLE}), data: {"turbo-method": "post", action: "click->toggle#toggle touch->toggle#toggle"}, class: "ml-2 bg-gray-200 inline-flex w-full justify-center rounded-md border border-gray-300 bg-white py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-100" do %>
+        <!-- Heroicon name: mini/chevron-down -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+          <path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z" clip-rule="evenodd" />
+          <path fill-rule="evenodd" d="M6 10a.75.75 0 01.75-.75h9.546l-1.048-.943a.75.75 0 111.004-1.114l2.5 2.25a.75.75 0 010 1.114l-2.5 2.25a.75.75 0 11-1.004-1.114l1.048-.943H6.75A.75.75 0 016 10z" clip-rule="evenodd" />
+        </svg>
       <% end %>
     <% end %>
-    <%= render PagyPaginatorComponent.new(id: "schedules", pagy: @pagy) %>
-  <% end %>  
-<% end %>
+    <div class="relative z-0 flex flex-1 overflow-hidden">
+      <main class="relative z-0 flex-1  focus:outline-none">
+        <%= turbo_frame_tag "schedules" do %>    
+          <%= render Tables::TableComponent.new do |table| %>  
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :position, "Pos") %>
+            <% end %>        
+            <% table.with_header tight: false do |header| %>
+              <% sort_link(@query, :name, "Name") %>
+            <% end %>    
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :plan_occurrence_plan_waste_type_description, "Waste") %>
+            <% end %>         
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
+            <% end %>
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :driver_last_name, "Driver") %>
+            <% end %>
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_a_last_name, "Helper A") %>
+            <% end %>      
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_b_last_name, "Helper B") %>
+            <% end %> 
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_c_last_name, "Helper C") %>
+            <% end %>  
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_number, "H #") %>
+            <% end %>      
+            <% table.with_header  tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+              <% sort_link(@query, :trainee_id, "T") %>
+            <% end %>         
+            <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+              <% sort_link(@query, :scheduled_weighings_total, "Weight") %>
+            <% end %>        
+            <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+              <% sort_link(@query, :schedule_weighings_count, "# Weigh") %>
+            <% end %>         
+            <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+              Notes
+            <% end %>     
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <span class="sr-only">Edit Time</span>
+            <% end %>                                   
+            <% @schedules.each do |schedule| %>
+              <%= render "schedule", table: table, schedule: schedule, off_road_vehicles: @off_road_vehicles %>
+            <% end %>
+          <% end %>
+          <%= render PagyPaginatorComponent.new(id: "schedules", pagy: @pagy) %>
+        <% end %>  
+      </main>
+      <aside data-toggle-target='toggleable' class="relative <%= toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) %> ml-2 w-96 flex-shrink-0 overflow-y-auto border-l border-gray-200 divide-y-2 divide-dashed">
+        <div class="mb-4">
+          <%= turbo_frame_tag "day_planned_absences", src: planned_absences_days_path(params: {date: @query.date_eq, location_id: @query.location_id_eq }), loading: "lazy" do %>
+            <p class="text-lg font-semibold text-green-900">loading</p>
+          <% end %>
+        </div>
+        <div>
+          <%= turbo_frame_tag "day_adjustments", src: adjustments_days_path(params: {date: @query.date_eq, location_id: @query.location_id_eq }), loading: "lazy" do %>
+            <p class="text-lg font-semibold text-green-900">loading</p>
+          <% end %>        
+        </div>
+      </aside>
+    </div>      
+
+  <% end %>
+</div>

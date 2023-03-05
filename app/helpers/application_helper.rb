@@ -22,4 +22,14 @@ module ApplicationHelper
       "scheduler_logo.ico"
     end
   end
+
+
+  def toggle_class(key)
+    current_user.get_toggle_setting(key) ? "" : "hidden"
+  end
+
+  # if want state to be reveresed of toggle_class (i.e. hidden if true)
+  def reverse_toggle_class(key)
+    current_user.get_toggle_setting(key) ? "hidden" : ""
+  end  
 end

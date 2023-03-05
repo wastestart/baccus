@@ -1,11 +1,13 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
-  get 'planned_absence_exceptions/index'
+  namespace :adjustments do
+    get 'days/index'
+  end
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
- 
+
   devise_for :users, controllers: { sessions: 'users/sessions', registrations: 'users/registrations' }
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
@@ -13,7 +15,9 @@ Rails.application.routes.draw do
   get 'about/index'
   
   resources :dashboards, only: [:index]
-  resources :users, only: [:index, :update]
+  resources :users, only: [:index, :update] do
+    post :toggles, :to => 'users/toggles#update'
+  end
 
   # Only allow one organisation to be created
   resources :organisations, only: [:edit, :update]
@@ -40,10 +44,20 @@ Rails.application.routes.draw do
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create]
   end
+  
   resources :planned_absences, except: [:destroy, :show] do
     resources :planned_absence_exceptions, only: [:index]
   end
+  resources :planned_absences_days, only: [:index], controller: "planned_absences/days"
+  
   resources :adjustments, except: [:destroy, :show]
+  resources :adjustments_days, only: [:index], controller: "adjustments/days"
+
+  resources :dates, except: [:index, :show, :edit, :new, :update, :create, :destroy] do 
+    resources :planned_absences, only: [:edit, :update, :new, :create]
+    resources :adjustments, only: [:edit, :update, :new, :create]
+  end
+
 
   # Plans and Schedules
   resources :plans, except: [:destroy]

@@ -1,0 +1,2 @@
+module PlannedAbsences::DayHelper
+end

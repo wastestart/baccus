@@ -13,6 +13,7 @@ import NestedFormController from "./nested_form_controller"
 import HoursController from "./hours_controller"
 import VisibilityController from "./visibility_controller"
 import SlimController from "./slim_controller"
+import Toggle from "./toogle_controller"
 application.register("reason", ReasonController)
 application.register("autofocus", AutofocusController)
 application.register("modal", ModalController)
@@ -22,12 +23,13 @@ application.register("nested-form", NestedFormController)
 application.register("hours", HoursController)
 application.register("visibility", VisibilityController)
 application.register("slim", SlimController)
+application.register("toggle", Toggle)
 
 // Import and register all TailwindCSS Components
-import { Alert, Dropdown, Tabs, Popover, Toggle, Slideover } from "tailwindcss-stimulus-components"
+import { Alert, Dropdown, Tabs, Popover, Slideover } from "tailwindcss-stimulus-components"
 application.register('alert', Alert)
 application.register('dropdown', Dropdown)
 application.register('tabs', Tabs)
 application.register('popover', Popover)
-application.register('toggle', Toggle)
+// application.register('toggle', Toggle)
 application.register('slideover', Slideover)

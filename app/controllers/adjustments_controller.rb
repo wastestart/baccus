@@ -1,5 +1,6 @@
 class AdjustmentsController < ApplicationController
   include EmployeeConcern
+  include DateParamsConcern
   before_action :authenticate_user!
   before_action :set_adjustment, only: %i[ show edit update destroy ]
   before_action :set_employee, only: %i[ index new create edit update]
@@ -15,14 +16,29 @@ class AdjustmentsController < ApplicationController
 
   # GET /adjustments/new
   def new
-    @adjustment = Adjustment.new
+    @date = date_from_date_id
+    @adjustment = Adjustment.new(date: @date)
     @adjustment.employee_id = @employee.id if @employee.present?
-    @url = @employee.present? ? employee_adjustments_path(@employee) : adjustments_path    
+    @url = case 
+              when @employee.present? 
+                employee_adjustments_path(@employee) 
+              when params[:date_id].present?
+                date_adjustments_path
+              else
+                adjustments_path    
+              end
   end
 
   # GET /adjustments/1/edit
   def edit
-    @url = @employee.present? ? employee_adjustment_path(@employee, @adjustment) : adjustment_path(@adjustment)    
+    @url = case 
+            when @employee.present? 
+              employee_adjustment_path(@employee, @adjustment)
+            when params[:date_id].present?
+              date_adjustment_path(params[:date_id], @adjustment)
+            else 
+              adjustment_path(@adjustment)    
+            end
   end
 
   # POST /adjustments or /adjustments.json
@@ -82,6 +98,13 @@ class AdjustmentsController < ApplicationController
     end
 
     def save_redirect_path 
-      @employee.present? ? employee_path(@employee, {tab: "adjustments"}) : adjustments_path
+      case 
+        when @employee.present?  
+          employee_path(@employee, {tab: "adjustments"})
+        when params[:date_id].present?
+          schedules_path
+        else
+          adjustments_path
+      end
     end    
 end
