@@ -115,6 +115,8 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal plan_occurrence, schedule.plan_occurrence
     assert_equal 76, schedule.position
     assert_equal 2, schedule.helper_number    
+    assert_equal waste_types(:one).id, schedule.waste_type_id
+    assert_equal route_types(:one).id, schedule.route_type_id
   end
 
 

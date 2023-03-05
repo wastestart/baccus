@@ -18,6 +18,16 @@
         <% end %>
       </div>        
       <div class="" >
+        <%= render Forms::FieldComponent.new(form, :route_type_id, label: "Route Type") do |field| %>
+          <% field.with_input_select(options: route_types_for_select(form.object.route_type_id), include_blank: true, required: true) %>
+        <% end %>
+      </div>            
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :waste_type_id, label: "Waste Type") do |field| %>
+          <% field.with_input_select(options: waste_types_for_select(form.object.waste_type_id), include_blank: true, required: true) %>
+        <% end %>
+      </div>
+      <div class="" >
         <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle") do |field| %>
           <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
         <% end %>
@@ -25,6 +35,11 @@
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Driver") %>
         <%= form.select :driver_id, employees_for_select(form.object.driver_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
+      </div>    
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :position, label: "Display Position") do |field| %>
+          <% field.with_input_number %>
+        <% end %>      
       </div>
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Helper A") %>

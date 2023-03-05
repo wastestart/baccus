@@ -14,6 +14,8 @@ one:
   name: MyString
   plan_modification_reason: one
   location: one
+  waste_type: one
+  route_type: one
 
 two:
   plan_occurrence: two
@@ -29,6 +31,8 @@ two:
   name: MyString
   plan_modification_reason: two
   location: one
+  waste_type: two
+  route_type: two  
 
 three:
   plan_occurrence: three
@@ -44,4 +48,6 @@ three:
   name: MyString
   plan_modification_reason: one
   location: one
+  waste_type: one
+  route_type: one
 

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_02_28_161829) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_05_194201) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -312,6 +312,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_28_161829) do
     t.boolean "has_helper_numbers", default: false
     t.integer "schedule_exceptions_count", default: 0, null: false
     t.bigint "trainee_id"
+    t.bigint "waste_type_id"
+    t.bigint "route_type_id"
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"
@@ -320,8 +322,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_28_161829) do
     t.index ["location_id"], name: "index_schedules_on_location_id"
     t.index ["plan_modification_reason_id"], name: "index_schedules_on_plan_modification_reason_id"
     t.index ["plan_occurrence_id"], name: "index_schedules_on_plan_occurrence_id"
+    t.index ["route_type_id"], name: "index_schedules_on_route_type_id"
     t.index ["trainee_id"], name: "index_schedules_on_trainee_id"
     t.index ["vehicle_id"], name: "index_schedules_on_vehicle_id"
+    t.index ["waste_type_id"], name: "index_schedules_on_waste_type_id"
   end
 
   create_table "suppliers", force: :cascade do |t|
@@ -472,7 +476,9 @@ ActiveRecord::Schema[7.0].define(version: 2023_02_28_161829) do
   add_foreign_key "schedules", "locations"
   add_foreign_key "schedules", "plan_modification_reasons"
   add_foreign_key "schedules", "plan_occurrences"
+  add_foreign_key "schedules", "route_types"
   add_foreign_key "schedules", "vehicles"
+  add_foreign_key "schedules", "waste_types"
   add_foreign_key "time_log_entries", "duty_types"
   add_foreign_key "time_log_entries", "employee_roles"
   add_foreign_key "time_log_entries", "employees"

@@ -3,11 +3,11 @@ require "test_helper"
 class ScheduleTest < ActiveSupport::TestCase
 
   def setup
-    @new_schedule = Schedule.new(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), helper_number: 1)
+    @new_schedule = Schedule.new(date: Date.today, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), helper_number: 1, waste_type: waste_types(:one), route_type: route_types(:one))
     @schedule = schedules(:one)
 
-    @schedule_today = Schedule.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
-    @schedule_tomorrow = Schedule.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
+    @schedule_today = Schedule.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true, waste_type: waste_types(:one), route_type: route_types(:one))
+    @schedule_tomorrow = Schedule.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true, waste_type: waste_types(:two), route_type: route_types(:two))
  
     @planned_absence_today = PlannedAbsence.create(employee: employees(:one), start_date: Date.today, end_date: Date.today, active: true, duty_type: duty_types(:one))
     @planned_absence_today_and_tomorrow = PlannedAbsence.create(employee: employees(:two), start_date: Date.today, end_date: Date.today + 1.days, active: true, duty_type: duty_types(:one))
@@ -73,7 +73,7 @@ class ScheduleTest < ActiveSupport::TestCase
 
   test "schedule exceptions - creating schedule with absent staff" do
     assert_difference 'ScheduleException.count', 2 do
-      Schedule.create(date: Date.today, driver: @employee_two, helper_a: @employee_one, active: true, adhoc: true, location: locations(:one))
+      Schedule.create(date: Date.today, driver: @employee_two, helper_a: @employee_one, active: true, adhoc: true, location: locations(:one), waste_type: waste_types(:one), route_type: route_types(:one))
     end
   end
 

@@ -19,7 +19,9 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
         trainee: plan_occurrence.trainee,
         date: plan_occurrence.date,
         position: plan_occurrence.position,
-        helper_number: plan_occurrence.helper_number
+        helper_number: plan_occurrence.helper_number,
+        waste_type_id: plan_occurrence.plan.waste_type_id,
+        route_type_id: plan_occurrence.plan.route_type_id
       )
     end
   end

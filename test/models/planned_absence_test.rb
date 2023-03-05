@@ -6,9 +6,9 @@ class PlannedAbsenceTest < ActiveSupport::TestCase
     @plan_occurrence_tomorrow = PlanOccurrence.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), vehicle: vehicles(:one))
     @plan_occurrence_next_week = PlanOccurrence.create(date: Date.today + 7.days, driver: employees(:one), helper_a: employees(:two), active: true, adhoc: true, location: locations(:one), vehicle: vehicles(:one))
 
-    @schedule_today = Schedule.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
-    @schedule_tomorrow = Schedule.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
-    @schedule_next_week = Schedule.create(date: Date.today + 7.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true)
+    @schedule_today = Schedule.create(date: Date.today, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true, waste_type: waste_types(:one), route_type: route_types(:one))
+    @schedule_tomorrow = Schedule.create(date: Date.today + 1.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true, waste_type: waste_types(:one), route_type: route_types(:one))
+    @schedule_next_week = Schedule.create(date: Date.today + 7.days, driver: employees(:one), helper_a: employees(:two), location: locations(:one), vehicle: vehicles(:one), adhoc: true, waste_type: waste_types(:two), route_type: route_types(:two))
   end
 
   test "planned absence and plan occurrence exceptions - set up" do

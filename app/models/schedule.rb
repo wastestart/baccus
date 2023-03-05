@@ -9,9 +9,9 @@ class Schedule < ApplicationRecord
   belongs_to :helper_c, class_name: 'Employee', optional: true
   belongs_to :trainee, class_name: 'Employee', optional: true
   belongs_to :plan_modification_reason, optional: true
+  belongs_to :waste_type, optional: false
+  belongs_to :route_type, optional: false
   delegate :plan, to: :plan_occurrence, allow_nil: true
-  delegate :waste_type, to: :plan, allow_nil: true
-  delegate :route_type, to: :plan, allow_nil: true
   has_many :time_log_entries, dependent: :destroy
   has_many :time_logs, through: :time_log_entries
   has_many :schedule_exceptions, dependent: :destroy
@@ -48,11 +48,7 @@ class Schedule < ApplicationRecord
   end
 
   def display_waste_type
-    if plan_occurrence && plan_occurrence.plan
-      plan_occurrence.plan.waste_type&.description
-    else
-      "Adhoc"
-    end  
+    waste_type&.description
   end
 
   def display_helpers
