@@ -20,7 +20,7 @@
             <% @planned_absences.each do |planned_absence| %>
               <% table.with_row do |row| %>   
                 <% row.with_cell primary: true, tight: true do %>
-                  <%= planned_absence.employee.name %>        
+                  <span class="text-xs">  <%= planned_absence.employee.name %>  </span>  
                 <% end %>          
                 <% row.with_cell tight: true do %>
                   <span class="text-xs text-gray-500" title="<%= planned_absence.duty_type.description %>"><%= planned_absence.duty_type.description.truncate(30) %></span> 
