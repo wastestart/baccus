@@ -159,7 +159,7 @@ class ReportSection < ApplicationRecord
     7.times do |i|
       query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: date + i.days)
       query = query.where(location_id: location.id) if location.present?
-      query = query.where("plans.route_type_id = ?", route_type.id) if route_type.present?
+      query = query.where(route_type_id: route_type.id) if route_type.present?
       schedules << query.order(:position)
     end      
 
@@ -221,7 +221,7 @@ class ReportSection < ApplicationRecord
     route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
     schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type])
     schedules = schedules.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
-    schedules = schedules.where("plans.route_type_id = ?", route_type.id) if route_type.present?
+    schedules = schedules.where(route_type_id: route_type.id) if route_type.present?
     schedules = schedules.where("schedules.date >= ? AND schedules.date <= ?", start_date, end_date).order(:date, :position)
     rows = []
 

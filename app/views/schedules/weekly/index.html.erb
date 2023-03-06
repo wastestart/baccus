@@ -1,9 +1,9 @@
 <%= render(IndexContainerComponent.new(title: "Schedules from #{@query.date_eq.strftime('%A %d %B')} to #{(@query.date_eq + 6.days).strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed from this date for the next 7 days.")) do |c| %>
   <% c.search_form do %>
-    <%= render "schedules/weekly/ransack_search_not_turbo_form", frame: "weekly_schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_weekly_index_path, location_filter: true, route_type_filter: true, route_type_filter_override: "plan_occurrence_plan_route_type_id_eq" %>
+    <%= render "schedules/weekly/ransack_search_not_turbo_form", frame: "weekly_schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_weekly_index_path, location_filter: true, route_type_filter: true %>
   <% end %>
   <% c.actions do %>
-    <%= render "schedules/weekly/actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.plan_occurrence_plan_route_type_id_eq %>
+    <%= render "schedules/weekly/actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.route_type_id_eq %>
   <% end %>
 <%= turbo_frame_tag "weekly_schedules" do %>
 <div class="flex h-full flex-col mx-auto max-w-full">

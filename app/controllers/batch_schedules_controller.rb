@@ -15,7 +15,7 @@ class BatchSchedulesController < ApplicationController
     @route_type = RouteType.find_by(id: route_type_id)
     query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: @date, active: true)
     query = query.where(location_id: @location.id) if @location.present?
-    query = query.where("plans.route_type_id = ?", route_type_id) if route_type_id.present?
+    query = query.where(route_type_id: route_type_id) if route_type_id.present?
     @schedules = query.order("schedules.position")
     set_select_options
   end

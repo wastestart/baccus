@@ -6,7 +6,7 @@
       <%= render "shared/ransack_search_not_turbo_form", frame: "schedules", placeholder: "schedules", query: @query, search_field_name: nil, active_filter: true, date_path: schedules_path, location_filter: true, route_type_filter: true %>
     <% end %>
     <% c.actions do %>
-      <%= render "actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.plan_occurrence_plan_route_type_id_eq, maintenance_paths: @maintenance_paths %>
+      <%= render "actions", date: @query.date_eq, location_id: @query.location_id_eq, route_type_id: @query.route_type_id_eq, maintenance_paths: @maintenance_paths %>
       <%= button_to user_toggles_path(current_user, {key: User::SCHEDULE_ABSENCE_TOGGLE}), data: {"turbo-method": "post", action: "click->toggle#toggle touch->toggle#toggle"}, class: "ml-2 bg-gray-200 inline-flex w-full justify-center rounded-md border border-gray-300 bg-white py-2 text-sm font-medium text-gray-700 shadow-sm hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-gray-100" do %>
         <!-- Heroicon name: mini/chevron-down -->
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
