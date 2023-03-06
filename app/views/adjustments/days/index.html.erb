@@ -26,10 +26,11 @@
                   <%= adjustment.employee.name %>        
                 <% end %>          
                 <% row.with_cell tight: true do %>
-                  <%= adjustment.adjustment_reason.description %>        
+                  <span class="text-xs text-gray-500" title="<%= adjustment.adjustment_reason.description %>"><%= adjustment.adjustment_reason.description.truncate(25) %></span>
                 <% end %>
                 <% row.with_cell tight: true do %>
-                  <%= adjustment.amount %>        
+                  <span class="text-xs text-gray-500">                 <%= adjustment.amount %>     </span>
+    
                 <% end %>                
                 <% row.with_cell tight: true do %>
                   <%= render LinkComponent.new("Edit", edit_date_adjustment_path(@date.to_time.to_i, adjustment.id), data: { action: "click->modal#open", turbo_stream: "" }) %>  

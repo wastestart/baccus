@@ -23,7 +23,7 @@
                   <%= planned_absence.employee.name %>        
                 <% end %>          
                 <% row.with_cell tight: true do %>
-                  <%= planned_absence.duty_type.description %>        
+                  <span class="text-xs text-gray-500" title="<%= planned_absence.duty_type.description %>"><%= planned_absence.duty_type.description.truncate(30) %></span> 
                 <% end %>
                 <% row.with_cell tight: true do %>
                   <%= render LinkComponent.new("Edit", edit_date_planned_absence_path(@date.to_time.to_i, planned_absence.id), data: { action: "click->modal#open", turbo_stream: "" }) %>
