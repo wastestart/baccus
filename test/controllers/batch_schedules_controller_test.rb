@@ -23,6 +23,7 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     @schedule_1 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_1.id, date: @start)
     @schedule_2 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_2.id, date: @start)
     @schedule_3 = Schedule.find_by(plan_occurrence_id: @plan_occurrence_3.id, date: @start)
+    @schedule_4 = Schedule.create(name: "Adhoc Test Schedule1", date: @start, location: locations(:one), route_type: route_types(:one), waste_type: waste_types(:one), position: 200, active: true, adhoc: true)
   end
 
   test "should get edit" do
@@ -30,22 +31,22 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     get edit_batch_schedule_path(params: {date: @start, location_id: nil, route_type_id: nil})
     assert_response :success
     schedules = assigns(:schedules)
-    assert_equal 3, schedules.count
+    assert_equal 4, schedules.count
 
     get edit_batch_schedule_path(params: {date: @start, location_id: locations(:one).id, route_type_id: nil})
     assert_response :success
     schedules = assigns(:schedules)
-    assert_equal 2, schedules.count
+    assert_equal 3, schedules.count
 
     get edit_batch_schedule_path(params: {date: @start, location_id: nil, route_type_id: route_types(:one).id})
     assert_response :success
     schedules = assigns(:schedules)
-    assert_equal 2, schedules.count
+    assert_equal 3, schedules.count
 
     get edit_batch_schedule_path(params: {date: @start, location_id: locations(:one).id, route_type_id: route_types(:one).id})
     assert_response :success
     schedules = assigns(:schedules)
-    assert_equal 1, schedules.count
+    assert_equal 2, schedules.count
 
     get edit_batch_schedule_path(params: {date: @start, location_id: locations(:two).id, route_type_id: route_types(:one).id})
     assert_response :success
