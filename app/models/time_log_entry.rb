@@ -10,6 +10,7 @@ class TimeLogEntry < ApplicationRecord
   
   before_save :set_hours_worked
   before_save :set_complete
+  before_save :set_duty_type_if_absence
 
   def set_complete
     self.complete = completed?
@@ -20,6 +21,16 @@ class TimeLogEntry < ApplicationRecord
       self.hours_worked = (end_time - start_time) / 3600.0 
       self.hours_worked = self.hours_worked - (break_minutes / 60.0) if break_minutes.present?
     end
+  end
+
+  def set_duty_type_if_absence
+    return if completed?
+    return if start_time.present? || end_time.present?
+
+    planned_absence = PlannedAbsence.where(employee_id: employee_id, active: true).where("start_date <= ? AND end_date >= ?", time_log.date, time_log.date).first
+    return unless planned_absence.present?
+
+    self.duty_type_id = planned_absence.duty_type_id
   end
 
   private

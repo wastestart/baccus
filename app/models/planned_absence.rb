@@ -12,7 +12,17 @@ class PlannedAbsence < ApplicationRecord
 
   after_commit :create_plan_occurrence_exceptions, on: [:create, :update]
   after_commit :create_schedule_exceptions, on: [:create, :update]
+  after_commit :update_time_log_entries, on: [:create, :update]
 
+  def update_time_log_entries 
+    # Get all time log entries in the date range
+    time_log_entries = TimeLogEntry.eager_load(:time_log).where(time_log: {date: start_date..end_date}).where(employee_id: employee_id, complete: false)
+    time_log_entries.each do |time_log_entry|
+      next if time_log_entry.start_time.present? || time_log_entry.end_time.present?
+
+      time_log_entry.update(duty_type_id: self.duty_type_id)
+    end
+  end
 
   def create_plan_occurrence_exceptions
     # Plan occurrence exceptions are transient and so we can delete them all and recreate them
