@@ -247,9 +247,11 @@ class ReportSection < ApplicationRecord
         spare_drivers = schedule_maintenance&.spare_driver_names || ""
         spare_helpers = schedule_maintenance&.spare_helper_names || ""
         @footers << {name: schedule_date, 
+                     top_title: "Subject to Operational Requirements",
                      title: "Maintenance Details for #{schedule_date}", 
                      widths: [100, 659],
-                     array: [["<b>On Call:</b>", schedule_maintenance&.on_call_notes],
+                     array: [
+                            ["<b>On Call:</b>", schedule_maintenance&.on_call_notes],
                             ["<b>Off Road:</b>", off_roads], 
                             ["<b>Spare Commercial:</b>", spare_commercials],
                             ["<b>Spare Domestic:</b>", spare_domestics],                          

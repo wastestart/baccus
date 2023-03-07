@@ -123,8 +123,12 @@ class ReportsController < ApplicationController
           if @footers.present?
             @footer = @footers.find { |f| f[:name] == group }
             if @footer.present?
+              if @footer[:top_title].present?
+                pdf.move_down 10 
+                pdf.text @footer[:top_title], size: 16, style: :bold
+              end
               pdf.move_down 10
-              pdf.text @footer[:title], size: 16, style: :bold
+              pdf.text @footer[:title], size: 14, style: :bold
               if @footer[:array].length > 0 
                 pdf.table(@footer[:array], column_widths: @footer[:widths], cell_style: { size: 10, padding: 4, border_color: "DDDDDD", border_width: 1.5, borders: [:bottom], inline_format: true })
               end
