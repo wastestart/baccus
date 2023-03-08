@@ -6,8 +6,18 @@ class Report < ApplicationRecord
   REPORT_DAILY_SCHEDULE_LARGE = 4
   REPORT_WEEKLY_SCHEDULE_LARGE = 5
   REPORT_UPCOMING_ABSENCES = 6
+  REPORT_WEEKLY_SCHEDULE_KPI = 7
+  REPORT_DAILY_SCHEDULE_KPI = 8  
 
   acts_as_list
   has_many :report_sections, dependent: :destroy
   has_many :report_parameters, dependent: :destroy
+
+  def excel?
+    [REPORT_MONTHLY_PAYROLL, REPORT_WEEKLY_SCHEDULE_KPI, REPORT_DAILY_SCHEDULE_KPI].include?(id)
+  end
+
+  def pdf?
+    [REPORT_WEEKLY_SCHEDULE, REPORT_DAILY_SCHEDULE, REPORT_DAILY_SCHEDULE_LARGE, REPORT_WEEKLY_SCHEDULE_LARGE, REPORT_UPCOMING_ABSENCES].include?(id)
+  end
 end

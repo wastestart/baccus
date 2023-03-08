@@ -10,6 +10,7 @@ class ReportsController < ApplicationController
   # GET /reports/1 or /reports/1.json
   def show
     build_parameter_values
+    build_excel_audit_params
     @report_sections = @report.report_sections.order(:position)
     @params_for_excel = params
     respond_to do |format|
@@ -48,10 +49,38 @@ class ReportsController < ApplicationController
           @start_date = param_start_date || Time.zone.today
           @end_date = param_end_date || Time.zone.today + 6.days
           @date = @start_date
+        when "previous_week_date_range"
+          param_start_date = params[:report_parameters][:start_date].to_date if params[:report_parameters].present?
+          param_end_date = params[:report_parameters][:end_date].to_date if params[:report_parameters].present?
+          @start_date = param_start_date || (Time.zone.today - 6.days).previous_monday
+          @end_date = param_end_date || @start_date + 6.days
+          @date = @start_date
         when "location_select"
           @location_id = params[:report_parameters][:location_id] if params[:report_parameters].present?
         when "route_type_select"
           @route_type_id = params[:report_parameters][:route_type_id] if params[:report_parameters].present?
+        end
+      end
+    end
+
+    def build_excel_audit_params
+      @excel_audit_params = {}
+      @report.report_parameters.each do |parameter|
+        case parameter.field_type
+        when "month"
+          @excel_audit_params[:date] = @date
+        when "date"
+          @excel_audit_params[:date] = @date
+        when "date_range"
+          @excel_audit_params[:start_date] = @start_date
+          @excel_audit_params[:end_date] = @end_date
+        when "previous_week_date_range"
+          @excel_audit_params[:start_date] = @start_date
+          @excel_audit_params[:end_date] = @end_date
+        when "location_select"
+          @excel_audit_params[:location_id] = Location.find_by(id: @location_id)&.name if @location_id.present?
+        when "route_type_select"
+          @excel_audit_params[:route_type_id] = RouteType.find_by(id: @route_type_id)&.description if @route_type_id.present?
         end
       end
     end

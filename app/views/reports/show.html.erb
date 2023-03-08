@@ -4,8 +4,8 @@
       <%= render "parameter_form", report: @report, date: @date, start_year: @start_year, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id %>
     </div>
     <div class="mt-3 flex sm:mt-0 sm:ml-4">
-      <%= render PrimaryLinkButtonComponent.new(title: "PDF", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month }, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :pdf), button_classes: "mr-3", target: "_blank") if @report.report_sections.count == 1%>  
-      <%= render PrimaryLinkButtonComponent.new(title: "Excel", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :xlsx)) if @report.report_sections.count != 1 %>  
+      <%= render PrimaryLinkButtonComponent.new(title: "PDF", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month }, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :pdf), button_classes: "mr-3", target: "_blank") if @report.pdf? %>  
+      <%= render PrimaryLinkButtonComponent.new(title: "Excel", small: true, path: report_path(@report.id, params: {date: {year: @date.year, month: @date.month}, report_parameters: {date: @date, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id} }, format: :xlsx)) if @report.excel? %>  
     </div>
   </div>  
   

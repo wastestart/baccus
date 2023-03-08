@@ -106,4 +106,32 @@ ReportParameter.find_or_create_by(report_id: 6, name: "location", label: "Locati
 ReportSection.find_or_create_by(id: 8, report_id: 6, subtitle: "Absences", position: 1,                    
                                 fields: "name,location,absence_type,start_date,end_date",
                                 headers: "Employee, Location, Absence, Start, End",
-                                widths: [100,100,100,110,110])                                  
+                                widths: [100,100,100,110,110])     
+                                
+
+Report.find_or_create_by(id: 7, title: "Total Hours by Schedule", page_size: "A3", page_layout: "excel",
+                         description: "Summary of hours worked over period grouped by schedule.", 
+                         position: 7, active: true)     
+        
+ReportParameter.find_or_create_by(report_id: 7, name: "previous_week_date_range", label: "From/To", field_type: "previous_week_date_range", position: 1, default: "monday")      
+ReportParameter.find_or_create_by(report_id: 7, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+ReportParameter.find_or_create_by(report_id: 7, name: "route_type", label: "Route Type", field_type: "route_type_select", position: 3, default: nil)    
+        
+ReportSection.find_or_create_by(id: 9, report_id: 7, subtitle: "Total Hours by Schedule", position: 1,                    
+                                fields: "week_no,from_date,to_date,name,location,waste_type,route_type,total_hours,driver_hours,helper_hours,trainee_hours,agency_hours,total_schedules,total_time_logs,total_completed_time_logs,time_completed",
+                                headers: "Week No, From, To, Route, Location, Waste, Type, Total Hrs, Driver Hrs, Helper Hrs, Trainee Hrs, Agency Hrs, Schedules, Time Logs, Completed Time Logs,Completed ?",
+                                widths: [100,100,100,110,110,110,110])          
+                                
+
+Report.find_or_create_by(id: 8, title: "Daily Hours by Schedule", page_size: "A3", page_layout: "excel",
+                                description: "Summary of hours worked for period, with one row per schedule.", 
+                                position: 8, active: true)     
+               
+ReportParameter.find_or_create_by(report_id: 8, name: "previous_week_date_range", label: "From/To", field_type: "previous_week_date_range", position: 1, default: "monday")      
+ReportParameter.find_or_create_by(report_id: 8, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+ReportParameter.find_or_create_by(report_id: 8, name: "route_type", label: "Route Type", field_type: "route_type_select", position: 3, default: nil)    
+               
+ReportSection.find_or_create_by(id: 10, report_id: 8, subtitle: "Daily Hours by Schedule", position: 1,                    
+                                fields: "week_no,from_date,name,location,waste_type,route_type,total_hours,driver_hours,helper_hours,trainee_hours,agency_hours,total_time_logs,total_completed_time_logs,time_completed",
+                                headers: "Week No, Date, Route, Location, Waste, Type, Total Hrs, Driver Hrs, Helper Hrs, Trainee Hrs, Agency Hrs, Time Logs, Completed Time Logs,Completed ?",
+                                widths: [100,100,100,110,110,110,110])                                   

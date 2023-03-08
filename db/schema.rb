@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_05_194201) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_08_172454) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -598,5 +598,63 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_05_194201) do
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
        JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.helper_c_id IS NOT NULL));
+  SQL
+  create_view "schedule_time_logs_summaries", sql_definition: <<-SQL
+      SELECT schedules.id,
+      schedules.date,
+      date_part('week'::text, schedules.date) AS week_no,
+      schedules.name,
+      locations.name AS location,
+      route_types.description AS route_type,
+      waste_types.description AS waste_type,
+      count(time_log_entries.id) AS time_log_entry_records,
+      sum(COALESCE(time_log_entries.hours_worked, (0)::numeric)) AS total_hours,
+      sum(
+          CASE
+              WHEN (time_log_entries.employee_role_id = organisations.driver_employee_role_id) THEN COALESCE(time_log_entries.hours_worked, (0)::numeric)
+              ELSE (0)::numeric
+          END) AS driver_hours,
+      sum(
+          CASE
+              WHEN (time_log_entries.employee_role_id = organisations.helper_employee_role_id) THEN COALESCE(time_log_entries.hours_worked, (0)::numeric)
+              ELSE (0)::numeric
+          END) AS helper_hours,
+      sum(
+          CASE
+              WHEN (time_log_entries.employee_role_id = organisations.trainee_employee_role_id) THEN COALESCE(time_log_entries.hours_worked, (0)::numeric)
+              ELSE (0)::numeric
+          END) AS trainee_hours,
+      sum(
+          CASE
+              WHEN (employees.agency = true) THEN COALESCE(time_log_entries.hours_worked, (0)::numeric)
+              ELSE (0)::numeric
+          END) AS agency_hours,
+      count(time_log_entries.id) AS time_log_entries_count,
+      sum(
+          CASE
+              WHEN (time_log_entries.complete = true) THEN 1
+              ELSE 0
+          END) AS completed_time_log_entries,
+          CASE
+              WHEN (count(time_log_entries.id) = sum(
+              CASE
+                  WHEN (time_log_entries.complete = true) THEN 1
+                  ELSE 0
+              END)) THEN 1
+              ELSE 0
+          END AS completed_schedule,
+      schedules.location_id,
+      schedules.route_type_id,
+      schedules.waste_type_id
+     FROM ((((((schedules
+       JOIN locations ON ((schedules.location_id = locations.id)))
+       JOIN route_types ON ((schedules.route_type_id = route_types.id)))
+       JOIN waste_types ON ((schedules.waste_type_id = waste_types.id)))
+       LEFT JOIN time_log_entries ON ((schedules.id = time_log_entries.schedule_id)))
+       LEFT JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       CROSS JOIN organisations)
+    WHERE (schedules.active = true)
+    GROUP BY schedules.date, schedules.id, schedules.name, locations.name, route_types.description, waste_types.description, schedules.location_id, schedules.route_type_id, schedules.waste_type_id
+    ORDER BY schedules.date;
   SQL
 end

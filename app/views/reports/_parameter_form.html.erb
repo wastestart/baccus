@@ -8,7 +8,7 @@
       <% when "date" %>
         <p class="pr-1  text-gray-700">Date</p>    
         <%= form.date_field :date, value: date, class: "py-1 rounded-md shadow-sm", oninput: "this.form.requestSubmit()" %>
-      <% when "date_range" %>
+      <% when "date_range", "previous_week_date_range" %>
           <p class="pr-1  text-gray-700">From</p>    
           <%= form.date_field :start_date, value: start_date, class: "py-1 rounded-md shadow-sm text-sm" %>  
           <p class="px-1  text-gray-700">to</p>    

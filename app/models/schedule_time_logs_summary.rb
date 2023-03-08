@@ -1,0 +1,2 @@
+class ScheduleTimeLogsSummary < ApplicationRecord
+end
