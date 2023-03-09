@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_08_172454) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_09_181127) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -605,8 +605,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_08_172454) do
       date_part('week'::text, schedules.date) AS week_no,
       schedules.name,
       locations.name AS location,
+      drivers.first_name AS driver_first_name,
+      drivers.last_name AS driver_last_name,
       route_types.description AS route_type,
       waste_types.description AS waste_type,
+      vehicles.registration_no AS vehicle_registration,
       count(time_log_entries.id) AS time_log_entry_records,
       sum(COALESCE(time_log_entries.hours_worked, (0)::numeric)) AS total_hours,
       sum(
@@ -645,16 +648,20 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_08_172454) do
           END AS completed_schedule,
       schedules.location_id,
       schedules.route_type_id,
-      schedules.waste_type_id
-     FROM ((((((schedules
+      schedules.waste_type_id,
+      schedules.driver_id,
+      schedules.vehicle_id
+     FROM ((((((((schedules
        JOIN locations ON ((schedules.location_id = locations.id)))
        JOIN route_types ON ((schedules.route_type_id = route_types.id)))
        JOIN waste_types ON ((schedules.waste_type_id = waste_types.id)))
        LEFT JOIN time_log_entries ON ((schedules.id = time_log_entries.schedule_id)))
        LEFT JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       LEFT JOIN employees drivers ON ((schedules.driver_id = drivers.id)))
+       LEFT JOIN vehicles ON ((schedules.vehicle_id = vehicles.id)))
        CROSS JOIN organisations)
     WHERE (schedules.active = true)
-    GROUP BY schedules.date, schedules.id, schedules.name, locations.name, route_types.description, waste_types.description, schedules.location_id, schedules.route_type_id, schedules.waste_type_id
+    GROUP BY schedules.date, schedules.id, schedules.name, locations.name, route_types.description, waste_types.description, schedules.location_id, schedules.route_type_id, schedules.waste_type_id, schedules.driver_id, schedules.vehicle_id, vehicles.registration_no, drivers.first_name, drivers.last_name
     ORDER BY schedules.date;
   SQL
 end

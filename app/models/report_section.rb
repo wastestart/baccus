@@ -201,7 +201,7 @@ class ReportSection < ApplicationRecord
   def weekly_schedule_cell(schedules, position)
     cell = ""
     schedules.select { |s| s.position == position }.each do |schedule|
-      cell += "<color rgb='4772ED'><b>#{schedule.name} - #{schedule.waste_type&.description}</b></color>
+      cell += "<color rgb='4772ED'><b>#{schedule.name}</b></color>
       <color rgb='047229'>V: #{schedule.vehicle&.registration_no}</color>
       D: #{schedule.driver&.name}
       H: #{schedule.display_helpers}
@@ -351,11 +351,13 @@ class ReportSection < ApplicationRecord
     query = ScheduleTimeLogsSummary
     query = query.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
     query = query.where(route_type_id: params[:report_parameters][:route_type_id]) if params[:report_parameters][:route_type_id].present?
+    query = query.where("name ILIKE ?", "%#{params[:report_parameters][:schedule_name]}%") if params[:report_parameters][:schedule_name].present?
     schedules = query.where("date >= ? AND date <= ?", start_date, end_date).order(date: :asc).order(:name)
 
     rows = []
     schedules.each do |schedule|
       completed = schedule.time_log_entries_count.to_i == schedule.completed_time_log_entries.to_i ? "Yes" : "No"
+      driver_name = schedule.driver_last_name.present? ? "#{schedule.driver_first_name} #{schedule.driver_last_name}" : ""
       rows << Reports::ScheduleTimeLog.new(id: 
                                            schedule.id, 
                                            name: schedule.name,
@@ -363,6 +365,8 @@ class ReportSection < ApplicationRecord
                                            waste_type: schedule.waste_type,
                                            route_type: schedule.route_type,
                                            location: schedule.location,
+                                           registration_no: schedule.vehicle_registration,
+                                           driver_name: driver_name,
                                            week_no: schedule.week_no.to_i,
                                            total_hours: schedule.total_hours,
                                            driver_hours: schedule.driver_hours,

@@ -59,6 +59,8 @@ class ReportsController < ApplicationController
           @location_id = params[:report_parameters][:location_id] if params[:report_parameters].present?
         when "route_type_select"
           @route_type_id = params[:report_parameters][:route_type_id] if params[:report_parameters].present?
+        when "schedule_name"
+          @schedule_name = params[:report_parameters][:schedule_name] if params[:report_parameters].present?
         end
       end
     end
@@ -81,6 +83,8 @@ class ReportsController < ApplicationController
           @excel_audit_params[:location_id] = Location.find_by(id: @location_id)&.name if @location_id.present?
         when "route_type_select"
           @excel_audit_params[:route_type_id] = RouteType.find_by(id: @route_type_id)&.description if @route_type_id.present?
+        when "schedule_name"
+          @excel_audit_params[:schedule_name] = @schedule_name
         end
       end
     end
