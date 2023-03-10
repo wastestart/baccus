@@ -12,16 +12,16 @@
     <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles %> 
   <% end %>                            
   <% row.with_cell small_visible: false, tight: false do %>
-     <%= render "schedules/driver/driver", schedule: schedule %>
+     <%= render "schedules/driver/driver", schedule: schedule, double_booked_employees: double_booked_employees %>
   <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
-    <%= render "schedules/helper_a/helper", schedule: schedule %> 
+    <%= render "schedules/helper_a/helper", schedule: schedule, double_booked_employees: double_booked_employees %> 
   <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
-    <%= render "schedules/helper_b/helper", schedule: schedule %>      
+    <%= render "schedules/helper_b/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
   <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
-    <%= render "schedules/helper_c/helper", schedule: schedule %>      
+    <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
   <% end %>   
   <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   
   <% row.with_cell small_visible: false, background_class: helper_background_class, tight: false  do %>

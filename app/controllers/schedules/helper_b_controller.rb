@@ -1,4 +1,5 @@
 class Schedules::HelperBController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_schedule, only: [:edit, :update, :show]
 
@@ -22,6 +23,7 @@ class Schedules::HelperBController < ApplicationController
 
   def set_schedule
     @schedule = Schedule.find(params[:schedule_id])
+    @double_booked_employees = double_booked_employees_by_schedule(@schedule)
   end
 
   def schedule_params

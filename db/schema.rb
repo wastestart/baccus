@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_09_181127) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_10_095316) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -663,5 +663,34 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_09_181127) do
     WHERE (schedules.active = true)
     GROUP BY schedules.date, schedules.id, schedules.name, locations.name, route_types.description, waste_types.description, schedules.location_id, schedules.route_type_id, schedules.waste_type_id, schedules.driver_id, schedules.vehicle_id, vehicles.registration_no, drivers.first_name, drivers.last_name
     ORDER BY schedules.date;
+  SQL
+  create_view "scheduled_employees", sql_definition: <<-SQL
+      SELECT schedules.id,
+      schedules.date,
+      schedules.driver_id AS employee_id,
+      'driver'::text AS scheduled_type
+     FROM schedules
+    WHERE ((schedules.active = true) AND (schedules.driver_id IS NOT NULL))
+  UNION ALL
+   SELECT schedules.id,
+      schedules.date,
+      schedules.helper_a_id AS employee_id,
+      'helper_a'::text AS scheduled_type
+     FROM schedules
+    WHERE ((schedules.active = true) AND (schedules.helper_a_id IS NOT NULL))
+  UNION ALL
+   SELECT schedules.id,
+      schedules.date,
+      schedules.helper_b_id AS employee_id,
+      'helper_b'::text AS scheduled_type
+     FROM schedules
+    WHERE ((schedules.active = true) AND (schedules.helper_b_id IS NOT NULL))
+  UNION ALL
+   SELECT schedules.id,
+      schedules.date,
+      schedules.helper_c_id AS employee_id,
+      'helper_c'::text AS scheduled_type
+     FROM schedules
+    WHERE ((schedules.active = true) AND (schedules.helper_c_id IS NOT NULL));
   SQL
 end

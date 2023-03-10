@@ -1,4 +1,5 @@
 class Schedules::DriverController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   
   def edit
@@ -18,6 +19,7 @@ class Schedules::DriverController < ApplicationController
 
   def show
     @schedule = Schedule.find(params[:schedule_id])
+    @double_booked_employees = double_booked_employees_by_schedule(@schedule)
   end
 
   private

@@ -1,0 +1,5 @@
+<turbo-frame id="<%= params.fetch :turbo_frame, dom_id(@schedule) %>" target="_top">
+  <% @schedules.each do |sch| %>
+    <p class="px-3">Schedule Name: <%= sch.name %> </p>
+  <% end %>
+</turbo-frame>

@@ -12,7 +12,8 @@ class SchedulesController < ApplicationController
     @pagy, @schedules = pagy(@query.result, page: page)   
     
     set_maintenance_paths
-    @off_road_vehicles = get_off_road_vehicles(@query.date_eq)
+    @off_road_vehicles = off_road_vehicles_by_date(@query.date_eq)
+    @double_booked_employees = double_booked_employees_by_date(@query.date_eq)
   end
 
   # GET /schedules/1 or /schedules/1.json
@@ -63,7 +64,8 @@ class SchedulesController < ApplicationController
     # Use callbacks to share common setup or constraints between actions.
     def set_schedule
       @schedule = Schedule.find(params[:id])
-      @off_road_vehicles = get_off_road_vehicles(@schedule.date)
+      @off_road_vehicles = off_road_vehicles_by_date(@schedule.date)
+      @double_booked_employees = double_booked_employees_by_schedule(@schedule)
     end
 
     # Only allow a list of trusted parameters through.
