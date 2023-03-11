@@ -29,8 +29,8 @@ wb.add_worksheet(name: "Report Details") do |sheet|
   sheet.add_row ["Exported By:", "#{current_user.name}"]
   sheet.add_row [""]
   sheet.add_row ["Parameters:"]
-  sheet.add_row ["", "Month: #{@excel_audit_params[:date][:month]}"] if @excel_audit_params[:date].present? && @excel_audit_params[:date][:month].present?
-  sheet.add_row ["", "Year: #{@excel_audit_params[:date][:year]}"]  if @excel_audit_params[:date].present? && @excel_audit_params[:date][:year].present?
+  sheet.add_row ["", "Month: #{@excel_audit_params[:date].strftime("%B")}"] if @excel_audit_params[:date].present?
+  sheet.add_row ["", "Year: #{@excel_audit_params[:date].strftime("%Y")}"]  if @excel_audit_params[:date].present?
   sheet.add_row ["", "Start Date: #{@excel_audit_params[:start_date].strftime("%d/%m/%y")}"] if @excel_audit_params[:start_date].present?
   sheet.add_row ["", "End Date: #{@excel_audit_params[:end_date].strftime("%d/%m/%y")}"] if @excel_audit_params[:end_date].present?
   sheet.add_row ["", "Location: #{@excel_audit_params[:location_id]}"] if @excel_audit_params[:location_id].present?
