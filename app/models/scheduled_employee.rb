@@ -1,0 +1,2 @@
+class ScheduledEmployee < ApplicationRecord
+end

@@ -1,4 +1,5 @@
 class Schedules::HelperCController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_schedule, only: [:edit, :update, :show]
 
@@ -6,9 +7,13 @@ class Schedules::HelperCController < ApplicationController
   end
 
   def update
+    old_helper_c_id = @schedule.helper_c_id
     respond_to do |format|
       if @schedule.update(schedule_params)
-        format.turbo_stream
+        format.turbo_stream do 
+          @double_booked_employees = double_booked_employees_by_schedule(@schedule)
+          broadcast_schedule_change(@schedule, [@schedule.helper_c_id, old_helper_c_id])
+        end
       else
         format.turbo_stream { render turbo_stream: turbo_stream.replace("#{helpers.dom_id(@schedule)}_helper_c_form", partial: "form", locals: { schedule: @schedule }) }
       end
@@ -16,6 +21,7 @@ class Schedules::HelperCController < ApplicationController
   end
 
   def show
+    @double_booked_employees = double_booked_employees_by_schedule(@schedule)
   end
 
   private

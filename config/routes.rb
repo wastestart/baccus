@@ -1,9 +1,6 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
-  namespace :adjustments do
-    get 'days/index'
-  end
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -76,6 +73,7 @@ Rails.application.routes.draw do
     resources :time_logs, only: [:edit] do
       resources :time_log_entries, only: [:new, :create]
     end
+    resources :employee_allocations, only: [:index], controller: "schedules/employee_allocations"
   end
   resource :batch_schedule, only: [:edit, :new, :create]
   resources :schedule_maintenances, only: [:new, :edit, :update]

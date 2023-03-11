@@ -6,4 +6,7 @@
   <% cells.each do |cell| %>
     <%= cell %>
   <% end %>
+  <% if broadcastable %>
+    <%= turbo_stream_from row_id %>
+  <% end %>
 </tr>

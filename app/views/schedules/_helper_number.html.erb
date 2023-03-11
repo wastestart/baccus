@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "#{dom_id(schedule)}_helper_number" do %>
+  <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   
+  <div class="<%= helper_background_class %>">
+    <p class="px-2 w-max-full"><%= schedule.helper_number %></p>
+  </div>
+<% end %>

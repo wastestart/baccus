@@ -4,7 +4,10 @@
     <div class="<%= schedule_background_class %>">
       <%= link_to edit_schedule_driver_path(schedule.id) do %>
         <% if schedule.driver.present? %>
-          <%= schedule.driver.name %>
+          <div class="flex justify-between"> 
+            <%= schedule.driver.name %>
+            <%= render Schedules::DoubleBookedWarningComponent.new(double_booked_employees: double_booked_employees, employee_id: schedule.driver_id, schedule: schedule) %>
+          </div>
         <% else %>
           <div class="px-2">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">

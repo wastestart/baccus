@@ -23,7 +23,7 @@ class Schedules::VehicleController < ApplicationController
 
   def set_schedule
     @schedule = Schedule.find(params[:schedule_id])
-    set_off_road_vehicles(@schedule.date)
+    @off_road_vehicles = off_road_vehicles_by_date(@schedule.date)
   end
 
   def schedule_params

@@ -1,3 +1,3 @@
 <%= turbo_stream.replace "#{dom_id(@schedule)}_driver_edit" do %>
-  <%= render "schedules/driver/driver", schedule: @schedule %>
+  <%= render "schedules/driver/driver", schedule: @schedule, double_booked_employees: @double_booked_employees %>
 <% end %>
