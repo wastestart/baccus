@@ -28,4 +28,11 @@ class Reports::Absence
     end
     rows
   end  
+
+  def self.subtitle(params)
+    date = params[:report_parameters][:date].to_date
+    location = Location.find_by(id: params[:report_parameters][:location_id])
+    location_name = location.present? ? location.name : "All Locations"
+    "From #{date.strftime("%d/%m/%Y")} for #{location_name}"
+  end
 end
