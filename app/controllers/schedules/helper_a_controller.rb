@@ -7,9 +7,13 @@ class Schedules::HelperAController < ApplicationController
   end
 
   def update
+    old_helper_a_id = @schedule.helper_a_id
     respond_to do |format|
       if @schedule.update(schedule_params)
-        format.turbo_stream
+        format.turbo_stream do 
+          @double_booked_employees = double_booked_employees_by_schedule(@schedule)
+          broadcast_schedule_change(@schedule, [@schedule.helper_a_id, old_helper_a_id])
+        end
       else
         format.turbo_stream { render turbo_stream: turbo_stream.replace("#{helpers.dom_id(@schedule)}_helper_a_form", partial: "form", locals: { schedule: @schedule }) }
       end
@@ -17,13 +21,13 @@ class Schedules::HelperAController < ApplicationController
   end
 
   def show
+    @double_booked_employees = double_booked_employees_by_schedule(@schedule)
   end
 
   private
 
   def set_schedule
     @schedule = Schedule.find(params[:schedule_id])
-    @double_booked_employees = double_booked_employees_by_schedule(@schedule)
   end
 
   def schedule_params

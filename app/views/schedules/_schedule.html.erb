@@ -1,4 +1,5 @@
-<% table.with_row(row_id: dom_id(schedule)) do |row| %>   
+
+<% table.with_row(row_id: dom_id(schedule), broadcastable: true) do |row| %>   
   <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.position %>        
   <% end %>          
@@ -23,9 +24,8 @@
   <% row.with_cell small_visible: false, tight: false do %>
     <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
   <% end %>   
-  <% helper_background_class = schedule.has_helper_numbers ? "" : "bg-green-300" %>   
-  <% row.with_cell small_visible: false, background_class: helper_background_class, tight: false  do %>
-    <%= schedule.helper_number %>         
+  <% row.with_cell small_visible: false, tight: false  do %>
+    <%= render "schedules/helper_number", schedule: schedule %>
   <% end %>    
   <% row.with_cell toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <% if schedule.trainee_id.present? %>
