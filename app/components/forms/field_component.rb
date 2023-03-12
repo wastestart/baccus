@@ -12,6 +12,7 @@ class Forms::FieldComponent < ApplicationComponent
       number: ->(**args) { Forms::TextInputComponent.new(form, field, type: :number, **args) },
       currency: ->(**args) { Forms::TextInputComponent.new(form, field, type: :currency, **args) },    
       weight: ->(**args) { Forms::TextInputComponent.new(form, field, type: :weight, **args) },
+      color: ->(**args) { Forms::TextInputComponent.new(form, field, type: :color, **args) },
     }
   
     attr_reader :form, :field, :label, :help, :label_class

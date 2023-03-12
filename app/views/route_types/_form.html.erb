@@ -3,7 +3,10 @@
   <div class="flex items-stretch flex-grow max-w-lg">
     <%= render Forms::FieldComponent.new(form, :description, label: "Description", label_class: "sr-only") do |field| %>
       <% field.with_input_text(classes: "rounded-l-md", placeholder: "Add a new route type...", rounded: false, autofocus: true, data: {controller: "autofocus"}) %>
-    <% end %>    
+    <% end %>  
+    <%= render Forms::FieldComponent.new(form, :color, label: "Color", label_class: "sr-only") do |field| %>
+      <% field.with_input_color(classes: "h-8", placeholder: "select color...", rounded: false) %>
+    <% end %>      
     <%= render Forms::InlineButtonSubmitComponent.new(form) %>
   </div>
 <% end %>

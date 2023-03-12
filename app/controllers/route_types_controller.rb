@@ -42,6 +42,6 @@ class RouteTypesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def route_type_params
-      params.require(:route_type).permit(:description, :active)
+      params.require(:route_type).permit(:description, :color, :active)
     end
 end

@@ -127,13 +127,14 @@ class ReportsController < ApplicationController
           end
       
           array = []
-    
+          row_colors = []
           if section.group_headers[group].present?
             array << section.group_headers[group].split(",")
           else
             array << section.headers.split(",")
           end
       
+          row_colors << nil
           table_data(group, section).each do |result|
             row = []
             section.fields.split(",").each do |column|
@@ -143,10 +144,11 @@ class ReportsController < ApplicationController
                         result.send(column) unless column.include?(".")
                     end
             end
+            row_colors << result.row_color if result.respond_to?(:row_color)
+            row_colors << nil unless result.respond_to?(:row_color)
             array << row
           end
-      
-          pdf.table(array, column_widths: section.widths, cell_style: { size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true }) do
+          pdf.table(array, column_widths: section.widths, row_colors: row_colors, cell_style: { size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true }) do
             row(0).size = 11
             row(0).font_style = :bold
             row(0).border_color = "000000"
