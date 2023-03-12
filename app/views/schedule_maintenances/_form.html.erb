@@ -1,7 +1,13 @@
 <%= form_with(model: schedule_maintenance, id: "schedule-maintenance-form", autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(schedule_maintenance) %>
-  <div class="space-y-2 bg-white max-w-4xl px-4 py-2">
-    <div class="grid grid-cols-4 gap-2">
+  <div class="space-y-2 bg-white max-w-4xl px-4 py-2" data-controller="maintenance" 
+          data-maintenance-offroad-value="<%= previous_schedule_maintenance.off_road_vehicles.compact %>"
+          data-maintenance-commercial-value="<%= previous_schedule_maintenance.spare_commercial_vehicles.compact %>"
+          data-maintenance-domestic-value="<%= previous_schedule_maintenance.spare_domestic_vehicles.compact %>"
+          data-maintenance-driver-value="<%= previous_schedule_maintenance.spare_drivers.compact %>"
+          data-maintenance-helper-value="<%= previous_schedule_maintenance.spare_helpers.compact %>"
+          >
+    <div class="grid grid-cols-4 gap-2 ">
       <div class="">
         <%= render Forms::FieldComponent.new(form, :date, label: "Date") do |field| %>
           <% field.with_input_date read_only: true %>
@@ -16,24 +22,31 @@
       </div>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Off Road Vehicles") %>
-        <%= form.select :off_road_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+        <%= form.select :off_road_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "offroad"}} %>         
       </div>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Commercial Vehicles") %>
-        <%= form.select :spare_commercial_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+        <%= form.select :spare_commercial_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "commercial"}} %>         
       </div>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Domestic Vehicles") %>
-        <%= form.select :spare_domestic_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+        <%= form.select :spare_domestic_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "domestic"}} %>         
       </div>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Drivers") %>
-        <%= form.select :spare_drivers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+        <%= form.select :spare_drivers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "driver"}} %>         
       </div>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Helpers") %>
-        <%= form.select :spare_helpers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+        <%= form.select :spare_helpers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "helper"}} %>         
       </div>  
+      <div class="col-span-2">
+      </div>
+      <div class="col-span-2 "> 
+        <div class="flex justify-end">
+          <button data-action="maintenance#copy" type="button" class="rounded bg-indigo-50 py-1 px-2 text-xs font-semibold text-indigo-600 shadow-sm hover:bg-indigo-100">Copy Previous Settings</button>
+        </div>
+      </div>
       <div class="col-span-4" >
         <%= render Forms::FieldComponent.new(form, :on_call_notes, label: "On Call Details") do |field| %>
           <% field.with_input_text_area rows: 4 %>
@@ -45,7 +58,6 @@
     <div> 
       <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
       <%= render Forms::ButtonCloseModalComponent.new %> 
-
     </div>
-  </div>    
+  </div>
 <% end %>

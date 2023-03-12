@@ -107,4 +107,34 @@ class ScheduleMaintenanceControllerTest < ActionDispatch::IntegrationTest
     @schedule_maintenance.reload
     assert_equal [], @schedule_maintenance.off_road_vehicles
   end
+
+  test "should get previous schedule maintenance when doing edit and new" do
+    sign_in @sarah
+    
+    schedule_maintenance_previous = ScheduleMaintenance.create(date: "2020-12-15", location_id: @location.id)
+    assert_difference('ScheduleMaintenance.count', +1) do
+      get new_schedule_maintenance_path, params: {date: @schedule_maintenance_new.date, location_id: @schedule_maintenance_new.location_id}
+    end
+    assert_response :success
+    previous_schedule_maintenance = assigns(:previous_schedule_maintenance)
+    assert_equal schedule_maintenance_previous.id, previous_schedule_maintenance.id
+
+    schedule_maintenance_previous_later = ScheduleMaintenance.create(date: "2020-12-25", location_id: @location.id)
+    assert_no_difference('ScheduleMaintenance.count') do
+      get new_schedule_maintenance_path, params: {date: @schedule_maintenance_new.date, location_id: @schedule_maintenance_new.location_id}
+    end
+    assert_response :success
+    previous_schedule_maintenance = assigns(:previous_schedule_maintenance)
+    assert_equal schedule_maintenance_previous_later.id, previous_schedule_maintenance.id
+
+    get edit_schedule_maintenance_path(schedule_maintenance_previous_later)
+    assert_response :success
+    previous_schedule_maintenance = assigns(:previous_schedule_maintenance)
+    assert_equal schedule_maintenance_previous.id, previous_schedule_maintenance.id
+
+    get edit_schedule_maintenance_path(previous_schedule_maintenance)
+    assert_response :success
+    previous_schedule_maintenance = assigns(:previous_schedule_maintenance)
+    assert_nil previous_schedule_maintenance.id
+  end
 end

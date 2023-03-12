@@ -1,12 +1,9 @@
 class ScheduleMaintenancesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_schedule_maintenance, only: %i[ edit update ]
+  before_action :set_schedule_maintenance, only: %i[ new edit update ]
+  before_action :set_previous_schedule_maintenance, only: %i[ new edit ]
 
   def new
-    location = Location.find(params[:location_id])
-    @schedule_maintenance = ScheduleMaintenance.find_or_create_by(date: params[:date], location_id: location.id) do |schedule_maintenance|
-      schedule_maintenance.on_call_notes = location.default_on_call_notes
-    end
   end
 
   def edit
@@ -27,10 +24,21 @@ class ScheduleMaintenancesController < ApplicationController
 
   private
     def set_schedule_maintenance
-      @schedule_maintenance = ScheduleMaintenance.find(params[:id])
+      @schedule_maintenance = if params[:id].present? 
+                                 ScheduleMaintenance.find(params[:id])
+                              else 
+                                  ScheduleMaintenance.find_or_create_by(date: params[:date], location_id: params[:location_id]) do |schedule_maintenance|
+                                    schedule_maintenance.on_call_notes = Location.find_by(id: params[:location_id])&.default_on_call_notes
+                                  end
+                              end
     end
 
     def schedule_maintenance_params
       params.require(:schedule_maintenance).permit(:date, :location_id, :on_call_notes, spare_commercial_vehicles: [], spare_domestic_vehicles: [], spare_drivers: [], spare_helpers: [], off_road_vehicles: [])
+    end
+
+    def set_previous_schedule_maintenance
+      @previous_schedule_maintenance = ScheduleMaintenance.where("date < ?", @schedule_maintenance.date).where(location_id: @schedule_maintenance.location_id).order(date: :desc).first
+      @previous_schedule_maintenance = ScheduleMaintenance.new if @previous_schedule_maintenance.nil?
     end
 end
