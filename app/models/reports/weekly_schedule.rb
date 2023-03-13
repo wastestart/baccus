@@ -45,7 +45,7 @@ class Reports::WeeklySchedule
                                             day_6: weekly_schedule_cell(schedules[5], position),
                                             day_7: weekly_schedule_cell(schedules[6], position))
       end  
-    end                                     
+    end                                
     rows
   end
 

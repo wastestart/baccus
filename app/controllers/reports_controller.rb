@@ -148,11 +148,18 @@ class ReportsController < ApplicationController
             row_colors << nil unless result.respond_to?(:row_color)
             array << row
           end
-          pdf.table(array, column_widths: section.widths, row_colors: row_colors, cell_style: { size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true }) do
+
+          pdf.table(array, column_widths: section.widths, cell_style: { size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true }) do
             row(0).size = 11
             row(0).font_style = :bold
             row(0).border_color = "000000"
             row(0).border_width = 2
+
+            for i in 1..array.length-1
+              for j in 0..array[i].length-1
+               cells[i,j].background_color = row_colors[i] if row_colors[i].present?
+              end
+            end
           end
 
           if @footers.present?
