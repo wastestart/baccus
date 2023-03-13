@@ -9,8 +9,8 @@ class TimeLogEntry < ApplicationRecord
   belongs_to :duty_type, optional: true
   
   before_save :set_hours_worked
-  before_save :set_complete
   before_save :set_duty_type_if_absence
+  before_save :set_complete
 
   def set_complete
     self.complete = completed?
