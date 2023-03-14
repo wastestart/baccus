@@ -1,5 +1,5 @@
 <% payroll = @employee.payroll_no.present? ? "(#{@employee.payroll_no})" : "" %>
-<%= render(ShowContainerComponent.new(title: "#{@employee.name} #{payroll}")) do %>
+<%= render(ShowContainerComponent.new(title: "#{@employee.name} #{payroll}", back_path: {title: "Employees", path: employees_path})) do %>
   <%= turbo_frame_tag "employee_tabs", src: employee_tabs_path(@employee, params: {tab: @tab}) do %>
   <% end %>
 <% end %>

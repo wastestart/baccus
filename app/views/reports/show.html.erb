@@ -1,4 +1,4 @@
-<%= render(IndexContainerComponent.new(title: @report.title, new_path: nil, sub_title: @report.description)) do |c| %>
+<%= render(IndexContainerComponent.new(title: @report.title, new_path: nil, sub_title: @report.description, back_path: {title: "Reports", path: reports_path})) do |c| %>
   <div class="border-b border-gray-200 pb-1 sm:flex sm:items-center sm:justify-between">
     <div class="mt-3 sm:mt-0 sm:ml-4 flex">
       <%= render "parameter_form", report: @report, date: @date, start_year: @start_year, start_date: @start_date, end_date: @end_date, location_id: @location_id, route_type_id: @route_type_id, schedule_name: @schedule_name %>
