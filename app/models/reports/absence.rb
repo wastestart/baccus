@@ -1,14 +1,6 @@
 class Reports::Absence
+  include ActiveModel::Model
   attr_accessor :id, :name, :location, :absence_type, :start_date, :end_date
-
-  def initialize(id:, name:, location:, absence_type:, start_date:, end_date:)
-    @id = id
-    @name = name
-    @location = location
-    @absence_type = absence_type
-    @start_date = start_date
-    @end_date = end_date
-  end
 
   def self.run(params)
     date = params[:report_parameters][:date].to_date
