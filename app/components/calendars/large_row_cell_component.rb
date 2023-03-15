@@ -9,11 +9,9 @@ class Calendars::LargeRowCellComponent < ApplicationComponent
   end
 
   def background_class
-    if date.month == display_month 
-      "relative bg-white py-2 px-3"
-    else
-      "relative bg-gray-50 py-2 px-3 text-gray-500"
-    end
+    bg_color =  date.month == display_month ? "bg-white " : "bg-gray-50"
+
+    class_names("relative py-2 px-3 border-b-2 border-gray-400", bg_color)
   end
 
   def date_class 

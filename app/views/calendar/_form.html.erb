@@ -2,9 +2,9 @@
 
 <%= form_for :date, method: :get, class: "mb-1 mt-1" do |form| %>
   <%= form.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
-  <%= select_tag "location_id", options_from_collection_for_select(Location.where(active:true).order(:name), "id", "name", @location_id), { include_blank: true,  onchange: "this.form.requestSubmit()", class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"} %>
+  <%= select_tag "location_id", options_from_collection_for_select(Location.where(active:true).order(:name), "id", "name", calendar.location_id), { include_blank: true,  onchange: "this.form.requestSubmit()", class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm"} %>
   
   <%= form.label "Month:", class: "ml-4 mr-2 text-sm font-medium text-gray-700" %>
-  <%= select_month(@date, {}, {class: "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", oninput: "this.form.requestSubmit()" }) %>   
-  <%= select_year(@date, {:start_year => @start_year, :end_year => (Time.zone.today + 8.years).year}, {class: "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",  oninput: "this.form.requestSubmit()" }) %>  
+  <%= select_month(calendar.first_day_of_month, {}, {class: "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", oninput: "this.form.requestSubmit()" }) %>   
+  <%= select_year(calendar.first_day_of_month, {:start_year => calendar.earliest_year, :end_year => (Time.zone.today + 8.years).year}, {class: "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm",  oninput: "this.form.requestSubmit()" }) %>  
 <% end %>  

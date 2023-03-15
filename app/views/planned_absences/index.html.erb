@@ -2,9 +2,9 @@
 <%= turbo_frame_tag "#{dom_id(@employee || Employee.new)}_absences" do %>
 <% embedded = @employee.present? %>
 <% embedded_new_modal_path = @employee.present? ? new_employee_planned_absence_path(@employee) : nil %>
-<%= render(IndexContainerComponent.new(title: "Planned Absences", new_modal_path: new_planned_absence_path, embedded_new_modal_path: embedded_new_modal_path, sub_title: "Enter in any employee absences that are known about in advance. These will be checked against plans to see if any clashes.", embedded: embedded)) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Absences", new_modal_path: new_planned_absence_path, embedded_new_modal_path: embedded_new_modal_path, sub_title: "Enter in any employee absences that are known about in advance. These will be checked against plans to see if any clashes.", embedded: embedded)) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "planned_absences", placeholder: "planned absences by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: true, location_filter: true, location_filter_override: "employee_location_id_eq" %>
+    <%= render "shared/ransack_search_form", frame: "planned_absences", placeholder: "absences by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: true, location_filter: true, location_filter_override: "employee_location_id_eq" %>
   <% end %>
   <%= turbo_frame_tag "planned_absences" do %>
     <%= render Tables::TableComponent.new do |table| %>

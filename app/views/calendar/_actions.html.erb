@@ -11,7 +11,7 @@
 
   <div data-dropdown-target="menu" class="hidden absolute right-0 z-10 mt-2 w-64 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
     <div class="py-1" role="none">
-       <%= link_to "Create Schedules for...", new_batch_schedule_path(params: {location_id: @location_id }), data: { action: "click->modal#open", turbo_stream: "" }, class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1" %> 
+       <%= link_to "Create Schedules for...", new_batch_schedule_path(params: {location_id: calendar.location_id }), data: { action: "click->modal#open", turbo_stream: "" }, class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1" %> 
     </div>          
   </div>
 </div>

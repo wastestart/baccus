@@ -1,0 +1,16 @@
+<% absences.each_with_index do |absence, index| %>
+  <% if absence.present? %>
+    <% borders = continuing_absence?(absence, index) ? "border-b border-blue-300" : "border-b border-l border-blue-300" %>
+    <div class="-mx-3  truncate <%= bg_color(index) %> <%= borders(absence, index) %> ">
+      <% if continuing_absence?(absence, index) %>
+        <p>&nbsp;</p>
+      <% else %>
+        <span title="<%= absence_title(absence) %>"><span class="mx-2 text-gray-800 text-sm"><%= absence.employee.name %></span><span class="text-gray-700 text-xs"><%= absence.duty_type.description %></span></span>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="-mx-3  <%= empty_cell_border(index) %>">
+      <p>&nbsp;</p>
+    </div>
+  <% end %>
+<% end %>

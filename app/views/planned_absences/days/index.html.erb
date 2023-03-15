@@ -2,7 +2,7 @@
   <div class="sm:rounded-lg">
     <div class="mt-6 ml-1">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-semibold leading-6 text-gray-900">Planned Absences - <%= @date.strftime("%d/%m/%Y") %></h3>
+        <h3 class="text-base font-semibold leading-6 text-gray-900">Absences - <%= @date.strftime("%d/%m/%Y") %></h3>
         <%= render(PrimaryExtraSmallButtonComponent.new(title: "New", path: new_date_planned_absence_path(@date.to_time.to_i), data: { action: "click->modal#open", turbo_stream: "" } )) %>
       </div>
       <div class="mt-1">

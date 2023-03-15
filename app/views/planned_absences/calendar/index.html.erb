@@ -1,0 +1,18 @@
+<%= render(IndexContainerComponent.new(title: "Calendar", new_modal_path: new_planned_absence_path, new_path: nil, sub_title: "This calendar shows summary of plan occurrences, absences, schedules and time logs.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "calendar/form", calendar: @calendar %>
+  <% end %>
+
+  <%= render Calendars::CalendarComponent.new do |calendar| %>
+    <%= calendar.with_header %>
+    <%= calendar.with_large_rows @calendar %>
+    <%= calendar.with_small_rows @calendar %>
+    <%= calendar.with_small_summary %>
+  <% end %>
+<% end %>
+
+<div class="hidden">
+  <%= @calendar.first_date %>
+  <%= @calendar.last_date %>
+  <%= @calendar.absences.length %>
+</div>
