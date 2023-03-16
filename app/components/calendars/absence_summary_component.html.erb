@@ -5,7 +5,9 @@
       <% if continuing_absence?(absence, index) %>
         <p>&nbsp;</p>
       <% else %>
-        <span title="<%= absence_title(absence) %>"><span class="mx-2 text-gray-800 text-sm"><%= absence.employee.name %></span><span class="text-gray-700 text-xs"><%= absence.duty_type.description %></span></span>
+        <%= link_to edit_calendar_planned_absence_planned_absence_path(1, absence.id), data: { action: "click->modal#open", turbo_stream: "" } do %>
+          <span title="<%= absence_title(absence) %>"><span class="mx-2 text-gray-800 text-sm"><%= absence.employee.name %></span><span class="text-gray-700 text-xs"><%= absence.duty_type.description %></span></span>
+        <% end %>
       <% end %>
     </div>
   <% else %>

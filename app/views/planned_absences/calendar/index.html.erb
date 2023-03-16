@@ -1,4 +1,4 @@
-<%= render(IndexContainerComponent.new(title: "Calendar", new_modal_path: new_planned_absence_path, new_path: nil, sub_title: "This calendar shows summary of plan occurrences, absences, schedules and time logs.")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Calendar", new_modal_path: new_calendar_planned_absence_planned_absence_path(1), new_path: nil, sub_title: "This calendar shows summary of plan occurrences, absences, schedules and time logs.")) do |c| %>
   <% c.search_form do %>
     <%= render "calendar/form", calendar: @calendar %>
   <% end %>

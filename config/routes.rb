@@ -47,7 +47,9 @@ Rails.application.routes.draw do
   end
   resources :planned_absences_days, only: [:index], controller: "planned_absences/days"
 
-  resources :calendar_planned_absences, only: [:index], controller: "planned_absences/calendar"
+  resources :calendar_planned_absences, only: [:index], controller: "planned_absences/calendar" do
+    resources :planned_absences, only: [:edit, :update, :new, :create]
+  end
   
   resources :adjustments, except: [:destroy, :show]
   resources :adjustments_days, only: [:index], controller: "adjustments/days"

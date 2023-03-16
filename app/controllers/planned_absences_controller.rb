@@ -17,6 +17,7 @@ class PlannedAbsencesController < ApplicationController
   # GET /planned_absences/new
   def new
     @date = date_from_date_id
+    @calendar_planned_absence_id = params[:calendar_planned_absence_id]
     @planned_absence = PlannedAbsence.new(start_date: @date, end_date: @date)
     @planned_absence.employee_id = @employee.id if @employee.present?
     @url = case 
@@ -24,6 +25,8 @@ class PlannedAbsencesController < ApplicationController
                 employee_planned_absences_path(@employee)
               when @date.present?
                 date_planned_absences_path(params[:date_id])
+              when @calendar_planned_absence_id.present?
+                calendar_planned_absence_planned_absences_path(@calendar_planned_absence_id)
               else
                 planned_absences_path
            end
@@ -36,6 +39,8 @@ class PlannedAbsencesController < ApplicationController
                employee_planned_absence_path(@employee, @planned_absence)
              when params[:date_id].present?
                date_planned_absence_path(params[:date_id], @planned_absence)
+             when params[:calendar_planned_absence_id].present?
+                calendar_planned_absence_planned_absence_path(params[:calendar_planned_absence_id], @planned_absence)               
              else
                planned_absence_path(@planned_absence)
           end    
@@ -87,7 +92,9 @@ class PlannedAbsencesController < ApplicationController
         when @employee.present?
           employee_path(@employee, {tab: "absences"})
         when params[:date_id].present?
-          schedules_path
+          schedules_path        
+        when params[:calendar_planned_absence_id].present?
+          calendar_planned_absences_path
         else
           planned_absences_path
       end
