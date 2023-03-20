@@ -7,14 +7,13 @@ class Reports::DailySchedule
     start_date = params[:report_parameters][:start_date].to_date
     end_date = params[:report_parameters][:end_date].to_date
     route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
-    schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type])
+    schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :waste_type)
     schedules = schedules.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
     schedules = schedules.where(route_type_id: route_type.id) if route_type.present?
     schedules = schedules.where("schedules.date >= ? AND schedules.date <= ?", start_date, end_date).order(:date, :position)
     rows = []
 
     schedules.each do |schedule|
-      waste_type = schedule.plan_occurrence.present? ? schedule.plan_occurrence.plan.waste_type.description : "Ad Hoc"
       schedule_date = "#{schedule.date.strftime("%A %d %B %Y")} - #{schedule.location&.name}"
       schedule_date = "#{schedule_date} (#{route_type.description})" if route_type.present?
       rows << Reports::DailySchedule.new(id: schedule.id, 
@@ -25,7 +24,7 @@ class Reports::DailySchedule
                                           helper_a: schedule.helper_a&.name,
                                           helper_b: schedule.helper_b&.name,
                                           helper_c: schedule.helper_c&.name,
-                                          waste_type: waste_type)
+                                          waste_type: schedule.waste_type&.description)
 
       unless footers.any? {|f| f[:name] == schedule_date}      
         query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ?", schedule.date, schedule.date)
