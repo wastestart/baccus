@@ -1,5 +1,5 @@
 <%= turbo_frame_tag dom_id(@report_section) do %>
-  <h1 class="mt-2 font-semibold text-lg"><%= @report_section.subtitle %></h1>
+  <h1 class="mt-2 font-semibold text-lg"><%= @report_section.subtitle %><%= @report_section.display_previewable %></h1>
   <%= turbo_frame_tag @report_section.subtitle.delete(" ").downcase do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% if @report_section.group_field.present? %>

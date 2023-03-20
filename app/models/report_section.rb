@@ -14,12 +14,12 @@ class ReportSection < ApplicationRecord
 
   acts_as_list scope: :report
 
-  def run(params)
+  def run(params, preview=false)
     case id
     when ReportSection::REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY
       Reports::EmployeePayrollSummary.run(params)
     when ReportSection::REPORT_SECTION_TIME_LOGS
-      Reports::EmployeeTimeLog.run(params)
+      Reports::EmployeeTimeLog.run(params, preview)
     when ReportSection::REPORT_SECTION_ADJUSTMENTS
       Reports::EmployeeAdjustment.run(params)
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE
@@ -89,6 +89,10 @@ class ReportSection < ApplicationRecord
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_KPI
       self.subtitle
     end      
+  end
+
+  def display_previewable
+    self.previewable ? "(Preview Only - Showing Limited Rows)" : ""
   end
 
   def surpress_title 

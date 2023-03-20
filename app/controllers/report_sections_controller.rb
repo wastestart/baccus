@@ -4,7 +4,7 @@ class ReportSectionsController < ApplicationController
 
   # GET /report_sections/1 or /report_sections/1.json
   def show
-    @results = @report_section.run(params)
+    @results = @report_section.run(params, @report_section.previewable)
   end
 
   private
