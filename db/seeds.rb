@@ -31,7 +31,7 @@ ReportSection.find_or_create_by(id:1, report_id: 1, subtitle: "Summary", positio
                                 headers: "Employee Name,Payroll #,Weekday Hours,Saturday Hours,Sunday Hours,Public Holiday Hours,Hours Worked,# of Adjustments,Adjustment Total",
                                 widths: [130,130,130,130,130])
 
-ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", position: 2,                 
+ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", position: 2, previewable: true,             
                                 fields: "date,day_of_week,name,payroll_no,schedule,role,duty,public_holiday,start_time,end_time,hours_worked",
                                 headers: "Date,Day,Employee Name,Payroll #,Schedule,Role,Duty,Public Holiday,Start Time,End Time,Hours Worked",
                                 widths: [60,60,60,60,80,80,80,60,60,60])
