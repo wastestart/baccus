@@ -1,13 +1,14 @@
-class Reports::EmployeeTimeLog
-  include ActiveModel::Model
+class Reports::EmployeeTimeLog < Reports::Base
   attr_accessor :id, :employee_id, :date, :name, :payroll_no, :schedule, :role, :duty, :start_time, :end_time, :hours_worked, :day_of_week, :public_holiday
 
   def self.run(params, preview = false)
-    param_year = params[:date][:year].to_i
-    param_month = params[:date][:month].to_i
+    param_year = self.param_year(params)
+    param_month = self.param_month(params)
+    param_location = self.param_location(params)
     time_logs = []
     public_holidays = PublicHoliday.where("extract(year from date) = ? AND extract(month from date) = ? AND active = true", param_year, param_month)
     query = TimeLogEntry.joins(:time_log).eager_load(:employee, :schedule, :employee_role, :duty_type).where("extract(year from time_logs.date) = ? AND extract(month from time_logs.date) = ?", param_year, param_month)
+    query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
     query = query.limit(300) if preview
     query.order("time_logs.date").each do |time_log_entry|
       public_holiday = public_holidays.find { |ph| ph.date == time_log_entry.time_log.date }

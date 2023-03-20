@@ -1,12 +1,14 @@
-class Reports::EmployeeAdjustment
-  include ActiveModel::Model
+class Reports::EmployeeAdjustment < Reports::Base
   attr_accessor :id, :employee_id, :date, :name, :payroll_no, :type, :reason, :amount, :spoke_to, :details
 
   def self.run(params)
-    param_year = params[:date][:year].to_i
-    param_month = params[:date][:month].to_i
+    param_year = self.param_year(params)
+    param_month = self.param_month(params)
+    param_location = self.param_location(params)
     adjustments = []
-    Adjustment.joins(:employee).where("adjustments.amount != 0").where("extract(year from adjustments.date) = ? AND extract(month from adjustments.date) = ?", param_year, param_month).order("adjustments.date").each do |adjustment|
+    query = Adjustment.joins(:employee).where("adjustments.amount != 0").where("extract(year from adjustments.date) = ? AND extract(month from adjustments.date) = ?", param_year, param_month)
+    query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
+    query.order("adjustments.date").each do |adjustment|
       adjustments << Reports::EmployeeAdjustment.new(id: adjustment.id, 
                                                     employee_id: adjustment.employee_id, 
                                                     date: adjustment.date.strftime("%d/%m/%Y"), 
