@@ -24,7 +24,8 @@ Report.find_or_create_by(id: 1, title: "Monthly Payroll Report",
                                 description: "Contains payroll information for the month including hours worked and adjustments.", 
                                 position: 1, active: true)
 
-ReportParameter.find_or_create_by(report_id: 1, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")   
+ReportParameter.find_or_create_by(report_id: 1, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")
+ReportParameter.find_or_create_by(report_id: 1, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
 
 ReportSection.find_or_create_by(id:1, report_id: 1, subtitle: "Summary", position: 1,                    
                                 fields: "name,payroll_no,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_public_holiday_hours,total_hours,number_of_adjustments,total_adjustments",
