@@ -40,7 +40,12 @@ ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", posi
 ReportSection.find_or_create_by(id: 3, report_id: 1, subtitle: "Adjustments", position: 3,                 
                                 fields: "date,name,payroll_no,location,role,type,reason,spoke_to,amount,details",
                                 headers: "Date,Employee Name,Payroll #,Location,Role,Type,Reason,Spoke To,Amount,Details",
-                                widths: [60,130,60,80,80,80,60,60])                                            
+                                widths: [60,130,60,80,80,80,60,60])          
+                                
+ReportSection.find_or_create_by(id: 11, report_id: 1, subtitle: "Absences", position: 4,                 
+                                fields: "start_date,end_date,name,payroll_no,location,role,type,notes",
+                                headers: "Start Date,End Date,Employee Name,Payroll #,Location,Role,Type,Notes",
+                                widths: [60,130,60,80,80,80,60,60])                                      
                        
 Report.find_or_create_by(id: 3, title: "Schedule Worksheet", 
                          description: "Schedule workseet with page per day.", 
