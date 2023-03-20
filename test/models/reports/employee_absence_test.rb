@@ -1,0 +1,61 @@
+require "test_helper"
+
+class EmployeeAbsenceTest < ActiveSupport::TestCase
+
+  setup do 
+    @this_month = Date.today.beginning_of_month
+    @last_month = @this_month.last_month
+    @next_month = @this_month.next_month
+    employee_one = employees(:one)
+    @employee_two = employees(:two)
+    @duty_type = duty_types(:one)
+    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @last_month, end_date: @last_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @last_month, end_date: @this_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @this_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_two.id, start_date: @this_month, end_date: @this_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @next_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_two.id, start_date: @last_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
+  end
+
+  test "should be get data and filter by location" do
+    params = {report_parameters: {location_id: locations(:one).id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 2, employee_absences.count
+
+    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 2, employee_absences.count
+
+    params = {report_parameters: {location_id: nil}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 4, employee_absences.count
+
+    params = {report_parameters: {location_id: locations(:one).id}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 2, employee_absences.count
+
+    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 1, employee_absences.count
+
+    params = {date: {year: @next_month.year, month: @next_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 3, employee_absences.count
+  end
+
+  test "should get the correct data" do
+    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 1, employee_absences.count
+
+    employee_absence = employee_absences.first
+    assert_equal @employee_two.id, employee_absence.employee_id
+    assert_equal @duty_type.description, employee_absence.type
+    assert_equal @last_month.strftime("%d/%m/%Y"), employee_absence.start_date
+    assert_equal @next_month.strftime("%d/%m/%Y"), employee_absence.end_date
+    assert_equal @employee_two.location.name, employee_absence.location
+    assert_equal @employee_two.name, employee_absence.name
+    assert_equal @employee_two.employee_role.description, employee_absence.role
+  end
+end
+

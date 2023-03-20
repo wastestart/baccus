@@ -10,6 +10,7 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_UPCOMING_ABSENCES = 8
   REPORT_SECTION_WEEKLY_SCHEDULE_KPI = 9
   REPORT_SECTION_DAILY_SCHEDULE_KPI = 10
+  REPORT_SECTION_ABSCENCES = 11
   belongs_to :report
 
   acts_as_list scope: :report
@@ -38,6 +39,8 @@ class ReportSection < ApplicationRecord
       Reports::ScheduleTimeLog.run_weekly(params)
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_KPI
       Reports::ScheduleTimeLog.run_daily(params)
+    when ReportSection::REPORT_SECTION_ABSCENCES
+      Reports::EmployeeAbsence.run(params)
     end
   end
 
@@ -63,6 +66,8 @@ class ReportSection < ApplicationRecord
       nil
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_KPI
       nil
+    when ReportSection::REPORT_SECTION_ABSCENCES
+      nil      
     end
   end
 
@@ -87,6 +92,8 @@ class ReportSection < ApplicationRecord
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_KPI
       self.subtitle
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_KPI
+      self.subtitle
+    when ReportSection::REPORT_SECTION_ABSCENCES      
       self.subtitle
     end      
   end
