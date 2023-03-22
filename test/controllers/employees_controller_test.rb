@@ -34,7 +34,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
   test "should create employee" do
     sign_in @bob
     assert_difference("Employee.count") do
-      post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no } }
+      post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true } }
     end
 
     assert_redirected_to employees_path
@@ -78,11 +78,13 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     old_active = @employee.active
     old_agency = @employee.agency
-    patch employee_path(@employee), params: { employee: { active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+    old_include_saturday_as_workday = @employee.include_saturday_as_workday
+    patch employee_path(@employee), params: { employee: {include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
     assert_redirected_to employee_path(@employee)
     @employee.reload
     assert_not_equal old_active, @employee.active
     assert_not_equal old_agency, @employee.agency
+    assert_not_equal old_include_saturday_as_workday, @employee.include_saturday_as_workday
     assert_equal "new@example.com", @employee.email
     assert_equal "Tom Cruise", @employee.name
     assert_equal "new mobile", @employee.mobile_no

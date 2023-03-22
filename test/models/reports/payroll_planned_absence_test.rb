@@ -82,6 +82,16 @@ class PayrollPlannedAbsenceTest < ActiveSupport::TestCase
     assert_days_not_scheduled(payroll_planned_absences)
   end
 
+  test "count of not scheduled absences - 6 day week" do
+    @employee_one.update(include_saturday_as_workday: true)
+    @employee_two.update(include_saturday_as_workday: true)
+    @employee_three.update(include_saturday_as_workday: true)
+    @employee_four.update(include_saturday_as_workday: true)
+    create_absences(@not_type)
+    payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
+    assert_days_not_scheduled_6_days(payroll_planned_absences)
+  end
+
   private 
 
   def create_duty_types
@@ -191,4 +201,12 @@ class PayrollPlannedAbsenceTest < ActiveSupport::TestCase
     assert_equal 0, payroll_planned_absences.days_not_scheduled(@employee_four)    
   end
 
+  def assert_days_not_scheduled_6_days(payroll_planned_absences)
+    assert_equal 4, payroll_planned_absences.payroll_planned_absences.length
+
+    assert_equal 6, payroll_planned_absences.days_not_scheduled(@employee_one)
+    assert_equal 2, payroll_planned_absences.days_not_scheduled(@employee_two)
+    assert_equal 8, payroll_planned_absences.days_not_scheduled(@employee_three)
+    assert_equal 0, payroll_planned_absences.days_not_scheduled(@employee_four)    
+  end
 end

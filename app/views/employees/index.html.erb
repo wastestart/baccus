@@ -25,7 +25,10 @@
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :created_at) %>
-      <% end %>       
+      <% end %>     
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :include_saturday_as_workday, "Sat?") %>
+      <% end %>          
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>    
@@ -54,7 +57,10 @@
           <% end %>
           <% row.with_cell small_visible: false do %>
             <%= link_to employee.created_at.strftime("%d/%m/%Y"), employee_path(employee), class: "block" %>        
-          <% end %>             
+          <% end %>     
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(employee.include_saturday_as_workday) %>
+          <% end %>                     
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.active) %>
           <% end %>        

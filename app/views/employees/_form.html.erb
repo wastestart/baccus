@@ -39,8 +39,9 @@
           <% field.with_input_text %>
         <% end %>        
       </div>
-      <div class="mt-6">
-        <%= render Forms::CheckboxInputComponent.new(form, :agency) %>     
+      <div class="mt-2 space-y-2" >
+        <%= render Forms::CheckboxInputComponent.new(form, :agency) %>    
+        <%= render Forms::CheckboxInputComponent.new(form, :include_saturday_as_workday) %>   
       </div>                            
     </div>
   </div>

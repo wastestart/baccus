@@ -8,39 +8,39 @@ class Reports::PayrollPlannedAbsence
   end
 
   def days_absent(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.absent_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.absent_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_holiday(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.holiday_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.holiday_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_paid_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.paid_leave_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.paid_leave_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_unpaid_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.unpaid_leave_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.unpaid_leave_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_certified_sick_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_certified_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_certified_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_uncertified_sick_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_uncertified_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_uncertified_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_work_sick_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_work_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.sick_work_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   def days_parental_leave(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.parental_leave_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.parental_leave_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
   
   def days_not_scheduled(employee)
-    count_days(@payroll_planned_absences.select { |ppa| ppa.not_scheduled_payroll_group == true && ppa.employee_id == employee.id })
+    count_days(@payroll_planned_absences.select { |ppa| ppa.not_scheduled_payroll_group == true && ppa.employee_id == employee.id }, employee.workdays_in_week)
   end
 
   private 
