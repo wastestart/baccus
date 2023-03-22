@@ -15,6 +15,18 @@ FrequencyType.create(description: "Fortnightly", weeks: 2) if FrequencyType.wher
 
 Organisation.where(build_in_advance_weeks: nil).update_all(build_in_advance_weeks: 26)
 
+# Payroll Groups - for reporting against duty types
+PayrollGroup.find_or_create_by(id: 1, description: "Absent", active: true)
+PayrollGroup.find_or_create_by(id: 2, description: "Holidays", active: true)
+PayrollGroup.find_or_create_by(id: 3, description: "Paid Leave", active: true)
+PayrollGroup.find_or_create_by(id: 4, description: "Parental Leave", active: true)
+PayrollGroup.find_or_create_by(id: 5, description: "Sick Leave - Certified", active: true)
+PayrollGroup.find_or_create_by(id: 6, description: "Sick Leave - Uncertified", active: true)
+PayrollGroup.find_or_create_by(id: 7, description: "Sick Leave - Work Accident", active: true)
+PayrollGroup.find_or_create_by(id: 8, description: "Unpaid Leave", active: true)
+PayrollGroup.find_or_create_by(id: 9, description: "Not Schedule", active: true)
+PayrollGroup.find_or_create_by(id: 10, description: "Rate * 1.5", active: true)
+PayrollGroup.find_or_create_by(id: 11, description: "Rate * 2", active: true)
 
 ## Reports
 
@@ -28,8 +40,8 @@ ReportParameter.find_or_create_by(report_id: 1, name: "month", label: "Month", f
 ReportParameter.find_or_create_by(report_id: 1, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
 
 ReportSection.find_or_create_by(id:1, report_id: 1, subtitle: "Summary", position: 1,                    
-                                fields: "name,payroll_no,location,role,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_public_holiday_hours,total_hours,number_of_adjustments,total_adjustments",
-                                headers: "Employee Name,Payroll #,Location,Role,Weekday Hours,Saturday Hours,Sunday Hours,Public Holiday Hours,Hours Worked,# of Adjustments,Adjustment Total",
+                                fields: "month,working_days_in_month,name,payroll_no,location,role,days_check,time_records_completed,days_recorded,weekdays_recorded,saturday_days_recorded,sunday_days_recorded,public_holiday_days_recorded,days_holidays,days_absent,days_paid_leave,days_unpaid_leave,days_certified_sick_leave,days_uncertified_sick_leave,days_work_sick_leave,days_parental_leave,days_not_scheduled,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_public_holiday_hours,total_rate_1_5_hours,total_rate_2_hours,total_hours,subsistence_days_count,number_of_adjustments,total_adjustments",
+                                headers: "Month,# of Working Days,Employee Name,Payroll #,Location,Role,Days Check?,Time Records Complete?,# Days recorded,# Weekdays Worked,# Saturdays Worked,# Sundays Worked,# Bank Holidays Worked,#Days holidays,# Days absent,# Days paid leave,# Days unpaid leave,# Days certified sick leave,# Days uncertified sick leave,# Days work sick leave,# Days parental leave,# Days not scheduled,Weekday Hours,Saturday Hours,Sunday Hours,Bank Holiday Hours,Special Rate Hours x1.5, Special Rate Hours x2,Total Hours Worked,# of Subsistence Days,# of Adjustments,Adjustment Total",
                                 widths: [130,130,130,130,130])
 
 ReportSection.find_or_create_by(id: 2, report_id: 1, subtitle: "Time Logs", position: 2, previewable: true,             

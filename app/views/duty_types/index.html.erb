@@ -8,6 +8,9 @@
       <% table.with_header do |header| %>
         <% sort_link(@query, :description) %>
       <% end %>
+      <% table.with_header small_visible: true do |header| %>
+        Payroll Groups
+      <% end %>
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :working) %>
       <% end %>
@@ -25,6 +28,9 @@
           <% row.with_cell primary: true do %>
             <%= link_to duty_type.description, edit_duty_type_path(duty_type), class: "block" %>
           <% end %>
+          <% row.with_cell small_visible: true do %>
+            <%= link_to duty_type.display_payroll_groups, edit_duty_type_path(duty_type), class: "block" %>
+          <% end %>          
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.working) %>
           <% end %>

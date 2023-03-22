@@ -28,6 +28,10 @@ module SelectHelper
     Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
   end
 
+  def payroll_groups_for_select(selected = nil)
+    PayrollGroup.where(active: true).or(PayrollGroup.where(id: selected)).order(:description).map { |payroll_group| [payroll_group.description, payroll_group.id] }
+  end
+
   def plan_modification_reasons_for_select(selected = nil)
     PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: selected)).order(:description).map { |plan_modification_reason| [plan_modification_reason.description, plan_modification_reason.id] }
   end

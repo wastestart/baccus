@@ -1,32 +1,35 @@
-<%= turbo_frame_tag dom_id(@report_section) do %>
-  <h1 class="mt-2 font-semibold text-lg"><%= @report_section.subtitle %><%= @report_section.display_previewable %></h1>
-  <%= turbo_frame_tag @report_section.subtitle.delete(" ").downcase do %>
-    <%= render Tables::TableComponent.new do |table| %>
-      <% if @report_section.group_field.present? %>
-        <% table.with_header do |header| %>
-          <%= @report_section.group_field.titleize %>
-        <% end %>
-      <% end %>
-      <%= @report_section.headers.split(",").each do |header_title| %>
-        <% table.with_header do |header| %>
-          <%= header_title %>
-        <% end %>
-      <% end %>
-      <% @results.each do |result| %>
-        <% table.with_row do |row| %>
-          <% if @report_section.group_field.present? %>
-            <% row.with_cell primary: true do %>
-              <%= result.send(@report_section.group_field) %>
-            <% end %>
+
+  <%= turbo_frame_tag dom_id(@report_section) do %>
+    <div class="overflow-x-auto overflow-y-hidden">
+    <h1 class="mt-2 font-semibold text-lg"><%= @report_section.subtitle %><%= @report_section.display_previewable %></h1>
+    <%= turbo_frame_tag @report_section.subtitle.delete(" ").downcase do %>
+      <%= render Tables::TableComponent.new do |table| %>
+        <% if @report_section.group_field.present? %>
+          <% table.with_header do |header| %>
+            <%= @report_section.group_field.titleize %>
           <% end %>
-          <%= @report_section.fields.split(",").each do |column| %>
-            <% row.with_cell do %>
-              <%= sanitize result.send(column.split(".").first).send(column.split(".").last).to_s if column.include?(".") %>
-              <%= sanitize result.send(column)&.to_s if result.respond_to?(column) %>
+        <% end %>
+        <%= @report_section.headers.split(",").each do |header_title| %>
+          <% table.with_header do |header| %>
+            <%= header_title %>
+          <% end %>
+        <% end %>
+        <% @results.each do |result| %>
+          <% table.with_row do |row| %>
+            <% if @report_section.group_field.present? %>
+              <% row.with_cell primary: true do %>
+                <%= result.send(@report_section.group_field) %>
+              <% end %>
             <% end %>
-          <% end %>   
+            <%= @report_section.fields.split(",").each do |column| %>
+              <% row.with_cell do %>
+                <%= sanitize result.send(column.split(".").first).send(column.split(".").last).to_s if column.include?(".") %>
+                <%= sanitize result.send(column)&.to_s if result.respond_to?(column) %>
+              <% end %>
+            <% end %>   
+          <% end %>
         <% end %>
       <% end %>
     <% end %>
+    </div>
   <% end %>
-<% end %>
