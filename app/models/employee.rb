@@ -9,6 +9,10 @@ class Employee < ApplicationRecord
   has_person_name
   validates :name, presence: true
 
+  def workdays_in_week
+    include_saturday_as_workday ? 6 : 5
+  end
+
   def hours_summary(year, month)
     EmployeeTimeLogsSummary.where(id: id, time_year: year, time_month: month).first
   end
@@ -18,7 +22,7 @@ class Employee < ApplicationRecord
   end
 
   def working_days_in_month(year, month)
-    (Date.new(year, month, 1)..Date.new(year, month, -1)).count { |d| (1..5).include?(d.wday) }
+    (Date.new(year, month, 1)..Date.new(year, month, -1)).count { |d| (1..workdays_in_week).include?(d.wday) }
   end
 
   def time_records_completed_in_month?(year, month)
