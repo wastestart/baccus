@@ -16,4 +16,12 @@ class Employee < ApplicationRecord
   def adjustment_summary(year, month)
     EmployeeAdjustmentsSummary.where(id: id, adjustment_year: year, adjustment_month: month).first
   end
+
+  def working_days_in_month(year, month)
+    (Date.new(year, month, 1)..Date.new(year, month, -1)).count { |d| (1..5).include?(d.wday) }
+  end
+
+  def time_records_completed_in_month?(year, month)
+    TimeLogEntry.joins(:time_log).where(employee_id: id, complete: false).where("time_logs.date >= ? AND time_logs.date <= ?", Date.new(year, month, 1), Date.new(year, month, -1)).empty?
+  end
 end

@@ -8,6 +8,10 @@
           <% field.with_input_text(autofocus: true) %>
         <% end %>
       </div>
+      <div class="col-span-2">
+        <%= render Forms::LabelComponent.new(title: "Payroll Report Groups") %>
+        <%= form.select :payroll_groups, payroll_groups_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>         
+      </div>
       <div class="mt-2">
         <%= render Forms::CheckboxInputComponent.new(form, :working) %>
       </div>         
