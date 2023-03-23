@@ -11,6 +11,7 @@ class Reports::EmployeePayrollSummary < Reports::Base
     param_location = self.param_location(params)
     employee_payroll_summaries = []
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(param_year, param_month)
+    payroll_days_worked = Reports::PayrollDaysWorked.new(param_year, param_month)
     query = Employee.eager_load(:location, :employee_role).where(active: true)
     query = query.where(location_id: param_location.id) if param_location.present?
     query.each do |employee|
@@ -33,10 +34,10 @@ class Reports::EmployeePayrollSummary < Reports::Base
                                                              total_public_holiday_hours: hours_summary&.total_public_holiday_hours,
                                                              total_rate_1_5_hours: hours_summary&.total_rate_1_5_hours,
                                                              total_rate_2_hours: hours_summary&.total_rate_2_hours,
-                                                             weekdays_recorded: hours_summary&.total_weekday_days, 
-                                                             saturday_days_recorded: hours_summary&.total_saturday_days, 
-                                                             sunday_days_recorded: hours_summary&.total_sunday_days, 
-                                                             public_holiday_days_recorded: hours_summary&.total_public_holiday_days,
+                                                             weekdays_recorded: payroll_days_worked.days_worked(employee),
+                                                             saturday_days_recorded: payroll_days_worked.days_worked_saturday(employee), 
+                                                             sunday_days_recorded: payroll_days_worked.days_worked_sunday(employee),
+                                                             public_holiday_days_recorded: payroll_days_worked.days_worked_public_holiday(employee),
                                                              number_of_adjustments: adjustment_summary&.number_of_adjustments, 
                                                              total_adjustments: adjustment_summary&.total_adjustments,
                                                              days_holidays: payroll_planned_absences.days_holiday(employee),

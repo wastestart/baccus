@@ -21,6 +21,10 @@ class TimeLogEntry < ApplicationRecord
       self.hours_worked = (end_time.strftime("%H:%M").to_time - start_time.strftime("%H:%M").to_time)  / 3600.0 
       self.hours_worked = self.hours_worked - (break_minutes / 60.0) if break_minutes.present?
     end
+  
+    if hours_worked.present?
+      self.hours_worked = nil unless end_time.present? && start_time.present?
+    end
   end
 
   def set_duty_type_if_absence
