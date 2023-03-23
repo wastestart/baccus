@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_22_143753) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_23_221000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -725,27 +725,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_22_143753) do
           CASE
               WHEN ((duty_types.id IS NOT NULL) AND (11 = ANY (duty_types.payroll_groups))) THEN time_log_entries.hours_worked
               ELSE (0)::numeric
-          END) AS total_rate_2_hours,
-      sum(
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) < (6)::numeric) AND (public_holiday_dates.date IS NULL) AND (time_log_entries.hours_worked > (0)::numeric)) THEN 1
-              ELSE 0
-          END) AS total_weekday_days,
-      sum(
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL) AND (time_log_entries.hours_worked > (0)::numeric)) THEN 1
-              ELSE 0
-          END) AS total_saturday_days,
-      sum(
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL) AND (time_log_entries.hours_worked > (0)::numeric)) THEN 1
-              ELSE 0
-          END) AS total_sunday_days,
-      sum(
-          CASE
-              WHEN ((public_holiday_dates.date IS NOT NULL) AND (time_log_entries.hours_worked > (0)::numeric)) THEN 1
-              ELSE 0
-          END) AS total_public_holiday_days
+          END) AS total_rate_2_hours
      FROM ((((employees
        JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
        JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
@@ -754,5 +734,32 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_22_143753) do
              FROM public_holidays
             WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
     GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
+  SQL
+  create_view "employee_time_log_day_summaries", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      time_log_entries.employee_id,
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN 1
+              ELSE 0
+          END AS workday,
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) = (6)::numeric) THEN 1
+              ELSE 0
+          END AS saturday,
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) = (7)::numeric) THEN 1
+              ELSE 0
+          END AS sunday,
+          CASE
+              WHEN (public_holiday_dates.date IS NOT NULL) THEN 1
+              ELSE 0
+          END AS public_holiday
+     FROM ((time_logs
+       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
+       LEFT JOIN ( SELECT DISTINCT public_holidays.date
+             FROM public_holidays
+            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
+    WHERE (time_log_entries.hours_worked > (0)::numeric)
+    GROUP BY time_logs.date, time_log_entries.employee_id, public_holiday_dates.date;
   SQL
 end
