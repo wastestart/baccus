@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_03_23_221000) do
+ActiveRecord::Schema[7.0].define(version: 2023_03_27_174321) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -739,15 +739,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_03_23_221000) do
       SELECT time_logs.date,
       time_log_entries.employee_id,
           CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN 1
+              WHEN ((EXTRACT(isodow FROM time_logs.date) < (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
               ELSE 0
           END AS workday,
           CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) = (6)::numeric) THEN 1
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
               ELSE 0
           END AS saturday,
           CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) = (7)::numeric) THEN 1
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
               ELSE 0
           END AS sunday,
           CASE
