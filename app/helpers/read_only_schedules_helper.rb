@@ -1,0 +1,2 @@
+module ReadOnlySchedulesHelper
+end

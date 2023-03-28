@@ -26,6 +26,9 @@
       <% when "/schedules/weekly/index" %>
         <% back_path = schedules_weekly_index_path(params: { query: {date_eq: query.date_eq - 1.days }}) %>
         <% forward_path = schedules_weekly_index_path(params: { query: {date_eq: query.date_eq + 1.days }}) %>
+      <% when "/read_only_schedules" %>
+        <% back_path = read_only_schedules_path(params: { query: {date_eq: query.date_eq - 1.days }}) %>
+        <% forward_path = read_only_schedules_path(params: { query: {date_eq: query.date_eq + 1.days }}) %>
       <% else %>
         <% back_path = "#" %>
         <% forward_path = "#" %>
