@@ -14,6 +14,9 @@
         <% sort_link(@query, :admin) %>
       <% end %>       
       <% table.with_header do |header| %>
+        <% sort_link(@query, :read_only) %>
+      <% end %>        
+      <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>          
       <% table.with_header align: :right do %>
@@ -33,6 +36,9 @@
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.admin) %>  
           <% end %>      
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(user.read_only) %>  
+          <% end %>               
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.active) %>  
           <% end %>              
@@ -59,8 +65,13 @@
                     <% if user.admin? %>
                       <%= link_to "Revoke admin status", user_path(user, params: {user: {admin: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 
-                      <%= link_to "Make admin", user_path(user, params: {user: {admin: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <%= link_to "Make admin", user_path(user, params: {user: {admin: true, read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% end %>
+                    <% if user.read_only? %>
+                      <%= link_to "Revoke read only status", user_path(user, params: {user: {read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% else %> 
+                      <%= link_to "Make read only", user_path(user, params: {user: {admin: false, read_only: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% end %>                    
                     <% if user.active? %>
                       <%= link_to "Disable account", user_path(user, params: {user: {active: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 

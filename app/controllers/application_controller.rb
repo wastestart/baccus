@@ -2,11 +2,21 @@ class ApplicationController < ActionController::Base
   include Pagy::Backend
   before_action :set_paper_trail_whodunnit
   before_action :configure_permitted_parameters, if: :devise_controller?
+  before_action :authenticate_read_only_user!
   
   protected
 
   def authenticate_admin!
     redirect_to root_path unless current_user.admin
+  end
+
+  def authenticate_read_only_user!
+    return if current_user.nil?
+    return unless current_user.read_only
+    return if request.fullpath.starts_with?(read_only_schedules_path)
+    return if request.fullpath == destroy_user_session_path
+
+    redirect_to read_only_schedules_path if current_user.read_only
   end
 
   def configure_permitted_parameters

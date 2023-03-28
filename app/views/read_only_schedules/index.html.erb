@@ -1,0 +1,66 @@
+<div class="px-8 py-4">
+  <div class="md:flex md:items-center md:justify-between">
+    <div class="min-w-0 flex-1">
+      <%= image_tag logo_path, class: "h-12 w-auto", alt: "Baccus" %>
+    </div>
+    <div class="mt-4 flex md:mt-0 md:ml-4">
+      <%= link_to "Log out", destroy_user_session_path, class:"flex items-center justify-center rounded-md border border-gray-200 bg-white text-base font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8", method: :delete, data: { turbo_method: :delete } %>
+    </div>
+  </div>
+
+  <%= render(IndexContainerComponent.new(title: "Schedules for #{@query.date_eq.strftime('%A %d %B %Y')}", new_path: nil, sub_title: "These are the actual schedules executed on the date. Hover over staff members to get contact details.")) do |c| %>
+
+    <% c.search_form do %>
+      <%= render "shared/ransack_search_not_turbo_form", frame: "read_only_schedules", placeholder: "read_only_schedules", query: @query, search_field_name: nil, active_filter: true, date_path: read_only_schedules_path, location_filter: true, route_type_filter: true %>
+    <% end %>
+    <div class="relative z-0 flex flex-1 overflow-hidden">
+      <main class="relative z-0 flex-1  focus:outline-none">
+        <%= turbo_frame_tag "read_only_schedules" do %>    
+          <%= render Tables::TableComponent.new do |table| %>  
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :position, "Pos") %>
+            <% end %>        
+            <% table.with_header tight: false do |header| %>
+              <% sort_link(@query, :name, "Name") %>
+            <% end %>    
+            <% table.with_header tight: false do |header| %>
+              <% sort_link(@query, :name, "Location") %>
+            <% end %>                
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :plan_occurrence_plan_waste_type_description, "Waste") %>
+            <% end %>         
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
+            <% end %>
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :driver_last_name, "Driver") %>
+            <% end %>
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_a_last_name, "Helper A") %>
+            <% end %>      
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_b_last_name, "Helper B") %>
+            <% end %> 
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_c_last_name, "Helper C") %>
+            <% end %>  
+            <% table.with_header small_visible: false, tight: false do |header| %>
+              <% sort_link(@query, :helper_number, "H #") %>
+            <% end %>      
+            <% table.with_header  tight: false do |header| %>
+              <% sort_link(@query, :trainee_id, "T") %>
+            <% end %>             
+            <% table.with_header tight: false do |header| %>
+              Notes
+            <% end %>                           
+            <% @read_only_schedules.each do |read_only_schedule| %>
+              <%= render "read_only_schedules/read_only_schedule", table: table, read_only_schedule: read_only_schedule %>
+            <% end %>
+          <% end %>
+          <%= render PagyPaginatorComponent.new(id: "read_only_schedules", pagy: @pagy) %>
+        <% end %>  
+      </main>
+    </div>      
+
+  <% end %>
+</div>

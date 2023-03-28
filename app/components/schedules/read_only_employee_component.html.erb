@@ -1,0 +1,11 @@
+<% if employee_present? %>
+  <p class="peer">
+    <%= employee.name %>    
+  </p>
+  <turbo-frame id="<%= dom_id read_only_schedule, "tooltip_#{employee.id}" %>" role="tooltip"
+               src="<%= read_only_schedule_employee_path(read_only_schedule_id: read_only_schedule.id, id: employee.id, turbo_frame: dom_id(read_only_schedule, "tooltip_#{employee.id}")) %>"
+               class="hidden -ml-0 mt-1 bg-indigo-400 text-white rounded-lg  absolute p-2 z-10 peer-hover:inline-block peer-focus:inline-block hover:inline-block focus-within:inline-block"
+               loading="lazy">
+    <!-- The tooltip will be added here. -->
+  </turbo-frame>      
+<% end %>

@@ -79,6 +79,10 @@ Rails.application.routes.draw do
     end
     resources :employee_allocations, only: [:index], controller: "schedules/employee_allocations"
   end
+
+  resources :read_only_schedules, only: [:index] do 
+    resources :employees, only: [:show], controller: "read_only_schedules/employees"
+  end
   resource :batch_schedule, only: [:edit, :new, :create]
   resources :schedule_maintenances, only: [:new, :edit, :update]
   resources :time_logs, only: [:index, :show, :edit, :update] do
