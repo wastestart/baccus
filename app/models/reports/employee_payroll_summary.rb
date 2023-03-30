@@ -12,7 +12,7 @@ class Reports::EmployeePayrollSummary < Reports::Base
     employee_payroll_summaries = []
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(param_year, param_month)
     payroll_days_worked = Reports::PayrollDaysWorked.new(param_year, param_month)
-    query = Employee.eager_load(:location, :employee_role).where(active: true)
+    query = Employee.eager_load(:location, :employee_role).where(active: true).or(Employee.where(id: self.employees_active_in_period(param_year, param_month)))
     query = query.where(location_id: param_location.id) if param_location.present?
     query.each do |employee|
       hours_summary = employee.hours_summary(param_year, param_month)
@@ -53,6 +53,15 @@ class Reports::EmployeePayrollSummary < Reports::Base
       employee_payroll_summaries << employee_summary                                                                      
     end
     employee_payroll_summaries
+  end
+
+  def self.employees_active_in_period(year, month)
+    employees = []
+    employees += PlannedAbsencesLog.where("extract(year from absence_date) = ? AND extract(month from absence_date) = ? AND active = true", year, month).pluck(:employee_id).uniq
+    employees += TimeLogEntry.joins(:time_log).where("extract(year from time_logs.date) = ? AND extract(month from time_logs.date) = ?", year, month).pluck(:employee_id).uniq
+    employees += Adjustment.where("extract(year from date) = ? AND extract(month from date) = ?", year, month).pluck(:employee_id).uniq
+
+    employees.uniq
   end
 
   def days_recorded

@@ -5,13 +5,13 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
   setup do 
     @this_month = Date.today.beginning_of_month
     @next_month = @this_month.next_month
-    employee_one = employees(:one)
+    @employee_one = employees(:one)
     @employee_two = employees(:two)
     adjustment_reason = adjustment_reasons(:one)
-    Adjustment.create(employee_id: employee_one.id, date: @this_month, adjustment_reason_id: adjustment_reason.id, amount: 100, spoke_to: "John", details: "Details")
-    Adjustment.create(employee_id: employee_one.id, date: @this_month, adjustment_reason_id: adjustment_reason.id, amount: -100, spoke_to: "John", details: "Details")
+    Adjustment.create(employee_id: @employee_one.id, date: @this_month, adjustment_reason_id: adjustment_reason.id, amount: 100, spoke_to: "John", details: "Details")
+    Adjustment.create(employee_id: @employee_one.id, date: @this_month, adjustment_reason_id: adjustment_reason.id, amount: -100, spoke_to: "John", details: "Details")
     Adjustment.create(employee_id: @employee_two.id, date: @this_month, adjustment_reason_id: adjustment_reason.id, amount: +100, spoke_to: "Jessica", details: "Some Details")
-    Adjustment.create(employee_id: employee_one.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: 100, spoke_to: "John", details: "Details")
+    Adjustment.create(employee_id: @employee_one.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: 100, spoke_to: "John", details: "Details")
     Adjustment.create(employee_id: @employee_two.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: +100, spoke_to: "John", details: "Details")
     Adjustment.create(employee_id: @employee_two.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: -100, spoke_to: "John", details: "Details")
   end
@@ -55,6 +55,13 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
     assert_equal @employee_two.location.name, employee_adjustment.location
     assert_equal @employee_two.name, employee_adjustment.name
     assert_equal @employee_two.employee_role.description, employee_adjustment.role
+  end
+
+  test "should be get data even if employee is inactive" do
+    @employee_one.update!(active: false)
+    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 2, employee_adjustments.count  
   end
 end
 
