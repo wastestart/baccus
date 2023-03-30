@@ -7,6 +7,7 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
     @next_month = @this_month.next_month
     @employee_one = employees(:one)
     @employee_two = employees(:two)
+    @sick = duty_types(:two)
     create_schedules_with_driver(@employee_one, @this_month, 2)
     create_schedules_with_driver(@employee_one, @next_month, 0) 
     create_schedules_with_driver(@employee_two, @this_month, 0)
@@ -37,6 +38,34 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
     params = {date: {year: @next_month.year, month: @next_month.month}}
     employee_time_logs = Reports::EmployeeTimeLog.run(params)
     assert_equal 2, employee_time_logs.count
+  end
+
+  test "should be get data and filter by location - absent time logs excluded absences included" do
+    time_logs = TimeLog.where(date: @this_month)
+    time_logs.each do |time_log|
+      time_log.time_log_entries.each do |time_log_entry|
+        time_log_entry.update!(duty_type_id: @sick.id)
+      end
+    end
+
+    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 2, employee_time_logs.count
+
+    params = {report_parameters: {location_id: @employee_two.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 0, employee_time_logs.count
+
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @this_month - 3.days, end_date: @this_month, duty_type_id: @sick.id)
+    PlannedAbsence.create!(employee_id: @employee_two.id, start_date: @this_month + 3.days, end_date: @this_month + 8.days, duty_type_id: @sick.id)
+
+    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 3, employee_time_logs.count
+
+    params = {report_parameters: {location_id: @employee_two.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 6, employee_time_logs.count
   end
 
   test "should be get data we expect" do

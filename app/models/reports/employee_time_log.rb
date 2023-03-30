@@ -9,7 +9,8 @@ class Reports::EmployeeTimeLog < Reports::Base
     public_holidays = PublicHoliday.where("extract(year from date) = ? AND extract(month from date) = ? AND active = true", param_year, param_month)
     query = TimeLogEntry.joins(:time_log).eager_load(:schedule, :employee_role, :duty_type, employee: :location).where("extract(year from time_logs.date) = ? AND extract(month from time_logs.date) = ?", param_year, param_month)
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
-    query = query.limit(300) if preview
+    query = query.where("duty_types.working = true")
+    query = query.limit(100) if preview
     query.order("time_logs.date").each do |time_log_entry|
       public_holiday = public_holidays.find { |ph| ph.date == time_log_entry.time_log.date }
       time_logs << Reports::EmployeeTimeLog.new(id: time_log_entry.id, 
@@ -27,6 +28,25 @@ class Reports::EmployeeTimeLog < Reports::Base
                                                 end_time: time_log_entry.end_time&.strftime("%H:%M"), 
                                                 hours_worked: time_log_entry.hours_worked)
     end
-    time_logs
+
+    absences = PlannedAbsencesLog.where("extract(year from absence_date) = ? AND extract(month from absence_date) = ? AND active = true", param_year, param_month)
+    absences = absences.where("location_id = ?", param_location.id) if param_location.present?
+    absences = absences.limit(100) if preview
+    absences.each do |absence|
+      public_holiday = public_holidays.find { |ph| ph.date == absence.absence_date }
+      time_logs << Reports::EmployeeTimeLog.new(id: absence.id, 
+                                                employee_id: absence.employee_id,                                                 
+                                                date: absence.absence_date.strftime("%d/%m/%Y"), 
+                                                day_of_week: absence.absence_date.strftime("%A"),
+                                                name: absence.name, 
+                                                payroll_no: absence.payroll_no, 
+                                                schedule: "", 
+                                                location: absence.location_name,
+                                                role: absence.employee_role, 
+                                                duty: absence.duty_type, 
+                                                public_holiday: public_holiday&.description)
+    end
+
+    time_logs.sort { |a, b| a.date <=> b.date }
   end    
 end
