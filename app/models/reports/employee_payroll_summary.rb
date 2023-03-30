@@ -56,7 +56,8 @@ class Reports::EmployeePayrollSummary < Reports::Base
   end
 
   def days_recorded
-    weekdays_recorded.to_i + saturday_days_recorded.to_i + sunday_days_recorded.to_i + public_holiday_days_recorded.to_i + days_holidays.to_i + days_absent.to_i + days_paid_leave.to_i + days_unpaid_leave.to_i + days_certified_sick_leave.to_i + days_uncertified_sick_leave.to_i + days_work_sick_leave.to_i + days_parental_leave.to_i + days_not_scheduled.to_i
+    # public holidays are not recorded because they are in the weekdays count
+    weekdays_recorded.to_i + saturday_days_recorded.to_i + sunday_days_recorded.to_i + days_holidays.to_i + days_absent.to_i + days_paid_leave.to_i + days_unpaid_leave.to_i + days_certified_sick_leave.to_i + days_uncertified_sick_leave.to_i + days_work_sick_leave.to_i + days_parental_leave.to_i + days_not_scheduled.to_i
   end
 
   def days_check
