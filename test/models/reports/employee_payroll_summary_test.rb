@@ -59,5 +59,35 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     assert_equal @employee_one.location.name, employee_one_summary.location
     assert_equal @employee_one.employee_role.description, employee_one_summary.role
   end
+
+  test "inactive employee with activity in month should be included" do
+    @employee_one.update(active: false)
+    employee_five = employees(:five)
+    employee_five.update(active: false)
+
+    params = {date: {year: @this_month.year, month: @this_month.month}}
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    employee_one_summary = employee_payroll_summary.select{|e| e.id == @employee_one.id}.first
+    employee_five_summary = employee_payroll_summary.select{|e| e.id == employee_five.id}.first
+
+    assert_equal 40, employee_one_summary.total_hours
+    assert_equal @employee_one.name, employee_one_summary.name
+    assert_nil employee_five_summary
+
+    adjustment = Adjustment.create!(employee_id: employee_five.id, adjustment_reason_id: adjustment_reasons(:one).id,  date: @this_month, amount: 2, details: "Test Adjustment")
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    employee_five_summary = employee_payroll_summary.select{|e| e.id == employee_five.id}.first
+    assert_equal employee_five.name, employee_five_summary.name
+    adjustment.destroy!
+
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    employee_five_summary = employee_payroll_summary.select{|e| e.id == employee_five.id}.first
+    assert_nil employee_five_summary
+
+    PlannedAbsence.create(employee_id: employee_five.id, duty_type_id: duty_types(:one).id, start_date: @this_month, end_date: @this_month)
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    employee_five_summary = employee_payroll_summary.select{|e| e.id == employee_five.id}.first
+    assert_equal employee_five.name, employee_five_summary.name    
+  end
 end
 

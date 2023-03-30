@@ -6,14 +6,14 @@ class EmployeeAbsenceTest < ActiveSupport::TestCase
     @this_month = Date.today.beginning_of_month
     @last_month = @this_month.last_month
     @next_month = @this_month.next_month
-    employee_one = employees(:one)
+    @employee_one = employees(:one)
     @employee_two = employees(:two)
     @duty_type = duty_types(:one)
-    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @last_month, end_date: @last_month, duty_type_id: @duty_type.id, notes: "Details")
-    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @last_month, end_date: @this_month, duty_type_id: @duty_type.id, notes: "Details")
-    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @this_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @last_month, end_date: @last_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @last_month, end_date: @this_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @this_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
     PlannedAbsence.create!(employee_id: @employee_two.id, start_date: @this_month, end_date: @this_month, duty_type_id: @duty_type.id, notes: "Details")
-    PlannedAbsence.create!(employee_id: employee_one.id, start_date: @next_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @next_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
     PlannedAbsence.create!(employee_id: @employee_two.id, start_date: @last_month, end_date: @next_month, duty_type_id: @duty_type.id, notes: "Details")
   end
 
@@ -56,6 +56,13 @@ class EmployeeAbsenceTest < ActiveSupport::TestCase
     assert_equal @employee_two.location.name, employee_absence.location
     assert_equal @employee_two.name, employee_absence.name
     assert_equal @employee_two.employee_role.description, employee_absence.role
+  end
+
+  test "should be get data even if employee is inactive" do
+    @employee_one.update!(active: false)
+    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_absences = Reports::EmployeeAbsence.run(params)
+    assert_equal 2, employee_absences.count
   end
 end
 

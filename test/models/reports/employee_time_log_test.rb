@@ -79,5 +79,11 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
     assert_equal 8, employee_time_log.hours_worked
   end
 
+  test "should be get data even if employee inactive" do
+    @employee_one.update!(active: false)
+    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 3, employee_time_logs.count
+  end
 end
 
