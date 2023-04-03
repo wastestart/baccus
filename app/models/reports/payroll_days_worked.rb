@@ -4,7 +4,7 @@ class Reports::PayrollDaysWorked
   def initialize(year, month)
     @first_date = Date.new(year, month, 1)
     @last_date = first_date.end_of_month
-    @employee_time_log_days = EmployeeTimeLogDaySummary.where(date: @first_date..@end_date).select("employee_id, SUM(workday) AS workday_count, SUM(saturday) AS saturday_count, SUM(sunday) AS sunday_count, SUM(public_holiday) AS public_holiday_count").group(:employee_id)
+    @employee_time_log_days = EmployeeTimeLogDaySummary.where(date: @first_date..@last_date).select("employee_id, SUM(workday) AS workday_count, SUM(saturday) AS saturday_count, SUM(sunday) AS sunday_count, SUM(public_holiday) AS public_holiday_count").group(:employee_id)
   end
 
   def days_worked(employee)
