@@ -27,7 +27,7 @@ class Reports::DailySchedule
                                           waste_type: schedule.waste_type&.description)
 
       unless footers.any? {|f| f[:name] == schedule_date}      
-        query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ?", schedule.date, schedule.date)
+        query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ? and active = true", schedule.date, schedule.date)
         query = query.where("employees.location_id = ?", params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
         planned_absences = query.order("employees.last_name ASC, employees.first_name ASC")
         absences_names = planned_absences.map {|pa| "#{pa.employee.name} <i>(#{pa.duty_type.description})</i>"}.join(", ")
