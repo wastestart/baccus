@@ -154,3 +154,15 @@ ReportSection.find_or_create_by(id: 10, report_id: 8, subtitle: "Daily Hours by 
                                 fields: "week_no,from_date,name,location,waste_type,route_type,driver_name,registration_no,total_hours,driver_hours,helper_hours,trainee_hours,agency_hours,total_time_logs,total_completed_time_logs,time_completed",
                                 headers: "Week No, Date, Route, Location, Waste, Type, Driver, Vehicle, Total Hrs, Driver Hrs, Helper Hrs, Trainee Hrs, Agency Hrs, Time Logs, Completed Time Logs,Completed ?",
                                 widths: [100,100,100,110,110,110,110])                                   
+
+Report.find_or_create_by(id: 9, title: "Time Log Absence Exceptions", page_size: "A3", page_layout: "excel",
+                         description: "Reporting out time logs where duty is not working, but no absence record exists of the same duty type recorded. If an absence record for another type exists then 'Other Abesence?' will be Y.", 
+                         position: 9, active: true)                                     
+
+ReportParameter.find_or_create_by(report_id: 9, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")
+ReportParameter.find_or_create_by(report_id: 9, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)    
+
+ReportSection.find_or_create_by(id: 12, report_id: 9, subtitle: "Time Log Exceptions", position: 1,                    
+                                fields: "name,date,location,duty_type,hours_worked,other_absence_recorded",
+                                headers: "Employee, Date, Location, Duty, Hours Worked, Other Absence?",
+                                widths: [100,100,100,110,110,110,110])      

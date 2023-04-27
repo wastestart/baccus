@@ -7,14 +7,15 @@ class Report < ApplicationRecord
   REPORT_WEEKLY_SCHEDULE_LARGE = 5
   REPORT_UPCOMING_ABSENCES = 6
   REPORT_WEEKLY_SCHEDULE_KPI = 7
-  REPORT_DAILY_SCHEDULE_KPI = 8  
+  REPORT_DAILY_SCHEDULE_KPI = 8
+  TIME_LOG_ABSENCE_EXCEPTIONS = 9
 
   acts_as_list
   has_many :report_sections, dependent: :destroy
   has_many :report_parameters, dependent: :destroy
 
   def excel?
-    [REPORT_MONTHLY_PAYROLL, REPORT_WEEKLY_SCHEDULE_KPI, REPORT_DAILY_SCHEDULE_KPI].include?(id)
+    [REPORT_MONTHLY_PAYROLL, REPORT_WEEKLY_SCHEDULE_KPI, REPORT_DAILY_SCHEDULE_KPI, TIME_LOG_ABSENCE_EXCEPTIONS].include?(id)
   end
 
   def pdf?
