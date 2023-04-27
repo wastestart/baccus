@@ -166,3 +166,15 @@ ReportSection.find_or_create_by(id: 12, report_id: 9, subtitle: "Time Log Except
                                 fields: "name,date,location,duty_type,hours_worked,other_absence_recorded",
                                 headers: "Employee, Date, Location, Duty, Hours Worked, Other Absence?",
                                 widths: [100,100,100,110,110,110,110])      
+
+Report.find_or_create_by(id: 10, title: "Overlapping Time Log Entries", page_size: "A3", page_layout: "excel",
+                         description: "Reporting out where an employee has overlapping time log entries. If overlapping time logs entries are found there will be two rows for the employee, one for each time log entry.", 
+                         position: 10, active: true)                                     
+       
+ReportParameter.find_or_create_by(report_id: 10, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")
+ReportParameter.find_or_create_by(report_id: 10, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)    
+       
+ReportSection.find_or_create_by(id: 13, report_id: 10, subtitle: "Overlapping Time Log Entries", position: 1,                    
+                                fields: "name,date,location,duty_type,schedule,start_time,end_time",
+                                headers: "Employee, Date, Location, Duty, Schedule, Start Time, End Time",
+                                widths: [100,100,100,110,110,110,110])                                    
