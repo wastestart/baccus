@@ -9,13 +9,14 @@ class Report < ApplicationRecord
   REPORT_WEEKLY_SCHEDULE_KPI = 7
   REPORT_DAILY_SCHEDULE_KPI = 8
   TIME_LOG_ABSENCE_EXCEPTIONS = 9
+  OVERLAPPING_TIME_LOG_ENTRIES = 10
 
   acts_as_list
   has_many :report_sections, dependent: :destroy
   has_many :report_parameters, dependent: :destroy
 
   def excel?
-    [REPORT_MONTHLY_PAYROLL, REPORT_WEEKLY_SCHEDULE_KPI, REPORT_DAILY_SCHEDULE_KPI, TIME_LOG_ABSENCE_EXCEPTIONS].include?(id)
+    [REPORT_MONTHLY_PAYROLL, REPORT_WEEKLY_SCHEDULE_KPI, REPORT_DAILY_SCHEDULE_KPI, TIME_LOG_ABSENCE_EXCEPTIONS, OVERLAPPING_TIME_LOG_ENTRIES].include?(id)
   end
 
   def pdf?

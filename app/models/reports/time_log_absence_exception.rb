@@ -12,7 +12,7 @@ class Reports::TimeLogAbsenceException < Reports::Base
     query = query.where(location_id: param_location.id) if param_location.present?
     query.each do |time_log|
       time_logs << Reports::TimeLogAbsenceException.new(name: time_log.name,
-                                                        date: time_log.date,
+                                                        date: time_log.date.strftime("%d/%m/%Y"),
                                                         location: time_log.location,
                                                         duty_type: time_log.duty_type,
                                                         hours_worked: time_log.hours_worked,

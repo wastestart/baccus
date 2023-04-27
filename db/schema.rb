@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_04_27_091351) do
+ActiveRecord::Schema[7.0].define(version: 2023_04_27_102748) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -814,5 +814,27 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_27_091351) do
              FROM duty_types duty_types_1
             WHERE (duty_types_1.working = false))) AND (planned_absences.id IS NULL))
     ORDER BY employees.last_name, time_logs.date;
+  SQL
+  create_view "overlapping_time_log_entries", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      employees.first_name,
+      employees.last_name,
+      locations.name AS location,
+      schedules.name AS schedule,
+      duty_types.description AS duty_type,
+      (time_log_entries_outer.start_time)::time without time zone AS start_time,
+      (time_log_entries_outer.end_time)::time without time zone AS end_time,
+      locations.id AS location_id,
+      employees.id AS employee_id
+     FROM (((((time_log_entries time_log_entries_outer
+       JOIN time_logs ON ((time_log_entries_outer.time_log_id = time_logs.id)))
+       JOIN employees ON ((time_log_entries_outer.employee_id = employees.id)))
+       LEFT JOIN schedules ON ((time_log_entries_outer.schedule_id = schedules.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       LEFT JOIN duty_types ON ((time_log_entries_outer.duty_type_id = duty_types.id)))
+    WHERE ((EXISTS ( SELECT 1
+             FROM time_log_entries time_log_entries_inner
+            WHERE ((numrange(EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone) - (1)::numeric), '[]'::text) && numrange(EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone) - (1)::numeric), '[]'::text)) AND (time_log_entries_inner.employee_id = time_log_entries_outer.employee_id) AND (time_log_entries_inner.time_log_id = time_log_entries_outer.time_log_id) AND (time_log_entries_inner.id <> time_log_entries_outer.id) AND (time_log_entries_inner.start_time IS NOT NULL) AND (time_log_entries_inner.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone))))) AND (time_log_entries_outer.start_time IS NOT NULL) AND (time_log_entries_outer.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone)))
+    ORDER BY time_log_entries_outer.time_log_id, time_log_entries_outer.employee_id, time_log_entries_outer.start_time;
   SQL
 end

@@ -12,6 +12,7 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_DAILY_SCHEDULE_KPI = 10
   REPORT_SECTION_ABSCENCES = 11
   REPORT_SECTION_TIME_LOG_ABSENCE_EXCEPTIONS = 12
+  REPORT_SECTION_OVERLAPPING_TIME_LOG_ENTRIES = 13
   belongs_to :report
 
   acts_as_list scope: :report
@@ -44,63 +45,33 @@ class ReportSection < ApplicationRecord
       Reports::EmployeeAbsence.run(params)
     when ReportSection::REPORT_SECTION_TIME_LOG_ABSENCE_EXCEPTIONS
       Reports::TimeLogAbsenceException.run(params)
+    when ReportSection::REPORT_SECTION_OVERLAPPING_TIME_LOG_ENTRIES
+      Reports::OverlappingTimeLogEntry.run(params)
     end
   end
 
   def footers(params)
     case id
-    when ReportSection::REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY
-      nil
-    when ReportSection::REPORT_SECTION_TIME_LOGS
-      nil
-    when ReportSection::REPORT_SECTION_ADJUSTMENTS
-      nil
-    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE
-      nil
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
       rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
       @footers
     when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
       rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
       @footers
-    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
-      nil
-    when ReportSection::REPORT_SECTION_UPCOMING_ABSENCES
-      nil
-    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_KPI
-      nil
-    when ReportSection::REPORT_SECTION_ABSCENCES
-      nil      
-    when ReportSection::REPORT_SECTION_TIME_LOG_ABSENCE_EXCEPTIONS
+    else 
       nil
     end
   end
 
   def display_subtitle(params)
     case id
-    when ReportSection::REPORT_SECTION_MONTHLY_PAYROLL_SUMMARY
-      self.subtitle
-    when ReportSection::REPORT_SECTION_TIME_LOGS
-      self.subtitle
-    when ReportSection::REPORT_SECTION_ADJUSTMENTS
-      self.subtitle
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE
       Reports::WeeklySchedule.subtitle(params)
-    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE
-      self.subtitle
-    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_LARGE
-      self.subtitle
     when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_LARGE
       Reports::WeeklySchedule.subtitle(params)
     when ReportSection::REPORT_SECTION_UPCOMING_ABSENCES
       Reports::Absence.subtitle(params)
-    when ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE_KPI
-      self.subtitle
-    when ReportSection::REPORT_SECTION_DAILY_SCHEDULE_KPI
-      self.subtitle
-    when ReportSection::REPORT_SECTION_ABSCENCES      
-      self.subtitle
-    when ReportSection::REPORT_SECTION_TIME_LOG_ABSENCE_EXCEPTIONS
+    else
       self.subtitle
     end      
   end
