@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_04_27_102748) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_02_213837) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -39,8 +39,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_27_102748) do
     t.string "spoke_to"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "planned_absence_id"
     t.index ["adjustment_reason_id"], name: "index_adjustments_on_adjustment_reason_id"
     t.index ["employee_id"], name: "index_adjustments_on_employee_id"
+    t.index ["planned_absence_id"], name: "index_adjustments_on_planned_absence_id"
   end
 
   create_table "duty_types", force: :cascade do |t|
@@ -51,6 +53,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_27_102748) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.integer "payroll_groups", default: [], array: true
+    t.bigint "default_adjustment_reason_id"
+    t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
   create_table "employee_roles", force: :cascade do |t|
@@ -446,6 +450,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_04_27_102748) do
   add_foreign_key "adjustment_reasons", "adjustment_types"
   add_foreign_key "adjustments", "adjustment_reasons"
   add_foreign_key "adjustments", "employees"
+  add_foreign_key "adjustments", "planned_absences"
+  add_foreign_key "duty_types", "adjustment_reasons", column: "default_adjustment_reason_id"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
   add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"

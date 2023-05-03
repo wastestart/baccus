@@ -4,6 +4,8 @@ class AdjustmentsController < ApplicationController
   before_action :authenticate_user!
   before_action :set_adjustment, only: %i[ show edit update destroy ]
   before_action :set_employee, only: %i[ index new create edit update]
+  before_action :set_new_url, only: %i[ new create ]
+  before_action :set_edit_url, only: %i[ edit update ]
 
   # GET /adjustments or /adjustments.json
   def index
@@ -31,14 +33,6 @@ class AdjustmentsController < ApplicationController
 
   # GET /adjustments/1/edit
   def edit
-    @url = case 
-            when @employee.present? 
-              employee_adjustment_path(@employee, @adjustment)
-            when params[:date_id].present?
-              date_adjustment_path(params[:date_id], @adjustment)
-            else 
-              adjustment_path(@adjustment)    
-            end
   end
 
   # POST /adjustments or /adjustments.json
@@ -52,7 +46,7 @@ class AdjustmentsController < ApplicationController
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @adjustment.errors, status: :unprocessable_entity }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace('adjustment-form', partial: 'form', locals: {adjustment: @adjustment}), status: :unprocessable_entity }                
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('adjustment-form', partial: 'form', locals: {adjustment: @adjustment, url: @url}), status: :unprocessable_entity }                
       end
     end
   end
@@ -66,6 +60,7 @@ class AdjustmentsController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @adjustment.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('adjustment-form', partial: 'form', locals: {adjustment: @adjustment, url: @url}), status: :unprocessable_entity }                
       end
     end
   end
@@ -106,5 +101,27 @@ class AdjustmentsController < ApplicationController
         else
           adjustments_path
       end
+    end    
+
+    def set_edit_url
+      @url = case 
+              when @employee.present? 
+                employee_adjustment_path(@employee, @adjustment)
+              when params[:date_id].present?
+                date_adjustment_path(params[:date_id], @adjustment)
+              else 
+                adjustment_path(@adjustment)    
+              end
+    end
+
+    def set_new_url
+      @url = case 
+                when @employee.present? 
+                  employee_adjustments_path(@employee) 
+                when params[:date_id].present?
+                  date_adjustments_path
+                else
+                  adjustments_path    
+                end
     end    
 end

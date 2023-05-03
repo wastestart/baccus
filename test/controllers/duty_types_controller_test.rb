@@ -7,6 +7,7 @@ class DutyTypesControllerTest < ActionDispatch::IntegrationTest
     @duty_type = duty_types(:one)
     @bob = users(:bob)
     @sarah = users(:sarah)
+    @adjustment_reason = adjustment_reasons(:one)
   end
 
   test "should get index" do
@@ -75,12 +76,13 @@ class DutyTypesControllerTest < ActionDispatch::IntegrationTest
     old_active = @duty_type.active
     old_working = @duty_type.working
     old_authorised = @duty_type.authorised
-    patch duty_type_path(@duty_type), params: { duty_type: { active: !@duty_type.active, authorised: !@duty_type.authorised, description: "new description", working: !@duty_type.working, payroll_groups: [6,5,4] } }
+    patch duty_type_path(@duty_type), params: { duty_type: { default_adjustment_reason_id: @adjustment_reason.id, active: !@duty_type.active, authorised: !@duty_type.authorised, description: "new description", working: !@duty_type.working, payroll_groups: [6,5,4] } }
     assert_redirected_to duty_types_path
     @duty_type.reload
     assert_not_equal old_active, @duty_type.active
     assert_not_equal old_working, @duty_type.working
     assert_not_equal old_authorised, @duty_type.authorised
+    assert_equal @adjustment_reason.id, @duty_type.default_adjustment_reason_id
     assert_equal "new description", @duty_type.description
     assert_equal [6,5,4], @duty_type.payroll_groups
   end

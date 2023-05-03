@@ -2,6 +2,8 @@ class PlannedAbsence < ApplicationRecord
   has_paper_trail
   belongs_to :employee
   belongs_to :duty_type
+  has_many :adjustments, -> { order(date: :asc) }, dependent: :destroy
+  accepts_nested_attributes_for :adjustments, allow_destroy: true
   has_many :plan_occurrence_exceptions, dependent: :destroy
   has_many :schedule_exceptions, dependent: :destroy
   delegate :location, to: :employee, allow_nil: true, prefix: false

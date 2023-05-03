@@ -1,7 +1,7 @@
 class DutyTypesController < ApplicationController
   before_action :authenticate_user!
   before_action :authenticate_admin!
-  before_action :set_duty_type, only: %i[ edit update destroy ]
+  before_action :set_duty_type, only: %i[ edit update destroy show ]
 
   # GET /duty_types or /duty_types.json
   def index
@@ -17,6 +17,9 @@ class DutyTypesController < ApplicationController
 
   # GET /duty_types/1/edit
   def edit
+  end
+
+  def show
   end
 
   # POST /duty_types or /duty_types.json
@@ -55,6 +58,6 @@ class DutyTypesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def duty_type_params
-      params.require(:duty_type).permit(:description, :working, :authorised, :active, payroll_groups: [])
+      params.require(:duty_type).permit(:description, :working, :authorised, :active, :default_adjustment_reason_id, payroll_groups: [])
     end
 end
