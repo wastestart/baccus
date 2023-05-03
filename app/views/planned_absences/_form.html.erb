@@ -1,35 +1,77 @@
 <%= form_with(model: planned_absence, url: url, id: "planned-absence-form", autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(planned_absence) %>
   <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
-    <div class="grid grid-cols-3 gap-4">         
-      <div>
-        <%= render Forms::LabelComponent.new(title: "Employee") %>
-        <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: true}, {disabled: form.object.persisted?, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
+    <div data-controller="duty" data-duty-type-id-value="<%= planned_absence.duty_type_id %>"  data-duty-count-value="<%= planned_absence.adjustments.length %>" data-duty-nested-form-outlet=".nested">
+      <div class="grid grid-cols-3 gap-4">         
+        <div>
+          <%= render Forms::LabelComponent.new(title: "Employee") %>
+          <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: true}, {disabled: form.object.persisted?, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
+        </div>
+        <div>
+          <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>
+            <% field.with_input_select(options: duty_types_for_select(form.object.duty_type_id), include_blank: true, required: true, data: {action: "change->duty#change"}) %>
+          <% end %>
+        </div>  
+        <div class="pt-6">
+          <div class="hidden" data-duty-target="button">
+            <%= render SecondaryExtraSmallButtonComponent.new(title: "Create Adjustments", path: "#", data: {action: "click->duty#create"} )%>
+          </div>
+        </div>       
+        <div>
+          <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
+            <% field.with_input_date required: true, data: {"duty-target": "start"} %>
+          <% end %>
+        </div>  
+        <div>
+          <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date") do |field| %>
+            <% field.with_input_date required: true, data: {"duty-target": "end"} %>
+          <% end %>
+        </div> 
+        <div>
+        </div>          
+        <div class="col-span-3" >
+          <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
+            <% field.with_input_text %>
+          <% end %>
+        </div>                                                  
       </div>
-      <div>
-        <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>
-          <% field.with_input_select(options: duty_types_for_select(form.object.duty_type_id), include_blank: true, required: true) %>
+    </div>
+    <div data-controller="nested-form" class="nested">
+      <template data-nested-form-target="template" >
+        <% amount = planned_absence.duty_type.present? && planned_absence.duty_type.default_adjustment_reason.present? ? planned_absence.duty_type.default_adjustment_reason.amount : nil %>
+        <%= form.fields_for :adjustments, Adjustment.new(employee_id: planned_absence.employee_id, date: planned_absence.start_date, adjustment_reason_id: planned_absence.duty_type&.default_adjustment_reason_id, amount: amount), child_index: 'NEW_RECORD' do |adjustment| %>
+          <%= render "adjustment_fields", form: adjustment %>
         <% end %>
-      </div>  
-      <div>
-      </div>       
-      <div>
-        <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
-          <% field.with_input_date required: true %>
-        <% end %>
-      </div>  
-      <div>
-        <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date") do |field| %>
-          <% field.with_input_date required: true %>
-        <% end %>
-      </div> 
-      <div>
-      </div>          
-      <div class="col-span-3" >
-        <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
-          <% field.with_input_text %>
-        <% end %>
-      </div>                                                  
+      </template>
+      <div class="border-t border-gray-300 grid grid-cols-6 gap-1">
+        <div class="col-span-5">
+          <h1 class="pt-2 text-base leading-6 font-medium text-gray-900">Adjustments</h1>
+        </div>
+        <div class="col-span-1 pt-2" data-nested-form-target="links". >
+            <%= link_to "Add Adjustment", "#", class: "rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->nested-form#add_association" } %>
+        </div>
+      </div>
+      <div class="grid grid-cols-6 gap-1 pt-2" data-nested-form-target="header">
+        <div>
+          <%= render Forms::LabelComponent.new(title: "Date") %>
+        </div>
+        <div class="col-span-2">
+          <%= render Forms::LabelComponent.new(title: "Reason") %>
+        </div>
+        <div class="col-span-2">
+          <%= render Forms::LabelComponent.new(title: "Details") %>
+        </div>
+        <div class="grid grid-cols-2 gap-0">
+          <div >
+            <%= render Forms::LabelComponent.new(title: "Amount") %>
+          </div>
+          <div>
+          </div>
+        </div>
+      </div>
+      <%= form.fields_for :adjustments do |adjustment| %>
+        <%= render "adjustment_fields", form: adjustment %>
+      <% end %>
     </div>
   </div>
   <div class="bg-white px-4 py-3 flex justify-between max-w-lg">

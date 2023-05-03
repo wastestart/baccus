@@ -34,19 +34,21 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = [ "links", "template" ]
+  static targets = [ "links", "template", "header" ]
 
   connect() {
     this.wrapperClass = this.data.get("wrapperClass") || "nested-fields"
-    console.log(this.wrapperClass)
   }
 
   add_association(event) {
-    console.log("add association")
     event.preventDefault()
 
     var content = this.templateTarget.innerHTML.replace(/NEW_RECORD/g, new Date().getTime())
-    this.linksTarget.insertAdjacentHTML('beforebegin', content)
+    this.insert_content_html(content)
+  }
+
+  insert_content_html(content) {
+    this.headerTarget.insertAdjacentHTML('afterend', content)
   }
 
   remove_association(event) {
