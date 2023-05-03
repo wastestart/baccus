@@ -8,7 +8,8 @@
           <% field.with_input_text(autofocus: true) %>
         <% end %>
       </div>
-      <div class="col-span-2">
+      <!-- Not going ahead with this approach just now -->
+      <div class="col-span-2 hidden">
         <%= render Forms::FieldComponent.new(form, :default_adjustment_reason_id, label: "Default Adjustment Reason") do |field| %>
           <% field.with_input_select(options: adjustment_reasons_for_select(form.object.default_adjustment_reason_id), include_blank: true, required: false) %>
         <% end %>

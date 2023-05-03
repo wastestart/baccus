@@ -1,15 +1,14 @@
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
-  static targets = [ "button", "start", "end" ]
+  static targets = [ "button", "start", "end", "items" ]
   static outlets = [ "nested-form" ]
   static values = {
-    typeId: Number,
     count: Number,
   }
 
   connect() {
-    this.setAdjustmentControls(this.typeIdValue)
+    this.setAdjustmentControls(0)
   }
 
   change(event) {
@@ -55,18 +54,21 @@ export default class extends Controller {
     }
   }
 
-  setAdjustmentControls(duty_type_id) {
-    if (duty_type_id === null || duty_type_id === undefined || duty_type_id === "" || duty_type_id === 0 || this.countValue > 0) {
+  setAdjustmentControls(adjustment_reason_id) {
+    if (adjustment_reason_id === null || adjustment_reason_id === undefined || adjustment_reason_id === "" || adjustment_reason_id === 0 || this.countValue > 0) {
       this.buttonTarget.classList.add("hidden");
-      return; // exit function if no duty_type_id
+      if (this.countValue > 0) {
+        this.itemsTarget.classList.add("hidden");
+      }
+      return; // exit function if no adjustment_reason_id
     }
     
-    const fetchPromise = fetch(`/duty_types/${duty_type_id}.json`);
+    const fetchPromise = fetch(`/adjustment_reasons/${adjustment_reason_id}.json`);
 
     fetchPromise.then((response) => {
       const jsonPromise = response.json();
       jsonPromise.then((data) => {
-        this.default_adjustment_reason_id = data.default_adjustment_reason_id
+        this.default_adjustment_reason_id = data.id
         if (this.default_adjustment_reason_id === null || this.default_adjustment_reason_id === undefined)
         {
           this.buttonTarget.classList.add("hidden")
@@ -75,7 +77,7 @@ export default class extends Controller {
         else
         { 
           this.buttonTarget.classList.remove("hidden")
-          this.amount = data.default_adjustment_reason.amount
+          this.amount = data.amount
         }        
       });
     });
