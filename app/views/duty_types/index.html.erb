@@ -18,6 +18,9 @@
         <% sort_link(@query, :authorised) %>
       <% end %>
       <% table.with_header do |header| %>
+        <% sort_link(@query, :exclude_time_log_exception_report) %>
+      <% end %>          
+      <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>    
       <% table.with_header align: :right do %>
@@ -37,6 +40,9 @@
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.authorised) %>
           <% end %>   
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(duty_type.exclude_time_log_exception_report) %>
+          <% end %>             
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.active) %>
           <% end %>        

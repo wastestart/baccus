@@ -1,5 +1,5 @@
 class Reports::TimeLogAbsenceException < Reports::Base
-  attr_accessor :name, :date, :location, :duty_type, :hours_worked, :other_absence_recorded
+  attr_accessor :name, :date, :location, :duty_type, :hours_worked, :other_absence_recorded, :other_absence_type, :notes
 
   def self.run(params)
     param_year = self.param_year(params)
@@ -16,7 +16,9 @@ class Reports::TimeLogAbsenceException < Reports::Base
                                                         location: time_log.location,
                                                         duty_type: time_log.duty_type,
                                                         hours_worked: time_log.hours_worked,
-                                                        other_absence_recorded: time_log.other_absence_recorded
+                                                        other_absence_recorded: time_log.other_absence_recorded,
+                                                        other_absence_type: time_log.other_absence_type,
+                                                        notes: time_log.notes
                                                         )
     end
     time_logs
