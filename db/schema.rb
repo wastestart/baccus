@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_02_213837) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_04_084902) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -54,6 +54,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_02_213837) do
     t.datetime "updated_at", null: false
     t.integer "payroll_groups", default: [], array: true
     t.bigint "default_adjustment_reason_id"
+    t.boolean "exclude_time_log_exception_report", default: false
     t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
@@ -795,32 +796,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_02_213837) do
     WHERE (time_log_entries.hours_worked > (0)::numeric)
     GROUP BY time_logs.date, time_log_entries.employee_id, public_holiday_dates.date;
   SQL
-  create_view "time_log_absence_no_planned_absences", sql_definition: <<-SQL
-      SELECT time_logs.date,
-      duty_types.description AS duty_type,
-      employees.first_name,
-      employees.last_name,
-      time_log_entries.hours_worked,
-      locations.name AS location,
-          CASE
-              WHEN (other_absences.id IS NULL) THEN 'N'::text
-              ELSE 'Y'::text
-          END AS other_absence_recorded,
-      locations.id AS location_id,
-      time_log_entries.employee_id,
-      time_log_entries.duty_type_id
-     FROM ((((((time_log_entries
-       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
-       JOIN duty_types ON ((time_log_entries.duty_type_id = duty_types.id)))
-       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
-       JOIN locations ON ((employees.location_id = locations.id)))
-       LEFT JOIN planned_absences ON (((time_log_entries.employee_id = planned_absences.employee_id) AND (time_log_entries.duty_type_id = planned_absences.duty_type_id) AND (planned_absences.start_date <= time_logs.date) AND (planned_absences.end_date >= time_logs.date) AND (planned_absences.active = true))))
-       LEFT JOIN planned_absences other_absences ON (((time_log_entries.employee_id = other_absences.employee_id) AND (other_absences.start_date <= time_logs.date) AND (other_absences.end_date >= time_logs.date) AND (other_absences.active = true))))
-    WHERE ((time_log_entries.duty_type_id IN ( SELECT duty_types_1.id
-             FROM duty_types duty_types_1
-            WHERE (duty_types_1.working = false))) AND (planned_absences.id IS NULL))
-    ORDER BY employees.last_name, time_logs.date;
-  SQL
   create_view "overlapping_time_log_entries", sql_definition: <<-SQL
       SELECT time_logs.date,
       employees.first_name,
@@ -842,5 +817,38 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_02_213837) do
              FROM time_log_entries time_log_entries_inner
             WHERE ((numrange(EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone) - (1)::numeric), '[]'::text) && numrange(EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone) - (1)::numeric), '[]'::text)) AND (time_log_entries_inner.employee_id = time_log_entries_outer.employee_id) AND (time_log_entries_inner.time_log_id = time_log_entries_outer.time_log_id) AND (time_log_entries_inner.id <> time_log_entries_outer.id) AND (time_log_entries_inner.start_time IS NOT NULL) AND (time_log_entries_inner.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone))))) AND (time_log_entries_outer.start_time IS NOT NULL) AND (time_log_entries_outer.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone)))
     ORDER BY time_log_entries_outer.time_log_id, time_log_entries_outer.employee_id, time_log_entries_outer.start_time;
+  SQL
+  create_view "time_log_absence_no_planned_absences", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      duty_types.description AS duty_type,
+      employees.first_name,
+      employees.last_name,
+      time_log_entries.hours_worked,
+      locations.name AS location,
+          CASE
+              WHEN (other_absences.id IS NULL) THEN 'N'::text
+              ELSE 'Y'::text
+          END AS other_absence_recorded,
+      other_duty_types.description AS other_absence_type,
+      locations.id AS location_id,
+      time_log_entries.employee_id,
+      time_log_entries.duty_type_id,
+          CASE
+              WHEN (time_log_entries.hours_worked IS NOT NULL) THEN 'Hours recorded: if working change duty type to working on time log.'::text
+              WHEN (other_absences.id IS NOT NULL) THEN 'Other absence recorded: no action required if other absence type is accurate.'::text
+              ELSE 'No absence recorded: please confirm employee was absent and record absence record for this date.'::text
+          END AS notes
+     FROM (((((((time_log_entries
+       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
+       JOIN duty_types ON ((time_log_entries.duty_type_id = duty_types.id)))
+       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       LEFT JOIN planned_absences ON (((time_log_entries.employee_id = planned_absences.employee_id) AND (time_log_entries.duty_type_id = planned_absences.duty_type_id) AND (planned_absences.start_date <= time_logs.date) AND (planned_absences.end_date >= time_logs.date) AND (planned_absences.active = true))))
+       LEFT JOIN planned_absences other_absences ON (((time_log_entries.employee_id = other_absences.employee_id) AND (other_absences.start_date <= time_logs.date) AND (other_absences.end_date >= time_logs.date) AND (other_absences.active = true))))
+       LEFT JOIN duty_types other_duty_types ON ((other_absences.duty_type_id = other_duty_types.id)))
+    WHERE ((time_log_entries.duty_type_id IN ( SELECT duty_types_1.id
+             FROM duty_types duty_types_1
+            WHERE ((duty_types_1.working = false) AND (duty_types_1.exclude_time_log_exception_report = false)))) AND (planned_absences.id IS NULL))
+    ORDER BY employees.last_name, time_logs.date;
   SQL
 end
