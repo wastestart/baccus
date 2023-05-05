@@ -20,4 +20,8 @@ class Reports::Base
   def self.param_date(params)
     params[:report_parameters][:date].to_date
   end
+
+  def self.param_include_agency(params)
+    params[:report_parameters][:include_agency] == "true"
+  end
 end

@@ -13,34 +13,50 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
   end
 
   test "should be get data and filter by location" do
-    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}} 
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}} 
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 3, employee_payroll_summary.count
 
-    params = {report_parameters: {location_id: @employee_two.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 4, employee_payroll_summary.count
 
-    params = {report_parameters: {location_id: nil}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 7, employee_payroll_summary.count
 
-    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 3, employee_payroll_summary.count
 
-    params = {report_parameters: {location_id: @employee_two.location_id}, date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 4, employee_payroll_summary.count
 
-    params = {date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     assert_equal 7, employee_payroll_summary.count
   end
 
+
+  test "should be get data and filter out if agency or not" do
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}} 
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    assert_equal 3, employee_payroll_summary.count
+
+    @employee_one.update!(agency: true)
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    assert_equal 2, employee_payroll_summary.count
+
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "true"}, date: {year: @this_month.year, month: @this_month.month}} 
+    employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
+    assert_equal 3, employee_payroll_summary.count
+  end
+
+
   test "should get the data we expect" do
     @public_holiday = PublicHoliday.create!(description: "Test Holiday", date: @this_month)
-    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}} 
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}} 
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     employee_one_summary = employee_payroll_summary.select{|e| e.id == @employee_one.id}.first
 
@@ -65,7 +81,7 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     employee_five = employees(:five)
     employee_five.update(active: false)
 
-    params = {date: {year: @this_month.year, month: @this_month.month}}
+    params =  {report_parameters: { include_agency: "false" }, date: {year: @this_month.year, month: @this_month.month}}
     employee_payroll_summary = Reports::EmployeePayrollSummary.run(params)
     employee_one_summary = employee_payroll_summary.select{|e| e.id == @employee_one.id}.first
     employee_five_summary = employee_payroll_summary.select{|e| e.id == employee_five.id}.first

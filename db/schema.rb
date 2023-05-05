@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_04_084902) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_04_213552) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -699,32 +699,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_084902) do
      FROM (planned_absences
        JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)));
   SQL
-  create_view "planned_absences_logs", sql_definition: <<-SQL
-      SELECT planned_absences.id,
-      planned_absences.employee_id,
-      planned_absences.duty_type_id,
-      planned_absences.start_date,
-      planned_absences.end_date,
-      planned_absences.notes,
-      planned_absences.active,
-      planned_absences.created_at,
-      planned_absences.updated_at,
-      gs.absence_date,
-      employees.location_id,
-      employees.first_name,
-      employees.last_name,
-      locations.name AS location_name,
-      employee_roles.description AS employee_role,
-      employees.payroll_no,
-      duty_types.description AS duty_type
-     FROM (((((planned_absences
-       JOIN employees ON ((planned_absences.employee_id = employees.id)))
-       JOIN employee_roles ON ((employees.employee_role_id = employee_roles.id)))
-       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
-       JOIN locations ON ((employees.location_id = locations.id)))
-       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
-    WHERE (planned_absences.active = true);
-  SQL
   create_view "employee_time_logs_summaries", sql_definition: <<-SQL
       SELECT employees.id,
       EXTRACT(month FROM time_logs.date) AS time_month,
@@ -850,5 +824,33 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_04_084902) do
              FROM duty_types duty_types_1
             WHERE ((duty_types_1.working = false) AND (duty_types_1.exclude_time_log_exception_report = false)))) AND (planned_absences.id IS NULL))
     ORDER BY employees.last_name, time_logs.date;
+  SQL
+  create_view "planned_absences_logs", sql_definition: <<-SQL
+      SELECT planned_absences.id,
+      planned_absences.employee_id,
+      planned_absences.duty_type_id,
+      planned_absences.start_date,
+      planned_absences.end_date,
+      planned_absences.notes,
+      planned_absences.active,
+      planned_absences.created_at,
+      planned_absences.updated_at,
+      gs.absence_date,
+      employees.location_id,
+      employees.first_name,
+      employees.last_name,
+      employees.agency,
+      locations.name AS location_name,
+      employee_roles.description AS employee_role,
+      employees.payroll_no,
+      employees.include_saturday_as_workday,
+      duty_types.description AS duty_type
+     FROM (((((planned_absences
+       JOIN employees ON ((planned_absences.employee_id = employees.id)))
+       JOIN employee_roles ON ((employees.employee_role_id = employee_roles.id)))
+       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
+    WHERE (planned_absences.active = true);
   SQL
 end

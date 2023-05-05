@@ -14,6 +14,7 @@ class Reports::EmployeePayrollSummary < Reports::Base
     payroll_days_worked = Reports::PayrollDaysWorked.new(param_year, param_month)
     query = Employee.eager_load(:location, :employee_role).where(active: true).or(Employee.where(id: self.employees_active_in_period(param_year, param_month)))
     query = query.where(location_id: param_location.id) if param_location.present?
+    query = query.where(agency: false) unless self.param_include_agency(params)
     query.each do |employee|
       hours_summary = employee.hours_summary(param_year, param_month)
       adjustment_summary = employee.adjustment_summary(param_year, param_month)
