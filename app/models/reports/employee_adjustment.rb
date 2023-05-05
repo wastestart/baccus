@@ -5,9 +5,11 @@ class Reports::EmployeeAdjustment < Reports::Base
     param_year = self.param_year(params)
     param_month = self.param_month(params)
     param_location = self.param_location(params)
+    param_include_agency = self.param_include_agency(params)
     adjustments = []
     query = Adjustment.eager_load(employee: [:employee_role, :location]).where("adjustments.amount != 0").where("extract(year from adjustments.date) = ? AND extract(month from adjustments.date) = ?", param_year, param_month)
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
+    query = query.where("employees.agency = false") unless param_include_agency
     query.order("adjustments.date").each do |adjustment|
       adjustments << Reports::EmployeeAdjustment.new(id: adjustment.id, 
                                                     employee_id: adjustment.employee_id, 

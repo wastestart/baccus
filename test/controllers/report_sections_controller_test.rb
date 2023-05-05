@@ -9,7 +9,7 @@ class ReportSectionsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should get show" do
-    get report_section_path(@report_section, params: { date: { year: 2021, month: 1 } })
+    get report_section_path(@report_section, params: {report_parameters: {location_id: nil, include_agency: false},  date: { year: 2021, month: 1 } })
     assert_response :success
   end
 end

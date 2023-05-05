@@ -17,33 +17,33 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
   end
 
   test "should be get data and filter by location" do
-    params = {report_parameters: {location_id: locations(:one).id}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: locations(:one).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 2, employee_adjustments.count
 
-    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: locations(:two).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 1, employee_adjustments.count
 
-    params = {report_parameters: {location_id: nil}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 3, employee_adjustments.count
 
-    params = {report_parameters: {location_id: locations(:one).id}, date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: locations(:one).id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 1, employee_adjustments.count
 
-    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: locations(:two).id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 2, employee_adjustments.count
 
-    params = {date: {year: @next_month.year, month: @next_month.month}}
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 3, employee_adjustments.count
   end
 
   test "should be get the correct data" do
-    params = {report_parameters: {location_id: locations(:two).id}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: locations(:two).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 1, employee_adjustments.count
 
@@ -59,9 +59,23 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
 
   test "should be get data even if employee is inactive" do
     @employee_one.update!(active: false)
-    params = {report_parameters: {location_id: @employee_one.location_id}, date: {year: @this_month.year, month: @this_month.month}}
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 2, employee_adjustments.count  
+  end
+
+  test "should be get data and filter by include_agency" do
+    params = {report_parameters: {location_id: locations(:one).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 2, employee_adjustments.count
+
+    @employee_one.update!(agency: true)
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 0, employee_adjustments.count
+
+    params = {report_parameters: {location_id: locations(:one).id, include_agency: "true"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 2, employee_adjustments.count
   end
 end
 

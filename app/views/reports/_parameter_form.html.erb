@@ -22,7 +22,10 @@
       <% when "schedule_name" %>
         <p class="px-1  text-gray-700"> Schedule </p>
         <%= form.search_field :schedule_name, value: schedule_name, class: "py-1 rounded-md shadow-sm text-sm" %>           
-      <% end %>      
+      <% when "include_agency" %>
+        <p class="px-1  text-gray-700"> Include Agency? </p>
+        <%= form.check_box :include_agency, {class: "mt-1 py-1 rounded-md shadow-sm text-sm", checked: include_agency }, "true", "false" %>           
+      <% end %>              
     <% end %>
     <%= form.submit "Run Report", class: "ml-4 py-1 px-2 rounded-md shadow-sm text-sm bg-green-500 hover:bg-green-700 text-white" %>
   </div>

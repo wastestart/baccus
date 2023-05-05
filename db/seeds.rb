@@ -38,6 +38,7 @@ Report.find_or_create_by(id: 1, title: "Monthly Payroll Report",
 
 ReportParameter.find_or_create_by(report_id: 1, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")
 ReportParameter.find_or_create_by(report_id: 1, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+ReportParameter.find_or_create_by(report_id: 1, name: "agency", label: "Include Agency", field_type: "include_agency", position: 3, default: "false")       
 
 ReportSection.find_or_create_by(id:1, report_id: 1, subtitle: "Summary", position: 1,                    
                                 fields: "month,working_days_in_month,name,payroll_no,location,role,days_check,time_records_completed,days_recorded,weekdays_recorded,saturday_days_recorded,sunday_days_recorded,public_holiday_days_recorded,days_holidays,days_absent,days_paid_leave,days_parental_leave,days_certified_sick_leave,days_uncertified_sick_leave,days_work_sick_leave,days_unpaid_leave,days_not_scheduled,total_weekday_hours,total_saturday_hours,total_sunday_hours,total_public_holiday_hours,total_rate_1_5_hours,total_rate_2_hours,total_hours,subsistence_days_count,number_of_adjustments,total_adjustments",
