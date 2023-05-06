@@ -1,5 +1,5 @@
 class ReadOnlySchedulesController < ApplicationController
-  layout "application_landing"
+  layout "application_restricted"
   before_action :authenticate_user!
 
   def index
@@ -8,5 +8,5 @@ class ReadOnlySchedulesController < ApplicationController
     @query.date_eq = Date.today if @query.date_eq.blank?
 
     @pagy, @read_only_schedules = pagy(@query.result, page: page)   
-  end
+  end  
 end
