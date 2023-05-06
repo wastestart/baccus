@@ -33,7 +33,21 @@
         </div>
         <%= f.search_field search_field_name, class: "md:w-96 w-full rounded-md border-gray-300 pl-10 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm", placeholder: "Search #{placeholder}",  oninput: "this.form.requestSubmit()"  %>                
       </div>
-    <% end %>      
+    <% end %>     
+    <% if local_assigns.has_key? :date_from_filter %>
+      <div class="relative flex ml-3">
+        <%= render Forms::FieldComponent.new(f, date_from_filter, label: "From:", label_class:"mt-2 mr-2 text-sm font-medium text-gray-700") do |field| %>
+          <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+        <% end %>   
+      </div>
+    <% end %>     
+    <% if local_assigns.has_key? :date_to_filter %> 
+      <div class="relative flex ml-3">
+        <%= render Forms::FieldComponent.new(f, date_to_filter, label: "To:", label_class:"mt-2 mr-2 text-sm font-medium text-gray-700") do |field| %>
+          <% field.with_input_date oninput: "this.form.requestSubmit()" %>
+        <% end %>    
+      </div>
+    <% end %>     
     <% if active_filter %>
       <div class="relative flex-grow focus-within:z-10 ml-3 mt-2">
         <%= render Forms::CheckboxInputComponent.new(f, :active_eq, label: "Active", oninput: "this.form.requestSubmit()") %>
