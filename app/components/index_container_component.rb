@@ -4,6 +4,7 @@ class IndexContainerComponent < ApplicationComponent
   attr_reader :title, :sub_title, :new_path, :new_modal_path, :embedded, :embedded_new_modal_path, :back_path
 
   renders_one :search_form
+  renders_one :embedded_search_form
   renders_one :actions
   
   def initialize(title:, new_path: nil, new_modal_path: nil, sub_title: "", embedded: false, embedded_new_modal_path: nil, back_path: nil)

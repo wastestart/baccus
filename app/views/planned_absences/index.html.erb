@@ -7,6 +7,9 @@
     <%= render "shared/ransack_search_form", frame: "planned_absences", placeholder: "absences by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, 
                                              active_filter: true, location_filter: true, location_filter_override: "employee_location_id_eq", date_from_filter: :start_date_gteq, date_to_filter: :start_date_lteq %>
   <% end %>
+  <% c.embedded_search_form do %>
+    <%= render "shared/ransack_search_form", frame: "planned_absences", placeholder: "", query: @query, search_field_name: nil, active_filter: true, date_from_filter: :start_date_gteq, date_to_filter: :start_date_lteq %>
+  <% end %>  
   <%= turbo_frame_tag "planned_absences" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header do |header| %>
