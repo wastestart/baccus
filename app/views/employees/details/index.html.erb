@@ -21,7 +21,7 @@
       </div>
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-500">Contact Numbers</dt>
-        <dd class="mt-1 text-sm text-gray-900">m: <%= @employee.mobile_no %> t: <%= @employee.tel_no %></dd>
+        <dd class="mt-1 text-sm text-gray-900">w: <%= @employee.work_no %> m: <%= @employee.mobile_no %> t: <%= @employee.tel_no %></dd>
       </div>
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-500">Email address</dt>
@@ -36,7 +36,14 @@
         <dd class="mt-1 text-sm text-gray-900"><%= @employee.employee_role&.description %></dd>
       </div>  
       <div class="sm:col-span-1">
-        <dt class="text-sm text-gray-900"><%= @employee.include_saturday_as_workday ? "Saturdays are included as workday" : "" %> </dt>
+        <dt class="text-sm text-gray-900">
+          <% if @employee.include_saturday_as_workday %>
+            <span class="inline-flex items-center rounded-md bg-yellow-50 px-2 py-1 text-xs font-medium text-yellow-800 ring-1 ring-inset ring-yellow-600/20">Saturday</span>
+          <% end %>
+          <% if @employee.agency %>
+            <span class="inline-flex items-center rounded-md bg-purple-50 px-2 py-1 text-xs font-medium text-purple-700 ring-1 ring-inset ring-purple-700/10">Agency</span>
+          <% end %>          
+        </dt>
       </div>             
       <div class="sm:col-span-2">
         <dt class="text-sm font-medium text-gray-500">Templates Currently Allocated to:</dt>

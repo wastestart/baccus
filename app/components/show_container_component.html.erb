@@ -6,7 +6,7 @@
           <%= link_to back_path[:title], back_path[:path]%>
         </div>     
       <% end %>    
-      <h1 class="text-2xl font-semibold text-gray-900 border-b pb-2"><%= title %></h1>
+      <h1 class="text-2xl font-semibold text-gray-900 border-b pb-2"><%= title %><span class="text-red-700"><%= additional_title %></span></h1>
       <% if sub_title.present? %>
         <h2 class="text-sm text-gray-700 pt-2"><%= sub_title %></h1>    
       <% end %>

@@ -34,7 +34,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
   test "should create employee" do
     sign_in @bob
     assert_difference("Employee.count") do
-      post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true } }
+      post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true, work_no: "034034034" } }
     end
 
     assert_redirected_to employees_path
@@ -79,7 +79,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     old_active = @employee.active
     old_agency = @employee.agency
     old_include_saturday_as_workday = @employee.include_saturday_as_workday
-    patch employee_path(@employee), params: { employee: {include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+    patch employee_path(@employee), params: { employee: {work_no: "0288248284", include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
     assert_redirected_to employee_path(@employee)
     @employee.reload
     assert_not_equal old_active, @employee.active
@@ -90,5 +90,6 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "new mobile", @employee.mobile_no
     assert_equal "new payroll", @employee.payroll_no
     assert_equal "new tel", @employee.tel_no
+    assert_equal "0288248284", @employee.work_no
   end
 end

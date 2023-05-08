@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_06_091057) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_08_124454) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -79,6 +79,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_06_091057) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "include_saturday_as_workday", default: false
+    t.string "work_no"
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
   end
