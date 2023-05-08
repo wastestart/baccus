@@ -23,7 +23,6 @@ class Schedule < ApplicationRecord
   after_commit :create_time_log_entries, on: [:create, :update]
   after_commit :update_schedule_exceptions, on: [:create, :update]
 
-
   def set_has_helper_numbers
     self.has_helper_numbers = self.count_of_helpers >= self.helper_number
   end
@@ -101,7 +100,31 @@ class Schedule < ApplicationRecord
       check_and_create_schedule_exception(planned_absence) if self.helper_b_id == planned_absence.employee_id
       check_and_create_schedule_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
     end
-  end  
+  end
+
+  def maintenance_spare_drivers
+    # get schedule maintenance for this date and location 
+    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance.present? ? schedule_maintenance.spare_drivers.reject! { |item| item.nil? } : []
+  end
+
+  def maintenance_spare_helpers
+    # get schedule maintenance for this date and location 
+    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject! { |item| item.nil? } : []
+  end
+
+  def maintenance_spare_employees
+    # get schedule maintenance for this date and location
+    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject! { |item| item.nil? } | schedule_maintenance.spare_drivers.reject! { |item| item.nil? } : []
+  end
+  
+  def maintenance_spare_vehicles
+    # get schedule maintenance for this date and location
+    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance.present? ? schedule_maintenance.spare_commercial_vehicles.reject! { |item| item.nil? } | schedule_maintenance.spare_domestic_vehicles.reject! { |item| item.nil? } : []
+  end 
 
   private 
 
@@ -141,9 +164,6 @@ class Schedule < ApplicationRecord
       t.destroy if on_other_schedule
     end
   end
-
-
-
 
   def check_and_create_schedule_exception(planned_absence)
     # Check if the plan occurrence is already covered by an exception

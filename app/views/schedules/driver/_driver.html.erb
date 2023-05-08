@@ -6,7 +6,12 @@
         <% if schedule.driver.present? %>
           <div class="flex justify-between"> 
             <%= schedule.driver.name %>
-            <%= render Schedules::DoubleBookedWarningComponent.new(double_booked_employees: double_booked_employees, employee_id: schedule.driver_id, schedule: schedule) %>
+            <div class="flex justify-between"> 
+              <%= render Schedules::DoubleBookedWarningComponent.new(double_booked_employees: double_booked_employees, employee_id: schedule.driver_id, schedule: schedule) %>
+              <div class="ml-1">
+                <%= render Schedules::SpareEmployeeWarningComponent.new(employee_id: schedule.driver_id, schedule: schedule) %>       
+              </div>
+            </div>     
           </div>
         <% else %>
           <div class="px-2">
