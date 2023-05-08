@@ -33,11 +33,18 @@
         </div>       
       </div>
     <% end %>
-    <% if embedded && embedded_new_modal_path.present? %>
+    <% if embedded %>
       <div class="flex flex-1 justify-between">
         <div class="flex items-center">
-          <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: embedded_new_modal_path, data: { action: "click->modal#open", turbo_stream: "" } )) %>
+          <% if embedded_new_modal_path.present? %>
+            <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: embedded_new_modal_path, data: { action: "click->modal#open", turbo_stream: "" } )) %>
+          <% end %>
         </div>
+        <div class="flex flex-1 pt-2">
+          <% if embedded_search_form.present? %>
+            <%= embedded_search_form %>
+          <% end %>          
+        </div>        
       </div>
     <% end %>
     <div class="<%= "mx-auto max-w-full #{inner_padding}" %>">

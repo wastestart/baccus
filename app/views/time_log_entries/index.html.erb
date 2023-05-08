@@ -1,6 +1,9 @@
 
 <%= turbo_frame_tag "#{dom_id(@employee)}_times" do %>
   <%= render(IndexContainerComponent.new(title: "Time Records", new_path: nil, sub_title: "Daily summary of time records.", embedded: true)) do |c| %>
+    <% c.embedded_search_form do %>
+      <%= render "shared/ransack_search_form", frame: "time_log_entries", placeholder: "", query: @query, search_field_name: nil, active_filter: false, date_from_filter: :time_log_date_gteq, date_to_filter: :time_log_date_lteq %>
+    <% end %>    
     <%= turbo_frame_tag "time_log_entries" do %>
       <%= render Tables::TableComponent.new do |table| %>
         <% table.with_header do |header| %>
