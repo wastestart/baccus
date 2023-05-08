@@ -78,6 +78,7 @@ Rails.application.routes.draw do
       resources :time_log_entries, only: [:new, :create]
     end
     resources :employee_allocations, only: [:index], controller: "schedules/employee_allocations"
+    resources :vehicle_allocations, only: [:index], controller: "schedules/vehicle_allocations"    
   end
 
   resources :read_only_schedules, only: [:index] do 

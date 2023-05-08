@@ -62,7 +62,7 @@
               <span class="sr-only">Edit Time</span>
             <% end %>                                   
             <% @schedules.each do |schedule| %>
-              <%= render "schedule", table: table, schedule: schedule, off_road_vehicles: @off_road_vehicles, double_booked_employees: @double_booked_employees %>
+              <%= render "schedule", table: table, schedule: schedule, off_road_vehicles: @off_road_vehicles, double_booked_employees: @double_booked_employees, double_booked_vehicles: @double_booked_vehicles %>
             <% end %>
           <% end %>
           <%= render PagyPaginatorComponent.new(id: "schedules", pagy: @pagy) %>

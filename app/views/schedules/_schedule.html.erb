@@ -10,7 +10,7 @@
     <%= schedule.display_waste_type %>        
   <% end %>  
   <% row.with_cell small_visible: false, tight: false  do %>
-    <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles %> 
+    <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles %> 
   <% end %>                            
   <% row.with_cell small_visible: false, tight: false do %>
      <%= render "schedules/driver/driver", schedule: schedule, double_booked_employees: double_booked_employees %>
