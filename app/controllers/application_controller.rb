@@ -3,6 +3,7 @@ class ApplicationController < ActionController::Base
   before_action :set_paper_trail_whodunnit
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :authenticate_read_only_user!
+  before_action :authenticate_report_viewer!
   
   protected
 
@@ -15,8 +16,21 @@ class ApplicationController < ActionController::Base
     return unless current_user.read_only
     return if request.fullpath.starts_with?(read_only_schedules_path)
     return if request.fullpath == destroy_user_session_path
+    return if request.fullpath.starts_with?(reports_path) && current_user.report_viewer
+    return if request.fullpath.starts_with?("/report_section") && current_user.report_viewer
 
     redirect_to read_only_schedules_path if current_user.read_only
+  end
+
+  def authenticate_report_viewer!
+    return if current_user.nil?
+    return unless current_user.report_viewer
+    return if request.fullpath.starts_with?(reports_path)
+    return if request.fullpath.starts_with?("/report_section") 
+    return if request.fullpath == destroy_user_session_path
+    return if request.fullpath.starts_with?(read_only_schedules_path) && current_user.read_only
+
+    redirect_to reports_path if current_user.report_viewer
   end
 
   def configure_permitted_parameters

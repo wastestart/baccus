@@ -15,7 +15,10 @@
       <% end %>       
       <% table.with_header do |header| %>
         <% sort_link(@query, :read_only) %>
-      <% end %>        
+      <% end %>     
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :report_viewer) %>
+      <% end %>            
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>          
@@ -38,7 +41,10 @@
           <% end %>      
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.read_only) %>  
-          <% end %>               
+          <% end %>    
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(user.report_viewer) %>  
+          <% end %>                       
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.active) %>  
           <% end %>              
@@ -71,7 +77,12 @@
                       <%= link_to "Revoke read only status", user_path(user, params: {user: {read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 
                       <%= link_to "Make read only", user_path(user, params: {user: {admin: false, read_only: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
-                    <% end %>                    
+                    <% end %>  
+                    <% if user.report_viewer? %>
+                      <%= link_to "Revoke report viewer status", user_path(user, params: {user: {report_viewer: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% else %> 
+                      <%= link_to "Make report viewer", user_path(user, params: {user: {admin: false, report_viewer: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% end %>                                        
                     <% if user.active? %>
                       <%= link_to "Disable account", user_path(user, params: {user: {active: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 

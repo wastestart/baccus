@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <%= render "shared/head" %>
+
+  <body>
+    <div class="px-8 py-4">
+      <div class="md:flex md:items-center md:justify-between">
+        <div class="flex">
+          <%= image_tag logo_path, class: "h-12 w-auto", alt: "Baccus" %>           
+        </div>
+        <div class="flex">
+          <nav class="md:flex md:space-x-8 md:py-2" aria-label="Global">
+            <% if request.fullpath.starts_with?(read_only_schedules_path) %>
+              <%= link_to "Schedules", read_only_schedules_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
+              <%= link_to "Reports", reports_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.report_viewer %>
+            <% else %>
+              <%= link_to "Schedules", read_only_schedules_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.read_only %>
+              <%= link_to "Reports", reports_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
+            <% end %>
+          </nav>   
+        </div>
+        <div class="mt-4 flex md:mt-0 md:ml-4">
+          <%= link_to "Log out", destroy_user_session_path, class:"flex items-center justify-center rounded-md border border-gray-200 bg-white text-base font-medium text-indigo-700 shadow-sm hover:bg-indigo-50 sm:px-8", method: :delete, data: { turbo_method: :delete } %>
+        </div>
+      </div>
+      <%= yield %>
+    </div>
+  </body>
+</html>

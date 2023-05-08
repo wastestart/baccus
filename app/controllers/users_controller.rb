@@ -18,6 +18,6 @@ class UsersController < ApplicationController
   private
 
   def user_params
-    params.require(:user).permit(:admin, :active, :read_only)
+    params.require(:user).permit(:admin, :active, :read_only, :report_viewer)
   end
 end

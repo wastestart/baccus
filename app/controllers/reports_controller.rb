@@ -1,4 +1,5 @@
 class ReportsController < ApplicationController
+  layout :set_layout
   before_action :authenticate_user!
   before_action :set_report, only: %i[ show ]
 
@@ -209,4 +210,14 @@ class ReportsController < ApplicationController
         @results.select { |r| r.send(section.group_field) == group }
       end
     end    
+  
+    def set_layout
+      if current_user.report_viewer
+        # return custom layout for restricted users
+        'application_restricted'
+      else
+        # return default layout for other users
+        'application'
+      end
+    end
 end
