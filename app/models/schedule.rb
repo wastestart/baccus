@@ -105,25 +105,25 @@ class Schedule < ApplicationRecord
   def maintenance_spare_drivers
     # get schedule maintenance for this date and location 
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
-    schedule_maintenance.present? ? schedule_maintenance.spare_drivers.reject! { |item| item.nil? } : []
+    schedule_maintenance.present? ? schedule_maintenance.spare_drivers.reject { |item| item.nil? } : []
   end
 
   def maintenance_spare_helpers
     # get schedule maintenance for this date and location 
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
-    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject! { |item| item.nil? } : []
+    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject { |item| item.nil? } : []
   end
 
   def maintenance_spare_employees
     # get schedule maintenance for this date and location
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
-    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject! { |item| item.nil? } | schedule_maintenance.spare_drivers.reject! { |item| item.nil? } : []
+    schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject { |item| item.nil? } | schedule_maintenance.spare_drivers.reject { |item| item.nil? } : []
   end
   
   def maintenance_spare_vehicles
     # get schedule maintenance for this date and location
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
-    schedule_maintenance.present? ? schedule_maintenance.spare_commercial_vehicles.reject! { |item| item.nil? } | schedule_maintenance.spare_domestic_vehicles.reject! { |item| item.nil? } : []
+    schedule_maintenance.present? ? schedule_maintenance.spare_commercial_vehicles.reject { |item| item.nil? } | schedule_maintenance.spare_domestic_vehicles.reject { |item| item.nil? } : []
   end 
 
   private 
