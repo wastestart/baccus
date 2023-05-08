@@ -79,7 +79,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     old_active = @employee.active
     old_agency = @employee.agency
     old_include_saturday_as_workday = @employee.include_saturday_as_workday
-    patch employee_path(@employee), params: { employee: {work_no: "0288248284", include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+    patch employee_path(@employee), params: { employee: {work_no: "0288248284", default_hours: 7.5, include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
     assert_redirected_to employee_path(@employee)
     @employee.reload
     assert_not_equal old_active, @employee.active
@@ -91,5 +91,6 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     assert_equal "new payroll", @employee.payroll_no
     assert_equal "new tel", @employee.tel_no
     assert_equal "0288248284", @employee.work_no
+    assert_equal 7.5, @employee.default_hours
   end
 end

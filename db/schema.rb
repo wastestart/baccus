@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_08_124454) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_08_140523) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -80,6 +80,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_124454) do
     t.datetime "updated_at", null: false
     t.boolean "include_saturday_as_workday", default: false
     t.string "work_no"
+    t.decimal "default_hours", precision: 5, scale: 2
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
   end
@@ -854,5 +855,23 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_124454) do
        JOIN locations ON ((employees.location_id = locations.id)))
        CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
     WHERE (planned_absences.active = true);
+  SQL
+  create_view "agency_emplyoee_hours", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      time_log_entries.employee_id,
+      time_log_entries.start_time,
+      time_log_entries.end_time,
+      time_log_entries.hours_worked,
+          CASE
+              WHEN (time_log_entries.hours_worked < employees.default_hours) THEN employees.default_hours
+              ELSE NULL::numeric
+          END AS agreed_min_hours,
+      employees.first_name,
+      employees.last_name,
+      employees.location_id
+     FROM ((time_logs
+       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
+       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL));
   SQL
 end

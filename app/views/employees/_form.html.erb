@@ -40,6 +40,9 @@
         <% end %>        
       </div>
       <div class="">
+        <%= render Forms::FieldComponent.new(form, :default_hours) do |field| %>
+          <% field.with_input_currency %>
+        <% end %>             
       </div>       
       <div class="">
         <%= render Forms::FieldComponent.new(form, :payroll_no, label: "Payroll No.") do |field| %>

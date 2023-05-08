@@ -13,6 +13,8 @@ class ReportSection < ApplicationRecord
   REPORT_SECTION_ABSCENCES = 11
   REPORT_SECTION_TIME_LOG_ABSENCE_EXCEPTIONS = 12
   REPORT_SECTION_OVERLAPPING_TIME_LOG_ENTRIES = 13
+  REPORT_SECTION_AGENCY_HOURS = 14
+
   belongs_to :report
 
   acts_as_list scope: :report
@@ -47,6 +49,8 @@ class ReportSection < ApplicationRecord
       Reports::TimeLogAbsenceException.run(params)
     when ReportSection::REPORT_SECTION_OVERLAPPING_TIME_LOG_ENTRIES
       Reports::OverlappingTimeLogEntry.run(params)
+    when ReportSection::REPORT_SECTION_AGENCY_HOURS
+      Reports::AgencyHour.run(params)
     end
   end
 
