@@ -14,6 +14,7 @@ class SchedulesController < ApplicationController
     set_maintenance_paths
     @off_road_vehicles = off_road_vehicles_by_date(@query.date_eq)
     @double_booked_employees = double_booked_employees_by_date(@query.date_eq)
+    @double_booked_vehicles = double_booked_vehicles_by_date(@query.date_eq)
   end
 
   # GET /schedules/1 or /schedules/1.json
