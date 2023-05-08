@@ -47,8 +47,13 @@ class ReportsController < ApplicationController
         when "date_range"
           param_start_date = params[:report_parameters][:start_date].to_date if params[:report_parameters].present?
           param_end_date = params[:report_parameters][:end_date].to_date if params[:report_parameters].present?
-          @start_date = param_start_date || Time.zone.today
-          @end_date = param_end_date || Time.zone.today + 6.days
+          if (parameter.default == "yesterday-7")
+            @start_date = param_start_date || Time.zone.today - 7.days
+            @end_date = param_end_date || Time.zone.today - 1.days
+          else 
+            @start_date = param_start_date || Time.zone.today
+            @end_date = param_end_date || Time.zone.today + 6.days
+          end
           @date = @start_date
         when "previous_week_date_range"
           param_start_date = params[:report_parameters][:start_date].to_date if params[:report_parameters].present?

@@ -89,8 +89,7 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
   test "should be get data we expect" do
     params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    
-    employee_time_log = employee_time_logs.select {|employee_time_log| employee_time_log.employee_id == @employee_one.id && employee_time_log.date = @this_month}.first
+    employee_time_log = employee_time_logs.select {|employee_time_log| employee_time_log.employee_id == @employee_one.id && employee_time_log.date == @this_month.strftime("%d/%m/%Y")}.first
     assert_equal @employee_one.name, employee_time_log.name
     assert_equal @employee_one.location.name, employee_time_log.location
     assert_equal @employee_one.employee_role.description, employee_time_log.role

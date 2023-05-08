@@ -62,7 +62,7 @@ ReportSection.find_or_create_by(id: 11, report_id: 1, subtitle: "Absences", posi
                        
 Report.find_or_create_by(id: 3, title: "Schedule Worksheet", 
                          description: "Schedule workseet with page per day.", 
-                         position: 2, active: true)     
+                         position: 3, active: true)     
 
 ReportParameter.find_or_create_by(report_id: 3, name: "date_range", label: "From/To", field_type: "date_range", position: 1, default: "today+7")      
 ReportParameter.find_or_create_by(report_id: 3, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
@@ -77,7 +77,7 @@ ReportSection.find_or_create_by(id: 5, report_id: 3, subtitle: "Day", position: 
  
 Report.find_or_create_by(id: 4, title: "Schedule Worksheet (Large)", page_size: "A3", page_layout: "portrait",
                         description: "Schedule workseet with page per day, large A3 format.", 
-                        position: 3, active: true)     
+                        position: 4, active: true)     
 
 ReportParameter.find_or_create_by(report_id: 4, name: "date_range", label: "From/To", field_type: "date_range", position: 1, default: "today+7")      
 ReportParameter.find_or_create_by(report_id: 4, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
@@ -91,7 +91,7 @@ ReportSection.find_or_create_by(id: 6, report_id: 4, subtitle: "", position: 1,
 
 Report.find_or_create_by(id: 2, title: "Weekly Worksheet", 
                          description: "Weekly view of schedules, one column per day.", 
-                         position: 4, active: true)     
+                         position: 5, active: true)     
        
 ReportParameter.find_or_create_by(report_id: 2, name: "date", label: "Start Date", field_type: "date", position: 1, default: "today")   
 ReportParameter.find_or_create_by(report_id: 2, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)   
@@ -104,7 +104,7 @@ ReportSection.find_or_create_by(id: 4, report_id: 2, subtitle: "Weekly", positio
 
 Report.find_or_create_by(id: 5, title: "Weekly Worksheet (Large)", page_size: "A3", page_layout: "portrait", 
                          description: "Weekly view of schedules, one column per day, large A3 format.", 
-                         position: 5, active: true)     
+                         position: 6, active: true)     
        
 ReportParameter.find_or_create_by(report_id: 5, name: "date", label: "Start Date", field_type: "date", position: 1, default: "today")   
 ReportParameter.find_or_create_by(report_id: 5, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)   
@@ -117,7 +117,7 @@ ReportSection.find_or_create_by(id: 7, report_id: 5, subtitle: "Weekly", positio
 
 Report.find_or_create_by(id: 6, title: "Upcoming Absences", page_size: "A4", page_layout: "portrait",
                          description: "Report on absences that are upcoming with optional filter by location.", 
-                         position: 6, active: true)     
+                         position: 11, active: true)     
 
 ReportParameter.find_or_create_by(report_id: 6, name: "date", label: "Start", field_type: "date", position: 1, default: "today")      
 ReportParameter.find_or_create_by(report_id: 6, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
@@ -179,3 +179,17 @@ ReportSection.find_or_create_by(id: 13, report_id: 10, subtitle: "Overlapping Ti
                                 fields: "name,date,location,duty_type,schedule,start_time,end_time",
                                 headers: "Employee, Date, Location, Duty, Schedule, Start Time, End Time",
                                 widths: [100,100,100,110,110,110,110])                                    
+
+
+Report.find_or_create_by(id: 11, title: "Agency Hours", 
+                         description: "Report on agency hours per employee over selected date range.", 
+                         position: 2, active: true)     
+       
+ReportParameter.find_or_create_by(report_id: 11, name: "date_range", label: "From/To", field_type: "date_range", position: 1, default: "yesterday-7")      
+ReportParameter.find_or_create_by(report_id: 11, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+
+       
+ReportSection.find_or_create_by(id: 14, report_id: 11, subtitle: "Hours", position: 1,                    
+                                fields: "date,name,start_time,end_time,hours_worked,agreed_min_hours,week_total",
+                                headers: "Date, Employee, Start Time, End Time, Hours Worked, Agreed Min Hours, Week Total",
+                                widths: [100,100,100,110,110,110,110])                                  
