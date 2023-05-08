@@ -140,4 +140,30 @@ class ScheduleTest < ActiveSupport::TestCase
     @schedule_today.update(trainee: nil)
     assert_not @schedule_today.employee_on_schedule?(@employee_one)
   end
+
+  test "schedule maintenace vehicles and employees" do
+    assert_equal [], @schedule_today.maintenance_spare_drivers
+    assert_equal [], @schedule_today.maintenance_spare_helpers
+    assert_equal [], @schedule_today.maintenance_spare_vehicles
+    assert_equal [], @schedule_today.maintenance_spare_employees
+
+
+    schedule_maintenance = ScheduleMaintenance.create!(date: @schedule_today.date, location_id: @schedule_today.location_id)
+    @schedule_today.reload
+    assert_equal [], @schedule_today.maintenance_spare_drivers
+    assert_equal [], @schedule_today.maintenance_spare_helpers
+    assert_equal [], @schedule_today.maintenance_spare_vehicles
+    assert_equal [], @schedule_today.maintenance_spare_employees
+
+    schedule_maintenance.update(spare_drivers: [nil, 1])
+    schedule_maintenance.update(spare_helpers: [2])
+    schedule_maintenance.update(spare_commercial_vehicles: [nil, 3])
+    schedule_maintenance.update(spare_domestic_vehicles: [4])
+    @schedule_today.reload
+
+    assert_equal [1], @schedule_today.maintenance_spare_drivers
+    assert_equal [2], @schedule_today.maintenance_spare_helpers
+    assert_equal [3,4], @schedule_today.maintenance_spare_vehicles
+    assert_equal [2,1], @schedule_today.maintenance_spare_employees 
+  end
 end
