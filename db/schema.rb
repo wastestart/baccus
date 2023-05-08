@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_08_140523) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_08_150922) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -859,11 +859,11 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_140523) do
   create_view "agency_emplyoee_hours", sql_definition: <<-SQL
       SELECT time_logs.date,
       time_log_entries.employee_id,
-      time_log_entries.start_time,
-      time_log_entries.end_time,
-      time_log_entries.hours_worked,
+      min(time_log_entries.start_time) AS start_time,
+      max(time_log_entries.end_time) AS end_time,
+      sum(time_log_entries.hours_worked) AS hours_worked,
           CASE
-              WHEN (time_log_entries.hours_worked < employees.default_hours) THEN employees.default_hours
+              WHEN (sum(time_log_entries.hours_worked) < employees.default_hours) THEN employees.default_hours
               ELSE NULL::numeric
           END AS agreed_min_hours,
       employees.first_name,
@@ -872,6 +872,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_140523) do
      FROM ((time_logs
        JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
        JOIN employees ON ((time_log_entries.employee_id = employees.id)))
-    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL));
+    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
+    GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id;
   SQL
 end
