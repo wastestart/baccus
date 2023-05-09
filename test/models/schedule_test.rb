@@ -166,4 +166,34 @@ class ScheduleTest < ActiveSupport::TestCase
     assert_equal [3,4], @schedule_today.maintenance_spare_vehicles
     assert_equal [2,1], @schedule_today.maintenance_spare_employees 
   end
+
+  test "schedule has has_time_recorded?" do 
+    assert_not @schedule_today.has_time_recorded?
+
+    time_log_entry = @schedule_today.time_log_entries.first 
+    time_log_entry.update!(start_time: "08:00", end_time: "16:00")
+
+    assert @schedule_today.has_time_recorded?
+  end
+
+  test "schedule deactive remove time log entries reactivate should reinstate, should not be able deactivate if have time" do
+    assert_difference 'TimeLogEntry.count', -2 do
+      @schedule_today.update(active: false)
+    end
+
+    assert_difference 'TimeLogEntry.count', +2 do
+      @schedule_today.update(active: true)
+    end
+
+    time_log_entry = @schedule_today.time_log_entries.first 
+    time_log_entry.update!(start_time: "08:00", end_time: "16:00")
+    
+    assert_no_difference 'TimeLogEntry.count' do
+      @schedule_today.update(active: false)
+    end
+
+    @schedule_today.active = false
+    assert_equal false, @schedule_today.valid?
+    assert_equal ["Active cannot be set to false when the schedule has time recorded"], @schedule_today.errors.full_messages
+  end
 end

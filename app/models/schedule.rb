@@ -18,6 +18,7 @@ class Schedule < ApplicationRecord
 
   validates :date, presence: true
   validates :helper_number, numericality: { in: 0..3 }
+  validate :can_set_active_to_false
 
   before_save :set_has_helper_numbers
   after_commit :create_time_log_entries, on: [:create, :update]
@@ -39,6 +40,7 @@ class Schedule < ApplicationRecord
     create_update_time_log_entry_for(time_log, trainee, organisation.trainee_employee_role, organisation.trainee_duty_type, organisation.default_break_minutes) if trainee.present?
 
     remove_unused_time_log_entries_for_schedule
+    remove_time_log_entries_for_deactived_schedules
   end
 
   def display_name
@@ -48,6 +50,10 @@ class Schedule < ApplicationRecord
 
   def display_waste_type
     waste_type&.description
+  end
+
+  def has_time_recorded?
+    time_log_entries.any? { |tle| tle.hours_worked.present? }
   end
 
   def display_helpers
@@ -150,6 +156,15 @@ class Schedule < ApplicationRecord
     end
   end
 
+  def remove_time_log_entries_for_deactived_schedules
+    return if self.active?
+
+    time_log_entries = TimeLogEntry.where(schedule: self)
+    time_log_entries.each do |t|
+      t.destroy
+    end
+  end
+
   def remove_unused_time_log_entries_for_schedule
     # If this schedule has time log entries on different schedules on same day and no time recorded then we might remove them
 
@@ -171,5 +186,11 @@ class Schedule < ApplicationRecord
 
     # Create the exception
     ScheduleException.create!(schedule: self, planned_absence: planned_absence)
+  end
+
+  def can_set_active_to_false
+    if active_changed? && !active && has_time_recorded?
+      errors.add(:active, "cannot be set to false when the schedule has time recorded")
+    end
   end
 end
