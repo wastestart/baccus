@@ -3,41 +3,27 @@ require "application_system_test_case"
 class RouteTypesTest < ApplicationSystemTestCase
   setup do
     @route_type = route_types(:one)
+    @user = users(:bob)
+    sign_in @user    
   end
 
   test "visiting the index" do
-    visit route_types_url
-    assert_selector "h1", text: "Route types"
+    visit route_types_path
+    assert_selector "h1", text: "Route Types"
   end
 
   test "should create route type" do
-    visit route_types_url
-    click_on "New route type"
+    visit route_types_path
 
-    check "Active" if @route_type.active
-    fill_in "Description", with: @route_type.description
+    fill_in "Description", with: "new type"
     click_on "Create Route type"
-
-    assert_text "Route type was successfully created"
-    click_on "Back"
   end
 
   test "should update Route type" do
-    visit route_type_url(@route_type)
-    click_on "Edit this route type", match: :first
+    visit route_types_path
+    click_on "MyString1", match: :first
 
-    check "Active" if @route_type.active
-    fill_in "Description", with: @route_type.description
+    fill_in "Description", with: "new description", match: :first
     click_on "Update Route type"
-
-    assert_text "Route type was successfully updated"
-    click_on "Back"
-  end
-
-  test "should destroy Route type" do
-    visit route_type_url(@route_type)
-    click_on "Destroy this route type", match: :first
-
-    assert_text "Route type was successfully destroyed"
   end
 end

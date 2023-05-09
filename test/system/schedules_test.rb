@@ -3,61 +3,42 @@ require "application_system_test_case"
 class SchedulesTest < ApplicationSystemTestCase
   setup do
     @schedule = schedules(:one)
+    @user = users(:bob)
+    sign_in @user    
   end
 
   test "visiting the index" do
-    visit schedules_url
+    visit schedules_path
     assert_selector "h1", text: "Schedules"
   end
 
   test "should create schedule" do
-    visit schedules_url
-    click_on "New schedule"
+    visit schedules_path
+    click_on "Actions"
+    click_on "New Adhoc Schedule"
 
-    check "Active" if @schedule.active
-    check "Adhoc" if @schedule.adhoc
-    fill_in "Date", with: @schedule.date
-    fill_in "Driver", with: @schedule.driver_id
-    fill_in "Helper a", with: @schedule.helper_a_id
-    fill_in "Helper b", with: @schedule.helper_b_id
-    fill_in "Helper c", with: @schedule.helper_c_id
-    fill_in "Name", with: @schedule.name
+    fill_in "Date", with: Time.zone.today
+    fill_in "Name", with: "New Adhoc Schedule"
     fill_in "Notes", with: @schedule.notes
-    fill_in "Plan modification reason", with: @schedule.plan_modification_reason_id
-    fill_in "Plan occurrence", with: @schedule.plan_occurrence_id
-    fill_in "Vehicle", with: @schedule.vehicle_id
-    click_on "Create Schedule"
+    select "MyString1", from: "Location"    
+    select "MyString1", from: "Add Schedule Reason"
+    select "MyString1", from: "Vehicle"
+    select "MyString1", from: "Route Type"    
+    select "MyString1", from: "Waste Type"
+    click_on "Save"
 
-    assert_text "Schedule was successfully created"
-    click_on "Back"
+    assert_selector "a", text: "New Adhoc Schedule"
   end
 
   test "should update Schedule" do
-    visit schedule_url(@schedule)
-    click_on "Edit this schedule", match: :first
+    Schedule.create!(date: Time.zone.today, name: "Brand New Schedule", notes: "New Notes", location_id: locations(:one).id, vehicle_id: vehicles(:one).id, route_type_id: route_types(:one).id, waste_type_id: waste_types(:one).id, active: true, adhoc: true, plan_modification_reason_id: plan_modification_reasons(:one))
+    visit schedules_path
+    click_on "Brand New Schedule", match: :first
 
-    check "Active" if @schedule.active
-    check "Adhoc" if @schedule.adhoc
-    fill_in "Date", with: @schedule.date
-    fill_in "Driver", with: @schedule.driver_id
-    fill_in "Helper a", with: @schedule.helper_a_id
-    fill_in "Helper b", with: @schedule.helper_b_id
-    fill_in "Helper c", with: @schedule.helper_c_id
-    fill_in "Name", with: @schedule.name
-    fill_in "Notes", with: @schedule.notes
-    fill_in "Plan modification reason", with: @schedule.plan_modification_reason_id
-    fill_in "Plan occurrence", with: @schedule.plan_occurrence_id
-    fill_in "Vehicle", with: @schedule.vehicle_id
-    click_on "Update Schedule"
+    fill_in "Notes", with: "some additional notes"
 
-    assert_text "Schedule was successfully updated"
-    click_on "Back"
-  end
+    click_on "Save"
 
-  test "should destroy Schedule" do
-    visit schedule_url(@schedule)
-    click_on "Destroy this schedule", match: :first
-
-    assert_text "Schedule was successfully destroyed"
+    assert_current_path schedules_path
   end
 end

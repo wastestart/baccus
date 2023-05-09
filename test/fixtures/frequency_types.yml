@@ -3,9 +3,9 @@
 one:
   description: Weekly
   weeks: 1
-  active: false
+  active: true
 
 two:
   description: Fortnightly
   weeks: 2
-  active: false
+  active: true

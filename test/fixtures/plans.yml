@@ -1,7 +1,7 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
+  name: Plan One From Outer Space
   route_type: one
   waste_type: one
   location: one
@@ -10,7 +10,7 @@ one:
   helper_a: one
   helper_b: one
   helper_c: one
-  active: false
+  active: true
   frequency_type: one
   start_date: 2022-12-09
   end_date: 2022-12-09
@@ -18,7 +18,7 @@ one:
   position: 1
 
 two:
-  name: MyString
+  name: Plan Two From Moon Base Alpha
   route_type: two
   waste_type: two
   location: two
@@ -27,7 +27,7 @@ two:
   helper_a: two
   helper_b: two
   helper_c: two
-  active: false
+  active: true
   frequency_type: two
   start_date: 2022-12-09
   end_date: 2022-12-09
