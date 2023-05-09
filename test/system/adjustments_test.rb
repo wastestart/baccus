@@ -3,49 +3,47 @@ require "application_system_test_case"
 class AdjustmentsTest < ApplicationSystemTestCase
   setup do
     @adjustment = adjustments(:one)
+    @user = users(:bob)
+    sign_in @user    
   end
 
   test "visiting the index" do
-    visit adjustments_url
+    visit adjustments_path
     assert_selector "h1", text: "Adjustments"
   end
 
   test "should create adjustment" do
-    visit adjustments_url
-    click_on "New adjustment"
+    visit adjustments_path
+    click_on "New"
 
-    fill_in "Adjustment reason", with: @adjustment.adjustment_reason_id
-    fill_in "Amount", with: @adjustment.amount
+    select "MyString1", from: "Reason"
     fill_in "Date", with: @adjustment.date
     fill_in "Details", with: @adjustment.details
-    fill_in "Employee", with: @adjustment.employee_id
-    fill_in "Spoke to", with: @adjustment.spoke_to
-    click_on "Create Adjustment"
 
-    assert_text "Adjustment was successfully created"
-    click_on "Back"
+    amount_field = find_field("Amount")
+    assert_equal "9.99", amount_field.value
+
+    # Find the SlimSelect dropdown element for employee
+    select_element = find(".ss-single-selected")
+    select_element.click
+    option_element = find(".ss-option", text: "Trent Reznor")
+    option_element.click
+
+    fill_in "Spoke To", with: @adjustment.spoke_to
+    click_on "Save"
+
+    assert_current_path adjustments_path
   end
 
   test "should update Adjustment" do
-    visit adjustment_url(@adjustment)
-    click_on "Edit this adjustment", match: :first
+    visit adjustments_path
+    click_on "Edit", match: :first
 
-    fill_in "Adjustment reason", with: @adjustment.adjustment_reason_id
-    fill_in "Amount", with: @adjustment.amount
-    fill_in "Date", with: @adjustment.date
-    fill_in "Details", with: @adjustment.details
-    fill_in "Employee", with: @adjustment.employee_id
-    fill_in "Spoke to", with: @adjustment.spoke_to
-    click_on "Update Adjustment"
+    select "MyString2", from: "Reason"
+    amount_field = find_field("Amount")
+    assert_equal "-9.99", amount_field.value
+    click_on "Save"
 
-    assert_text "Adjustment was successfully updated"
-    click_on "Back"
-  end
-
-  test "should destroy Adjustment" do
-    visit adjustment_url(@adjustment)
-    click_on "Destroy this adjustment", match: :first
-
-    assert_text "Adjustment was successfully destroyed"
+    assert_current_path adjustments_path
   end
 end

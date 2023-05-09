@@ -3,63 +3,44 @@ require "application_system_test_case"
 class PlansTest < ApplicationSystemTestCase
   setup do
     @plan = plans(:one)
+    @user = users(:bob)
+    sign_in @user
   end
 
   test "visiting the index" do
-    visit plans_url
-    assert_selector "h1", text: "Plans"
+    visit plans_path
+    assert_selector "h1", text: "Plan Templates"
   end
 
   test "should create plan" do
-    visit plans_url
-    click_on "New plan"
+    visit plans_path
+    click_on "New"
 
-    check "Active" if @plan.active
-    fill_in "Driver", with: @plan.driver_id
-    fill_in "End", with: @plan.end
-    fill_in "Frequency type", with: @plan.frequency_type_id
-    fill_in "Helper a", with: @plan.helper_a_id
-    fill_in "Helper b", with: @plan.helper_b_id
-    fill_in "Helper c", with: @plan.helper_c_id
-    fill_in "Location", with: @plan.location_id
-    fill_in "Name", with: @plan.name
-    fill_in "Route type", with: @plan.route_type_id
-    fill_in "Start", with: @plan.start
-    fill_in "Vehicle", with: @plan.vehicle_id
-    fill_in "Waste type", with: @plan.waste_type_id
-    click_on "Create Plan"
+    fill_in "Name", with: "I Love it when a Plan Comes together"
+    fill_in "Start Date", with: Time.zone.today
+    fill_in "Display Position", with: 10
+    select "Weekly", from: "Frequency"
+    select "MyString1", from: "Location"    
+    select "MyString1", from: "Vehicle"
+    select "MyString1", from: "Route Type"    
+    select "MyString1", from: "Waste Type"
+    click_on "Save"
 
-    assert_text "Plan was successfully created"
-    click_on "Back"
+    assert_selector "a", text: "I Love it when a Plan Comes together"
+    assert_current_path plans_path
   end
 
   test "should update Plan" do
-    visit plan_url(@plan)
-    click_on "Edit this plan", match: :first
+    visit plans_path
+    click_on "Plan One From Outer Space", match: :first
 
-    check "Active" if @plan.active
-    fill_in "Driver", with: @plan.driver_id
-    fill_in "End", with: @plan.end
-    fill_in "Frequency type", with: @plan.frequency_type_id
-    fill_in "Helper a", with: @plan.helper_a_id
-    fill_in "Helper b", with: @plan.helper_b_id
-    fill_in "Helper c", with: @plan.helper_c_id
-    fill_in "Location", with: @plan.location_id
-    fill_in "Name", with: @plan.name
-    fill_in "Route type", with: @plan.route_type_id
-    fill_in "Start", with: @plan.start
-    fill_in "Vehicle", with: @plan.vehicle_id
-    fill_in "Waste type", with: @plan.waste_type_id
-    click_on "Update Plan"
 
-    assert_text "Plan was successfully updated"
-    click_on "Back"
-  end
+    fill_in "# Helpers Required", with: 3
+    fill_in "Name", with: "Plan One From Inner Space"
 
-  test "should destroy Plan" do
-    visit plan_url(@plan)
-    click_on "Destroy this plan", match: :first
+    click_on "Save"
 
-    assert_text "Plan was successfully destroyed"
+    assert_selector "a", text: "Plan One From Inner Space"
+    assert_current_path plans_path
   end
 end

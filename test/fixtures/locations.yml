@@ -1,14 +1,14 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  name: MyString
+  name: MyString1
   address: MyString
   post_code: MyString
   active: true
   default_on_call_notes: Default On Call Notes
 
 two:
-  name: MyString
+  name: MyString2
   address: MyString
   post_code: MyString
   active: true

@@ -1,11 +1,11 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  description: MyString
+  description: MyString1
   overrideable: false
   active: true
 
 two:
-  description: MyString
+  description: MyString2
   overrideable: false
   active: true

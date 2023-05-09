@@ -3,43 +3,35 @@ require "application_system_test_case"
 class PublicHolidaysTest < ApplicationSystemTestCase
   setup do
     @public_holiday = public_holidays(:one)
+    @user = users(:bob)
+    sign_in @user    
   end
 
   test "visiting the index" do
-    visit public_holidays_url
-    assert_selector "h1", text: "Public holidays"
+    visit public_holidays_path
+    assert_selector "h1", text: "Public Holidays"
   end
 
   test "should create public holiday" do
-    visit public_holidays_url
-    click_on "New public holiday"
+    visit public_holidays_path
+    click_on "New"
 
     check "Active" if @public_holiday.active
-    fill_in "Date", with: @public_holiday.date
-    fill_in "Description", with: @public_holiday.description
-    click_on "Create Public holiday"
+    fill_in "Date", with: @public_holiday.date + 17.days
+    fill_in "Description", with: "Yay it's a holiday!"
+    click_on "Save"
 
-    assert_text "Public holiday was successfully created"
-    click_on "Back"
+    assert_current_path public_holidays_path
   end
 
   test "should update Public holiday" do
-    visit public_holiday_url(@public_holiday)
-    click_on "Edit this public holiday", match: :first
+    visit public_holidays_path
+    click_on "Edit", match: :first
 
     check "Active" if @public_holiday.active
-    fill_in "Date", with: @public_holiday.date
-    fill_in "Description", with: @public_holiday.description
-    click_on "Update Public holiday"
+    fill_in "Description", with: "new description"
+    click_on "Save"
 
-    assert_text "Public holiday was successfully updated"
-    click_on "Back"
-  end
-
-  test "should destroy Public holiday" do
-    visit public_holiday_url(@public_holiday)
-    click_on "Destroy this public holiday", match: :first
-
-    assert_text "Public holiday was successfully destroyed"
+    assert_current_path public_holidays_path
   end
 end
