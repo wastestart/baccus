@@ -11,4 +11,5 @@ class PlanOccurrencesTest < ApplicationSystemTestCase
     visit plan_occurrences_path
     assert_selector "h1", text: "Plan Occurrences for #{Time.zone.today.strftime("%A %d %B %Y")}"
   end
+  
 end
