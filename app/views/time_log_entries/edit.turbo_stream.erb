@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Update this time log entry" %>
+<%= turbo_stream.update "modal-body", partial: "time_log_entries/form", locals: { time_log_entry: @time_log_entry, path: @path } %>

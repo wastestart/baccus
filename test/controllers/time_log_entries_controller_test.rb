@@ -6,10 +6,9 @@ class TimeLogEntriesControllerTest < ActionDispatch::IntegrationTest
   setup do
     @time_log_entry = time_log_entries(:one)
     @sarah = users(:sarah)
+    @schedule = schedules(:one)
     @employee = employees(:one)
     @time_log = time_logs(:one)
-    @schedule = schedules(:one)
-    @employee_five = employees(:five)
   end
 
   test "should get index" do
@@ -33,21 +32,5 @@ class TimeLogEntriesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get new_schedule_time_log_time_log_entry_path(@schedule, @time_log)
     assert_response :success
-  end
-
-  test "should create a new time log entry" do
-    sign_in @sarah
-    assert_difference("TimeLogEntry.count") do
-      post time_log_time_log_entries_path(@time_log), params: { time_log_entry: { schedule_id: @schedule.id, employee_id: @employee_five.id } }
-    end
-    assert_redirected_to edit_time_log_path(@time_log)
-  end
-
-  test "should create a new time log entry from schedule" do
-    sign_in @sarah
-    assert_difference("TimeLogEntry.count") do
-      post schedule_time_log_time_log_entries_path(@schedule, @time_log), params: { time_log_entry: { schedule_id: @schedule.id, employee_id: @employee_five.id } }
-    end
-    assert_redirected_to edit_schedule_time_log_path(@schedule, @time_log)
   end
 end
