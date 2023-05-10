@@ -4,7 +4,6 @@ module SelectHelper
     AdjustmentReason.includes(:adjustment_type).or(AdjustmentReason.where(id: selected)).where(active: true).order(:adjustment_type_id, :description).map { |adjustment_reason| ["#{adjustment_reason.adjustment_type.description} - #{adjustment_reason.description}", adjustment_reason.id] }
   end  
 
-
   def adjustment_types_for_select
     AdjustmentType.all.order(:description).map { |adjustment_type| [adjustment_type.description, adjustment_type.id] }
   end

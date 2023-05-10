@@ -1,2 +1,0 @@
-module Adjustments::DaysHelper
-end

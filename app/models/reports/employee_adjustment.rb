@@ -11,6 +11,7 @@ class Reports::EmployeeAdjustment < Reports::Base
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
     query = query.where("employees.agency = false") unless param_include_agency
     query.order("adjustments.date").each do |adjustment|
+      next if adjustment.employee.employment_end_date.present? && adjustment.employee.employment_end_date < adjustment.date      
       adjustments << Reports::EmployeeAdjustment.new(id: adjustment.id, 
                                                     employee_id: adjustment.employee_id, 
                                                     date: adjustment.date.strftime("%d/%m/%Y"), 
