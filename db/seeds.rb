@@ -117,7 +117,7 @@ ReportSection.find_or_create_by(id: 7, report_id: 5, subtitle: "Weekly", positio
 
 Report.find_or_create_by(id: 6, title: "Upcoming Absences", page_size: "A4", page_layout: "portrait",
                          description: "Report on absences that are upcoming with optional filter by location.", 
-                         position: 11, active: true)     
+                         position: 12, active: true)     
 
 ReportParameter.find_or_create_by(report_id: 6, name: "date", label: "Start", field_type: "date", position: 1, default: "today")      
 ReportParameter.find_or_create_by(report_id: 6, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
@@ -193,3 +193,31 @@ ReportSection.find_or_create_by(id: 14, report_id: 11, subtitle: "Hours", positi
                                 fields: "date,name,start_time,end_time,hours_worked,agreed_min_hours,week_total",
                                 headers: "Date, Employee, Start Time, End Time, Hours Worked, Agreed Min Hours, Week Total",
                                 widths: [100,100,100,110,110,110,110])                                  
+
+Report.find_or_create_by(id: 12, title: "Absences vs Adjustments", 
+                         description: "Report absences where an adjustment is expected. By default it shows only absences where no adjustment, to see all absences select the 'All' parameter.", 
+                         position: 11, active: true)
+
+ReportParameter.find_or_create_by(report_id: 12, name: "month", label: "Month", field_type: "month", position: 1, default: "this_month")
+ReportParameter.find_or_create_by(report_id: 12, name: "location", label: "Location", field_type: "location_select", position: 2, default: nil)       
+ReportParameter.find_or_create_by(report_id: 12, name: "all", label: "All", field_type: "all", position: 3, default: "false")          
+
+ReportSection.find_or_create_by(id: 15, report_id: 12, subtitle: "Absences", position: 1,                    
+                                fields: "absence_date,name,payroll_no,location,duty_type,notes,adjustment_reason,details,spoke_to,amount",
+                                headers: "Date, Employee, Payroll No, Location,Absence, Notes, Adjustment Reason, Details, Spoke To, Amount",
+                                widths: [100,100,100,110,110,110,110])  
+
+# Reset Positions
+Report.find(1).update(position: 1) # Monthly Payroll
+Report.find(11).update(position: 2) # Agency Hours            
+Report.find(3).update(position: 3) # Schedule Worksheet   
+Report.find(4).update(position: 4) # Schedule Worksheet(Large)          
+Report.find(2).update(position: 5) # Weekly Worksheet   
+Report.find(5).update(position: 6) # Weekly Worksheet(Large)     
+Report.find(7).update(position: 7) # Weekly KPI   
+Report.find(8).update(position: 8) # Daily KPI
+Report.find(9).update(position: 9) # Time Log Exceptions
+Report.find(10).update(position: 10) # Overlapping Time
+Report.find(12).update(position: 11) # Absences vs Adjustments
+Report.find(6).update(position: 12) # Upcoming Absences
+                                

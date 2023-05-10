@@ -25,8 +25,8 @@
       <% end %>   
     </div>       
     <div class="py-1" role="none">      
-      <%= link_to "Worksheet", report_path(Report::REPORT_DAILY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      
-      <%= link_to "Worksheet (Large)", report_path(Report::REPORT_DAILY_SCHEDULE_LARGE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>            
+      <%= link_to "Worksheet", report_path(Report::DAILY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      
+      <%= link_to "Worksheet (Large)", report_path(Report::DAILY_SCHEDULE_LARGE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>            
     </div>         
   </div>
 </div>

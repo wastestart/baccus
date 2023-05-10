@@ -58,6 +58,6 @@ class DutyTypesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def duty_type_params
-      params.require(:duty_type).permit(:description, :working, :authorised, :active, :default_adjustment_reason_id, :exclude_time_log_exception_report, payroll_groups: [])
+      params.require(:duty_type).permit(:description, :report_missing_adjustment, :working, :authorised, :active, :default_adjustment_reason_id, :exclude_time_log_exception_report, payroll_groups: [])
     end
 end

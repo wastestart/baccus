@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_08_150922) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_10_093727) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -55,6 +55,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_150922) do
     t.integer "payroll_groups", default: [], array: true
     t.bigint "default_adjustment_reason_id"
     t.boolean "exclude_time_log_exception_report", default: false
+    t.boolean "report_missing_adjustment", default: false
     t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
@@ -874,5 +875,29 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_08_150922) do
        JOIN employees ON ((time_log_entries.employee_id = employees.id)))
     WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
     GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id;
+  SQL
+  create_view "absence_adjustments", sql_definition: <<-SQL
+      SELECT gs.absence_date,
+      planned_absences.employee_id,
+      duty_types.description AS duty_type,
+      employees.first_name,
+      employees.last_name,
+      employees.payroll_no,
+      locations.name AS location,
+      planned_absences.notes,
+      employees.location_id,
+      adjustment_reasons.description AS adjustment_reason,
+      adjustments.details,
+      adjustments.spoke_to,
+      adjustments.amount,
+      adjustments.id AS adjustment_id
+     FROM ((((((planned_absences
+       JOIN employees ON ((planned_absences.employee_id = employees.id)))
+       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
+       LEFT JOIN adjustments ON (((employees.id = adjustments.employee_id) AND (adjustments.date = gs.absence_date))))
+       LEFT JOIN adjustment_reasons ON ((adjustments.adjustment_reason_id = adjustment_reasons.id)))
+    WHERE ((EXTRACT(isodow FROM gs.absence_date) <> (7)::numeric) AND ((EXTRACT(isodow FROM gs.absence_date) <> (6)::numeric) OR (employees.include_saturday_as_workday = true)) AND (planned_absences.active = true) AND (duty_types.report_missing_adjustment = true));
   SQL
 end

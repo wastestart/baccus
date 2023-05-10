@@ -69,6 +69,8 @@ class ReportsController < ApplicationController
           @schedule_name = params[:report_parameters][:schedule_name] if params[:report_parameters].present?
         when "include_agency"
           @include_agency = params[:report_parameters][:include_agency] == "true" if params[:report_parameters].present?
+        when "all"
+          @all = params[:report_parameters][:all] == "true" if params[:report_parameters].present?
         end
       end
     end
@@ -95,6 +97,8 @@ class ReportsController < ApplicationController
           @excel_audit_params[:schedule_name] = @schedule_name
         when "include_agency"
           @excel_audit_params[:include_agency] = @include_agency
+        when "all"
+          @excel_audit_params[:all] = @all          
         end
       end
     end

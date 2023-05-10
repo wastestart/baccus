@@ -11,11 +11,11 @@ class ReportSectionTest < ActiveSupport::TestCase
     @schedule_three = Schedule.create(name: "My Test Schedule3", date: Date.today, location: locations(:two), route_type: route_types(:one), waste_type: waste_types(:one), position: 150, active: true)
   end
 
-  test "should run REPORT_SECTION_DAILY_SCHEDULE with various parameters" do
+  test "should run DAILY_SCHEDULE with various parameters" do
     assert @schedule_one.persisted?
     assert @schedule_two.persisted?
     assert @schedule_three.persisted?
-    report_section = ReportSection.new(id: ReportSection::REPORT_SECTION_DAILY_SCHEDULE)
+    report_section = ReportSection.new(id: ReportSection::DAILY_SCHEDULE)
     results = report_section.run({report_parameters: {start_date: Date.today, end_date: Date.today}})
     assert_equal results.length, 3
     assert_equal results[0].id, @schedule_two.id, "should order by position"
@@ -30,8 +30,8 @@ class ReportSectionTest < ActiveSupport::TestCase
     assert_equal results[0].id, @schedule_three.id
   end
 
-  test "should run REPORT_SECTION_WEEKLY_SCHEDULE with various parameters" do
-    report_section = ReportSection.new(id: ReportSection::REPORT_SECTION_WEEKLY_SCHEDULE)
+  test "should run WEEKLY_SCHEDULE with various parameters" do
+    report_section = ReportSection.new(id: ReportSection::WEEKLY_SCHEDULE)
     results = report_section.run({report_parameters: {date: Date.today}})
     assert_equal results.length, 4, "this includes header row"
     results = report_section.run({report_parameters: {date: Date.today, location_id: locations(:one).id}})

@@ -36,4 +36,5 @@ wb.add_worksheet(name: "Report Details") do |sheet|
   sheet.add_row ["", "Location: #{@excel_audit_params[:location_id]}"] if @excel_audit_params[:location_id].present?
   sheet.add_row ["", "Route Type: #{@excel_audit_params[:route_type_id]}"] if @excel_audit_params[:route_type_id].present?
   sheet.add_row ["", "Include Agency: #{@excel_audit_params[:include_agency]}"] if @excel_audit_params[:include_agency].present?
+  sheet.add_row ["", "All: #{@excel_audit_params[:all]}"] if @excel_audit_params[:all].present?
 end

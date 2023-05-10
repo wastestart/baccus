@@ -19,7 +19,10 @@
       <% end %>
       <% table.with_header do |header| %>
         <% sort_link(@query, :exclude_time_log_exception_report) %>
-      <% end %>          
+      <% end %>    
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :report_missing_adjustment) %>
+      <% end %>         
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>    
@@ -42,7 +45,10 @@
           <% end %>   
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.exclude_time_log_exception_report) %>
-          <% end %>             
+          <% end %>          
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(duty_type.report_missing_adjustment) %>
+          <% end %>                 
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.active) %>
           <% end %>        
