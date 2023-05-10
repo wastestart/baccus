@@ -34,10 +34,14 @@
           <% sort_link(@query, :spoke_to) %>
         <% end %>            
         <% table.with_header align: :right do %>
-          <span class="sr-only">Actions</span>
+          <span class="sr-only">Edit Action</span>
         <% end %>
+        <% table.with_header align: :right do %>
+          <span class="sr-only">Delete Action</span>
+        <% end %>        
         <% @adjustments.each do |adjustment| %>
           <% edit_path = embedded ? edit_employee_adjustment_path(@employee, adjustment) : edit_adjustment_path(adjustment) %>
+          <% delete_path = embedded ? employee_adjustment_path(@employee, adjustment) : adjustment_path(adjustment) %>          
           <% table.with_row do |row| %>
             <% row.with_cell primary: true do %>
               <%= link_to adjustment.date.strftime("%d/%m/%y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
@@ -63,6 +67,9 @@
             <% row.with_cell align: :right do %>
               <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) %>
             <% end %>
+            <% row.with_cell align: :right do %>
+              <%= render DeleteButtonComponent.new(delete_path, confirm_message: "Are you sure you want to delete this adjustment?", id: "del_#{dom_id(adjustment)}") %>
+            <% end %>
           <% end %>
         <% end %>
       <% end %>
@@ -70,3 +77,5 @@
     <% end %>  
   <% end %>
 <% end %>
+
+<%= @destroy_url %>

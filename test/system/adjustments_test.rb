@@ -46,4 +46,36 @@ class AdjustmentsTest < ApplicationSystemTestCase
 
     assert_current_path adjustments_path
   end
+
+  test "should destroy Adjustment" do
+    visit adjustments_path
+
+    assert_equal 2, Adjustment.count
+
+    assert_selector "a", text: "Trent Reznor"
+
+    accept_confirm do 
+      click_on "del_adjustment_#{@adjustment.id}", match: :first
+    end
+    
+    assert_current_path adjustments_path
+
+    assert_selector "a", text: "Trent Reznor", count: 0
+  end
+
+  test "should not destroy Adjustment" do
+    visit adjustments_path
+
+    assert_equal 2, Adjustment.count
+
+    assert_match /id="del_adjustment_#{@adjustment.id}"/, page.html
+
+    dismiss_confirm do
+      click_on "del_adjustment_#{@adjustment.id}", match: :first
+    end 
+
+    assert_current_path adjustments_path
+
+    assert_equal 2, Adjustment.count
+  end
 end
