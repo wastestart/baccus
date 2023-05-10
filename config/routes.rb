@@ -39,7 +39,7 @@ Rails.application.routes.draw do
     resources :details, only: [:index], controller: "employees/details"
     resources :time_log_entries, only: [:index]
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
-    resources :adjustments, only: [:index, :edit, :update, :new, :create]
+    resources :adjustments, only: [:index, :edit, :update, :new, :create, :destroy]
   end
   
   resources :planned_absences, except: [:destroy, :show] do
@@ -51,7 +51,7 @@ Rails.application.routes.draw do
     resources :planned_absences, only: [:edit, :update, :new, :create]
   end
   
-  resources :adjustments, except: [:destroy, :show]
+  resources :adjustments, except: [:show]
   resources :adjustments_days, only: [:index], controller: "adjustments/days"
 
   resources :dates, except: [:index, :show, :edit, :new, :update, :create, :destroy] do 

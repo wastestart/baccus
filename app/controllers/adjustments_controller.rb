@@ -3,7 +3,7 @@ class AdjustmentsController < ApplicationController
   include DateParamsConcern
   before_action :authenticate_user!
   before_action :set_adjustment, only: %i[ show edit update destroy ]
-  before_action :set_employee, only: %i[ index new create edit update]
+  before_action :set_employee, only: %i[ index new create edit update destroy]
   before_action :set_new_url, only: %i[ new create ]
   before_action :set_edit_url, only: %i[ edit update ]
 
@@ -70,7 +70,7 @@ class AdjustmentsController < ApplicationController
     @adjustment.destroy
 
     respond_to do |format|
-      format.html { redirect_to adjustments_url, notice: "Adjustment was successfully destroyed." }
+      format.html { redirect_to save_redirect_path, notice: "Adjustment was successfully destroyed." }
       format.json { head :no_content }
     end
   end
@@ -123,5 +123,5 @@ class AdjustmentsController < ApplicationController
                 else
                   adjustments_path    
                 end
-    end    
+    end
 end
