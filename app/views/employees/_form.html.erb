@@ -52,7 +52,12 @@
       <div class="mt-2 space-y-2" >
         <%= render Forms::CheckboxInputComponent.new(form, :agency) %>    
         <%= render Forms::CheckboxInputComponent.new(form, :include_saturday_as_workday) %>   
-      </div>                            
+      </div>
+      <div class="">
+        <%= render Forms::FieldComponent.new(form, :employment_end_date, label: "Employment End Date") do |field| %>
+          <% field.with_input_date%>
+        <% end %>        
+      </div>                                  
     </div>
   </div>
   <div class="bg-white py-3 flex justify-between max-w-lg">

@@ -13,6 +13,7 @@ class Reports::EmployeeAbsence < Reports::Base
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
     query = query.where("employees.agency = false") unless param_include_agency
     query.order("planned_absences.start_date").each do |absence|
+      next if absence.employee.employment_end_date.present? && absence.employee.employment_end_date < absence.start_date
       absences << Reports::EmployeeAbsence.new(id: absence.id, 
                                                employee_id: absence.employee_id, 
                                                start_date: absence.start_date.strftime("%d/%m/%Y"), 

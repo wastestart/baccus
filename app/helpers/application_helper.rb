@@ -23,6 +23,11 @@ module ApplicationHelper
     end
   end
 
+  def display_date(date)
+    return "" if date.nil?
+
+    date.strftime("%d/%m/%Y")
+  end
 
   def toggle_class(key)
     current_user.get_toggle_setting(key) ? "" : "hidden"

@@ -16,6 +16,7 @@ class Reports::EmployeeTimeLog < Reports::Base
     query.order("time_logs.date").each do |time_log_entry|
       next if time_log_entry.time_log.date.wday == 0 && time_log_entry.hours_worked.to_d == 0.0
       next if time_log_entry.time_log.date.wday == 6 && time_log_entry.hours_worked.to_d == 0.0 && time_log_entry.employee.include_saturday_as_workday == false
+      next if time_log_entry.employee.employment_end_date.present? && time_log_entry.employee.employment_end_date < time_log_entry.time_log.date
       public_holiday = public_holidays.find { |ph| ph.date == time_log_entry.time_log.date }
       time_logs << Reports::EmployeeTimeLog.new(id: time_log_entry.id, 
                                                 employee_id: time_log_entry.employee_id,                                                 
@@ -40,6 +41,7 @@ class Reports::EmployeeTimeLog < Reports::Base
     absences.each do |absence|
       next if absence.absence_date.wday == 0
       next if absence.absence_date.wday == 6 && absence.include_saturday_as_workday == false
+      next if absence.employment_end_date.present? && absence.employment_end_date < absence.absence_date
       public_holiday = public_holidays.find { |ph| ph.date == absence.absence_date }
       time_logs << Reports::EmployeeTimeLog.new(id: absence.id, 
                                                 employee_id: absence.employee_id,                                                 

@@ -26,8 +26,10 @@ class ReportSection < ApplicationRecord
       Reports::EmployeePayrollSummary.run(params)
     when ReportSection::TIME_LOGS
       Reports::EmployeeTimeLog.run(params, preview)
-    when ReportSection::ADJUSTMENTS
+    when ReportSection::ADJUSTMENTS      
       Reports::EmployeeAdjustment.run(params)
+    when ReportSection::ABSCENCES
+      Reports::EmployeeAbsence.run(params)   
     when ReportSection::WEEKLY_SCHEDULE
       Reports::WeeklySchedule.run(params)
     when ReportSection::DAILY_SCHEDULE
@@ -44,8 +46,6 @@ class ReportSection < ApplicationRecord
       Reports::ScheduleTimeLog.run_weekly(params)
     when ReportSection::DAILY_SCHEDULE_KPI
       Reports::ScheduleTimeLog.run_daily(params)
-    when ReportSection::ABSCENCES
-      Reports::EmployeeAbsence.run(params)
     when ReportSection::TIME_LOG_ABSENCE_EXCEPTIONS
       Reports::TimeLogAbsenceException.run(params)
     when ReportSection::OVERLAPPING_TIME_LOG_ENTRIES

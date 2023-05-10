@@ -15,30 +15,12 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
   end
 
   test "should be get data and filter by location" do
-    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 3, employee_time_logs.count
-
-    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 1, employee_time_logs.count
-
-    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 4, employee_time_logs.count
-
-    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 5, employee_time_logs.count
-
-    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 1, employee_time_logs.count
-
-    params =  {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
-    employee_time_logs = Reports::EmployeeTimeLog.run(params)
-    assert_equal 6, employee_time_logs.count
+    run_standard_tests
   end
+
+  test "should be get data and filter by location - employment end data after report period" do
+    run_standard_tests(Time.zone.today + 365.days)
+  end  
 
   test "should be get data and filter by location - absent time logs excluded absences included" do
     time_logs = TimeLog.where(date: @this_month)
@@ -70,6 +52,14 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
     @employee_two.update!(include_saturday_as_workday: true)
     employee_time_logs = Reports::EmployeeTimeLog.run(params)
     assert_equal 8, employee_time_logs.count, "should include sat"
+
+    PlannedAbsence.create!(employee_id: @employee_one.id, start_date: @this_month + 3.days, end_date: @this_month + 3.days, duty_type_id: @sick.id)
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 4, employee_time_logs.count, "4 days Absence,Work,Work,Absence"
+    @employee_one.update!(employment_end_date: @this_month + 1.days)
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 2, employee_time_logs.count, "2 days Absence,Work,Not Employeed,Not Employeed"
   end
 
   test "should only include agency if filter is on" do
@@ -131,6 +121,34 @@ class EmployeeTimeLogTest < ActiveSupport::TestCase
         time_log_entry.update!(start_time: nil, end_time: nil, hours_worked: nil)
       end
     end
+  end
+
+  def run_standard_tests(employment_end_date=nil)
+    @employee_one.update!(employment_end_date: employment_end_date) if employment_end_date.present?
+    @employee_two.update!(employment_end_date: employment_end_date) if employment_end_date.present?
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 3, employee_time_logs.count
+
+    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 1, employee_time_logs.count
+
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 4, employee_time_logs.count
+
+    params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 5, employee_time_logs.count
+
+    params = {report_parameters: {location_id: @employee_two.location_id, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 1, employee_time_logs.count
+
+    params =  {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @next_month.year, month: @next_month.month}}
+    employee_time_logs = Reports::EmployeeTimeLog.run(params)
+    assert_equal 6, employee_time_logs.count 
   end
 end
 
