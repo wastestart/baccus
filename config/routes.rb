@@ -37,7 +37,7 @@ Rails.application.routes.draw do
   resources :employees, except: [:destroy] do
     resources :tabs, only: [:index], controller: "employees/tabs"
     resources :details, only: [:index], controller: "employees/details"
-    resources :time_log_entries, only: [:index]
+    resources :time_log_entries, only: [:index, :edit, :update]
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create, :destroy]
   end

@@ -30,6 +30,9 @@
         <% table.with_header do |header| %>
           <% sort_link(@query, :hours_worked, "Hrs") %>
         <% end %>        
+        <% table.with_header align: :right do %>
+          <span class="sr-only">Actions</span>
+        <% end %>        
         <% @time_log_entries.each do |time_log_entry| %>
           <% table.with_row do |row| %>
             <% row.with_cell primary: true do %>
@@ -55,7 +58,10 @@
             <% end %>   
             <% row.with_cell do %>
               <%= time_log_entry.hours_worked %>    
-            <% end %>                      
+            <% end %> 
+            <% row.with_cell align: :right do %>
+              <%= render LinkComponent.new("Edit", edit_employee_time_log_entry_path(@employee, time_log_entry), data: { action: "click->modal#open", turbo_stream: "" }) %>
+            <% end %>                                 
           <% end %>
         <% end %>
       <% end %>
