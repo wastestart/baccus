@@ -16,5 +16,6 @@ class ActiveSupport::TestCase
 end
 
 class ActiveSupport::TestCase
+  include Devise::Test::IntegrationHelpers    
   include ScheduleHelpers
 end

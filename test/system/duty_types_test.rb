@@ -20,6 +20,7 @@ class DutyTypesTest < ApplicationSystemTestCase
     check "Authorised" if @duty_type.authorised
     fill_in "Description", with: "New Duty Type"
     check "Working" if @duty_type.working
+    check "Report missing adjustment"
     click_on "Save"
 
     assert_current_path duty_types_path
