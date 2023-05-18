@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_10_151930) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_18_072124) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -56,6 +56,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_10_151930) do
     t.bigint "default_adjustment_reason_id"
     t.boolean "exclude_time_log_exception_report", default: false
     t.boolean "report_missing_adjustment", default: false
+    t.boolean "holiday_entitlement", default: false
     t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
