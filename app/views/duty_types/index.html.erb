@@ -17,8 +17,11 @@
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :authorised) %>
       <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :holiday_entitlement) %>
+      <% end %>      
       <% table.with_header do |header| %>
-        <% sort_link(@query, :exclude_time_log_exception_report) %>
+        <% sort_link(@query, :exclude_time_log_exception_report, "Exclude Time Log Report") %>
       <% end %>    
       <% table.with_header do |header| %>
         <% sort_link(@query, :report_missing_adjustment) %>
@@ -43,6 +46,9 @@
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.authorised) %>
           <% end %>   
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(duty_type.holiday_entitlement) %>
+          <% end %>             
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(duty_type.exclude_time_log_exception_report) %>
           <% end %>          

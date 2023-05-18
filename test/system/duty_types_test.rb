@@ -18,6 +18,7 @@ class DutyTypesTest < ApplicationSystemTestCase
 
     check "Active" if @duty_type.active
     check "Authorised" if @duty_type.authorised
+    check "Holiday entitlement"
     fill_in "Description", with: "New Duty Type"
     check "Working" if @duty_type.working
     check "Report missing adjustment"
