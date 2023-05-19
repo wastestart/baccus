@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  description: Reason 1
+  default_days: 1
+  active: true
+
+two:
+  description: Good Egg
+  default_days: 2
+  active: true
