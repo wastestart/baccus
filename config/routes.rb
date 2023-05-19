@@ -27,6 +27,7 @@ Rails.application.routes.draw do
   resources :locations, except: [:show, :destroy]
   resources :suppliers, except: [:show, :destroy]
   resources :vehicles, except: [:show, :destroy]
+  resources :extra_holiday_entitlement_reasons, except: [:show, :destroy]
 
   # Types
   resources :route_types, except: [:show, :destroy, :new]
