@@ -1,5 +1,5 @@
 <%= turbo_frame_tag "employee_tabs" do %>
-  <% unless @tab == "edit" %>
+  <% unless @tab.start_with?("edit") %>
     <%= render "tabs", employee: @employee, tab: @tab %>
   <% end %>
   <div class="pt-2">

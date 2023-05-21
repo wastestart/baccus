@@ -20,6 +20,10 @@ module SelectHelper
     EmployeeRole.where(active: true).or(EmployeeRole.where(id: selected)).order(:description).map { |employee_role| [employee_role.description, employee_role.id] }
   end
 
+  def extra_holiday_entitlement_reasons_for_select(selected = nil)
+    ExtraHolidayEntitlementReason.where(active: true).or(ExtraHolidayEntitlementReason.where(id: selected)).order(:description).map { |extra_holiday_entitlement_reason| [extra_holiday_entitlement_reason.description, extra_holiday_entitlement_reason.id, "data-default": extra_holiday_entitlement_reason.default_days] }
+  end
+
   def frequency_types_for_select
     FrequencyType.where(active: true).order(:weeks).map { |frequency_type| [frequency_type.description, frequency_type.id] }
   end

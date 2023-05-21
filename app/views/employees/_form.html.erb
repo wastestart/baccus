@@ -54,8 +54,13 @@
         <%= render Forms::CheckboxInputComponent.new(form, :include_saturday_as_workday) %>   
       </div>
       <div class="">
+        <%= render Forms::FieldComponent.new(form, :contract_holiday_days) do |field| %>
+          <% field.with_input_currency %>
+        <% end %>        
+      </div>   
+      <div class="">
         <%= render Forms::FieldComponent.new(form, :employment_end_date, label: "Employment End Date") do |field| %>
-          <% field.with_input_date%>
+          <% field.with_input_date %>
         <% end %>        
       </div>                                  
     </div>

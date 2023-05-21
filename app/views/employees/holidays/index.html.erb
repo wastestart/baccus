@@ -1,0 +1,58 @@
+<%= turbo_frame_tag "#{dom_id(@employee)}_holidays" do %>
+<div class="overflow-hidden bg-white shadow sm:rounded-lg">
+  <div class="px-4 py-5 sm:px-6 grid sm:grid-cols-2">
+    <div>
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Contracted Holiday Entitlement</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Employee contracted holiday entitlement, including the contracted extra days.</p>
+    </div> 
+    <div class="grid justify-items-center">
+      <%= render LinkComponent.new("Edit", employee_path(@employee, params: {tab: "edit_entitlement"})) %>
+    </div>
+  </div>
+  <div class="relative overflow-hidden rounded-lg bg-white px-4 pb-12 pt-5 shadow sm:px-6 sm:pt-6">
+    <dt>
+      <div class="absolute rounded-md bg-indigo-500 p-3">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white">
+          <path fill-rule="evenodd" d="M1.5 6.375c0-1.036.84-1.875 1.875-1.875h17.25c1.035 0 1.875.84 1.875 1.875v3.026a.75.75 0 01-.375.65 2.249 2.249 0 000 3.898.75.75 0 01.375.65v3.026c0 1.035-.84 1.875-1.875 1.875H3.375A1.875 1.875 0 011.5 17.625v-3.026a.75.75 0 01.374-.65 2.249 2.249 0 000-3.898.75.75 0 01-.374-.65V6.375zm15-1.125a.75.75 0 01.75.75v.75a.75.75 0 01-1.5 0V6a.75.75 0 01.75-.75zm.75 4.5a.75.75 0 00-1.5 0v.75a.75.75 0 001.5 0v-.75zm-.75 3a.75.75 0 01.75.75v.75a.75.75 0 01-1.5 0v-.75a.75.75 0 01.75-.75zm.75 4.5a.75.75 0 00-1.5 0V18a.75.75 0 001.5 0v-.75zM6 12a.75.75 0 01.75-.75H12a.75.75 0 010 1.5H6.75A.75.75 0 016 12zm.75 2.25a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3z" clip-rule="evenodd" />
+        </svg>
+      </div>
+      <p class="ml-16 truncate text-sm font-medium text-gray-500">Contracted Entitlement</p>
+    </dt>
+    <dd class="ml-16 flex items-baseline pb-6 sm:pb-7">
+      <p class="text-2xl font-semibold text-gray-900"><%= number_with_precision(@employee.annual_holiday_entitlement.to_d, precision: 2, strip_insignificant_zeros: true) || "N/A"  %></p>
+      <% if @employee.extra_entitlement_days > 0%>
+        <span class="ml-2 text-sm font-medium text-gray-500">includes <%=number_with_precision(@employee.extra_entitlement_days, precision: 2, strip_insignificant_zeros: true) %> extra days.</span>
+      <% end %>
+    </dd>
+
+    <h3 class="text-base font-medium text-gray-500">Extra Days</h3>
+    <ul role="list" class="divide-y divide-gray-100">
+      <% @employee.active_employee_extra_entitlements.each do |extra| %>
+        <li class="flex items-center justify-between gap-x-2 py-2">
+          <div class="min-w-0">
+            <div class="flex items-start gap-x-3">
+              <p class="text-sm font-semibold leading-6 text-gray-900"><%= extra.extra_holiday_entitlement_reason.description %> </p>
+              <p class="rounded-md whitespace-nowrap mt-0.5 px-1.5 py-0.5 text-xs font-medium ring-1 ring-inset text-green-700 bg-green-50 ring-green-600/20">Days: <%= number_with_precision(extra.days, precision: 2, strip_insignificant_zeros: true) %></p>
+            </div>
+            <div class="mt-1 flex items-center gap-x-2 text-xs leading-5 text-gray-500">
+              <p class="whitespace-nowrap"><%= extra.notes %></p>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>    
+  </div>
+</div>
+<div class="mt-4 overflow-hidden bg-white shadow sm:rounded-lg">
+  <div class="px-4 py-5 sm:px-6 grid sm:grid-cols-2">
+    <div>
+      <h3 class="text-lg font-medium leading-6 text-gray-900">Annual Entitlements</h3>
+      <p class="mt-1 max-w-2xl text-sm text-gray-500">Employee annual entitlement records.</p>
+    </div> 
+  </div>
+  <div class="border-t border-gray-200 px-4 py-5 sm:px-6">
+  
+  </div>
+</div>
+
+<% end %>

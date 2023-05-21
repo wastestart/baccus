@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_082646) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -60,6 +60,18 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_082646) do
     t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
+  create_table "employee_extra_entitlements", force: :cascade do |t|
+    t.bigint "employee_id", null: false
+    t.bigint "extra_holiday_entitlement_reason_id", null: false
+    t.decimal "days", precision: 5, scale: 2
+    t.string "notes"
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["employee_id"], name: "index_employee_extra_entitlements_on_employee_id"
+    t.index ["extra_holiday_entitlement_reason_id"], name: "index_employee_extra_on_extra_holiday_entitlement_reasons_id"
+  end
+
   create_table "employee_roles", force: :cascade do |t|
     t.string "description"
     t.boolean "active", default: true
@@ -84,14 +96,15 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_082646) do
     t.string "work_no"
     t.decimal "default_hours", precision: 5, scale: 2
     t.date "employment_end_date"
-    t.integer "annual_holiday_entitlement"
+    t.decimal "annual_holiday_entitlement", precision: 5, scale: 2
+    t.decimal "contract_holiday_days", precision: 5, scale: 2
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
   end
 
   create_table "extra_holiday_entitlement_reasons", force: :cascade do |t|
     t.string "description"
-    t.integer "default_days"
+    t.decimal "default_days", precision: 5, scale: 2
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
@@ -468,6 +481,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_082646) do
   add_foreign_key "adjustments", "employees"
   add_foreign_key "adjustments", "planned_absences"
   add_foreign_key "duty_types", "adjustment_reasons", column: "default_adjustment_reason_id"
+  add_foreign_key "employee_extra_entitlements", "employees"
+  add_foreign_key "employee_extra_entitlements", "extra_holiday_entitlement_reasons"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
   add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"

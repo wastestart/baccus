@@ -5,9 +5,14 @@ class Employee < ApplicationRecord
   has_many :planned_absences, dependent: :destroy
   has_many :adjustments, dependent: :destroy
   has_many :time_log_entries, dependent: :destroy
+  has_many :employee_extra_entitlements, dependent: :destroy
+  has_many :active_employee_extra_entitlements, -> { where(active: true) }, class_name: 'EmployeeExtraEntitlement'
+  accepts_nested_attributes_for :employee_extra_entitlements, allow_destroy: true
 
   has_person_name
   validates :name, presence: true
+
+  before_save :set_annual_holiday_entitlement
 
   def workdays_in_week
     include_saturday_as_workday ? 6 : 5
@@ -27,5 +32,15 @@ class Employee < ApplicationRecord
 
   def time_records_completed_in_month?(year, month)
     TimeLogEntry.joins(:time_log).where(employee_id: id, complete: false).where("time_logs.date >= ? AND time_logs.date <= ?", Date.new(year, month, 1), Date.new(year, month, -1)).empty?
+  end
+
+  def extra_entitlement_days
+    employee_extra_entitlements.select { |ex| ex.active == true }.sum(&:days).to_d
+  end
+
+  private 
+
+  def set_annual_holiday_entitlement
+    self.annual_holiday_entitlement = contract_holiday_days.to_d + employee_extra_entitlements.select { |ex| ex.active == true }.sum(&:days).to_d
   end
 end
