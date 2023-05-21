@@ -3,7 +3,6 @@ class PlannedAbsencesController < ApplicationController
   include DateParamsConcern
   before_action :authenticate_user!
   before_action :set_planned_absence, only: %i[ edit update ]
-  before_action :set_employee, only: %i[ index new create edit update]
   before_action :set_new_url, only: %i[ new create ]
   before_action :set_edit_url, only: %i[ edit update ]
 

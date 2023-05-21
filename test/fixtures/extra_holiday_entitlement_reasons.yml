@@ -2,7 +2,7 @@
 
 one:
   description: Reason 1
-  default_days: 1
+  default_days: 3.5
   active: true
 
 two:

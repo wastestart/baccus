@@ -4,7 +4,9 @@ class EmployeesTest < ApplicationSystemTestCase
   setup do
     @employee = employees(:one)
     @user = users(:bob)
-    sign_in @user         
+    sign_in @user   
+    
+    @employee.employee_extra_entitlements.delete_all
   end
 
   test "visiting the index" do
@@ -44,5 +46,22 @@ class EmployeesTest < ApplicationSystemTestCase
     assert_current_path employee_path(@employee)
     assert_selector "h1", text: "Jack Reacher (E23333)"
     assert_selector "span", text: "Agency"
+  end
+
+  test "should update employee entitlement" do
+    visit employee_path(@employee)
+    click_on "Holiday Entitlement"
+    click_on "Edit", match: :first
+
+    fill_in "Contract holiday days", with: 25.5
+    click_on "Add"
+    select "Reason 1", from: "Reason"
+    # days should be set to 3.5 from default
+    fill_in "Notes", with: "Test"
+    click_on "Save"
+    assert_current_path employee_path(@employee, params: {tab: "holidays"})
+
+    assert_selector "p", text: "29"
+    assert_selector "span", text: "includes 3.5 extra days."
   end
 end

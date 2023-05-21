@@ -3,7 +3,6 @@ class TimeLogEntriesController < ApplicationController
   before_action :authenticate_user!
   before_action :set_time_log_entry, only: %i[  edit update ]
   before_action :set_schedules_for_select, only: %i[ new create edit update ]
-  before_action :set_employee, only: %i[ index edit update ]
 
   # GET /time_log_entries or /time_log_entries.json
   def index

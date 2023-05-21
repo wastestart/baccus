@@ -11,6 +11,11 @@ class EmployeesTest < ActionDispatch::IntegrationTest
 
   test "should create employee" do
     sign_in @bob
+
+    get employees_path
+
+    get new_employee_path
+
     assert_difference("Employee.count") do
       post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true, work_no: "034034034" } }
     end
@@ -20,6 +25,11 @@ class EmployeesTest < ActionDispatch::IntegrationTest
 
   test "should not create employee invalid name" do
     sign_in @bob
+    
+    get employees_path
+
+    get new_employee_path
+
     assert_no_difference("Employee.count") do
       post employees_url, params: { employee: { active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: nil, location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no } }
     end
@@ -41,8 +51,15 @@ class EmployeesTest < ActionDispatch::IntegrationTest
     old_active = @employee.active
     old_agency = @employee.agency
     old_include_saturday_as_workday = @employee.include_saturday_as_workday
-    patch employee_path(@employee), params: { employee: {work_no: "0288248284", employment_end_date: Time.zone.today, default_hours: 7.5, include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+
+    get employees_path
+
+    edit_employee_path(@employee)
+
+    patch employee_path(@employee), params: { employee: {contract_holiday_days: 32, work_no: "0288248284", employment_end_date: Time.zone.today, default_hours: 7.5, include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+    
     assert_redirected_to employee_path(@employee)
+    
     @employee.reload
     assert_not_equal old_active, @employee.active
     assert_not_equal old_agency, @employee.agency
@@ -55,5 +72,6 @@ class EmployeesTest < ActionDispatch::IntegrationTest
     assert_equal "0288248284", @employee.work_no
     assert_equal 7.5, @employee.default_hours
     assert_equal Time.zone.today, @employee.employment_end_date
+    assert_equal 32, @employee.contract_holiday_days
   end
 end

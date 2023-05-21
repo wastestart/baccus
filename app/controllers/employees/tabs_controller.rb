@@ -1,15 +1,20 @@
 class Employees::TabsController < ApplicationController
   include EmployeeConcern
   before_action :authenticate_user!
-  before_action :set_employee
 
   def index
-    @tab = params[:tab]
+    @tab = params[:tab] || "none"
 
     case @tab
     when "edit"
       @path = edit_employee_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_edit"
+    when "edit_entitlement"
+      @path = edit_employee_entitlement_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_edit_entitlement"      
+    when "holidays"
+      @path = employee_holidays_path(@employee)
+      @target_frame = "#{helpers.dom_id(@employee)}_holidays"      
     when "absences"
       @path = employee_planned_absences_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_absences"
