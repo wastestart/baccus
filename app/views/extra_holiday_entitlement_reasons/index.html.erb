@@ -1,7 +1,7 @@
 
 <%= render(IndexContainerComponent.new(title: "Extra Holiday Entitlement Reasons", new_path: new_extra_holiday_entitlement_reason_path, sub_title: "List of reasons why a employee gets an extra holiday entitlement (e.g. long service)")) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "extra_holiday_entitlement_reasons", placeholder: "duty types", query: @query, search_field_name: :description_cont, active_filter: true %>
+    <%= render "shared/ransack_search_form", frame: "extra_holiday_entitlement_reasons", placeholder: "reasons", query: @query, search_field_name: :description_cont, active_filter: true %>
   <% end %>
   <%= turbo_frame_tag "extra_holiday_entitlement_reasons" do %>
     <%= render Tables::TableComponent.new do |table| %>

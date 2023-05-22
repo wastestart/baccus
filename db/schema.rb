@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_22_134705) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -100,6 +100,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
     t.decimal "contract_holiday_days", precision: 5, scale: 2
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
+  end
+
+  create_table "entitlement_periods", force: :cascade do |t|
+    t.date "start_date"
+    t.date "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "extra_holiday_entitlement_reasons", force: :cascade do |t|
