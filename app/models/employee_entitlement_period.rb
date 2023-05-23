@@ -19,6 +19,10 @@ class EmployeeEntitlementPeriod < ApplicationRecord
     annual_holiday_entitlement - contract_holiday_days - carried_forward.to_d
   end
 
+  def zero_used_days
+    update(used_days: 0)
+  end
+
   private 
 
   def set_annual_holiday_entitlement

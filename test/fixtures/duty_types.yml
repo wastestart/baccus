@@ -5,16 +5,19 @@ one:
   working: true
   authorised: false
   active: true
-
+  holiday_entitlement: false
+  
 two:
   description: Sick
   working: false
   authorised: false
   active: true
+  holiday_entitlement: false
 
 three:
   description: leave
   working: false
   authorised: true
   active: true
+  holiday_entitlement: true
 

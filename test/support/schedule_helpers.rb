@@ -9,5 +9,4 @@ module ScheduleHelpers
       end
     end
   end
-
 end

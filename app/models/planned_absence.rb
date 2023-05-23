@@ -15,6 +15,26 @@ class PlannedAbsence < ApplicationRecord
   after_commit :create_plan_occurrence_exceptions, on: [:create, :update]
   after_commit :create_schedule_exceptions, on: [:create, :update]
   after_commit :update_time_log_entries, on: [:create, :update]
+  after_commit :schedule_update_employee_entitlement_used_days, on: [:create, :update]
+
+  # return array for this absence of all entitlement periods it covers and number of holiday days in each
+  def holiday_days_per_entitlement_period
+    entitlement_periods = []
+    EntitlementPeriod.where("? BETWEEN start_date AND end_date", self.start_date).or(EntitlementPeriod.where("? BETWEEN start_date AND end_date", self.end_date)).each do |entitlement_period|
+      start_date = [self.start_date, entitlement_period.start_date].max.to_date
+      end_date = [self.end_date, entitlement_period.end_date].min.to_date
+
+      days = if self.active? && self.duty_type.holiday_entitlement?
+              (start_date..end_date).count { |d| (1..self.employee.workdays_in_week).include?(d.wday) }
+             else
+              0
+             end
+
+      entitlement_periods << {entitlement_period_id: entitlement_period.id, days: days}
+    end
+
+    entitlement_periods
+  end
 
   def update_time_log_entries 
     # Get all time log entries in the date range
@@ -82,5 +102,9 @@ class PlannedAbsence < ApplicationRecord
 
     # Create the exception
     ScheduleException.create!(schedule: schedule, planned_absence: self)
+  end
+
+  def schedule_update_employee_entitlement_used_days
+    CalculateEmployeeEntitlementUsedDaysJob.perform_later(self.employee_id)
   end
 end
