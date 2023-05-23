@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee_entitlement_period: one
+  extra_holiday_entitlement_reason: one
+  days: 1
+  notes: MyString
+
+two:
+  employee_entitlement_period: two
+  extra_holiday_entitlement_reason: two
+  days: 2
+  notes: MyString

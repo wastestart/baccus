@@ -43,6 +43,7 @@ Rails.application.routes.draw do
     resources :holidays, only: [:index], controller: "employees/holidays"
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create, :destroy]
+    resources :employee_entitlement_periods, only: [:index, :edit, :create, :update], controller: "employee_entitlement_periods"
   end
   get 'employee_entitlements/:employee_id', to: 'employees/holidays#edit', as: 'edit_employee_entitlement'
   patch 'employee_entitlements/:employee_id', to: 'employees/holidays#update', as: 'employee_entitlement'

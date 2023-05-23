@@ -51,7 +51,7 @@ class EmployeesTest < ApplicationSystemTestCase
   test "should update employee entitlement" do
     visit employee_path(@employee)
     click_on "Holiday Entitlement"
-    click_on "Edit", match: :first
+    click_on "edit_contract_entitlement", match: :first
 
     fill_in "Contract holiday days", with: 25.5
     click_on "Add"

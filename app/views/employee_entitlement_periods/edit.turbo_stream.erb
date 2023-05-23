@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Update Entitlement for #{@employee_entitlement_period.entitlement_period.start_date.strftime("%d/%m/%Y")} to #{@employee_entitlement_period.entitlement_period.end_date.strftime("%d/%m/%Y")}." %>
+<%= turbo_stream.update "modal-body", partial: "employee_entitlement_periods/form", locals: { employee: @employee, employee_entitlement_period: @employee_entitlement_period } %>

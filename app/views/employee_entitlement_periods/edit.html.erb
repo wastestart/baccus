@@ -1,0 +1,6 @@
+<%= turbo_frame_tag "#{dom_id(@employee)}_edit_annual" do %>
+  <h3 class="text-lg font-medium leading-6 text-gray-900 pb-1 border-b"><%= "Update Entitlement for #{@employee_entitlement_period.entitlement_period.start_date.strftime("%d/%m/%Y")} to #{@employee_entitlement_period.entitlement_period.end_date.strftime("%d/%m/%Y")}." %></h3>
+  <div class="mt-5">
+    <%= render "form", employee: @employee, employee_entitlement_period: @employee_entitlement_period  %>
+  </div>
+<% end %>

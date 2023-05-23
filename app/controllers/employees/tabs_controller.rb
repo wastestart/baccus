@@ -11,7 +11,7 @@ class Employees::TabsController < ApplicationController
       @target_frame = "#{helpers.dom_id(@employee)}_edit"
     when "edit_entitlement"
       @path = edit_employee_entitlement_path(@employee)
-      @target_frame = "#{helpers.dom_id(@employee)}_edit_entitlement"      
+      @target_frame = "#{helpers.dom_id(@employee)}_edit_entitlement"   
     when "holidays"
       @path = employee_holidays_path(@employee)
       @target_frame = "#{helpers.dom_id(@employee)}_holidays"      
