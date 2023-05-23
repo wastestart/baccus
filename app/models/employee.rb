@@ -13,6 +13,7 @@ class Employee < ApplicationRecord
   validates :name, presence: true
 
   before_save :set_annual_holiday_entitlement
+  after_commit :schedule_update_employee_entitlement_used_days, on: [:update]
 
   def workdays_in_week
     include_saturday_as_workday ? 6 : 5
@@ -56,9 +57,39 @@ class Employee < ApplicationRecord
     end
   end
 
+  def calculate_entitlement_period_used_days
+    period_days = []
+    # Each absence could span multiple entitlement periods
+    # For each entitlement period, calculate the number of days used
+    planned_absences.each do |abs|
+      holidays_per_period = abs.holiday_days_per_entitlement_period
+      holidays_per_period.each do |entitlement_period_days|
+        period_day = period_days.find { |obj| obj[:entitlement_period_id] == entitlement_period_days[:entitlement_period_id] }
+        if period_day.present?
+          period_day[:days] += entitlement_period_days[:days]
+        else
+          period_days << entitlement_period_days
+        end
+      end
+    end
+
+    # Update the used days for each entitlement period we found
+    period_days.each do |pd|
+      eep = employee_entitlement_periods.find_by(entitlement_period_id: pd[:entitlement_period_id])
+      next unless eep.present?
+      
+      eep.used_days = pd[:days]
+      eep.save
+    end
+  end
+
   private 
 
   def set_annual_holiday_entitlement
     self.annual_holiday_entitlement = contract_holiday_days.to_d + employee_extra_entitlements.select { |ex| ex._destroy == false }.sum(&:days).to_d
+  end
+
+  def schedule_update_employee_entitlement_used_days
+    CalculateEmployeeEntitlementUsedDaysJob.perform_later(id)
   end
 end

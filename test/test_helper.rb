@@ -18,4 +18,5 @@ end
 class ActiveSupport::TestCase
   include Devise::Test::IntegrationHelpers    
   include ScheduleHelpers
+  include HolidayHelpers
 end
