@@ -18,7 +18,9 @@
       <nav class="-mb-px flex space-x-8" aria-label="Tabs">
         <!-- Current: "border-indigo-500 text-indigo-600", Default: "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300" -->
         <%= link_to "Details", employee_tabs_path(employee, params: {tab: "details"}), class: detail_tab_class(tab == "details") %>
-        <%= link_to "Holiday Entitlement", employee_tabs_path(employee, params: {tab: "holidays"}), class: detail_tab_class(tab == "holidays") %>
+        <% unless employee.agency? %>
+          <%= link_to "Holiday Entitlement", employee_tabs_path(employee, params: {tab: "holidays"}), class: detail_tab_class(tab == "holidays") %>
+        <% end %>
         <%= link_to "Absences", employee_tabs_path(employee, params: {tab: "absences"}), class: detail_tab_class(tab == "absences") %>
         <%= link_to "Adjustments", employee_tabs_path(employee, params: {tab: "adjustments"}), class: detail_tab_class(tab == "adjustments") %>
         <%= link_to "Time Logs", employee_tabs_path(employee, params: {tab: "times"}), class: detail_tab_class(tab == "times") %>

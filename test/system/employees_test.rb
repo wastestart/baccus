@@ -64,4 +64,14 @@ class EmployeesTest < ApplicationSystemTestCase
     assert_selector "p", text: "29"
     assert_selector "span", text: "includes 3.5 extra days."
   end
+
+  test "should not see holiday entitlements if employee is agency" do
+    @employee.update(agency: true)
+    visit employee_path(@employee)
+    assert_no_selector "a", text: "Holiday Entitlement"
+
+    @employee.update(agency: false)
+    visit employee_path(@employee)
+    assert_selector "a", text: "Holiday Entitlement"
+  end
 end
