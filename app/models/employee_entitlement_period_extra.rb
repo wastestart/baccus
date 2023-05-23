@@ -3,5 +3,5 @@ class EmployeeEntitlementPeriodExtra < ApplicationRecord
   belongs_to :employee_entitlement_period
   belongs_to :extra_holiday_entitlement_reason
 
-  validates :days, presence: true
+  validates :days, decimal_or_half: true, presence: true
 end

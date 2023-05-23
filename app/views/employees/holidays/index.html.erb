@@ -1,6 +1,6 @@
 <%= turbo_frame_tag "#{dom_id(@employee)}_holidays" do %>
 <div class="overflow-hidden bg-white shadow sm:rounded-lg">
-  <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2">
+  <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2 bg-gray-100">
     <div>
       <h3 class="text-lg font-medium leading-6 text-gray-900">Annual Entitlements</h3>
       <p class="mt-1 max-w-2xl text-sm text-gray-500">Employees entitlement per year latest year is at the top.</p>
@@ -11,24 +11,26 @@
       <% end %>
     </div>    
   </div>
-  <div class="border-t border-gray-200 px-4 py-2 sm:px-6">
-    <%= turbo_frame_tag "#{dom_id(@employee)}_employee_entitlement_periods", src: employee_employee_entitlement_periods_path(@employee), loading: :lazy do %>
-      Loading...
-    <% end %>
+  <div class="border-t border-gray-200">
+    <div class="-mt-4">
+      <%= turbo_frame_tag "#{dom_id(@employee)}_employee_entitlement_periods", src: employee_employee_entitlement_periods_path(@employee), loading: :lazy do %>
+        Loading...
+      <% end %>
+    </div>
   </div>
 </div>
 
-<div class="mt-8 overflow-hidden bg-white shadow sm:rounded-lg">
-  <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2">
+<div class="mt-8 overflow-hidden bg-white shadow sm:rounded-t-lg">
+  <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2 bg-gray-100">
     <div>
       <h3 class="text-lg font-medium leading-6 text-gray-900">Contracted Holiday Entitlement</h3>
       <p class="mt-1 max-w-2xl text-sm text-gray-500">Employee contracted holiday entitlement, including the contracted extra days.</p>
     </div> 
     <div class="grid justify-items-center mt-5">
-      <%= render LinkComponent.new("Edit", employee_path(@employee, params: {tab: "edit_entitlement"}), id: "edit_contract_entitlement") %>
+      <%= render LinkComponent.new("Edit", edit_employee_entitlement_path(@employee), id: "edit_contract_entitlement", data: { action: "click->modal#open", turbo_stream: "" }) %>
     </div>
   </div>
-  <div class="border-t border-gray-200 relative overflow-hidden rounded-lg bg-white px-4 pb-2 pt-5 shadow sm:px-6 sm:pt-6">
+  <div class="border-t border-gray-200 relative overflow-hidden rounded-b-lg bg-white px-4 pb-2 pt-5 shadow sm:px-6 sm:pt-6">
     <dt>
       <div class="absolute rounded-md bg-indigo-500 p-3">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white">
