@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  entitlement_period: one
+  contract_holiday_days: 20.0
+  annual_holiday_entitlement: 26.0
+  used_days: 0
+  carried_forward: 5
+
+two:
+  employee: two
+  entitlement_period: two
+  contract_holiday_days: 20.0
+  annual_holiday_entitlement: 25.0
+  used_days: 0
+  carried_forward: 5

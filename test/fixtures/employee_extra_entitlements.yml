@@ -5,11 +5,9 @@ one:
   extra_holiday_entitlement_reason: one
   days: 3.5
   notes: MyString
-  active: false
 
 two:
   employee: two
   extra_holiday_entitlement_reason: two
   days: 6
   notes: MyString
-  active: false

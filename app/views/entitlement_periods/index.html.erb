@@ -1,0 +1,33 @@
+
+<%= render(IndexContainerComponent.new(title: "Entitlement Periods", new_path: new_entitlement_period_path, sub_title: "Create periods where entitlements are managed, e.g. 1/1/2023 to 31/12/2023.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "entitlement_periods", placeholder: "dates", query: @query, search_field_name: nil, active_filter: false %>
+  <% end %>
+  <%= turbo_frame_tag "entitlement_periods" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :start_date) %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :end_date) %>
+      <% end %>     
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @entitlement_periods.each do |entitlement_period| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to entitlement_period.start_date.strftime("%d/%m/%Y"), edit_entitlement_period_path(entitlement_period), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: true do %>
+            <%= link_to entitlement_period.end_date.strftime("%d/%m/%Y"), edit_entitlement_period_path(entitlement_period), class: "block" %>
+          <% end %>                            
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_entitlement_period_path(entitlement_period), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "entitlement_periods", pagy: @pagy) %>
+  <% end %>  
+<% end %>

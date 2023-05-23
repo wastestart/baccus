@@ -1,7 +1,7 @@
 
-<%= form_with(model: employee, url: employee_entitlement_path, autocomplete: "off") do |form| %>
+<%= form_with(model: employee, url: employee_entitlement_path, id: "employee-holiday-form", autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(employee) %>
-  <div class="space-y-6 bg-white max-w-2xl">
+  <div class="space-y-6 bg-white max-w-2xl px-4 py-2">
     <div class="grid grid-cols-5 gap-4">    
       <div class="col-span-2">
         <%= render Forms::FieldComponent.new(form, :contract_holiday_days) do |field| %>
@@ -43,7 +43,7 @@
       </div>
     </div>  
   </div>
-  <div class="bg-white py-3 flex justify-between max-w-lg">
+  <div class="bg-white py-3 flex justify-between max-w-lg  px-4 py-2">
     <div> 
       <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
       <%= render Forms::ButtonCancelComponent.new(employee_path(employee, params: {tab: "holidays"})) %>         

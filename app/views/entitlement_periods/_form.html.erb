@@ -1,0 +1,25 @@
+
+<%= form_with(model: entitlement_period, autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(entitlement_period) %>
+  <div class="space-y-6 bg-white max-w-xl">
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <%= render Forms::FieldComponent.new(form, :start_date) do |field| %>
+          <% field.with_input_date(required: true) %>
+        <% end %>
+      </div>
+      <div>
+        <%= render Forms::FieldComponent.new(form, :end_date) do |field| %>
+          <% field.with_input_date(required: true) %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+  <div class="bg-white py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCancelComponent.new(entitlement_periods_path) %>         
+
+    </div>
+  </div>    
+<% end %>

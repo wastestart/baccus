@@ -13,6 +13,7 @@ class Employees::HolidaysController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @employee.errors, status: :unprocessable_entity }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace('employee-holiday-form', partial: 'form', locals: { employee: @employee }) }
       end
     end    
   end

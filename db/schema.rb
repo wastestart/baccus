@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_23_091612) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -60,12 +60,35 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
     t.index ["default_adjustment_reason_id"], name: "index_duty_types_on_default_adjustment_reason_id"
   end
 
+  create_table "employee_entitlement_period_extras", force: :cascade do |t|
+    t.bigint "employee_entitlement_period_id", null: false
+    t.bigint "extra_holiday_entitlement_reason_id", null: false
+    t.decimal "days", precision: 5, scale: 2
+    t.string "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["employee_entitlement_period_id"], name: "ix_employee_period_extras_on_employee_entitlement_period"
+    t.index ["extra_holiday_entitlement_reason_id"], name: "ix_employee_period_extra_on_extra_holiday_entitlement_reasons"
+  end
+
+  create_table "employee_entitlement_periods", force: :cascade do |t|
+    t.bigint "employee_id", null: false
+    t.bigint "entitlement_period_id", null: false
+    t.decimal "contract_holiday_days", precision: 5, scale: 2
+    t.decimal "annual_holiday_entitlement", precision: 5, scale: 2
+    t.decimal "used_days", precision: 5, scale: 2
+    t.decimal "carried_forward", precision: 5, scale: 2
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["employee_id"], name: "index_employee_entitlement_periods_on_employee_id"
+    t.index ["entitlement_period_id"], name: "index_employee_entitlement_periods_on_entitlement_period_id"
+  end
+
   create_table "employee_extra_entitlements", force: :cascade do |t|
     t.bigint "employee_id", null: false
     t.bigint "extra_holiday_entitlement_reason_id", null: false
     t.decimal "days", precision: 5, scale: 2
     t.string "notes"
-    t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["employee_id"], name: "index_employee_extra_entitlements_on_employee_id"
@@ -100,6 +123,13 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
     t.decimal "contract_holiday_days", precision: 5, scale: 2
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
+  end
+
+  create_table "entitlement_periods", force: :cascade do |t|
+    t.date "start_date"
+    t.date "end_date"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "extra_holiday_entitlement_reasons", force: :cascade do |t|
@@ -481,6 +511,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_19_164436) do
   add_foreign_key "adjustments", "employees"
   add_foreign_key "adjustments", "planned_absences"
   add_foreign_key "duty_types", "adjustment_reasons", column: "default_adjustment_reason_id"
+  add_foreign_key "employee_entitlement_period_extras", "employee_entitlement_periods"
+  add_foreign_key "employee_entitlement_period_extras", "extra_holiday_entitlement_reasons"
+  add_foreign_key "employee_entitlement_periods", "employees"
+  add_foreign_key "employee_entitlement_periods", "entitlement_periods"
   add_foreign_key "employee_extra_entitlements", "employees"
   add_foreign_key "employee_extra_entitlements", "extra_holiday_entitlement_reasons"
   add_foreign_key "employees", "employee_roles"

@@ -1,0 +1,62 @@
+<%= turbo_frame_tag "#{dom_id(@employee)}_employee_entitlement_periods" do %>
+  <%= render Tables::TableComponent.new do |table| %>
+    <% table.with_header do |header| %>
+      Start Date
+    <% end %>
+    <% table.with_header do |header| %>
+      End Date
+    <% end %>
+    <% table.with_header  do |header| %>
+      Annual Entitlement
+    <% end %>
+    <% table.with_header do |header| %>
+      Used Days
+    <% end %>      
+    <% table.with_header do |header| %>
+      Remaining Days
+    <% end %>    
+    <% table.with_header small_visible: false do |header| %>
+      Contract Days
+    <% end %>     
+    <% table.with_header small_visible: false do |header| %>
+      Extra Days
+    <% end %>              
+    <% table.with_header small_visible: false do |header| %>
+      Carried Forward
+    <% end %>    
+    <% table.with_header align: :right do %>
+      <span class="sr-only">Actions</span>
+    <% end %>
+    <% @employee_entitlement_periods.each do |employee_entitlement_period| %>
+      <% table.with_row do |row| %>
+        <% row.with_cell primary: true do %>
+          <%= link_to employee_entitlement_period.entitlement_period.start_date.strftime("%d/%m/%Y"), edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }, class: "block" %>
+        <% end %>
+        <% row.with_cell primary: true do %>
+          <%= link_to employee_entitlement_period.entitlement_period.end_date.strftime("%d/%m/%Y"), edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }, class: "block" %>
+        <% end %>          
+        <% row.with_cell  do %>
+          <%= number_with_precision(employee_entitlement_period.annual_holiday_entitlement.to_d, precision: 2, strip_insignificant_zeros: true) %>
+        <% end %>
+        <% row.with_cell  do %>
+          <%= number_with_precision(employee_entitlement_period.used_days.to_d, precision: 2, strip_insignificant_zeros: true)  %>
+        <% end %>   
+        <% row.with_cell primary: true  do %>
+          <%= number_with_precision(employee_entitlement_period.remaining_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+        <% end %>             
+        <% row.with_cell small_visible: false do %>
+          <%= number_with_precision(employee_entitlement_period.contract_holiday_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+        <% end %>          
+        <% row.with_cell small_visible: false do %>
+          <%= number_with_precision(employee_entitlement_period.extra_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+        <% end %>             
+        <% row.with_cell small_visible: false do %>
+          <%= number_with_precision(employee_entitlement_period.carried_forward.to_d, precision: 2, strip_insignificant_zeros: true) %>
+        <% end %>                         
+        <% row.with_cell align: :right do %>
+          <%= render LinkComponent.new("Edit", edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }) %>
+        <% end %>
+      <% end %>
+    <% end %>
+  <% end %>
+<% end %>  
