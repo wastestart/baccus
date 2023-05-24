@@ -29,7 +29,11 @@ Rails.application.routes.draw do
   resources :suppliers, except: [:show, :destroy]
   resources :vehicles, except: [:show, :destroy]
   resources :extra_holiday_entitlement_reasons, except: [:show, :destroy]
-  resources :entitlement_periods, except: [:show, :destroy]
+  resources :entitlement_periods, except: [:show, :destroy] do 
+    member do
+      post :build
+    end
+  end
 
   # Types
   resources :route_types, except: [:show, :destroy, :new]
