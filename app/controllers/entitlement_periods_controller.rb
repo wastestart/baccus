@@ -1,13 +1,15 @@
 class EntitlementPeriodsController < ApplicationController
   before_action :authenticate_user!
   before_action :authenticate_admin!
-  before_action :set_entitlement_period, only: %i[ edit update ]
+  before_action :set_entitlement_period, only: %i[ edit update build ]
 
   # GET /entitlement_periods or /entitlement_periods.json
   def index
+    # do it this way to avoid any other notices for now
+    @notice_from = notice
     @query, page = ransack_query(EntitlementPeriod, "start_date asc")
 
-    @pagy, @entitlement_periods = pagy(@query.result, page: page)        
+    @pagy, @entitlement_periods = pagy(@query.result, page: page)   
   end
 
   # GET /entitlement_periods/new
@@ -45,6 +47,11 @@ class EntitlementPeriodsController < ApplicationController
         format.json { render json: @entitlement_period.errors, status: :unprocessable_entity }
       end
     end
+  end
+
+  def build
+    redirect_to entitlement_periods_path, notice: "Entitlement period build was started."
+    CreateEmployeeEntitlementPeriodsJob.perform_later(@entitlement_period.id)
   end
 
   private

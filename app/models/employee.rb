@@ -55,6 +55,7 @@ class Employee < ApplicationRecord
       previous_eep = EmployeeEntitlementPeriod.find_by(employee_id: id, entitlement_period_id: EntitlementPeriod.where("start_date < ?", eep.entitlement_period.start_date).order(start_date: :desc).first&.id)
       eep.carried_forward = previous_eep.remaining_days if previous_eep.present?
     end
+    schedule_update_employee_entitlement_used_days
   end
 
   def calculate_entitlement_period_used_days
