@@ -69,7 +69,7 @@ class PlannedAbsencesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def planned_absence_params
-      params.require(:planned_absence).permit(:employee_id, :duty_type_id, :start_date, :end_date, :notes, :active,
+      params.require(:planned_absence).permit(:employee_id, :duty_type_id, :start_date, :end_date, :notes, :active, :start_half_day, :end_half_day,
                                               adjustments_attributes: [:id, :employee_id, :date, :adjustment_reason_id, :amount, :details, :spoke_to, :_destroy])
     end
 

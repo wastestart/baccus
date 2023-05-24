@@ -18,11 +18,15 @@
         Remaining Days
       <% end %>      
       <% table.with_header do |header| %>
+        <% sort_link(@query, :contract_holiday_days, "Contract Days") %>
+      <% end %>       
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :extra_days) %>
+      <% end %>          
+      <% table.with_header do |header| %>
         <% sort_link(@query, :carried_forward) %>
       <% end %>    
-      <% table.with_header do |header| %>
-        <% sort_link(@query, :contract_holiday_days) %>
-      <% end %>      
+     
       <% table.with_header align: :right do %>
         <span class="sr-only">Actions</span>
       <% end %>
@@ -40,13 +44,17 @@
           <% end %>          
           <% row.with_cell primary: true do %>
             <%= link_to number_with_precision(emplyoee_entitlement_period.remaining_days.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>
-          <% end %>          
+          <% end %>      
+          <% row.with_cell do %>
+            <%= link_to number_with_precision(emplyoee_entitlement_period.contract_holiday_days.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>
+          <% end %>     
+          <% row.with_cell do %>
+            <%= link_to number_with_precision(emplyoee_entitlement_period.extra_days.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>
+          <% end %>                           
           <% row.with_cell do %>
             <%= link_to number_with_precision(emplyoee_entitlement_period.carried_forward.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>
           <% end %>        
-          <% row.with_cell do %>
-            <%= link_to number_with_precision(emplyoee_entitlement_period.contract_holiday_days.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>
-          <% end %>               
+          
           <% row.with_cell align: :right do %>
             <%= render LinkComponent.new("Edit", path, data: { turbo_frame: :_top }) %>
           <% end %>

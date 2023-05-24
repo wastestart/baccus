@@ -21,11 +21,11 @@ class PlannedAbsence < ApplicationRecord
   def holiday_days_per_entitlement_period
     entitlement_periods = []
     EntitlementPeriod.where("? BETWEEN start_date AND end_date", self.start_date).or(EntitlementPeriod.where("? BETWEEN start_date AND end_date", self.end_date)).each do |entitlement_period|
-      start_date = [self.start_date, entitlement_period.start_date].max.to_date
-      end_date = [self.end_date, entitlement_period.end_date].min.to_date
+      period_start_date = [self.start_date, entitlement_period.start_date].max.to_date
+      period_end_date = [self.end_date, entitlement_period.end_date].min.to_date
 
       days = if self.active? && self.duty_type.holiday_entitlement?
-              (start_date..end_date).count { |d| (1..self.employee.workdays_in_week).include?(d.wday) }
+              ((period_start_date..period_end_date).count { |d| (1..self.employee.workdays_in_week).include?(d.wday) }) - half_days_in_absence_period(period_start_date, period_end_date)
              else
               0
              end
@@ -81,6 +81,16 @@ class PlannedAbsence < ApplicationRecord
   end
 
   private
+
+  def half_days_in_absence_period(period_start_date, period_end_date)
+    return 0 unless self.start_half_day? || self.end_half_day? # if neither half day is true then no deduction
+    return 0.5 if period_start_date == period_end_date && (self.start_half_day? || self.end_half_day?) # single day absence and if either half day is true then it is a half day absence
+
+    deduction_days = 0 
+    deduction_days += 0.5 if self.start_half_day? && period_start_date == self.start_date && period_start_date.wday <= self.employee.workdays_in_week # if start half day is true and period start date is the same as the absence start date then it is a half day absence
+    deduction_days += 0.5 if self.end_half_day? && period_end_date == self.end_date && period_end_date.wday <= self.employee.workdays_in_week  # if end half day is true and period end date is the same as the absence end date then it is a half day absence
+    deduction_days
+  end
 
   def end_after_start
     return if end_date.blank? || start_date.blank?

@@ -23,10 +23,16 @@
       <% end %>      
       <% table.with_header do |header| %>
         <% sort_link(@query, :start_date, "Start Date") %>
-      <% end %>         
+      <% end %>    
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :start_half_day, "1/2") %>
+      <% end %>            
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :end_date, "End Date") %>
-      <% end %>  
+      <% end %> 
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :end_half_day, "1/2") %>
+      <% end %>            
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :created_at) %>
       <% end %>       
@@ -56,10 +62,16 @@
           <% end %>
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.start_date.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-          <% end %>          
+          <% end %>      
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(planned_absence.start_half_day) %>
+          <% end %>                     
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.end_date.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>  
+          <% row.with_cell small_visible: false do %>
+            <%= render Tables::CheckboxCellComponent.new(planned_absence.end_half_day) %>
+          <% end %>                     
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.created_at.strftime("%d/%m/%Y"), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
           <% end %>            
