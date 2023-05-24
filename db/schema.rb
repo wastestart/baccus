@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_05_23_091612) do
+ActiveRecord::Schema[7.0].define(version: 2023_05_24_150707) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -244,6 +244,8 @@ ActiveRecord::Schema[7.0].define(version: 2023_05_23_091612) do
     t.boolean "active", default: true, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "start_half_day", default: false
+    t.boolean "end_half_day", default: false
     t.index ["duty_type_id"], name: "index_planned_absences_on_duty_type_id"
     t.index ["employee_id"], name: "index_planned_absences_on_employee_id"
     t.index ["end_date"], name: "index_planned_absences_on_end_date"

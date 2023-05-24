@@ -15,14 +15,28 @@
         <div class="pt-6">
         </div>       
         <div>
-          <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
-            <% field.with_input_date required: true, data: {"duty-target": "start"} %>
-          <% end %>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
+                <% field.with_input_date required: true, data: {"duty-target": "start"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :start_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>
         </div>  
         <div>
-          <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date") do |field| %>
-            <% field.with_input_date required: true, data: {"duty-target": "end"} %>
-          <% end %>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date") do |field| %>
+                <% field.with_input_date required: true, data: {"duty-target": "end"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :end_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>              
         </div> 
         <div>
         </div>          

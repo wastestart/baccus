@@ -71,4 +71,35 @@ class PlannedHolidayAbsenceTest < ActiveSupport::TestCase
     assert_equal 3, EmployeeEntitlementPeriod.find_by(employee: @jessica, entitlement_period: @entitlement_period_22).used_days, "29 Thu, 30 Fri, 31 Sat"
     assert_equal 12, EmployeeEntitlementPeriod.find_by(employee: @jessica, entitlement_period: @entitlement_period_23).used_days, "Jan: 1 Sun(exc), 2 Mon, 3 Tue, 4 Wed, 5 Thu, 6 Fri May: 1 Mon, 2 Tue, 3 Wed, 4 Thu, 5 Fri, 6 Sat, 7 Sun(exc), 8 Mon"
   end
+
+  test "planned absence check half day counts" do
+    absence = PlannedAbsence.create(employee: @jessica, start_date: "29 Dec 2022".to_date, end_date: "29 Dec 2022".to_date, active: true, duty_type: @leave, start_half_day: false, end_half_day: false)
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 1, holidays_per_period.count
+    assert_equal 1, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "1 day off"
+
+    absence.update(start_half_day: true, end_half_day: true)
+
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 1, holidays_per_period.count
+    assert_equal 0.5, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "date range is one day so count only 1/2 day"
+
+    absence.update(end_date: "30 Dec 2022".to_date)
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 1, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "half day on 29, half day on 30"
+
+    absence.update(end_date: "31 Dec 2022".to_date)
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 1.5, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "half day on 29, full day on 30, 31 saturday so not counted"
+
+    @jessica.update(include_saturday_as_workday: true)
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 2, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "half day on 29, full day on 30, half day on saturday (working day)"
+
+    absence.update(end_date: "2 Jan 2023".to_date)
+    holidays_per_period = absence.holiday_days_per_entitlement_period
+    assert_equal 2, holidays_per_period.count
+    assert_equal 2.5, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_22.id }.first[:days], "half day on 29, full day on 30, full day on saturday (working day)"
+    assert_equal 0.5, holidays_per_period.select { |period| period[:entitlement_period_id] == @entitlement_period_23.id }.first[:days], "half day on monday"
+  end
 end

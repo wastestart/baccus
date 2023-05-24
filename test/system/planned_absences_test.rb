@@ -17,6 +17,8 @@ class PlannedAbsencesTest < ApplicationSystemTestCase
     click_on "New"
 
     select "Sick", from: "Reason"
+    check "planned_absence_start_half_day"
+    check "planned_absence_end_half_day"
     # Find the SlimSelect dropdown element for employee
     select_element = find(".ss-single-selected")
     select_element.click
@@ -25,6 +27,7 @@ class PlannedAbsencesTest < ApplicationSystemTestCase
     fill_in "End", with: @planned_absence.end_date
     fill_in "Notes", with: @planned_absence.notes
     fill_in "Start", with: @planned_absence.start_date
+
     click_on "Save"
 
     assert_current_path planned_absences_path

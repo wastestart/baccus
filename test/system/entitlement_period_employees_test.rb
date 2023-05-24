@@ -10,7 +10,6 @@ class EntitlementPeriodEmployeesTest < ApplicationSystemTestCase
     visit entitlement_period_employees_path
     assert_selector "h1", text: "Employee Entitlements"
 
-    take_screenshot
     click_on "Edit", match: :first
 
     click_on "back_path", match: :first
