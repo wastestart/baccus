@@ -12,6 +12,10 @@ module SelectHelper
     DutyType.where(active: true).or(DutyType.where(id: selected)).order(:description).map { |duty_type| [duty_type.description, duty_type.id] }
   end
 
+  def entitlement_periods_for_select
+    EntitlementPeriod.order(start_date: :desc).map { |period| ["#{period.start_date.strftime('%d/%m/%y')} to #{period.end_date.strftime('%d/%m/%y')}", period.id] }
+  end  
+
   def employees_for_select(selected = nil)
     Employee.where(active: true).or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
   end

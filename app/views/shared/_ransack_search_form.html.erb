@@ -8,7 +8,14 @@
         <% location_filter = local_assigns[:location_filter_override] if local_assigns.has_key? :location_filter_override %>
         <%= f.select location_filter, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
       </div>
-    <% end %>   
+    <% end %>
+    <% if local_assigns.has_key? :entitlement_filter %>
+      <div class="relative flex-grow focus-within:z-10 mr-3">
+        <%= f.label "Entitlement Period:", class: "mr-2 text-sm font-medium text-gray-700" %>
+        <% entitlement_period_filter = "entitlement_period_id_eq" %>
+        <%= f.select entitlement_period_filter, entitlement_periods_for_select, { :include_blank => false, :placeholder => "Period..." }, class: "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
+      </div>
+    <% end %>    
     <% if local_assigns.has_key? :route_type_filter %>
       <div class="relative flex-grow focus-within:z-10 mr-3">
         <%= f.label "Route Type:", class: "mr-2 text-sm font-medium text-gray-700" %>

@@ -12,6 +12,7 @@ class EmployeesController < ApplicationController
   # GET /employees/1 or /employees/1.json
   def show
     @tab = params[:tab] || "details"
+    @back_path = params[:back_path] || employees_path
   end
 
   # GET /employees/new

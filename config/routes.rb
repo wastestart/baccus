@@ -1,6 +1,7 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
+  get 'entitlement_period_employees/index'
   authenticate :user, lambda { |u| u.admin? } do
     mount Sidekiq::Web => '/sidekiq'
   end
@@ -52,6 +53,7 @@ Rails.application.routes.draw do
     resources :planned_absence_exceptions, only: [:index]
   end
   resources :planned_absences_days, only: [:index], controller: "planned_absences/days"
+  resources :entitlement_period_employees, only: [:index]
 
   resources :calendar_planned_absences, only: [:index], controller: "planned_absences/calendar" do
     resources :planned_absences, only: [:edit, :update, :new, :create]
