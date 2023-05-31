@@ -39,10 +39,17 @@
           <% field.with_input_text %>
         <% end %>        
       </div>
-      <div class="">
-        <%= render Forms::FieldComponent.new(form, :default_hours) do |field| %>
-          <% field.with_input_currency %>
-        <% end %>             
+      <div class="grid grid-cols-2 gap-1">
+        <div>
+          <%= render Forms::FieldComponent.new(form, :default_hours) do |field| %>
+            <% field.with_input_currency %>
+          <% end %>             
+        </div>
+        <div>
+          <%= render Forms::FieldComponent.new(form, :monthly_bonus) do |field| %>
+            <% field.with_input_currency %>
+          <% end %>             
+        </div>        
       </div>       
       <div class="">
         <%= render Forms::FieldComponent.new(form, :payroll_no, label: "Payroll No.") do |field| %>
