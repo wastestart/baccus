@@ -1,4 +1,5 @@
 class EntitlementPeriodsController < ApplicationController
+  include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
   before_action :authenticate_admin!
   before_action :set_entitlement_period, only: %i[ edit update build ]

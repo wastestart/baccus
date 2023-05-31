@@ -5,6 +5,7 @@ class EntitlementPeriodsTest < ActionDispatch::IntegrationTest
     @entitlement_period = entitlement_periods(:one)
     @bob = users(:bob)
     @sarah = users(:sarah)
+    Flipper.enable :holiday_functionality
   end
 
   test "should create entitlement_period" do

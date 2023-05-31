@@ -3,7 +3,8 @@ require "application_system_test_case"
 class EntitlementPeriodEmployeesTest < ApplicationSystemTestCase
   setup do
     @user = users(:sarah)
-    sign_in @user        
+    sign_in @user      
+    Flipper.enable :holiday_functionality  
   end
 
   test "visiting the index" do

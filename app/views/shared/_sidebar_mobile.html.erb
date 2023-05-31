@@ -97,7 +97,9 @@
             <% end %>
             <%= c.with_menu_group_item(title: "Calendar View", path: calendar_planned_absences_path, menu_active_path: "/calendar_planned_absences") %>               
             <%= c.with_menu_group_item(title: "List View", path: planned_absences_path, menu_active_path: "/planned_absences") %>   
-            <%= c.with_menu_group_item(title: "Employee Entitlements", path: entitlement_period_employees_path, menu_active_path: "/entitlement_period_employees") %>          
+            <% if Flipper.enabled?(:holiday_functionality, current_user) %>
+              <%= c.with_menu_group_item(title: "Employee Entitlements", path: entitlement_period_employees_path, menu_active_path: "/entitlement_period_employees") %>          
+            <% end %>
           <% end %>        
         
           <%= render MenuLinkComponent.new(title: "Adjustments", path: adjustments_path) do |c| %>
@@ -136,8 +138,10 @@
               <%= c.with_menu_group_item(title: "Organisation", path: edit_organisation_path(organisation)) %>
               <%= c.with_menu_group_item(title: "Adjustment Reasons", path: adjustment_reasons_path) %>                     
               <%= c.with_menu_group_item(title: "Duties", path: duty_types_path) %>           
-              <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>                     
-              <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>                      
+              <% if Flipper.enabled?(:holiday_functionality, current_user) %>
+                <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>                     
+                <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>                      
+              <% end %>
               <%= c.with_menu_group_item(title: "Locations", path: locations_path) %>
               <%= c.with_menu_group_item(title: "Plan Modify Reasons", path: plan_modification_reasons_path) %>
               <%= c.with_menu_group_item(title: "Public Holidays", path: public_holidays_path) %>                   

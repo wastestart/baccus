@@ -13,6 +13,7 @@ class EmployeeEntitlementPeriodsTest < ApplicationSystemTestCase
     @employee_no_extras.update(contract_holiday_days: 19)
 
     sign_in @user
+    Flipper.enable :holiday_functionality
   end
 
   test "should create employee entitlement period" do

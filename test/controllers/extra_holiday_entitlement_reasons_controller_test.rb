@@ -5,6 +5,7 @@ class ExtraHolidayEntitlementReasonsControllerTest < ActionDispatch::Integration
     @extra_holiday_entitlement_reason = extra_holiday_entitlement_reasons(:one)
     @bob = users(:bob)
     @sarah = users(:sarah)
+    Flipper.enable :holiday_functionality
   end
 
   test "should get index" do

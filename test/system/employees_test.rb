@@ -7,6 +7,7 @@ class EmployeesTest < ApplicationSystemTestCase
     sign_in @user   
     
     @employee.employee_extra_entitlements.delete_all
+    Flipper.enable :holiday_functionality
   end
 
   test "visiting the index" do

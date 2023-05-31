@@ -84,6 +84,8 @@ gem "acts_as_list"
 gem "counter_culture", '~> 3.2'
 gem "devise"
 gem "devise_invitable", "~> 2.0.0"
+gem "flipper-active_record", "~> 0.28.0"
+gem "flipper-ui", "~> 0.28.0"
 gem "matrix", '~> 0.4.2'
 gem "name_of_person"
 gem "paper_trail"
@@ -96,3 +98,5 @@ gem "sidekiq", "~> 6.2"
 gem "sidekiq-failures"
 gem "view_component"
 gem 'week_of_month', "~> 1.2"
+
+

@@ -1,4 +1,5 @@
 class EntitlementPeriodEmployeesController < ApplicationController
+  include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
 
   def index

@@ -1,4 +1,5 @@
 class ExtraHolidayEntitlementReasonsController < ApplicationController
+  include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
   before_action :authenticate_admin!
   before_action :set_extra_holiday_entitlement_reason, only: %i[ edit update ]
