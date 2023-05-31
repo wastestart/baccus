@@ -1,8 +1,8 @@
 require 'sidekiq/web'
 
 Rails.application.routes.draw do
-  get 'entitlement_period_employees/index'
   authenticate :user, lambda { |u| u.admin? } do
+    mount Flipper::UI.app(Flipper) => '/flipper'
     mount Sidekiq::Web => '/sidekiq'
   end
 

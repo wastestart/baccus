@@ -6,6 +6,7 @@ class ExtraHolidayEntitlementReasonsTest < ActionDispatch::IntegrationTest
     @extra_holiday_entitlement_reason = extra_holiday_entitlement_reasons(:one)
     @bob = users(:bob)
     @sarah = users(:sarah)
+    Flipper.enable :holiday_functionality
   end
 
   test "should create extra_holiday_entitlement_reason" do

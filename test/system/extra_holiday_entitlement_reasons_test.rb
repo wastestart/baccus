@@ -5,6 +5,7 @@ class ExtraHolidayEntitlementReasonsTest < ApplicationSystemTestCase
     @extra_holiday_entitlement_reason = extra_holiday_entitlement_reasons(:one)
     @user = users(:bob)
     sign_in @user
+    Flipper.enable :holiday_functionality
   end
 
   test "visiting the index" do

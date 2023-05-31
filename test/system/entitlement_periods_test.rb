@@ -5,6 +5,7 @@ class EntitlementPeriodsTest < ApplicationSystemTestCase
     @entitlement_period = entitlement_periods(:one)
     @user = users(:bob)
     sign_in @user
+    Flipper.enable :holiday_functionality
   end
 
   test "visiting the index" do
