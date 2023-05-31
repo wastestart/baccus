@@ -18,54 +18,63 @@ class PayrollPlannedAbsenceTest < ActiveSupport::TestCase
     create_absences(@absent_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_absent(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)
   end
 
   test "count of holiday absences" do
     create_absences(@holiday_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_holidays(payroll_planned_absences)
+    assert_total_absence_days_not_included(payroll_planned_absences)
   end
 
   test "count of paid absences" do
     create_absences(@paid_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_paid_leave(payroll_planned_absences)
+    assert_total_absence_days_not_included(payroll_planned_absences)
   end
 
   test "count of unpaid absences" do
     create_absences(@unpaid_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_unpaid_leave(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)
   end
 
   test "count of sick certified absences" do
     create_absences(@sick_cert_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_sick_certified(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)    
   end
 
   test "count of sick uncertified absences" do
     create_absences(@sick_uncert_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_sick_uncertified(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)
   end
 
   test "count of sick work absences" do
     create_absences(@sick_work_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_sick_work(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)
   end
 
   test "count of parental absences" do
     create_absences(@parental_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_parental_leave(payroll_planned_absences)
+    assert_total_absence_days_not_included(payroll_planned_absences)
   end
 
   test "count of not scheduled absences" do
     create_absences(@not_type)
     payroll_planned_absences = Reports::PayrollPlannedAbsence.new(@this_month.year, @this_month.month)
     assert_days_not_scheduled(payroll_planned_absences)
+    assert_total_absence_days_not_included(payroll_planned_absences)
   end
 
   test "count of all absences" do
@@ -80,6 +89,7 @@ class PayrollPlannedAbsenceTest < ActiveSupport::TestCase
     assert_days_sick_work(payroll_planned_absences)
     assert_days_parental_leave(payroll_planned_absences)
     assert_days_not_scheduled(payroll_planned_absences)
+    assert_total_absence_days(payroll_planned_absences)
   end
 
   test "count of not scheduled absences - 6 day week" do
@@ -128,6 +138,24 @@ class PayrollPlannedAbsenceTest < ActiveSupport::TestCase
     assert_equal 7, payroll_planned_absences.days_absent(@employee_three)
     assert_equal 0, payroll_planned_absences.days_absent(@employee_four)    
   end
+
+  def assert_total_absence_days(payroll_planned_absences)
+    assert_equal 4, payroll_planned_absences.payroll_planned_absences.length
+
+    assert_equal 5, payroll_planned_absences.total_absence_days(@employee_one)
+    assert_equal 2, payroll_planned_absences.total_absence_days(@employee_two)
+    assert_equal 7, payroll_planned_absences.total_absence_days(@employee_three)
+    assert_equal 0, payroll_planned_absences.total_absence_days(@employee_four)    
+  end
+
+  def assert_total_absence_days_not_included(payroll_planned_absences)
+    assert_equal 4, payroll_planned_absences.payroll_planned_absences.length
+
+    assert_equal 0, payroll_planned_absences.total_absence_days(@employee_one)
+    assert_equal 0, payroll_planned_absences.total_absence_days(@employee_two)
+    assert_equal 0, payroll_planned_absences.total_absence_days(@employee_three)
+    assert_equal 0, payroll_planned_absences.total_absence_days(@employee_four)    
+  end  
 
   def assert_days_holidays(payroll_planned_absences)
     assert_equal 4, payroll_planned_absences.payroll_planned_absences.length
