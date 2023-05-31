@@ -29,6 +29,7 @@ class EmployeesTest < ApplicationSystemTestCase
     fill_in "Payroll No.", with: @employee.payroll_no
     fill_in "Tel No.", with: @employee.tel_no
     fill_in "Default hours", with: 7.5   
+    fill_in "Monthly bonus", with: 129.44
     click_on "Save"
 
     assert_current_path employees_path

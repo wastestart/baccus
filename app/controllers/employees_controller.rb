@@ -60,6 +60,6 @@ class EmployeesController < ApplicationController
 
     # Only allow a list of trusted parameters through.
     def employee_params
-      params.require(:employee).permit(:contract_holiday_days, :name, :payroll_no, :tel_no, :mobile_no, :work_no, :default_hours, :email, :location_id, :employee_role_id, :agency, :active, :include_saturday_as_workday, :employment_end_date)
+      params.require(:employee).permit(:contract_holiday_days, :monthly_bonus, :name, :payroll_no, :tel_no, :mobile_no, :work_no, :default_hours, :email, :location_id, :employee_role_id, :agency, :active, :include_saturday_as_workday, :employment_end_date)
     end
 end

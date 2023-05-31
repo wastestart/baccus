@@ -55,7 +55,7 @@ class EmployeesTest < ActionDispatch::IntegrationTest
 
     edit_employee_path(@employee)
 
-    patch employee_path(@employee), params: { employee: {contract_holiday_days: 32, work_no: "0288248284", employment_end_date: Time.zone.today, default_hours: 7.5, include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
+    patch employee_path(@employee), params: { employee: {monthly_bonus: 129.44, contract_holiday_days: 32, work_no: "0288248284", employment_end_date: Time.zone.today, default_hours: 7.5, include_saturday_as_workday: !@employee.include_saturday_as_workday, active: !@employee.active, agency: !@employee.agency, email: "new@example.com", employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: "new mobile", payroll_no: "new payroll", tel_no: "new tel" } }
     
     assert_redirected_to employee_path(@employee)
     
@@ -72,5 +72,6 @@ class EmployeesTest < ActionDispatch::IntegrationTest
     assert_equal 7.5, @employee.default_hours
     assert_equal Time.zone.today, @employee.employment_end_date
     assert_equal 32, @employee.contract_holiday_days
+    assert_equal 129.44, @employee.monthly_bonus
   end
 end
