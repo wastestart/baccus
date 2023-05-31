@@ -43,6 +43,10 @@ class Employee < ApplicationRecord
     EntitlementPeriod.where.not(id: employee_entitlement_periods.pluck(:entitlement_period_id))
   end
 
+  def current_employee_entitlement_period
+    employee_entitlement_periods.includes(:entitlement_period).order("entitlement_periods.start_date DESC").first
+  end
+
   def create_entitlement_period(entitlement_period_id)
     EmployeeEntitlementPeriod.find_or_create_by(employee_id: id, entitlement_period_id: entitlement_period_id) do |eep|
       eep.contract_holiday_days = contract_holiday_days
