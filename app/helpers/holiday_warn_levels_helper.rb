@@ -1,0 +1,2 @@
+module HolidayWarnLevelsHelper
+end

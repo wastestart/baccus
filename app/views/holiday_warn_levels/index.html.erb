@@ -1,0 +1,56 @@
+<%= render(IndexContainerComponent.new(title: "Holiday Warn Levels", new_path: new_holiday_warn_level_path, sub_title: "Set up warn levels per location and roles to be checked when booking staff holidays.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "holiday_warn_levels", placeholder: "dates", query: @query, search_field_name: nil, active_filter: true %>
+  <% end %>
+  <%= turbo_frame_tag "holiday_warn_levels" do %>
+    <%= render Tables::TableComponent.new do |table| %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :location_name, "Location") %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_role_description, "Role") %>
+      <% end %>     
+      <% table.with_header  do %>
+        <% sort_link(@query, :warn_level) %>
+      <% end %>      
+      <% table.with_header do %>
+        <% sort_link(@query, :stop_level) %>
+      <% end %>   
+      <% table.with_header  do %>
+        <% sort_link(@query, :overridable) %>
+      <% end %>    
+      <% table.with_header  do %>
+        <% sort_link(@query, :active) %>
+      <% end %>                    
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @holiday_warn_levels.each do |holiday_warn_level| %>
+        <% table.with_row do |row| %>
+          <% row.with_cell primary: true do %>
+            <%= link_to holiday_warn_level.location.name, edit_holiday_warn_level_path(holiday_warn_level), class: "block" %>
+          <% end %>
+          <% row.with_cell small_visible: true do %>
+            <%= link_to holiday_warn_level.employee_role.description, edit_holiday_warn_level_path(holiday_warn_level), class: "block" %>
+          <% end %>          
+         <% row.with_cell do %>
+            <%= link_to holiday_warn_level.warn_level, edit_holiday_warn_level_path(holiday_warn_level) %>  
+          <% end %>    
+         <% row.with_cell do %>
+            <%= link_to holiday_warn_level.stop_level, edit_holiday_warn_level_path(holiday_warn_level) %>  
+          <% end %>      
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(holiday_warn_level.overridable) %>
+          <% end %>                 
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(holiday_warn_level.active) %>
+          <% end %>                                          
+          <% row.with_cell align: :right do %>
+            <%= render LinkComponent.new("Edit", edit_holiday_warn_level_path(holiday_warn_level), data: { turbo_frame: :_top }) %>
+          <% end %>
+        <% end %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "holiday_warn_levels", pagy: @pagy) %>
+  <% end %>  
+<% end %>
