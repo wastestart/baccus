@@ -1,0 +1,7 @@
+<div class="relative pt-1">
+  <div class="overflow-hidden h-3 mb-4 text-xs flex rounded bg-gray-200">
+    <div title="Days Used" style="<%= done_width %>" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-green-500"><p> <%= number_with_precision(@done_days, precision: 2, strip_insignificant_zeros: true) %></div>
+    <div title="Days Booked" style="<%= booked_width %>" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-blue-500"><%=  number_with_precision(@booked_days, precision: 2, strip_insignificant_zeros: true) %></div>
+    <div title="Days Remaining"  style="<%= remaining_width %>" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-gray-200"><%=  number_with_precision(@remaining_days, precision: 2, strip_insignificant_zeros: true) %></div>
+  </div>
+</div>

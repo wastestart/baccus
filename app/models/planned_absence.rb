@@ -32,18 +32,7 @@ class PlannedAbsence < ApplicationRecord
     entitlement_periods
   end
 
-  def used_days_between(between_period_start_date, between_period_end_date)
-    period_start_date = [self.start_date, between_period_start_date].max.to_date
-    period_end_date = [self.end_date, between_period_end_date].min.to_date
-
-    if self.active? && self.duty_type.holiday_entitlement?
-      ((period_start_date..period_end_date).count { |d| (1..self.employee.workdays_in_week).include?(d.wday) }) - half_days_in_absence_period(period_start_date, period_end_date)
-    else
-      0
-    end
-  end
-
-  private
+  protected
 
   def half_days_in_absence_period(period_start_date, period_end_date)
     return 0 unless self.start_half_day? || self.end_half_day? # if neither half day is true then no deduction
@@ -54,6 +43,8 @@ class PlannedAbsence < ApplicationRecord
     deduction_days += 0.5 if self.end_half_day? && period_end_date == self.end_date && period_end_date.wday <= self.employee.workdays_in_week  # if end half day is true and period end date is the same as the absence end date then it is a half day absence
     deduction_days
   end
+
+  private
 
   def end_after_start
     return if end_date.blank? || start_date.blank?

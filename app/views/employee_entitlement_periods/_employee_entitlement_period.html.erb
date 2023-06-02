@@ -30,3 +30,10 @@
       <%= render LinkComponent.new("Edit", edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }) %>
     <% end %>
   <% end %>
+  <% table.with_row toggable: true, row_id: dom_id(employee_entitlement_period) do |row| %>
+    <% row.with_cell tight: true do %>
+    <% end %>         
+    <% row.with_cell tight: true, col_span: 5 do %>
+      <%= render Holidays::EntitlementUsageBarComponent.new(employee_entitlement_period) %>
+    <% end %>     
+  <% end %>
