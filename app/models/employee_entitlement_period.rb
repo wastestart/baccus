@@ -23,6 +23,10 @@ class EmployeeEntitlementPeriod < ApplicationRecord
     update(used_days: 0)
   end
 
+  def holidays
+    employee.holidays.active.where('start_date BETWEEN ? AND ? OR end_date BETWEEN ? AND ?', entitlement_period.start_date, entitlement_period.end_date, entitlement_period.start_date, entitlement_period.end_date).order(start_date: :desc)
+  end
+  
   private 
 
   def set_annual_holiday_entitlement

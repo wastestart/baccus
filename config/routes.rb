@@ -46,13 +46,14 @@ Rails.application.routes.draw do
     resources :tabs, only: [:index], controller: "employees/tabs"
     resources :details, only: [:index], controller: "employees/details"
     resources :time_log_entries, only: [:index, :edit, :update]
-    resources :holidays, only: [:index], controller: "employees/holidays"
+    resources :entitlements, only: [:index], controller: "employees/entitlements"
+    resources :holidays, only: [:new, :edit, :create, :update], controller: "employees/holidays"
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create, :destroy]
     resources :employee_entitlement_periods, only: [:index, :edit, :create, :update], controller: "employee_entitlement_periods"
   end
-  get 'employee_entitlements/:employee_id', to: 'employees/holidays#edit', as: 'edit_employee_entitlement'
-  patch 'employee_entitlements/:employee_id', to: 'employees/holidays#update', as: 'employee_entitlement'
+  get 'employee_entitlements/:employee_id', to: 'employees/entitlements#edit', as: 'edit_employee_entitlement'
+  patch 'employee_entitlements/:employee_id', to: 'employees/entitlements#update', as: 'employee_entitlement'
   
   resources :planned_absences, except: [:destroy, :show] do
     resources :planned_absence_exceptions, only: [:index]

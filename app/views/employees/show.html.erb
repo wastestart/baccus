@@ -1,3 +1,4 @@
+
 <% payroll = @employee.payroll_no.present? ? "(#{@employee.payroll_no})" : "" %>
 <% inactive = @employee.active ? "" : " - Inactive" %>
 <%= render(ShowContainerComponent.new(title: "#{@employee.name} #{payroll}", back_path: {title: "Employees", path: @back_path}, additional_title: inactive)) do %>

@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   SCHEDULE_ABSENCE_TOGGLE = "schedule_absence_toggle"
+
   has_paper_trail
   # Keep track of ransack search parameters to reset after edit for example
   kredis_hash :index_settings

@@ -1,0 +1,32 @@
+  <% table.with_row toggable: true, row_id: dom_id(employee_entitlement_period) do |row| %>
+    <% row.with_cell tight: true do %>
+      <%= render Tables::CellToggleRowButtonComponent.new(toggle_id: dom_id(employee_entitlement_period), cache: true) %>
+    <% end %>             
+    <% row.with_cell primary: true do %>
+      <%= link_to employee_entitlement_period.entitlement_period.start_date.strftime("%d/%m/%Y"), edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }, class: "block" %>
+    <% end %>
+    <% row.with_cell primary: true do %>
+      <%= link_to employee_entitlement_period.entitlement_period.end_date.strftime("%d/%m/%Y"), edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }, class: "block" %>
+    <% end %>          
+    <% row.with_cell  do %>
+      <%= number_with_precision(employee_entitlement_period.annual_holiday_entitlement.to_d, precision: 2, strip_insignificant_zeros: true) %>
+    <% end %>
+    <% row.with_cell  do %>
+      <%= number_with_precision(employee_entitlement_period.used_days.to_d, precision: 2, strip_insignificant_zeros: true)  %>
+    <% end %>   
+    <% row.with_cell primary: true  do %>
+      <%= number_with_precision(employee_entitlement_period.remaining_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+    <% end %>             
+    <% row.with_cell small_visible: false do %>
+      <%= number_with_precision(employee_entitlement_period.contract_holiday_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+    <% end %>          
+    <% row.with_cell small_visible: false do %>
+      <%= number_with_precision(employee_entitlement_period.extra_days.to_d, precision: 2, strip_insignificant_zeros: true) %>
+    <% end %>             
+    <% row.with_cell small_visible: false do %>
+      <%= number_with_precision(employee_entitlement_period.carried_forward.to_d, precision: 2, strip_insignificant_zeros: true) %>
+    <% end %>                         
+    <% row.with_cell align: :right do %>
+      <%= render LinkComponent.new("Edit", edit_employee_employee_entitlement_period_path(employee_entitlement_period.employee, employee_entitlement_period.id), data: { action: "click->modal#open", turbo_stream: "" }) %>
+    <% end %>
+  <% end %>
