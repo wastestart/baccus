@@ -98,7 +98,8 @@
             <%= c.with_menu_group_item(title: "Duties", path: duty_types_path) %>    
             <% if Flipper.enabled?(:holiday_functionality, current_user) %>
               <%= c.with_menu_group_item(title: "Entitlement Periods", path: entitlement_periods_path) %>                   
-              <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>                   
+              <%= c.with_menu_group_item(title: "Entitlement Reasons", path: extra_holiday_entitlement_reasons_path) %>           
+              <%= c.with_menu_group_item(title: "Holiday Warn Levels", path: holiday_warn_levels_path) %>                          
             <% end %>
             <%= c.with_menu_group_item(title: "Locations", path: locations_path) %>
             <%= c.with_menu_group_item(title: "Plan Modify Reasons", path: plan_modification_reasons_path) %>         

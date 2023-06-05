@@ -1,42 +1,6 @@
-<%= turbo_frame_tag "#{dom_id(@employee)}_holidays" do %>
-<div class="overflow-hidden bg-white shadow sm:rounded-lg">
-  <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2 bg-gray-100">
-    <div>
-      <h3 class="text-lg font-medium leading-6 text-gray-900">Annual Entitlements</h3>
-      <p class="mt-1 max-w-2xl text-sm text-gray-500">Employees entitlement per year latest year is at the top.</p>
-    </div> 
-    <div class="grid justify-items-center mt-5">
-      <% if @employee.available_entitlement_periods.length > 0 %>
-        <%= render "actions", employee: @employee %>
-      <% end %>
-    </div>    
-  </div>
-  <div class="border-t border-gray-200 relative overflow-hidden rounded-b-lg bg-white px-4 pb-2 pt-5 shadow sm:px-6 sm:pt-6">
-    <% if  @employee.current_employee_entitlement_period.present? %>
-      <dt>
-        <div class="absolute rounded-md bg-green-500 p-3">
-          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6 text-white">
-            <path fill-rule="evenodd" d="M1.5 6.375c0-1.036.84-1.875 1.875-1.875h17.25c1.035 0 1.875.84 1.875 1.875v3.026a.75.75 0 01-.375.65 2.249 2.249 0 000 3.898.75.75 0 01.375.65v3.026c0 1.035-.84 1.875-1.875 1.875H3.375A1.875 1.875 0 011.5 17.625v-3.026a.75.75 0 01.374-.65 2.249 2.249 0 000-3.898.75.75 0 01-.374-.65V6.375zm15-1.125a.75.75 0 01.75.75v.75a.75.75 0 01-1.5 0V6a.75.75 0 01.75-.75zm.75 4.5a.75.75 0 00-1.5 0v.75a.75.75 0 001.5 0v-.75zm-.75 3a.75.75 0 01.75.75v.75a.75.75 0 01-1.5 0v-.75a.75.75 0 01.75-.75zm.75 4.5a.75.75 0 00-1.5 0V18a.75.75 0 001.5 0v-.75zM6 12a.75.75 0 01.75-.75H12a.75.75 0 010 1.5H6.75A.75.75 0 016 12zm.75 2.25a.75.75 0 000 1.5h3a.75.75 0 000-1.5h-3z" clip-rule="evenodd" />
-          </svg>
-        </div>
-        <p class="ml-16 truncate text-sm font-medium text-gray-500">Remaining Days for <%= @employee.current_employee_entitlement_period.entitlement_period.start_date.strftime("%Y")%></p>
-      </dt>
-      <dd class="ml-16 flex items-baseline pb-6 sm:pb-7">
-        <p class="text-2xl font-semibold text-gray-900"><%= number_with_precision(@employee.current_employee_entitlement_period.remaining_days , precision: 2, strip_insignificant_zeros: true) || "N/A"  %></p>
-        <% if @employee.current_employee_entitlement_period.annual_holiday_entitlement > 0%>
-          <span class="ml-2 text-sm font-medium text-gray-500">from an annual entitlement of <%= number_with_precision(@employee.current_employee_entitlement_period.annual_holiday_entitlement.to_d, precision: 2, strip_insignificant_zeros: true) %>.</span>
-        <% end %>
-      </dd>
-    <% end %>
 
-    <h3 class="text-base font-medium text-gray-500">Entitlement Periods</h3>
-    <div>
-      <%= turbo_frame_tag "#{dom_id(@employee)}_employee_entitlement_periods", src: employee_employee_entitlement_periods_path(@employee), loading: :lazy do %>
-        Loading...
-      <% end %>
-    </div>
-  </div>
-</div>
+<%= turbo_frame_tag "#{dom_id(@employee)}_holidays" do %>
+<%= render "employee_annual_entitlements", employee: @employee %>
 
 <div class="mt-8 overflow-hidden bg-white shadow sm:rounded-t-lg">
   <div class="px-4 py-2 sm:px-6 grid sm:grid-cols-2 bg-gray-100">

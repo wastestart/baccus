@@ -2,9 +2,10 @@ class Employee < ApplicationRecord
   has_paper_trail
   belongs_to :location, optional: true
   belongs_to :employee_role, optional: true
-  has_many :planned_absences, dependent: :destroy
-  has_many :adjustments, dependent: :destroy
-  has_many :time_log_entries, dependent: :destroy
+  has_many :planned_absences, dependent: :restrict_with_error
+  has_many :holidays, dependent: :restrict_with_error
+  has_many :adjustments, dependent: :restrict_with_error
+  has_many :time_log_entries, dependent: :restrict_with_error
   has_many :employee_extra_entitlements, dependent: :destroy
   has_many :employee_entitlement_periods, dependent: :destroy
   accepts_nested_attributes_for :employee_extra_entitlements, allow_destroy: true

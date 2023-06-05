@@ -4,6 +4,6 @@ class CalculateEmployeeEntitlementUsedDaysJob < ApplicationJob
 
   def perform(employee_id)
     employee = Employee.find(employee_id)
-    employee.calculate_entitlement_period_used_days
+    employee.calculate_entitlement_period_used_days    
   end
 end

@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Create a new holiday" %>
+<%= turbo_stream.update "modal-body", partial: "employees/holidays/form", locals: { holiday: @holiday, employee: @employee } %>

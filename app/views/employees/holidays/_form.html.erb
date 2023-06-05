@@ -1,52 +1,61 @@
-
-<%= form_with(model: employee, url: employee_entitlement_path, id: "employee-holiday-form", autocomplete: "off") do |form| %>
-  <%= render Forms::ErrorMessageComponent.new(employee) %>
-  <div class="space-y-6 bg-white max-w-2xl px-4 py-2">
-    <div class="grid grid-cols-5 gap-4">    
-      <div class="col-span-2">
-        <%= render Forms::FieldComponent.new(form, :contract_holiday_days) do |field| %>
-          <% field.with_input_currency(autofocus: true) %>
-        <% end %>        
-      </div>                                 
-    </div>
-    <div data-controller="nested-form" class="nested">
-      <template data-nested-form-target="template" >
-        <%= form.fields_for :employee_extra_entitlements, EmployeeExtraEntitlement.new, child_index: 'NEW_RECORD' do |employee_extra_entitlement| %>
-          <%= render "employee_extra_entitlement_fields", form: employee_extra_entitlement %>
-        <% end %>
-      </template>      
-      <div class="border-t border-gray-300 grid grid-cols-7 gap-1 py-2">
-        <div class="col-span-2">
-          <h1 class="pt-2 text-base leading-6 font-medium text-gray-900">Extra Entitlements</h1>
-        </div>     
-      </div>
-      <div class="grid grid-cols-7 gap-1 pt-2" data-nested-form-target="header">
-        <div class="col-span-2">
-          <%= render Forms::LabelComponent.new(title: "Reason") %>
+<%= form_with(model: [employee, holiday], id: "holiday-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(holiday) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2" data-controller="holiday-conflicts" data-holiday-conflicts-employee-value=<%= form.object.employee_id %>>
+    <div>
+      <div class="grid grid-cols-3 gap-4 mb-2">         
+        <div>
+          <%= render Forms::LabelComponent.new(title: "Employee") %>
+          <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: false}, {disabled: true, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
         </div>
         <div>
-          <%= render Forms::LabelComponent.new(title: "Days") %>
-        </div>
-        <div class="col-span-3">
-          <%= render Forms::LabelComponent.new(title: "Notes") %>
-        </div>
+          <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>
+            <% field.with_input_select(options: holiday_duty_types_for_select(form.object.duty_type_id), include_blank: true, required: true) %>
+          <% end %>
+        </div>  
+        <div class="row-span-2">
+          <%= render Forms::FieldComponent.new(form, :notes, label: "Notes") do |field| %>
+            <% field.with_input_text_area rows: 4 %>
+          <% end %>          
+        </div>       
+        <div>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "start", action: "change->holiday-conflicts#refreshConflicts"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :start_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>
+        </div>  
+        <div>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date" ) do |field| %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "end", action: "change->holiday-conflicts#refreshConflicts"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :end_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>              
+        </div> 
+        <div>
+        </div>          
+        <div data-holiday-conflicts-target="conflict" class="col-span-3" >
+          <h1>4</h1>
+        </div>                                                  
       </div>
-      <%= form.fields_for :employee_extra_entitlements do |employee_extra_entitlement| %>
-        <%= render "employee_extra_entitlement_fields", form: employee_extra_entitlement %>
-      <% end %>
-      <div class="grid grid-cols-7 gap-1 py-4">
-        <div class="col-span-6">
-        </div>     
-        <div class="col-span-1 flex items-center justify-end" data-nested-form-target="links">
-          <%= link_to "Add", "#", class: "justify-end rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->nested-form#add_association" } %>
-        </div>
-      </div>
-    </div>  
+    </div>
   </div>
-  <div class="bg-white py-3 flex justify-between max-w-lg  px-4 py-2">
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
     <div> 
       <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
-      <%= render Forms::ButtonCancelComponent.new(employee_path(employee, params: {tab: "holidays"})) %>         
+      <%= render Forms::ButtonCloseModalComponent.new %> 
     </div>
+    <div class=" text-right">
+      <%= render Forms::CheckboxInputComponent.new(form, :active) %>
+    </div>    
   </div>    
 <% end %>

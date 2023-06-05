@@ -32,6 +32,11 @@ module SelectHelper
     FrequencyType.where(active: true).order(:weeks).map { |frequency_type| [frequency_type.description, frequency_type.id] }
   end
 
+
+  def holiday_duty_types_for_select(selected = nil)
+    DutyType.where(active: true, holiday_entitlement: true).or(DutyType.where(id: selected, holiday_entitlement: true)).order(:description).map { |duty_type| [duty_type.description, duty_type.id] }
+  end
+
   def locations_for_select(selected = nil)
     Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
   end

@@ -1,6 +1,6 @@
 require "test_helper"
 
-class Employees::HolidaysControllerTest < ActionDispatch::IntegrationTest
+class Employees::EntitlementsControllerTest < ActionDispatch::IntegrationTest
 
   def setup
     @employee = employees(:one)
@@ -9,12 +9,12 @@ class Employees::HolidaysControllerTest < ActionDispatch::IntegrationTest
 
   test "should get index" do
     sign_in @sarah
-    get employee_holidays_path(@employee)
+    get employee_entitlements_path(@employee)
     assert_response :success
   end
 
   test "should not get index" do
-    get employee_holidays_path(@employee)
+    get employee_entitlements_path(@employee)
     assert_redirected_to new_user_session_path
   end  
 

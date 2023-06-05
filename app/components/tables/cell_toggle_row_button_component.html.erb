@@ -1,16 +1,16 @@
 
   <div class="w-4">
-    <button data-action="click->row-toggle#toggle">
-      <div id="<%= toggle_show_id %>">
+    <%= button_to toggle_button_path, data: {"turbo-method": "post", action: "click->row-toggle#toggle"} do %>
+      <div id="<%= toggle_show_id %>" class=<%= initial_show_state %>>
         <svg  class="text-gray-500 h-5 w-5 flex-shrink-0 transform transition-colors duration-150 ease-in-out group-hover:text-gray-400" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M6 6L14 10L6 14V6Z" fill="currentColor" />
         </svg>
       </div>
-      <div id="<%= toggle_hide_id %>" class="hidden">
+      <div id="<%= toggle_hide_id %>" class=<%= initial_hide_state %>>
         <svg class="text-gray-500 rotate-90 h-5 w-5 flex-shrink-0 transform transition-colors duration-150 ease-in-out group-hover:text-gray-400" viewBox="0 0 20 20" aria-hidden="true">
           <path d="M6 6L14 10L6 14V6Z" fill="currentColor" />
         </svg>
       </div>
-    </button>
+    <% end %>
   </div>
 
