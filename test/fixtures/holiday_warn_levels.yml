@@ -4,7 +4,7 @@ one:
   location: one
   employee_role: one
   warn_level: 1
-  stop_level: 1
+  stop_level: 2
   overridable: false
 
 two:

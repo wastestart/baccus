@@ -73,6 +73,6 @@ class EmployeeEntitlementPeriodsTest < ApplicationSystemTestCase
     fill_in "Notes", with: "Test"
 
     click_on "Save"
-    assert_selector "td", text: "26.5", count: 2
+    assert_selector "td", text: "26.5", count: 3 # the annual entitlement, the remaining days and on the progress bar
   end
 end

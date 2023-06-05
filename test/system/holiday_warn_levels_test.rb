@@ -19,7 +19,7 @@ class HolidayWarnLevelsTest < ApplicationSystemTestCase
 
     select "MyString1", from: "Location"
     select "MyString1", from: "Role"
-    check "Overridable"
+    # check "Overridable" # not using this just now
     fill_in "Stop level", with: 10
     fill_in "Warn level", with: 5
     click_on "Save"
@@ -35,7 +35,7 @@ class HolidayWarnLevelsTest < ApplicationSystemTestCase
 
     click_on "Edit", match: :first
 
-    check "Overridable"
+    # check "Overridable" # not using this just now
     fill_in "Stop level", with: 3
     fill_in "Warn level", with: 1
     click_on "Save"

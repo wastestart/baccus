@@ -55,6 +55,8 @@ Rails.application.routes.draw do
   get 'employee_entitlements/:employee_id', to: 'employees/entitlements#edit', as: 'edit_employee_entitlement'
   patch 'employee_entitlements/:employee_id', to: 'employees/entitlements#update', as: 'employee_entitlement'
   
+  resources :holiday_conflicts, only: [:index]
+
   resources :planned_absences, except: [:destroy, :show] do
     resources :planned_absence_exceptions, only: [:index]
   end

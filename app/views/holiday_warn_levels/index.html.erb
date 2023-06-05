@@ -17,9 +17,6 @@
         <% sort_link(@query, :stop_level) %>
       <% end %>   
       <% table.with_header  do %>
-        <% sort_link(@query, :overridable) %>
-      <% end %>    
-      <% table.with_header  do %>
         <% sort_link(@query, :active) %>
       <% end %>                    
       <% table.with_header align: :right do %>
@@ -38,10 +35,7 @@
           <% end %>    
          <% row.with_cell do %>
             <%= link_to holiday_warn_level.stop_level, edit_holiday_warn_level_path(holiday_warn_level) %>  
-          <% end %>      
-          <% row.with_cell do %>
-            <%= render Tables::CheckboxCellComponent.new(holiday_warn_level.overridable) %>
-          <% end %>                 
+          <% end %>                  
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(holiday_warn_level.active) %>
           <% end %>                                          
