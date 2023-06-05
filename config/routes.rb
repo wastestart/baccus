@@ -120,4 +120,11 @@ Rails.application.routes.draw do
 
   # Audit Trail 
   resources :audit_versions, only: [:index, :show]
+
+  # bookings 
+
+  get 'bookings/index'
+  namespace :bookings do
+  end
+    
 end
