@@ -12,6 +12,7 @@ export default class extends Controller {
     // if (event.target.getAttribute('type') != 'checkbox') {
     //   event.preventDefault();
     // }
+    //console.log("toggle", this.openValue)
 
     this.openValue = !this.openValue
   }
@@ -29,6 +30,7 @@ export default class extends Controller {
   }
 
   openValueChanged() {
+    //console.log("openValueChanged", this.openValue)
     if (!this.toggleClass) { return }
 
     this.toggleableTargets.forEach(target => {
