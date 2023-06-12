@@ -25,9 +25,12 @@
       <% end %>        
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :created_at) %>
-      <% end %>   
+      <% end %>  
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :end_date) %>
+        <% sort_link(@query, :employment_start_date, "Start Date") %>
+      <% end %>        
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :employment_end_date, "End Date") %>
       <% end %>         
       <% table.with_header do |header| %>
         <% sort_link(@query, :agency) %>
@@ -62,8 +65,11 @@
             <%= link_to employee.work_no.to_s, employee_path(employee), class: "block" %>        
           <% end %>          
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.created_at.strftime("%d/%m/%Y"), employee_path(employee), class: "block" %>        
+            <%= link_to display_date(employee.created_at), employee_path(employee), class: "block" %>        
           <% end %>     
+          <% row.with_cell small_visible: false do %>
+            <%= link_to display_date(employee.employment_start_date), employee_path(employee), class: "block" %>        
+          <% end %>            
           <% row.with_cell small_visible: false do %>
             <%= link_to display_date(employee.employment_end_date), employee_path(employee), class: "block" %>        
           <% end %>          

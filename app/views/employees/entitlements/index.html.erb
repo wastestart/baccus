@@ -7,6 +7,7 @@
     <div>
       <h3 class="text-lg font-medium leading-6 text-gray-900">Contracted Holiday Entitlement</h3>
       <p class="mt-1 max-w-2xl text-sm text-gray-500">Employee contracted holiday entitlement, including the contracted extra days.</p>
+      <p class="text-sm leading-6 text-gray-700"> <%= "This employee has been employed for #{display_time_ago_days_years @employee.employment_start_date}." if @employee.employment_start_date.present? %> </p>
     </div> 
     <div class="grid justify-items-center mt-5">
       <%= render LinkComponent.new("Edit", edit_employee_entitlement_path(@employee), id: "edit_contract_entitlement", data: { action: "click->modal#open", turbo_stream: "" }) %>

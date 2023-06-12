@@ -1,4 +1,6 @@
 module ApplicationHelper
+  require 'dotiw'
+
   def default_input_css 
     "disabled:bg-gray-200 relative block appearance-none rounded-md w-full border border-gray-300 px-2 py-1 text-gray-900 placeholder-gray-500 focus:z-10 focus:border-indigo-500 focus:outline-none focus:ring-indigo-500 sm:text-sm"
   end
@@ -36,5 +38,10 @@ module ApplicationHelper
   # if want state to be reveresed of toggle_class (i.e. hidden if true)
   def reverse_toggle_class(key)
     current_user.get_toggle_setting(key) ? "hidden" : ""
-  end  
+  end
+
+  def display_time_ago_days_years(time)
+    return "" if time.nil?
+    distance_of_time_in_words(time, Time.zone.now, :only => [:years, :months])
+  end
 end
