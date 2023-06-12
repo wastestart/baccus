@@ -24,7 +24,7 @@ class HolidayConflictsControllerTest < ActionDispatch::IntegrationTest
 
     PlannedAbsence.create(employee_id: @employee_with_holidays.id, duty_type_id: @leave.id, start_date: "2021-01-01", end_date: "2021-01-01")
 
-    get holiday_conflicts_path(employee_id: @employee_with_holidays.id, start: "2021-01-01", end: "2021-12-31")
+    get holiday_conflicts_path(employee_id: @employee.id, start: "2021-01-01", end: "2021-12-31")
     assert_response :success
     doc = Nokogiri::HTML(response.body)
     h3_tag = doc.at('h3') # Retrieves the first <h3> tag in the HTML
@@ -32,7 +32,7 @@ class HolidayConflictsControllerTest < ActionDispatch::IntegrationTest
 
     PlannedAbsence.create(employee_id: @employee_with_holidays.id, duty_type_id: @leave.id, start_date: "2021-02-01", end_date: "2021-02-01")
 
-    get holiday_conflicts_path(employee_id: @employee_with_holidays.id, start: "2021-01-01", end: "2021-12-31")
+    get holiday_conflicts_path(employee_id: @employee.id, start: "2021-01-01", end: "2021-12-31")
     assert_response :success
     doc = Nokogiri::HTML(response.body)
     h3_tag = doc.at('h3') # Retrieves the first <h3> tag in the HTML

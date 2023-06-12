@@ -41,12 +41,12 @@
       </div>
       <div class="grid grid-cols-2 gap-1">
         <div>
-          <%= render Forms::FieldComponent.new(form, :default_hours) do |field| %>
+          <%= render Forms::FieldComponent.new(form, :default_hours, label: "Default Hours") do |field| %>
             <% field.with_input_currency %>
           <% end %>             
         </div>
         <div>
-          <%= render Forms::FieldComponent.new(form, :monthly_bonus) do |field| %>
+          <%= render Forms::FieldComponent.new(form, :monthly_bonus, label: "Monthly Bonus") do |field| %>
             <% field.with_input_currency %>
           <% end %>             
         </div>        
@@ -61,14 +61,21 @@
         <%= render Forms::CheckboxInputComponent.new(form, :include_saturday_as_workday) %>   
       </div>
       <div class="">
-        <%= render Forms::FieldComponent.new(form, :contract_holiday_days) do |field| %>
+        <%= render Forms::FieldComponent.new(form, :contract_holiday_days, label: "Contract Holiday Days") do |field| %>
           <% field.with_input_currency %>
         <% end %>        
       </div>   
-      <div class="">
-        <%= render Forms::FieldComponent.new(form, :employment_end_date, label: "Employment End Date") do |field| %>
-          <% field.with_input_date %>
-        <% end %>        
+      <div class="grid grid-cols-2 gap-1">
+        <div class="">
+          <%= render Forms::FieldComponent.new(form, :employment_start_date, label: "Employment Start") do |field| %>
+            <% field.with_input_date %>
+          <% end %>      
+        </div>
+        <div class="">    
+          <%= render Forms::FieldComponent.new(form, :employment_end_date, label: "Employment End") do |field| %>
+            <% field.with_input_date %>
+          <% end %>        
+        </div>
       </div>                                  
     </div>
   </div>
