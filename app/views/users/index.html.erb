@@ -18,7 +18,10 @@
       <% end %>     
       <% table.with_header do |header| %>
         <% sort_link(@query, :report_viewer) %>
-      <% end %>            
+      <% end %>   
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_only) %>
+      <% end %>               
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>          
@@ -36,15 +39,24 @@
           <% row.with_cell do %>
            <%= user.email %>      
           <% end %>
+          <% if user.employee_only? %>
+            <% row.with_cell small_visible: false, col_span: 3 do %>
+              <p class="italic text-gray-500 font-semibold">User has employee only access and cannot access the other modules.</p>
+            <% end %>
+          <% else %>
+            <% row.with_cell small_visible: false do %>
+              <%= render Tables::CheckboxCellComponent.new(user.admin) %>  
+            <% end %>      
+            <% row.with_cell small_visible: false do %>
+              <%= render Tables::CheckboxCellComponent.new(user.read_only) %>  
+            <% end %>    
+            <% row.with_cell small_visible: false do %>
+              <%= render Tables::CheckboxCellComponent.new(user.report_viewer) %>  
+            <% end %>          
+          <% end %> 
           <% row.with_cell small_visible: false do %>
-            <%= render Tables::CheckboxCellComponent.new(user.admin) %>  
-          <% end %>      
-          <% row.with_cell small_visible: false do %>
-            <%= render Tables::CheckboxCellComponent.new(user.read_only) %>  
-          <% end %>    
-          <% row.with_cell small_visible: false do %>
-            <%= render Tables::CheckboxCellComponent.new(user.report_viewer) %>  
-          <% end %>                       
+            <%= render Tables::CheckboxCellComponent.new(user.employee_only) %>  
+          <% end %>                        
           <% row.with_cell small_visible: false do %>
             <%= render Tables::CheckboxCellComponent.new(user.active) %>  
           <% end %>              
@@ -68,21 +80,28 @@
             
                 <div data-dropdown-target="menu" class="absolute right-0 z-50 mt-2 w-56 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
                   <div class="py-1" role="none">
-                    <% if user.admin? %>
-                      <%= link_to "Revoke admin status", user_path(user, params: {user: {admin: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
-                    <% else %> 
-                      <%= link_to "Make admin", user_path(user, params: {user: {admin: true, read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
-                    <% end %>
-                    <% if user.read_only? %>
-                      <%= link_to "Revoke read only status", user_path(user, params: {user: {read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
-                    <% else %> 
-                      <%= link_to "Make read only", user_path(user, params: {user: {admin: false, read_only: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% unless user.employee_only? %>   
+                      <% if user.admin? %>
+                        <%= link_to "Revoke admin status", user_path(user, params: {user: {admin: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% else %> 
+                        <%= link_to "Make admin", user_path(user, params: {user: {admin: true, read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% end %>
+                      <% if user.read_only? %>
+                        <%= link_to "Revoke read only status", user_path(user, params: {user: {read_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% else %> 
+                        <%= link_to "Make read only", user_path(user, params: {user: {admin: false, read_only: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% end %>  
+                      <% if user.report_viewer? %>
+                        <%= link_to "Revoke report viewer status", user_path(user, params: {user: {report_viewer: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% else %> 
+                        <%= link_to "Make report viewer", user_path(user, params: {user: {admin: false, report_viewer: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                      <% end %>   
                     <% end %>  
-                    <% if user.report_viewer? %>
-                      <%= link_to "Revoke report viewer status", user_path(user, params: {user: {report_viewer: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% if user.employee_only? %>      
+                      <%= link_to "Revoke employee only status", user_path(user, params: {user: {employee_only: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 
-                      <%= link_to "Make report viewer", user_path(user, params: {user: {admin: false, report_viewer: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
-                    <% end %>                                        
+                      <%= link_to "Make employee only", user_path(user, params: {user: {admin: false, employee_only: true }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
+                    <% end %>                                                      
                     <% if user.active? %>
                       <%= link_to "Disable account", user_path(user, params: {user: {active: false }}), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "PATCH"  %>
                     <% else %> 

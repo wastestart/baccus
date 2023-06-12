@@ -13,6 +13,8 @@ class User < ApplicationRecord
          :recoverable, :rememberable, :validatable, :trackable, :invitable
 
   has_person_name
+
+  before_save :set_access_based_on_employee_only
   
   #this method is called by devise to check for "active" state of the model
   def active_for_authentication?
@@ -29,5 +31,15 @@ class User < ApplicationRecord
   def update_toggle_setting(key)
     value = get_toggle_setting(key)
     page_toggles.update(key => !value)
+  end
+
+  private 
+
+  def set_access_based_on_employee_only
+    if employee_only?
+      self.admin = false
+      self.read_only = false
+      self.report_viewer = false
+    end
   end
 end

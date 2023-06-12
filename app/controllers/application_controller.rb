@@ -5,6 +5,7 @@ class ApplicationController < ActionController::Base
   before_action :configure_permitted_parameters, if: :devise_controller?
   before_action :authenticate_read_only_user!
   before_action :authenticate_report_viewer!
+  before_action :authenticate_employee_only!
   
   protected
 
@@ -12,6 +13,15 @@ class ApplicationController < ActionController::Base
     redirect_to root_path unless current_user.admin
   end
 
+  def authenticate_employee_only!  
+    return if current_user.nil?
+    return unless current_user.employee_only
+    return if request.fullpath.starts_with?("/booking")
+    return if request.fullpath == destroy_user_session_path
+
+    redirect_to bookings_path 
+  end 
+  
   def authenticate_read_only_user!
     return if current_user.nil?
     return unless current_user.read_only
