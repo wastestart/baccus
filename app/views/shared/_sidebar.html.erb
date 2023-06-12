@@ -55,6 +55,7 @@
           <%= c.with_menu_group_item(title: "List View", path: planned_absences_path, menu_active_path: "/planned_absences") %>   
           <% if Flipper.enabled?(:holiday_functionality, current_user) %>
             <%= c.with_menu_group_item(title: "Employee Entitlements", path: entitlement_period_employees_path, menu_active_path: "/entitlement_period_employees") %>          
+            <%= c.with_menu_group_item(title: "Holiday Requests", path: holiday_requests_path, menu_active_path: "/holiday_requests") %>                
           <% end %>
         <% end %>     
         

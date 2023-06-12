@@ -57,6 +57,8 @@ Rails.application.routes.draw do
   
   resources :holiday_conflicts, only: [:index]
 
+  resources :holiday_requests, except: [:destoy, :show]
+  
   resources :planned_absences, except: [:destroy, :show] do
     resources :planned_absence_exceptions, only: [:index]
   end

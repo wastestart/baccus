@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+
+pending:
+  id: 1
+  description: Pending
+  active: true
+
+approved:
+  id: 2
+  description: Approved
+  active: true
+
+declined:
+  id: 3
+  description: Declined
+  active: true

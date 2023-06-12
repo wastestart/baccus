@@ -28,6 +28,11 @@ PayrollGroup.find_or_create_by(id: 9, description: "Not Schedule", active: true)
 PayrollGroup.find_or_create_by(id: 10, description: "Rate * 1.5", active: true)
 PayrollGroup.find_or_create_by(id: 11, description: "Rate * 2", active: true)
 
+# Holiday Request Statuses
+HolidayRequestStatus.find_or_create_by(id: 1, description: "Pending", active: true)
+HolidayRequestStatus.find_or_create_by(id: 2, description: "Approved", active: true)
+HolidayRequestStatus.find_or_create_by(id: 3, description: "Declined", active: true)
+
 ## Reports
 
 Report.destroy_all

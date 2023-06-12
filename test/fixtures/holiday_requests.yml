@@ -1,0 +1,27 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  employee: one
+  duty_type: three
+  holiday_request_status_id: 2
+  start_date: 2023-06-12
+  end_date: 2023-06-12
+  start_half_day: false
+  end_half_day: false
+  employee_notes: MyString
+  supervisor_notes: MyString
+  declined_notes: MyString
+  planned_absence: one
+
+two:
+  employee: two
+  duty_type: three
+  holiday_request_status_id: 1
+  start_date: 2023-06-12
+  end_date: 2023-06-12
+  start_half_day: false
+  end_half_day: false
+  employee_notes: MyString
+  supervisor_notes: MyString
+  declined_notes: MyString
+  planned_absence: 

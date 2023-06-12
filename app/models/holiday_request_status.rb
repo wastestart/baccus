@@ -1,0 +1,2 @@
+class HolidayRequestStatus < ApplicationRecord
+end
