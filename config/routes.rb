@@ -48,6 +48,7 @@ Rails.application.routes.draw do
     resources :time_log_entries, only: [:index, :edit, :update]
     resources :entitlements, only: [:index], controller: "employees/entitlements"
     resources :holidays, only: [:new, :edit, :create, :update], controller: "employees/holidays"
+    resources :holiday_requests, only: [:index, :new, :edit, :create, :update], controller: "employees/holiday_requests"
     resources :planned_absences, only: [:index, :edit, :update, :new, :create]
     resources :adjustments, only: [:index, :edit, :update, :new, :create, :destroy]
     resources :employee_entitlement_periods, only: [:index, :edit, :create, :update], controller: "employee_entitlement_periods"
@@ -58,7 +59,7 @@ Rails.application.routes.draw do
   resources :holiday_conflicts, only: [:index]
 
   resources :holiday_requests, except: [:destoy, :show]
-  
+
   resources :planned_absences, except: [:destroy, :show] do
     resources :planned_absence_exceptions, only: [:index]
   end

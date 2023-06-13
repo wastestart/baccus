@@ -4,6 +4,7 @@ class Employee < ApplicationRecord
   belongs_to :employee_role, optional: true
   has_many :planned_absences, dependent: :restrict_with_error
   has_many :holidays, dependent: :restrict_with_error
+  has_many :holiday_requests, dependent: :restrict_with_error
   has_many :adjustments, dependent: :restrict_with_error
   has_many :time_log_entries, dependent: :restrict_with_error
   has_many :employee_extra_entitlements, dependent: :destroy

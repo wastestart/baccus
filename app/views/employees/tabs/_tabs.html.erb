@@ -21,6 +21,7 @@
         <% if Flipper.enabled?(:holiday_functionality, current_user) %>
           <% unless employee.agency? %>
             <%= link_to "Holiday Entitlement", employee_tabs_path(employee, params: {tab: "holidays"}), class: detail_tab_class(tab == "holidays") %>
+            <%= link_to "Holiday Requests", employee_tabs_path(employee, params: {tab: "requests"}), class: detail_tab_class(tab == "requests") %>            
           <% end %>
         <% end %>
         <%= link_to "Absences", employee_tabs_path(employee, params: {tab: "absences"}), class: detail_tab_class(tab == "absences") %>

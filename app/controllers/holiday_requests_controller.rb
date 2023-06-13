@@ -24,7 +24,7 @@ class HolidayRequestsController < ApplicationController
   # POST /holiday_requests or /holiday_requests.json
   def create
     @holiday_request = HolidayRequest.new(holiday_request_params)
-    @holiday_request.holiday_request_status_id = 1 # Pending
+    @holiday_request.holiday_request_status_id = HolidayRequestStatus::PENDING
 
     respond_to do |format|
       if @holiday_request.save

@@ -5,7 +5,7 @@ export default class extends Controller {
   static values = { employee: Number }
 
   connect() {
-    console.log("Hello, holiday conflicts!", this.employeeValue)
+    this.refreshConflicts()
   }
 
   refreshConflicts() {

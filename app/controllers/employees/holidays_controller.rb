@@ -1,7 +1,6 @@
 class Employees::HolidaysController < ApplicationController
   include EmployeeConcern
   before_action :authenticate_user!
-  before_action :authenticate_user!
   before_action :set_holiday, only: %i[ edit update ]
 
   # GET /holidays/new
