@@ -1,0 +1,60 @@
+<%= form_with(model: holiday_request, id: "holiday-request-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(holiday_request) %>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2" data-controller="holiday-conflicts" data-holiday-conflicts-employee-value=<%= form.object.employee_id %>>
+    <div>
+      <div class="grid grid-cols-2 gap-4 mb-2">         
+        <div>
+          <%= render Forms::LabelComponent.new(title: "Employee") %>
+          <%= form.select :employee_id, employees_for_select(form.object.employee_id), {include_blank: true}, {disabled: form.object.persisted?, style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: "", holiday_conflicts_target: "employee", action: "change->holiday-conflicts#refreshConflicts"}} %>      
+        </div>
+        <div>
+          <%= render Forms::FieldComponent.new(form, :duty_type_id, label: "Reason") do |field| %>
+            <% field.with_input_select(options: holiday_duty_types_for_select(form.object.duty_type_id), include_blank: true, required: true) %>
+          <% end %>
+        </div>      
+        <div>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "start", action: "change->holiday-conflicts#refreshConflicts"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :start_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>
+        </div>  
+        <div>
+          <div class="grid grid-cols-3 gap-1">
+            <div class="col-span-2" > 
+              <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date" ) do |field| %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "end", action: "change->holiday-conflicts#refreshConflicts"} %>
+              <% end %>
+            </div>
+            <div class="mt-6">
+              <%= render Forms::CheckboxInputComponent.new(form, :end_half_day, label: "Half Day", classes: "text-xs") %>
+            </div>
+          </div>              
+        </div> 
+        <div>
+          <%= render Forms::FieldComponent.new(form, :employee_notes, label: "Employee Notes") do |field| %>
+            <% field.with_input_text_area rows: 4 %>
+          <% end %>          
+        </div>    
+        <div>
+          <%= render Forms::FieldComponent.new(form, :supervisor_notes, label: "Supervisor Notes") do |field| %>
+            <% field.with_input_text_area rows: 4 %>
+          <% end %>          
+        </div>            
+        <div data-holiday-conflicts-target="conflict" class="col-span-2" >
+        </div>                                                  
+      </div>
+    </div>
+  </div>
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>  
+  </div>   
+<% end %>

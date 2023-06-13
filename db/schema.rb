@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_12_084529) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_12_100536) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -164,6 +164,33 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_12_084529) do
     t.boolean "active", default: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+  end
+
+  create_table "holiday_request_statuses", force: :cascade do |t|
+    t.string "description"
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "holiday_requests", force: :cascade do |t|
+    t.bigint "employee_id", null: false
+    t.bigint "duty_type_id", null: false
+    t.bigint "holiday_request_status_id", null: false
+    t.date "start_date"
+    t.date "end_date"
+    t.boolean "start_half_day", default: false
+    t.boolean "end_half_day", default: false
+    t.string "employee_notes"
+    t.string "supervisor_notes"
+    t.string "declined_notes"
+    t.bigint "planned_absence_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["duty_type_id"], name: "index_holiday_requests_on_duty_type_id"
+    t.index ["employee_id"], name: "index_holiday_requests_on_employee_id"
+    t.index ["holiday_request_status_id"], name: "index_holiday_requests_on_holiday_request_status_id"
+    t.index ["planned_absence_id"], name: "index_holiday_requests_on_planned_absence_id"
   end
 
   create_table "holiday_warn_levels", force: :cascade do |t|
@@ -553,6 +580,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_12_084529) do
   add_foreign_key "employee_extra_entitlements", "extra_holiday_entitlement_reasons"
   add_foreign_key "employees", "employee_roles"
   add_foreign_key "employees", "locations"
+  add_foreign_key "holiday_requests", "duty_types"
+  add_foreign_key "holiday_requests", "employees"
+  add_foreign_key "holiday_requests", "holiday_request_statuses"
+  add_foreign_key "holiday_requests", "planned_absences"
   add_foreign_key "holiday_warn_levels", "employee_roles"
   add_foreign_key "holiday_warn_levels", "locations"
   add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"

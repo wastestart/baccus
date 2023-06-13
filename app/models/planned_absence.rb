@@ -1,5 +1,5 @@
 class PlannedAbsence < ApplicationRecord
-  include Absence
+  include Absence, EndAfterStartValidator
   has_paper_trail
   belongs_to :employee
   belongs_to :duty_type
@@ -11,7 +11,7 @@ class PlannedAbsence < ApplicationRecord
 
   validates :start_date, presence: true
   validates :end_date, presence: true
-  validate :end_after_start
+
 
   # return array for this absence of all entitlement periods it covers and number of holiday days in each
   def holiday_days_per_entitlement_period
@@ -45,12 +45,6 @@ class PlannedAbsence < ApplicationRecord
   end
 
   private
-
-  def end_after_start
-    return if end_date.blank? || start_date.blank?
-
-    errors.add(:end_date, "must be after the start date") if end_date < start_date
-  end
 
   def check_and_create_plan_occurrence_exception(plan_occurrence)
     # Check if the plan occurrence is already covered by an exception

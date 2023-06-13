@@ -1,0 +1,48 @@
+
+<%= render(IndexContainerComponent.new(title: "Pending Holiday Requests", new_modal_path: new_holiday_request_path, sub_title: "These are pending holiday requests that have not been accepted or declined.")) do |c| %>
+  <% c.search_form do %>
+    <%= render "shared/ransack_search_form", frame: "holiday_requests", placeholder: "holiday requests by employee name", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, 
+                                             active_filter: false, location_filter: true, location_filter_override: "employee_location_id_eq"%>
+  <% end %>
+  <%= turbo_frame_tag "holiday_requests" do %>    
+    <%= render Tables::TableComponent.new do |table| %>   
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_last_name, "Employee") %>
+      <% end %>
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_location_name, "Location") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :duty_type_description, "Reason") %>
+      <% end %>      
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :start_date, "Start Date") %>
+      <% end %>    
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :start_half_day, "1/2") %>
+      <% end %>            
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :end_date, "End Date") %>
+      <% end %> 
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :end_half_day, "1/2") %>
+      <% end %>     
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :created_at) %>
+      <% end %>        
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :employee_notes) %>
+      <% end %>     
+      <% table.with_header do |header| %>
+        <% sort_link(@query, :supervisor_notes) %>
+      <% end %>                                           
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Actions</span>
+      <% end %>
+      <% @holiday_requests.each do |holiday_request| %>
+        <%= render "holiday_request", table: table, holiday_request: holiday_request %>
+      <% end %>
+    <% end %>
+    <%= render PagyPaginatorComponent.new(id: "holiday_requests", pagy: @pagy) %>
+  <% end %>  
+<% end %>
