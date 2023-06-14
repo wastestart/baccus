@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Approve this Request" %>
+<%= turbo_stream.update "modal-body", html: render(Holidays::RequestApprovalFormComponent.new(@holiday_request, @employee&.id)) %>

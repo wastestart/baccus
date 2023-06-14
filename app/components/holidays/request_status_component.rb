@@ -44,7 +44,7 @@ class Holidays::RequestStatusComponent < ApplicationComponent
     when pending_status
       "ring-yellow-600/20"
     when approved_status
-      "ring-yellow-gren/20"
+      "ring-green-600/20"
     when declined_status
       "ring-red-600/10"
     end

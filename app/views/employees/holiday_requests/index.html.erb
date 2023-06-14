@@ -1,3 +1,4 @@
+
 <%= turbo_frame_tag "#{dom_id(@employee || Employee.new)}_requests" do %>
   <%= render(IndexContainerComponent.new(title: "Holiday Requests", embedded_new_modal_path: new_employee_holiday_request_path(@employee), sub_title: "These are holiday requests by this employee including pending, approved and declined requests.", embedded: true)) do |c| %>
     <% c.embedded_search_form do %>
@@ -34,7 +35,10 @@
         <% end %>  
         <% table.with_header do |header| %>
           <% sort_link(@query, :declined_notes) %>
-        <% end %>                                                  
+        <% end %>     
+        <% table.with_header align: :center do %>
+          <span class="sr-only">Approval and Decline Buttons</span>
+        <% end %>                                                         
         <% table.with_header align: :right do %>
           <span class="sr-only">Actions</span>
         <% end %>

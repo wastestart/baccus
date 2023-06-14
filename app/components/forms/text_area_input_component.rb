@@ -3,14 +3,15 @@
 class Forms::TextAreaInputComponent < Forms::BaseComponent
   private attr_reader :cols, :rows
 
-  def initialize(form, field, cols: nil, rows: nil)
+  def initialize(form, field, cols: nil, rows: nil, required: false)
     super(form, field)
     @cols = cols
     @rows = rows
+    @required = required
   end
 
   def call
-    form.text_area(field, class: input_class, cols:, rows:)
+    form.text_area(field, class: input_class, cols:, rows:, required: @required)
   end
 
   private
