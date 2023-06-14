@@ -29,7 +29,10 @@
   <% end %>   
   <% row.with_cell small_visible: false do %>
     <%= link_to holiday_request.supervisor_notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-  <% end %>                                          
+  <% end %>    
+  <% row.with_cell align: :center do %>
+    <%= render Holidays::RequestApproveDeclineButtonsComponent.new(holiday_request)%>    
+  <% end %>                                
   <% row.with_cell align: :right do %>
     <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) %>
   <% end %>

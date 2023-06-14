@@ -4,33 +4,38 @@
     <%= render Holidays::RequestStatusComponent.new(holiday_request.holiday_request_status_id) %>
   <% end %>     
   <% row.with_cell small_visible: false do %>
-    <%= link_to holiday_request.duty_type.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+    <%= render ConditionalModalLinkComponent.new(holiday_request.duty_type.description, edit_path) %>        
   <% end %>
   <% row.with_cell small_visible: false do %>
-    <%= link_to display_date(holiday_request.start_date), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+    <%= render ConditionalModalLinkComponent.new(display_date(holiday_request.start_date), edit_path) %>        
   <% end %>      
   <% row.with_cell small_visible: false do %>
     <%= render Tables::CheckboxCellComponent.new(holiday_request.start_half_day) %>
   <% end %>                     
   <% row.with_cell small_visible: false do %>
-    <%= link_to display_date(holiday_request.end_date), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+    <%= render ConditionalModalLinkComponent.new(display_date(holiday_request.end_date), edit_path) %>           
   <% end %>  
   <% row.with_cell small_visible: false do %>
     <%= render Tables::CheckboxCellComponent.new(holiday_request.end_half_day) %>
   <% end %>                     
   <% row.with_cell small_visible: false do %>
-    <%= link_to display_date(holiday_request.created_at), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>           
+    <%= render ConditionalModalLinkComponent.new(display_date(holiday_request.created_at), edit_path) %>           
   <% end %>            
   <% row.with_cell small_visible: false do %>
-    <%= link_to holiday_request.employee_notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+    <%= render ConditionalModalLinkComponent.new(holiday_request.employee_notes.to_s.truncate(80), edit_path) %>        
   <% end %>   
   <% row.with_cell small_visible: false do %>
-    <%= link_to holiday_request.supervisor_notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
+    <%= render ConditionalModalLinkComponent.new(holiday_request.supervisor_notes.to_s.truncate(80), edit_path) %>        
   <% end %>       
   <% row.with_cell small_visible: false do %>
-    <%= link_to holiday_request.declined_notes.to_s.truncate(80), edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
-  <% end %>                                       
+    <%= render ConditionalModalLinkComponent.new(holiday_request.declined_notes.to_s.truncate(80), edit_path) %>        
+  <% end %>      
+  <% row.with_cell align: :center do %>
+    <% unless edit_path == "#" %>
+      <%= render Holidays::RequestApproveDeclineButtonsComponent.new(holiday_request, holiday_request.employee_id)%>    
+    <% end %>
+  <% end %>                                    
   <% row.with_cell align: :right do %>
-    <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) %>
+    <%= render LinkComponent.new("Edit", edit_path, data: { action: "click->modal#open", turbo_stream: "" }) unless edit_path == "#" %>
   <% end %>
 <% end %>

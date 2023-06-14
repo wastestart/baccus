@@ -12,4 +12,17 @@ class HolidayRequest < ApplicationRecord
 
   validates :start_date, presence: true
   validates :end_date, presence: true
+
+  def approve
+    ActiveRecord::Base.transaction do
+      planned_absence = PlannedAbsence.create!(employee_id: employee_id, start_date: start_date, end_date: end_date, duty_type_id: duty_type_id, start_half_day: start_half_day, end_half_day: end_half_day, notes: supervisor_notes)
+      update!(holiday_request_status_id: HolidayRequestStatus::APPROVED, planned_absence_id: planned_absence.id)
+    end
+
+    result = planned_absence.present? && planned_absence.persisted?
+  end
+
+  def decline(declined_notes)
+    update!(holiday_request_status_id: HolidayRequestStatus::DECLINED, declined_notes: declined_notes)
+  end
 end
