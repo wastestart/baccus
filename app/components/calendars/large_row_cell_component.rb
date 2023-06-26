@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 class Calendars::LargeRowCellComponent < ApplicationComponent
-  attr_reader :date, :display_month
+  attr_reader :date, :display_month, :header_text
 
-  def initialize(date:, display_month:)
+  def initialize(date:, display_month:, header_text: nil)
     @date = date
     @display_month = display_month
+    @header_text = header_text
   end
 
   def background_class
