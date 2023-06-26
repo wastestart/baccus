@@ -1,5 +1,5 @@
 class BaseCalendar
-  attr_accessor :first_day_of_month, :year, :month, :week_split, :location_id
+  attr_accessor :first_day_of_month, :year, :month, :week_split, :location_id, :public_holidays
 
   def initialize(year, month, location_id: nil)
     @year = year
@@ -7,6 +7,7 @@ class BaseCalendar
     @first_day_of_month = Date.new(year, month, 1)
     @week_split = weeks
     @location_id = location_id
+    @public_holidays = PublicHoliday.where("date >= ? AND date <= ?", first_date, last_date).where(active: true)
   end
 
   def first_date

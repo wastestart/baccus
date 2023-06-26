@@ -1,4 +1,9 @@
 <%= tag.div class: background_class do %>
-  <time datetime="<%= date %>" class="<%= date_class %>"><%= day %></time>
+  <span class="flex justify-between">
+    <span><time datetime="<%= date %>" class="<%= date_class %>"><%= day %></time></span>
+    <% unless header_text.blank? %>
+      <span class="justify-end inline-flex items-center rounded-md bg-pink-100 px-2 py-1 text-xs font-medium text-pink-700"> <%= header_text %> </span>   
+    <% end%>
+  </span>
   <%= content %>
 <% end %>

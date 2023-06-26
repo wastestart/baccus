@@ -4,7 +4,8 @@ class PlannedAbsencesTest < ApplicationSystemTestCase
   setup do
     @planned_absence = planned_absences(:one)
     @user = users(:bob)
-    sign_in @user    
+    sign_in @user
+    PublicHoliday.create(date: Time.zone.today, description: "Super Mario Day", active: true)    
   end
 
   test "visiting the index" do
@@ -36,6 +37,7 @@ class PlannedAbsencesTest < ApplicationSystemTestCase
 
   test "should create planned absence from calendar" do
     visit calendar_planned_absences_path
+    assert_selector "span", text: "Super Mario Day"
     click_on "New"
 
     select "Sick", from: "Reason"

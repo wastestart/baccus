@@ -3,7 +3,7 @@
 <div class="hidden w-full lg:grid lg:grid-cols-7 lg:gap-px">
 <% weeks.each do |week| %>
   <% week.each_with_index do |date, index| %>
-    <%= render Calendars::LargeRowCellComponent.new(date: date, display_month: display_month) do |cell| %>
+    <%= render Calendars::LargeRowCellComponent.new(date: date, display_month: display_month, header_text: public_holiday_text(date)) do |cell| %>
       <ol class="mt-2">
         <% if schedules.present? || plan_occurrences.present? %>
           <% schedule = schedules.select { |schedule| schedule.date == date }.first %>
