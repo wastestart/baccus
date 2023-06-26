@@ -13,6 +13,10 @@ class EmployeeEntitlementPeriod < ApplicationRecord
     annual_holiday_entitlement - used_days.to_d
   end
 
+  ransacker :remaining_days do |r|
+    Arel::Nodes::SqlLiteral.new("(COALESCE(employee_entitlement_periods.annual_holiday_entitlement, 0) - COALESCE(employee_entitlement_periods.used_days, 0))")
+  end
+
   def extra_days
     return 0 if annual_holiday_entitlement.nil? || contract_holiday_days.nil?
 

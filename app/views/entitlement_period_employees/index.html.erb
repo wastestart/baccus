@@ -18,7 +18,7 @@
         <% sort_link(@query, :used_days) %>
       <% end %>       
       <% table.with_header  do |header| %>
-        Remaining Days
+        <% sort_link(@query, :remaining_days) %>
       <% end %>      
       <% table.with_header do |header| %>
         <% sort_link(@query, :contract_holiday_days, "Contract Days") %>
