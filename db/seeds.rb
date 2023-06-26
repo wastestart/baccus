@@ -195,9 +195,9 @@ ReportParameter.find_or_create_by(report_id: 11, name: "location", label: "Locat
 
        
 ReportSection.find_or_create_by(id: 14, report_id: 11, subtitle: "Hours", position: 1,                    
-                                fields: "date,name,start_time,end_time,hours_worked,agreed_min_hours,week_total",
-                                headers: "Date, Employee, Start Time, End Time, Hours Worked, Agreed Min Hours, Week Total",
-                                widths: [100,100,100,110,110,110,110])                                  
+                                fields: "week_no,date,name,role,start_time,end_time,hours_worked,agreed_min_hours,week_total",
+                                headers: "Week No, Date, Employee, Role, Start Time, End Time, Hours Worked, Agreed Min Hours, Week Total",
+                                widths: [50, 100,100,100,110,110,110,110])                                  
 
 Report.find_or_create_by(id: 12, title: "Absences vs Adjustments", 
                          description: "Report absences where an adjustment is expected. By default it shows only absences where no adjustment, to see all absences select the 'All' parameter.", 

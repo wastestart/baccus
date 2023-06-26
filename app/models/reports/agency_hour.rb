@@ -1,6 +1,6 @@
 class Reports::AgencyHour
   include ActiveModel::Model
-  attr_accessor :employee_id, :name, :date, :start_time, :end_time, :hours_worked, :agreed_min_hours, :week_total
+  attr_accessor :employee_id, :name, :date, :start_time, :end_time, :hours_worked, :agreed_min_hours, :week_total, :week_no, :role
 
   def self.run(params)
     start_date = params[:report_parameters][:start_date].to_date
@@ -25,6 +25,8 @@ class Reports::AgencyHour
       rows << Reports::AgencyHour.new(employee_id: agency_hour.employee_id, 
                                       date: agency_hour.date.strftime("%d/%m/%Y"), 
                                       name: agency_hour.name,
+                                      role: agency_hour.role,
+                                      week_no: agency_hour.date.cweek,
                                       start_time: agency_hour.start_time.strftime("%H:%M:%S"),
                                       end_time: agency_hour.end_time.strftime("%H:%M:%S"),   
                                       hours_worked: agency_hour.hours_worked,

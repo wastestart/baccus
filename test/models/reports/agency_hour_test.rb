@@ -21,9 +21,12 @@ class AgencyHourTest < ActiveSupport::TestCase
     agency_hours = Reports::AgencyHour.run(params)
     assert_equal 8, agency_hours.count
 
+
     agency_hour = agency_hours.select {|agency_hour| agency_hour.employee_id == @employee_one.id && agency_hour.date == @this_month.strftime("%d/%m/%Y")}.first
     assert_nil agency_hour.week_total
     assert_nil agency_hour.agreed_min_hours
+    assert_equal 18, agency_hour.week_no
+    assert_equal "MyString1", agency_hour.role
 
     agency_hour = agency_hours.select {|agency_hour| agency_hour.employee_id == @employee_one.id && agency_hour.date == (@this_month + 2.days).strftime("%d/%m/%Y")}.first
     assert_equal 24, agency_hour.week_total
