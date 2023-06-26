@@ -8,6 +8,7 @@ class Reports::DailySchedule
     end_date = params[:report_parameters][:end_date].to_date
     route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
     schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :waste_type)
+    schedules = schedules.where(active: true)
     schedules = schedules.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
     schedules = schedules.where(route_type_id: route_type.id) if route_type.present?
     schedules = schedules.where("schedules.date >= ? AND schedules.date <= ?", start_date, end_date).order(:date, :position)

@@ -11,6 +11,7 @@ class Reports::WeeklySchedule
       query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :route_type, plan_occurrence: [plan: :waste_type]).where(date: date + i.days)
       query = query.where(location_id: location.id) if location.present?
       query = query.where(route_type_id: route_type.id) if route_type.present?
+      query = query.where(active: true)
       schedules << query.order(:position)
     end      
 
