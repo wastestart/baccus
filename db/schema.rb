@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_26_111710) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_26_132307) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -187,8 +187,10 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_111710) do
     t.bigint "planned_absence_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "handled_by_id"
     t.index ["duty_type_id"], name: "index_holiday_requests_on_duty_type_id"
     t.index ["employee_id"], name: "index_holiday_requests_on_employee_id"
+    t.index ["handled_by_id"], name: "index_holiday_requests_on_handled_by_id"
     t.index ["holiday_request_status_id"], name: "index_holiday_requests_on_holiday_request_status_id"
     t.index ["planned_absence_id"], name: "index_holiday_requests_on_planned_absence_id"
   end
@@ -584,6 +586,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_111710) do
   add_foreign_key "holiday_requests", "employees"
   add_foreign_key "holiday_requests", "holiday_request_statuses"
   add_foreign_key "holiday_requests", "planned_absences"
+  add_foreign_key "holiday_requests", "users", column: "handled_by_id"
   add_foreign_key "holiday_warn_levels", "employee_roles"
   add_foreign_key "holiday_warn_levels", "locations"
   add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"
