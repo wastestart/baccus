@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_12_100536) do
+ActiveRecord::Schema[7.0].define(version: 2023_06_26_111710) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -854,25 +854,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_12_100536) do
             WHERE ((duty_types_1.working = false) AND (duty_types_1.exclude_time_log_exception_report = false)))) AND (planned_absences.id IS NULL))
     ORDER BY employees.last_name, time_logs.date;
   SQL
-  create_view "agency_emplyoee_hours", sql_definition: <<-SQL
-      SELECT time_logs.date,
-      time_log_entries.employee_id,
-      min(time_log_entries.start_time) AS start_time,
-      max(time_log_entries.end_time) AS end_time,
-      sum(time_log_entries.hours_worked) AS hours_worked,
-          CASE
-              WHEN (sum(time_log_entries.hours_worked) < employees.default_hours) THEN employees.default_hours
-              ELSE NULL::numeric
-          END AS agreed_min_hours,
-      employees.first_name,
-      employees.last_name,
-      employees.location_id
-     FROM ((time_logs
-       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
-       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
-    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
-    GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id;
-  SQL
   create_view "absence_adjustments", sql_definition: <<-SQL
       SELECT gs.absence_date,
       planned_absences.employee_id,
@@ -1031,5 +1012,26 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_12_100536) do
        JOIN adjustments ON ((employees.id = adjustments.employee_id)))
     WHERE ((adjustments.amount <> (0)::numeric) AND ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= adjustments.date)))
     GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
+  SQL
+  create_view "agency_emplyoee_hours", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      time_log_entries.employee_id,
+      min(time_log_entries.start_time) AS start_time,
+      max(time_log_entries.end_time) AS end_time,
+      sum(time_log_entries.hours_worked) AS hours_worked,
+          CASE
+              WHEN (sum(time_log_entries.hours_worked) < employees.default_hours) THEN employees.default_hours
+              ELSE NULL::numeric
+          END AS agreed_min_hours,
+      employees.first_name,
+      employees.last_name,
+      employees.location_id,
+      employee_roles.description AS role
+     FROM (((time_logs
+       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
+       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       LEFT JOIN employee_roles ON ((time_log_entries.employee_role_id = employee_roles.id)))
+    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
+    GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id, employee_roles.description;
   SQL
 end
