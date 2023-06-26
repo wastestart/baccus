@@ -33,6 +33,7 @@ class HolidayRequestsDeclinesTest < ActionDispatch::IntegrationTest
     assert_equal @holiday_request.holiday_request_status_id, HolidayRequestStatus::DECLINED
     assert @holiday_request.planned_absence.nil?
     assert_equal @holiday_request.declined_notes, "Declined"
+    assert_equal @holiday_request.handled_by_id, @user.id
   end
 
   test "should decline holiday request from employee page" do
@@ -55,5 +56,6 @@ class HolidayRequestsDeclinesTest < ActionDispatch::IntegrationTest
     assert_equal @holiday_request.holiday_request_status_id, HolidayRequestStatus::DECLINED
     assert @holiday_request.planned_absence.nil?
     assert_equal @holiday_request.declined_notes, "Declined"
+    assert_equal @holiday_request.handled_by_id, @user.id
   end
 end

@@ -29,9 +29,11 @@
   <% end %>       
   <% row.with_cell small_visible: false do %>
     <%= render ConditionalModalLinkComponent.new(holiday_request.declined_notes.to_s.truncate(80), edit_path) %>        
-  <% end %>      
+  <% end %>   
   <% row.with_cell align: :center do %>
-    <% unless edit_path == "#" %>
+    <% if edit_path == "#" %>
+      <%= render Holidays::RequestApproveDeclineHandledByComponent.new(holiday_request)%>    
+    <% else %>
       <%= render Holidays::RequestApproveDeclineButtonsComponent.new(holiday_request, holiday_request.employee_id)%>    
     <% end %>
   <% end %>                                    
