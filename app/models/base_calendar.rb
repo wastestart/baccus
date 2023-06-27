@@ -24,11 +24,11 @@ class BaseCalendar
     [week_index, day_index]
   end
 
-  def earliest_year 
+  def earliest_year
     @earliest_year ||= Plan.minimum(:start_date)&.year || Time.zone.today.year
   end
 
-  private 
+  private
 
   def weeks
     return nil if first_day_of_month.nil?
@@ -42,25 +42,25 @@ class BaseCalendar
     last_day_of_prior_month = (first_day_of_month - 1.day)
     values_to_fill = weeks[0].count(nil)
     values_to_fill.times do |i|
-      weeks[0][i] = Date.new(last_day_of_prior_month.year,last_day_of_prior_month.month, last_day_of_prior_month.day - (values_to_fill) + (i + 1))
+      weeks[0][i] = Date.new(last_day_of_prior_month.year, last_day_of_prior_month.month, last_day_of_prior_month.day - values_to_fill + i + 1)
     end
 
     # fill last 2 weeks with next month dates
     first_day_of_next_month = (first_day_of_month + 1.month)
     second_to_last_week_values_to_fill = 7 - weeks[4].length
     second_to_last_week_values_to_fill.times do |i|
-      weeks[4] << Date.new(first_day_of_next_month.year,first_day_of_next_month.month, i+1)
+      weeks[4] << Date.new(first_day_of_next_month.year, first_day_of_next_month.month, i + 1)
     end
 
     last_week_values_to_fill = 7 - weeks[5].length
     last_week_values_to_fill.times do |i|
-      weeks[5] << Date.new(first_day_of_next_month.year,first_day_of_next_month.month, second_to_last_week_values_to_fill+ i+ 1)
+      weeks[5] << Date.new(first_day_of_next_month.year, first_day_of_next_month.month, second_to_last_week_values_to_fill + i + 1)
     end
 
     weeks
   end
 
-  def week_split_dates 
+  def week_split_dates
     week_split = first_day_of_month.week_split
     week_split.each_with_index do |week, week_index|
       week.each_with_index do |day, day_index|
@@ -69,6 +69,6 @@ class BaseCalendar
       end
     end
 
-    week_split 
+    week_split
   end
 end

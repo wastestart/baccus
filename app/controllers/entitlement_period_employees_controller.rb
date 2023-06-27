@@ -3,7 +3,7 @@ class EntitlementPeriodEmployeesController < ApplicationController
   before_action :authenticate_user!
 
   def index
-    query = EmployeeEntitlementPeriod.joins(:employee, :entitlement_period)
+    query = EmployeeEntitlementPeriod.eager_load(:entitlement_period, employee: [:location])
     entitlement_period_id = EntitlementPeriod.order(start_date: :desc).first.id
     @query, page = ransack_query(query, "employee_id desc", {entitlement_period_id_eq: entitlement_period_id})
 

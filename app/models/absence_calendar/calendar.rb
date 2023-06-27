@@ -42,7 +42,7 @@ class AbsenceCalendar::Calendar < BaseCalendar
         slot_found = row.slot_in_absence?(absence)
         break if slot_found
       end
-        
+
       next if slot_found
 
       week_absences << AbsenceCalendar::Row.new(target_week[0], target_week[6], absence)
@@ -52,7 +52,7 @@ class AbsenceCalendar::Calendar < BaseCalendar
   end
 
   def set_absences
-    query = PlannedAbsence.eager_load(:employee).where("start_date <= ? AND end_date >= ?", last_date, first_date).where(active: true)
+    query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ?", last_date, first_date).where(active: true)
     query = query.where("employees.location_id = ?", location_id) if location_id.present? && location_id != 0
     @absences = query.order(:start_date)
   end
