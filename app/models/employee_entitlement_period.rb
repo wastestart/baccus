@@ -28,10 +28,10 @@ class EmployeeEntitlementPeriod < ApplicationRecord
   end
 
   def holidays
-    employee.holidays.active.where('start_date BETWEEN ? AND ? OR end_date BETWEEN ? AND ?', entitlement_period.start_date, entitlement_period.end_date, entitlement_period.start_date, entitlement_period.end_date).order(start_date: :desc)
+    employee.holidays.active.where("start_date BETWEEN ? AND ? OR end_date BETWEEN ? AND ?", entitlement_period.start_date, entitlement_period.end_date, entitlement_period.start_date, entitlement_period.end_date).order(start_date: :desc)
   end
-  
-  private 
+
+  private
 
   def set_annual_holiday_entitlement
     self.annual_holiday_entitlement = carried_forward.to_d + contract_holiday_days.to_d + employee_entitlement_period_extras.select { |ex| ex._destroy == false }.sum(&:days).to_d

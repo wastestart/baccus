@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Update Employee Entitlement Period Records" %>
+<%= turbo_stream.update "modal-body", html: render(Holidays::UpdateEntitlementPeriodCarryOverEmployeesFormComponent.new(@entitlement_period)) %>

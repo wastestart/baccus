@@ -1,0 +1,29 @@
+<%= form_with(model: entitlement_period, url: build_entitlement_period_carry_over_employee_path(entitlement_period), id: "entitlement-period-build-form", autocomplete: "off") do |form| %>
+  <div class="relative transform overflow-hidden bg-white px-4 pb-4 text-left transition-all w-full sm:p-6">
+    <div>
+      <div class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
+        <svg class="h-6 w-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+        </svg>
+      </div>
+      <div class="mt-3 text-center">
+        <% if entitlement_period.previous_entitlement_period.nil? %>
+          <div>
+            <p class="text-lg font-semibold text-gray-900">Entitlement Period <%=  entitlement_period.description %> does not have a previous entitlement period. </p>
+          </div>
+        <% else %>
+          <div>
+            <p class="text-lg font-semibold text-gray-900">Entitlement Period Being Updated <%=  entitlement_period.description %> </p>
+            <p class="text-sm text-gray-700">This will update the entitlement period carry forward amount based on the remaining days on the <%=  entitlement_period.previous_entitlement_period.description %> period.</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    <div class="mt-5 sm:mt-4 sm:flex sm:flex-row-reverse">
+      <% if entitlement_period.previous_entitlement_period.present? %>      
+        <%= render Forms::ButtonSubmitComponent.new(text: "Update", button_classes: "px-8 ml-3", id: "modal_approve_button") %>    
+      <% end %>
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>
+  </div>
+<% end %>

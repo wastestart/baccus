@@ -2,7 +2,7 @@ class EntitlementPeriodsController < ApplicationController
   include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
   before_action :authenticate_admin!
-  before_action :set_entitlement_period, only: %i[ edit update build ]
+  before_action :set_entitlement_period, only: %i[edit update build]
 
   # GET /entitlement_periods or /entitlement_periods.json
   def index
@@ -10,7 +10,7 @@ class EntitlementPeriodsController < ApplicationController
     @notice_from = notice
     @query, page = ransack_query(EntitlementPeriod, "start_date asc")
 
-    @pagy, @entitlement_periods = pagy(@query.result, page: page)   
+    @pagy, @entitlement_periods = pagy(@query.result, page: page)
   end
 
   # GET /entitlement_periods/new
@@ -56,13 +56,14 @@ class EntitlementPeriodsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_entitlement_period
-      @entitlement_period = EntitlementPeriod.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def entitlement_period_params
-      params.require(:entitlement_period).permit(:start_date, :end_date)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_entitlement_period
+    @entitlement_period = EntitlementPeriod.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def entitlement_period_params
+    params.require(:entitlement_period).permit(:start_date, :end_date)
+  end
 end
