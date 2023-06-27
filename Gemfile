@@ -56,6 +56,8 @@ group :development, :test do
   gem "debug", platforms: %i[ mri mingw x64_mingw ]
   gem "pry", "~> 0.13.1"
   gem "pry-remote", "~> 0.1.8"
+
+  gem "bullet"
 end
 
 group :development do
@@ -63,7 +65,7 @@ group :development do
   gem "web-console"
 
   # Add speed badges [https://github.com/MiniProfiler/rack-mini-profiler]
-  # gem "rack-mini-profiler"
+  gem "rack-mini-profiler"
 
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
@@ -92,6 +94,8 @@ gem "matrix", '~> 0.4.2'
 gem "name_of_person"
 gem "paper_trail"
 gem "pagy"
+gem "pghero"
+gem "pg_query", ">= 2"
 gem "prawn", "~> 2.4.0"
 gem "prawn-table", "~> 0.2"
 gem "ransack"

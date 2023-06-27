@@ -36,7 +36,7 @@ module ScheduleConcern
     double_booked_vehicles = double_booked_vehicles_by_date(selected_schedule.date)
     off_road_vehicles = off_road_vehicles_by_date(selected_schedule.date)
 
-    Rails.logger.info "[Application][Controller][Concern][Schedule]: double_booked_vehicles: #{double_booked_vehicles}, vehicle_schedules: #{vehicle_schedules.pluck(:id)}"
+    Rails.logger.debug "[Application][Controller][Concern][Schedule]: double_booked_vehicles: #{double_booked_vehicles}, vehicle_schedules: #{vehicle_schedules.pluck(:id)}"
 
     Turbo::StreamsChannel.broadcast_update_to(
       "schedule_#{selected_schedule.id}",

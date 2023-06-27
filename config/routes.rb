@@ -4,6 +4,7 @@ Rails.application.routes.draw do
   authenticate :user, lambda { |u| u.admin? } do
     mount Flipper::UI.app(Flipper) => "/flipper"
     mount Sidekiq::Web => "/sidekiq"
+    mount PgHero::Engine, at: "pghero"
   end
 
   devise_for :users, controllers: {sessions: "users/sessions", registrations: "users/registrations"}
