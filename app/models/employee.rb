@@ -30,7 +30,7 @@ class Employee < ApplicationRecord
   end
 
   def working_days_in_month(year, month)
-    (Date.new(year, month, 1)..Date.new(year, month, -1)).count { |d| (1..workdays_in_week).include?(d.wday) }
+    (Date.new(year, month, 1)..Date.new(year, month, -1)).count { |d| (1..workdays_in_week).cover?(d.wday) }
   end
 
   def time_records_completed_in_month?(year, month)
@@ -46,6 +46,9 @@ class Employee < ApplicationRecord
   end
 
   def current_employee_entitlement_period
+    current_employee_entitlement_period = employee_entitlement_periods.joins(:entitlement_period).where("entitlement_periods.start_date <= :date AND entitlement_periods.end_date >= :date", date: Time.zone.today).first
+    return current_employee_entitlement_period if current_employee_entitlement_period
+
     employee_entitlement_periods.includes(:entitlement_period).order("entitlement_periods.start_date DESC").first
   end
 
@@ -57,7 +60,7 @@ class Employee < ApplicationRecord
       employee_extra_entitlements.each do |eee|
         eep.employee_entitlement_period_extras.build(extra_holiday_entitlement_reason_id: eee.extra_holiday_entitlement_reason_id, days: eee.days, notes: eee.notes)
       end
-      
+
       previous_eep = EmployeeEntitlementPeriod.find_by(employee_id: id, entitlement_period_id: EntitlementPeriod.where("start_date < ?", eep.entitlement_period.start_date).order(start_date: :desc).first&.id)
       eep.carried_forward = previous_eep.remaining_days if previous_eep.present?
     end
@@ -84,13 +87,13 @@ class Employee < ApplicationRecord
     period_days.each do |pd|
       eep = employee_entitlement_periods.find_by(entitlement_period_id: pd[:entitlement_period_id])
       next unless eep.present?
-      
+
       eep.used_days = pd[:days]
       eep.save
     end
   end
 
-  private 
+  private
 
   def set_annual_holiday_entitlement
     self.annual_holiday_entitlement = contract_holiday_days.to_d + employee_extra_entitlements.select { |ex| ex._destroy == false }.sum(&:days).to_d

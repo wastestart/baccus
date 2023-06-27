@@ -13,7 +13,7 @@ module SelectHelper
   end
 
   def entitlement_periods_for_select
-    EntitlementPeriod.order(start_date: :desc).map { |period| ["#{period.start_date.strftime('%d/%m/%Y')} to #{period.end_date.strftime('%d/%m/%Y')}", period.id] }
+    EntitlementPeriod.order(start_date: :desc).map { |period| [period.description, period.id] }
   end  
 
   def employees_for_select(selected = nil)

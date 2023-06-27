@@ -24,7 +24,6 @@ class HolidayWarnLevelsTest < ApplicationSystemTestCase
     fill_in "Warn level", with: 5
     click_on "Save"
 
-
     assert_current_path holiday_warn_levels_path
   end
 

@@ -2,13 +2,13 @@ class ExtraHolidayEntitlementReasonsController < ApplicationController
   include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
   before_action :authenticate_admin!
-  before_action :set_extra_holiday_entitlement_reason, only: %i[ edit update ]
+  before_action :set_extra_holiday_entitlement_reason, only: %i[edit update]
 
   # GET /extra_holiday_entitlement_reasons or /extra_holiday_entitlement_reasons.json
   def index
     @query, page = ransack_query(ExtraHolidayEntitlementReason, "description asc", {active_eq: 1})
 
-    @pagy, @extra_holiday_entitlement_reasons = pagy(@query.result, page: page)    
+    @pagy, @extra_holiday_entitlement_reasons = pagy(@query.result, page: page)
   end
 
   # GET /extra_holiday_entitlement_reasons/new
@@ -49,13 +49,14 @@ class ExtraHolidayEntitlementReasonsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_extra_holiday_entitlement_reason
-      @extra_holiday_entitlement_reason = ExtraHolidayEntitlementReason.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def extra_holiday_entitlement_reason_params
-      params.require(:extra_holiday_entitlement_reason).permit(:description, :default_days, :active)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_extra_holiday_entitlement_reason
+    @extra_holiday_entitlement_reason = ExtraHolidayEntitlementReason.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def extra_holiday_entitlement_reason_params
+    params.require(:extra_holiday_entitlement_reason).permit(:description, :default_days, :active)
+  end
 end

@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 class Holidays::ConflictWarnComponent < ApplicationComponent
-  attr_reader :holidays, :warn_level
+  attr_reader :holidays, :warn_level, :holiday_entitlement_checks
 
-  def initialize(holidays, warn_level)
+  def initialize(holidays, warn_level, holiday_entitlement_checks)
     @holidays = holidays
     @warn_level = warn_level
+    @holiday_entitlement_checks = holiday_entitlement_checks
   end
 
   def bg_color
@@ -84,5 +85,43 @@ class Holidays::ConflictWarnComponent < ApplicationComponent
     else
       render Holidays::ConflictOkIconComponent.new 
     end
+  end
+
+  def holiday_entitlement_icon 
+    if holiday_entitlement_warning?
+      render Holidays::ConflictStopIconComponent.new 
+    else
+      render Holidays::ConflictNoIconComponent.new 
+    end
+  end
+
+  def holiday_entitlement_bg_color
+    if holiday_entitlement_warning?
+      "bg-red-50"
+    else 
+      "bg-blue-50"
+    end
+  end
+
+  def holiday_entitlement_text_header_color
+    if holiday_entitlement_warning?
+      "text-red-800"
+    else
+      "text-blue-800"
+    end
+  end
+
+  def holiday_entitlement_text_body_color
+    if holiday_entitlement_warning?
+      "text-red-700"
+    else 
+      "text-blue-700"
+    end
+  end
+
+  private 
+
+  def holiday_entitlement_warning?
+    holiday_entitlement_checks.any? { |check| check.proposed_remaining_days < 0 }
   end
 end
