@@ -53,18 +53,30 @@ class Employee < ApplicationRecord
   end
 
   def create_entitlement_period(entitlement_period_id)
+    entitlement_period = EntitlementPeriod.find(entitlement_period_id)
+    return if employment_start_date && entitlement_period.end_date < employment_start_date
+
     EmployeeEntitlementPeriod.find_or_create_by(employee_id: id, entitlement_period_id: entitlement_period_id) do |eep|
-      eep.contract_holiday_days = contract_holiday_days
+      eep.contract_holiday_days = prorated_contract_days(entitlement_period)
       eep.used_days = 0
 
       employee_extra_entitlements.each do |eee|
         eep.employee_entitlement_period_extras.build(extra_holiday_entitlement_reason_id: eee.extra_holiday_entitlement_reason_id, days: eee.days, notes: eee.notes)
       end
-
-      previous_eep = EmployeeEntitlementPeriod.find_by(employee_id: id, entitlement_period_id: EntitlementPeriod.where("start_date < ?", eep.entitlement_period.start_date).order(start_date: :desc).first&.id)
-      eep.carried_forward = previous_eep.remaining_days if previous_eep.present?
     end
     schedule_update_employee_entitlement_used_days
+  end
+
+  def update_entitlement_period_carry_over(entitlement_period_id)
+    eep = EmployeeEntitlementPeriod.find_by(employee_id: id, entitlement_period_id: entitlement_period_id)
+    return unless eep.present?
+
+    previous_eep = EmployeeEntitlementPeriod.find_by(employee_id: id, entitlement_period_id: EntitlementPeriod.where("start_date < ?", eep.entitlement_period.start_date).order(start_date: :desc).first&.id)
+    if previous_eep.present?
+      eep.carried_forward = previous_eep.remaining_days
+      eep.save
+      schedule_update_employee_entitlement_used_days
+    end
   end
 
   def calculate_entitlement_period_used_days
@@ -101,5 +113,10 @@ class Employee < ApplicationRecord
 
   def schedule_update_employee_entitlement_used_days
     CalculateEmployeeEntitlementUsedDaysJob.perform_later(id)
+  end
+
+  def prorated_contract_days(entitlement_period)
+    prorate_percentage = entitlement_period.prorate_percentage(employment_start_date)
+    ((contract_holiday_days.to_d * prorate_percentage.to_d / 100) * 2.0).round / 2.0 # Round to nearest 0.5
   end
 end

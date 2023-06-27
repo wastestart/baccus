@@ -11,6 +11,7 @@ one:
   employee_role: one
   agency: false
   active: true
+  contract_holiday_days: 25
 
 two:
   first_name: John

@@ -20,7 +20,7 @@ class BatchSchedulesController < ApplicationController
     set_select_options
   end
 
-  def create 
+  def create
     start_date = Date.parse(params[:new_batch_schedule][:start_date])
     end_date = Date.parse(params[:new_batch_schedule][:end_date])
     location_id = params[:new_batch_schedule][:location_id]
@@ -33,20 +33,21 @@ class BatchSchedulesController < ApplicationController
       end
     end
 
-    redirect_to schedules_path(params: { query: {date_eq: start_date} })
+    redirect_to schedules_path(params: {query: {date_eq: start_date}})
   end
 
   private
-    # do this once here as it's used in the detail form and the form is rendered multiple times
-    def set_select_options
-      vehicle_ids = @schedules.map {|s| s.vehicle_id}
-      plan_modification_ids = @schedules.map {|s| s.plan_modification_reason_id}
-      driver_ids = @schedules.map {|s| s.driver_id}
-      helper_a_ids = @schedules.map {|s| s.helper_a_id}
-      helper_b_ids = @schedules.map {|s| s.helper_b_id}
-      helper_c_ids = @schedules.map {|s| s.helper_c_id}
-      @vehicles_for_select = Vehicle.where(active: true).or(Vehicle.where(id: vehicle_ids)).order(:registration_no).map{|v| [v.registration_no, v.id]}
-      @plan_modification_reasons_for_select = PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: plan_modification_ids)).order(:description).map{|p| [p.description, p.id]}
-      @employees_for_select = Employee.where(active: true).or(Employee.where(id: driver_ids)).or(Employee.where(id: helper_a_ids)).or(Employee.where(id: helper_b_ids)).or(Employee.where(id: helper_c_ids)).order(:last_name).map{|e| [e.name, e.id]}   
-    end
+
+  # do this once here as it's used in the detail form and the form is rendered multiple times
+  def set_select_options
+    vehicle_ids = @schedules.map { |s| s.vehicle_id }
+    plan_modification_ids = @schedules.map { |s| s.plan_modification_reason_id }
+    driver_ids = @schedules.map { |s| s.driver_id }
+    helper_a_ids = @schedules.map { |s| s.helper_a_id }
+    helper_b_ids = @schedules.map { |s| s.helper_b_id }
+    helper_c_ids = @schedules.map { |s| s.helper_c_id }
+    @vehicles_for_select = Vehicle.where(active: true).or(Vehicle.where(id: vehicle_ids)).order(:registration_no).map { |v| [v.registration_no, v.id] }
+    @plan_modification_reasons_for_select = PlanModificationReason.where(active: true).or(PlanModificationReason.where(id: plan_modification_ids)).order(:description).map { |p| [p.description, p.id] }
+    @employees_for_select = Employee.where(active: true).or(Employee.where(id: driver_ids)).or(Employee.where(id: helper_a_ids)).or(Employee.where(id: helper_b_ids)).or(Employee.where(id: helper_c_ids)).order(:last_name).map { |e| [e.name, e.id] }
+  end
 end

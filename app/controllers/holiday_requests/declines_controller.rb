@@ -1,5 +1,6 @@
 class HolidayRequests::DeclinesController < ApplicationController
-  include HolidayRequestConcern, EmployeeConcern
+  include HolidayRequestConcern
+  include EmployeeConcern
   before_action :authenticate_user!
 
   def edit
@@ -10,7 +11,7 @@ class HolidayRequests::DeclinesController < ApplicationController
     redirect_to redirect_path
   end
 
-  private 
+  private
 
   def holiday_request_params
     params.require(:holiday_request).permit(:declined_notes)
@@ -22,5 +23,5 @@ class HolidayRequests::DeclinesController < ApplicationController
     else
       holiday_requests_path
     end
-  end  
+  end
 end

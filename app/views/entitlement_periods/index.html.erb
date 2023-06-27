@@ -15,8 +15,11 @@
         <% sort_link(@query, :end_date) %>
       <% end %>     
       <% table.with_header align: :right do %>
-        <span class="sr-only">Build</span>
+        <span class="sr-only">Create Employee Entitlements</span>
       <% end %>      
+      <% table.with_header align: :right do %>
+        <span class="sr-only">Carry Over</span>
+      <% end %>        
       <% table.with_header align: :right do %>
         <span class="sr-only">Actions</span>
       <% end %>
@@ -28,9 +31,14 @@
           <% row.with_cell small_visible: true do %>
             <%= link_to entitlement_period.end_date.strftime("%d/%m/%Y"), edit_entitlement_period_path(entitlement_period), class: "block" %>
           <% end %>          
-         <% row.with_cell align: :right do %>
-            <%= button_to "Build", build_entitlement_period_path(entitlement_period), data: {"turbo": "false"}, class: "rounded bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-600 shadow-sm hover:bg-indigo-100" %>
-          <% end %>                            
+          <% row.with_cell align: :right do %>
+            <%= link_to "Create Employee Entitlements", edit_build_entitlement_period_employee_path(entitlement_period), data: { action: "click->modal#open", turbo_stream: "" }, class: "rounded bg-indigo-50 px-2 py-1 text-xs font-semibold text-indigo-600 shadow-sm hover:bg-indigo-100" %>
+          <% end %>
+          <% row.with_cell align: :left do %>
+            <% if entitlement_period.previous_entitlement_period.present? %>
+              <%= link_to "Update Carry Forward", edit_build_entitlement_period_carry_over_employee_path(entitlement_period), data: { action: "click->modal#open", turbo_stream: "" }, class: "rounded bg-green-50 px-2 py-1 text-xs font-semibold text-green-600 shadow-sm hover:bg-green-100" %>
+            <% end %>
+          <% end %>                                      
           <% row.with_cell align: :right do %>
             <%= render LinkComponent.new("Edit", edit_entitlement_period_path(entitlement_period), data: { turbo_frame: :_top }) %>
           <% end %>

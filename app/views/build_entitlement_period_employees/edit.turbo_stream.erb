@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Create Employee Entitlement Period Records" %>
+<%= turbo_stream.update "modal-body", html: render(Holidays::CreateEntitlementPeriodEmployeesFormComponent.new(@entitlement_period)) %>

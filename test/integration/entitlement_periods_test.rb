@@ -16,7 +16,7 @@ class EntitlementPeriodsTest < ActionDispatch::IntegrationTest
     get new_entitlement_period_path
 
     assert_difference("EntitlementPeriod.count") do
-      post entitlement_periods_path, params: { entitlement_period: { end_date: @entitlement_period.end_date + 1.year, start_date: @entitlement_period.start_date + 1.year } }
+      post entitlement_periods_path, params: {entitlement_period: {end_date: @entitlement_period.end_date + 1.year, start_date: @entitlement_period.start_date + 1.year}}
     end
 
     assert_redirected_to entitlement_periods_path
@@ -28,7 +28,7 @@ class EntitlementPeriodsTest < ActionDispatch::IntegrationTest
     get new_entitlement_period_path
 
     assert_no_difference("EntitlementPeriod.count") do
-      post entitlement_periods_path, params: { entitlement_period: { end_date: nil, start_date: nil } }
+      post entitlement_periods_path, params: {entitlement_period: {end_date: nil, start_date: nil}}
     end
 
     assert_template :new
@@ -41,9 +41,8 @@ class EntitlementPeriodsTest < ActionDispatch::IntegrationTest
 
     get edit_entitlement_period_path(@entitlement_period)
 
-    patch entitlement_period_path(@entitlement_period), params: { entitlement_period: { end_date: @entitlement_period.end_date, start_date: @entitlement_period.start_date } }
-    
+    patch entitlement_period_path(@entitlement_period), params: {entitlement_period: {end_date: @entitlement_period.end_date, start_date: @entitlement_period.start_date}}
+
     assert_redirected_to entitlement_periods_path
   end
-
 end

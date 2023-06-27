@@ -1,5 +1,6 @@
 class HolidayRequests::ApprovesController < ApplicationController
-  include HolidayRequestConcern, EmployeeConcern
+  include HolidayRequestConcern
+  include EmployeeConcern
   before_action :authenticate_user!
 
   def edit
@@ -10,7 +11,7 @@ class HolidayRequests::ApprovesController < ApplicationController
     redirect_to redirect_path
   end
 
-  private 
+  private
 
   def redirect_path
     if @employee
