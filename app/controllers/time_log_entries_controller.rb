@@ -1,12 +1,12 @@
 class TimeLogEntriesController < ApplicationController
   include EmployeeConcern
   before_action :authenticate_user!
-  before_action :set_time_log_entry, only: %i[  edit update ]
-  before_action :set_schedules_for_select, only: %i[ new create edit update ]
+  before_action :set_time_log_entry, only: %i[edit update]
+  before_action :set_schedules_for_select, only: %i[new create edit update]
 
   # GET /time_log_entries or /time_log_entries.json
   def index
-    query = TimeLogEntry.eager_load(:time_log, :schedule, :employee_role, :duty_type)
+    query = TimeLogEntry.eager_load(:time_log, :employee_role, :duty_type, schedule: [:waste_type])
     query = query.where(employee_id: @employee_id) if @employee_id.present?
     @query, page = ransack_query(query, "time_logs.date asc")
 
@@ -27,7 +27,7 @@ class TimeLogEntriesController < ApplicationController
     post_path = schedule_id.present? ? schedule_time_log_time_log_entries_path(schedule_id) : time_log_time_log_entries_path
     redirect_path = schedule_id.present? ? edit_schedule_time_log_path(schedule_id, @time_log_entry.time_log_id) : edit_time_log_path(@time_log_entry.time_log_id)
 
-    respond_to do |format| 
+    respond_to do |format|
       if @time_log_entry.save
         format.html { redirect_to redirect_path, notice: "Time log entry was successfully created." }
         format.json { render :show, status: :created, location: @time_log_entry }
@@ -60,7 +60,7 @@ class TimeLogEntriesController < ApplicationController
     end
   end
 
-  private 
+  private
 
   def time_log_entry_params
     params.require(:time_log_entry).permit(:schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :time_log_id, :break_minutes)
