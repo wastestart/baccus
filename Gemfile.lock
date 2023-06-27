@@ -76,6 +76,9 @@ GEM
     bootsnap (1.15.0)
       msgpack (~> 1.2)
     builder (3.2.4)
+    bullet (7.0.7)
+      activesupport (>= 3.0.0)
+      uniform_notifier (~> 1.11)
     capybara (3.38.0)
       addressable
       matrix
@@ -132,6 +135,8 @@ GEM
       sanitize (< 7)
     globalid (1.0.1)
       activesupport (>= 5.0)
+    google-protobuf (3.23.3-arm64-darwin)
+    google-protobuf (3.23.3-x86_64-linux)
     htmlentities (4.3.4)
     i18n (1.12.0)
       concurrent-ruby (~> 1.0)
@@ -194,6 +199,10 @@ GEM
       racc
     pdf-core (0.9.0)
     pg (1.4.5)
+    pg_query (4.2.1)
+      google-protobuf (>= 3.22.3)
+    pghero (3.3.3)
+      activerecord (>= 6)
     prawn (2.4.0)
       pdf-core (~> 0.9.0)
       ttfunk (~> 1.7)
@@ -210,6 +219,8 @@ GEM
       nio4r (~> 2.0)
     racc (1.6.2)
     rack (2.2.6.2)
+    rack-mini-profiler (3.1.0)
+      rack (>= 1.2.0)
     rack-protection (3.0.6)
       rack
     rack-test (2.0.2)
@@ -324,6 +335,7 @@ GEM
     tzinfo (2.0.5)
       concurrent-ruby (~> 1.0)
     unicode-display_width (2.4.2)
+    uniform_notifier (1.16.0)
     view_component (2.82.0)
       activesupport (>= 5.2.0, < 8.0)
       concurrent-ruby (~> 1.0)
@@ -355,6 +367,7 @@ PLATFORMS
 DEPENDENCIES
   acts_as_list
   bootsnap
+  bullet
   capybara
   caxlsx (~> 3.2)
   caxlsx_rails (~> 0.6.0)
@@ -375,11 +388,14 @@ DEPENDENCIES
   pagy
   paper_trail
   pg (~> 1.1)
+  pg_query (>= 2)
+  pghero
   prawn (~> 2.4.0)
   prawn-table (~> 0.2)
   pry (~> 0.13.1)
   pry-remote (~> 0.1.8)
   puma (~> 5.0)
+  rack-mini-profiler
   rails (~> 7.0.4)
   rails-controller-testing
   ransack
