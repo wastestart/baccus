@@ -40,6 +40,6 @@ class Calendars::LargeRowsComponent < ApplicationComponent
   end
 
   def public_holiday_text(date)
-    public_holidays.find_by(date: date)&.description
+    public_holidays.find { |holiday| holiday.date == date }&.description
   end
 end

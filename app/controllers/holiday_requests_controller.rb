@@ -1,11 +1,11 @@
 class HolidayRequestsController < ApplicationController
   include HolidayEnabledFlipperConcern
   before_action :authenticate_user!
-  before_action :set_holiday_request, only: %i[ edit update ]
+  before_action :set_holiday_request, only: %i[edit update]
 
   # GET /holiday_requests or /holiday_requests.json
   def index
-    query = HolidayRequest.pending.joins(:duty_type, employee: [:location])
+    query = HolidayRequest.pending.eager_load(:duty_type, employee: [:location])
 
     @query, page = ransack_query(query, "start_date")
 
@@ -33,7 +33,7 @@ class HolidayRequestsController < ApplicationController
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @holiday_request.errors, status: :unprocessable_entity }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace('holiday-request-form', partial: 'form', locals: {holiday_request: @holiday_request}), status: :unprocessable_entity }        
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("holiday-request-form", partial: "form", locals: {holiday_request: @holiday_request}), status: :unprocessable_entity }
       end
     end
   end
@@ -47,19 +47,20 @@ class HolidayRequestsController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @holiday_request.errors, status: :unprocessable_entity }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace('holiday-request-form', partial: 'form', locals: {holiday_request: @holiday_request}), status: :unprocessable_entity }        
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("holiday-request-form", partial: "form", locals: {holiday_request: @holiday_request}), status: :unprocessable_entity }
       end
     end
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_holiday_request
-      @holiday_request = HolidayRequest.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def holiday_request_params
-      params.require(:holiday_request).permit(:employee_id, :duty_type_id, :start_date, :end_date, :start_half_day, :end_half_day, :employee_notes, :supervisor_notes, :declined_notes, :holiday_request_id)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_holiday_request
+    @holiday_request = HolidayRequest.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def holiday_request_params
+    params.require(:holiday_request).permit(:employee_id, :duty_type_id, :start_date, :end_date, :start_half_day, :end_half_day, :employee_notes, :supervisor_notes, :declined_notes, :holiday_request_id)
+  end
 end
