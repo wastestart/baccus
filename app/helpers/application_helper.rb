@@ -44,4 +44,8 @@ module ApplicationHelper
     return "" if time.nil?
     distance_of_time_in_words(time, Time.zone.now, :only => [:years, :months])
   end
+
+  def display_holiday_days(days)
+    number_with_precision(days.to_d, precision: 2, strip_insignificant_zeros: true)
+  end
 end

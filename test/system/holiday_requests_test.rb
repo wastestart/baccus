@@ -37,7 +37,6 @@ class HolidayRequestsTest < ApplicationSystemTestCase
     visit holiday_requests_path
     click_on "Edit", match: :first
 
-
     fill_in "Employee Notes", with: "Updating these notes"
     check "holiday_request_start_half_day"
     check "holiday_request_end_half_day"

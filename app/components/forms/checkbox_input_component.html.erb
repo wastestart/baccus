@@ -1,6 +1,6 @@
 
 
 <div class="flex items-start">
-  <%= form.check_box field, class: "disabled:text-gray-700 h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 #{classes}", oninput: oninput, disabled: read_only, include_hidden: include_hidden  %>
+  <%= form.check_box field, class: "disabled:text-gray-700 h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 #{classes}", oninput: oninput, disabled: read_only, include_hidden: include_hidden, data: data  %>
   <%= form.label label || field, class: "-mt-0.5 ml-3 text-sm font-medium text-gray-700 #{classes}" unless supress_label %>
 </div>

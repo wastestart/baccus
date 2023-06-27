@@ -4,7 +4,7 @@ one:
   employee: one
   entitlement_period: one
   contract_holiday_days: 20.0
-  annual_holiday_entitlement: 26.0
+  annual_holiday_entitlement: 25.0
   used_days: 0
   carried_forward: 5
 
@@ -15,3 +15,11 @@ two:
   annual_holiday_entitlement: 25.0
   used_days: 0
   carried_forward: 5
+
+three:
+  employee: trainee
+  entitlement_period: three
+  contract_holiday_days: 21.0
+  annual_holiday_entitlement: 26.0
+  used_days: 0
+  carried_forward: 5  

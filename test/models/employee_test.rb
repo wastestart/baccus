@@ -1,7 +1,7 @@
 require "test_helper"
 
 class EmployeeTest < ActiveSupport::TestCase
-  setup do 
+  setup do
     @employee = employees(:one)
   end
 

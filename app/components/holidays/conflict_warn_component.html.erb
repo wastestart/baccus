@@ -1,5 +1,21 @@
 
-<div class="rounded-md <%= bg_color %> p-4">
+<div class="rounded-md <%= holiday_entitlement_bg_color %> p-4">
+  <div class="flex">
+    <%= holiday_entitlement_icon  %>
+    <div class="ml-3">
+      <h3 class="text-sm font-medium <%= holiday_entitlement_text_header_color %>">Holiday Entitlement Review</h3>
+      <div class="mt-2 text-sm <%= holiday_entitlement_text_body_color %> ">
+        <ul role="list" class="list-disc space-y-1 px-8">
+          <% holiday_entitlement_checks.each do |holiday_entitlement_check| %>
+            <li>For the <%= holiday_entitlement_check.period %> period this holiday uses <span class="font-semibold text-lg"><%= display_holiday_days(holiday_entitlement_check.proposed_used_days) %></span> days; remaining days after this holiday: <span class="font-semibold text-lg"><%= display_holiday_days(holiday_entitlement_check.proposed_remaining_days) %></span></li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mt-2 rounded-md <%= bg_color %> p-4">
   <div class="flex">
     <%= icon %>
     <div class="ml-3">
