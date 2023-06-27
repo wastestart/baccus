@@ -20,14 +20,6 @@ class AdjustmentsController < ApplicationController
     @date = date_from_date_id
     @adjustment = Adjustment.new(date: @date)
     @adjustment.employee_id = @employee.id if @employee.present?
-    @url = case 
-              when @employee.present? 
-                employee_adjustments_path(@employee)
-              when params[:date_id].present?
-                date_adjustments_path
-              else
-                adjustments_path
-    end
   end
 
   # GET /adjustments/1/edit
@@ -45,7 +37,7 @@ class AdjustmentsController < ApplicationController
       else
         format.html { render :new, status: :unprocessable_entity }
         format.json { render json: @adjustment.errors, status: :unprocessable_entity }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("adjustment-form", partial: "form", locals: {adjustment: @adjustment, url: @url}), status: :unprocessable_entity }                
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("adjustment-form", partial: "form", locals: {adjustment: @adjustment, url: @url}), status: :unprocessable_entity }
       end
     end
   end
@@ -77,7 +69,7 @@ class AdjustmentsController < ApplicationController
   def amount_field
     @adjustment_reason = AdjustmentReason.find(params[:adjustment_reason_id])
     respond_to do |format|
-      format.turbo_stream 
+      format.turbo_stream
     end
   end
 
