@@ -18,7 +18,11 @@ class Employee < ApplicationRecord
   after_commit :schedule_update_employee_entitlement_used_days, on: [:update]
 
   def self.exportable_attributes
-    super + ["name"]
+    super + ["name", "extra_entitlement_days"]
+  end
+
+  def self.exportable_key_attributes
+    super + ["payroll_no"]
   end
 
   def workdays_in_week
