@@ -8,5 +8,10 @@ class EntitlementPeriodEmployeesController < ApplicationController
     @query, page = ransack_query(query, "employee_id desc", {entitlement_period_id_eq: entitlement_period_id})
 
     @pagy, @emplyoee_entitlement_periods = pagy(@query.result, page: page)
+
+    respond_to do |format|
+      format.html
+      format.xlsx { render xlsx: "index", template: "shared/index", locals: {results:  @query.result}, filename: "employees_entilement_period-#{Time.zone.now.to_date}" }
+    end
   end
 end

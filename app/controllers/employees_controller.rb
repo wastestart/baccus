@@ -1,12 +1,17 @@
 class EmployeesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_employee, only: %i[ show edit update ]
+  before_action :set_employee, only: %i[show edit update]
 
   # GET /employees or /employees.json
   def index
     @query, page = ransack_query(Employee.includes(:location, :employee_role), "last_name asc", {active_eq: 1})
 
     @pagy, @employees = pagy(@query.result, page: page)
+
+    respond_to do |format|
+      format.html
+      format.xlsx { render xlsx: "index", template: "shared/index", locals: {results: @query.result}, filename: "employees-#{Time.zone.now.to_date}" }
+    end
   end
 
   # GET /employees/1 or /employees/1.json
@@ -53,13 +58,14 @@ class EmployeesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_employee
-      @employee = Employee.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def employee_params
-      params.require(:employee).permit(:contract_holiday_days, :monthly_bonus, :name, :payroll_no, :tel_no, :mobile_no, :work_no, :default_hours, :email, :location_id, :employee_role_id, :agency, :active, :include_saturday_as_workday, :employment_start_date, :employment_end_date)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_employee
+    @employee = Employee.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def employee_params
+    params.require(:employee).permit(:contract_holiday_days, :monthly_bonus, :name, :payroll_no, :tel_no, :mobile_no, :work_no, :default_hours, :email, :location_id, :employee_role_id, :agency, :active, :include_saturday_as_workday, :employment_start_date, :employment_end_date)
+  end
 end

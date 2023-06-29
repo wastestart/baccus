@@ -1,5 +1,5 @@
 
-<%= render(IndexContainerComponent.new(title: "Employee Entitlements", new_path: nil, sub_title: "Employee entitlement periods, select period to view all employee entitlements for")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Employee Entitlements", new_path: nil, sub_title: "Employee entitlement periods, select period to view all employee entitlements for", exportable: true)) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_form", frame: "entitlements", placeholder: "employees", query: @query, search_field_name: :employee_last_name_or_employee_first_name_cont, active_filter: false, entitlement_filter: true, location_filter: true, location_filter_override: "employee_location_id_eq" %>
   <% end %>

@@ -3,6 +3,10 @@ class EntitlementPeriod < ApplicationRecord
   validates :start_date, presence: true
   validates :end_date, presence: true
 
+  def self.exportable_attributes
+    super + ["description"]
+  end
+
   def description
     "#{start_date.strftime("%d/%m/%Y")} to #{end_date.strftime("%d/%m/%Y")}"
   end

@@ -60,10 +60,10 @@ class ApplicationController < ActionController::Base
 
     # this can be expanded to have default filters applied to all queries
     # e.g.  query = model.column_names.include?("organisation_id") ? model.where(organisation_id: current_user.current_organisation.id) : model
-    query = model 
+    query = model
 
     ransack_query = query.ransack(params[:query])
-    
+
     return ransack_query, page
   end
 
@@ -112,7 +112,7 @@ class ApplicationController < ActionController::Base
   def search_hash_key(name, path = nil)
     full_path = path&.split("?") || request.fullpath.split("?")
     session_path = full_path.first.split("/")
-    "#{session_path.second_to_last}_#{session_path.last}_#{name}"
+    "#{session_path.second_to_last}_#{session_path.last.remove(".xlsx")}_#{name}"
   end
 
   def search_query_key_from_hash_key(hash_key)
