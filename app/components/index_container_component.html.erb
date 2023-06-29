@@ -20,6 +20,13 @@
               <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: new_path )) %>
             </div>
           <% end %>
+          <% if exportable %>
+            <% if Current.user.admin? %>
+              <div class="ml-2 flex items-center md:ml-6">
+                <%= render(ExcelExportButtonComponent.new(small: true, path: request.path )) %>
+              </div>
+            <% end %>
+          <% end %>          
           <% if new_modal_path.present? %>
             <div class="ml-4 flex items-center md:ml-6">
               <%= render(PrimaryLinkButtonComponent.new(title: "New", small: true, path: new_modal_path, data: { action: "click->modal#open", turbo_stream: "" } )) %>

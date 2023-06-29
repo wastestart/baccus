@@ -7,6 +7,10 @@ class EmployeeEntitlementPeriod < ApplicationRecord
 
   before_save :set_annual_holiday_entitlement
 
+  def self.exportable_attributes
+    super + ["remaining_days", "extra_days"]
+  end
+
   def remaining_days
     return 0 if annual_holiday_entitlement.nil?
 

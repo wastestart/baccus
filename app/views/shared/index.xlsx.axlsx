@@ -1,0 +1,37 @@
+wb = xlsx_package.workbook
+
+wb.add_worksheet(name: "Report Details") do |sheet|
+
+  attributes = results.klass.exportable_attributes
+  includes = results.klass.exportable_includes
+
+  sheet.add_row results.klass.exportable_headers
+  results.each do |item|
+    row = []
+    attributes.each do |attribute|
+      item_class = item.send(attribute).class
+
+      row << if item_class == Date 
+              display_date(item.send(attribute))
+             elsif item_class ==  ActiveSupport::TimeWithZone
+              display_date(item.send(attribute))
+             else 
+              item.send(attribute)
+             end
+    end
+
+    includes.each do |include|
+      include_attribute = results.klass.exportable_attribute_for(include)
+      row << item.send(include)&.send(include_attribute) if include_attribute.present?
+    end
+
+    row <<  display_date(item.send("created_at")) if item.send("created_at")
+    row <<  display_date(item.send("updated_at")) if item.send("updated_at")
+
+    sheet.add_row row
+  end
+end
+   
+
+
+

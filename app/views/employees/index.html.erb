@@ -1,5 +1,5 @@
 
-<%= render(IndexContainerComponent.new(title: "Employees", new_path: new_employee_path, sub_title: "Employees in your organistion")) do |c| %>
+<%= render(IndexContainerComponent.new(title: "Employees", new_path: new_employee_path, sub_title: "Employees in your organistion", exportable: true)) do |c| %>
   <% c.search_form do %>
     <%= render "shared/ransack_search_form", frame: "employees", placeholder: "employees", query: @query, search_field_name: :last_name_or_first_name_cont, active_filter: true %>
   <% end %>

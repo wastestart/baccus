@@ -17,6 +17,10 @@ class Employee < ApplicationRecord
   before_save :set_annual_holiday_entitlement
   after_commit :schedule_update_employee_entitlement_used_days, on: [:update]
 
+  def self.exportable_attributes
+    super + ["name"]
+  end
+
   def workdays_in_week
     include_saturday_as_workday ? 6 : 5
   end
