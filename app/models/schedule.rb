@@ -125,14 +125,14 @@ class Schedule < ApplicationRecord
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
     schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject { |item| item.nil? } | schedule_maintenance.spare_drivers.reject { |item| item.nil? } : []
   end
-  
+
   def maintenance_spare_vehicles
     # get schedule maintenance for this date and location
     schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
     schedule_maintenance.present? ? schedule_maintenance.spare_commercial_vehicles.reject { |item| item.nil? } | schedule_maintenance.spare_domestic_vehicles.reject { |item| item.nil? } : []
-  end 
+  end
 
-  private 
+  private
 
   def create_update_time_log_entry_for(time_log, employee, role, duty_type, break_minutes)
     # If schedule changed date for operational reasons update the time log entry to new time log, otherwise create new time log entry
@@ -141,16 +141,16 @@ class Schedule < ApplicationRecord
       time_log_entry.update(time_log: time_log)
     else
       time_log_entry = TimeLogEntry.create(time_log: time_log, schedule: self, employee: employee, employee_role: role, duty_type: duty_type, break_minutes: break_minutes)
-      # if this employee has time log entries on different schedules on same day and no time recorded then we might remove them 
+      # if this employee has time log entries on different schedules on same day and no time recorded then we might remove them
       remove_unused_time_log_entries_for_employee(time_log_entry)
     end
   end
 
   def remove_unused_time_log_entries_for_employee(time_log_entry)
-    # If this employee has time log entries on different schedules on same day and no time recorded then we might remove them 
+    # If this employee has time log entries on different schedules on same day and no time recorded then we might remove them
     time_log_entries = TimeLogEntry.eager_load(:schedule).where(employee: time_log_entry.employee_id, time_log: time_log_entry.time_log_id).where.not(id: time_log_entry.id)
     time_log_entries.each do |t|
-      next if t.start_time.present? || t.start_time.present? || t.complete
+      next if t.start_time.present? || t.end_time.present? || t.complete
 
       t.destroy unless t.schedule.driver_id == time_log_entry.employee_id || t.schedule.helper_a_id == time_log_entry.employee_id || t.schedule.helper_b_id == time_log_entry.employee_id || t.schedule.helper_c_id == time_log_entry.employee_id || t.schedule.trainee_id == time_log_entry.employee_id
     end
@@ -170,12 +170,11 @@ class Schedule < ApplicationRecord
 
     time_log_entries = TimeLogEntry.eager_load(:time_log).eager_load(:schedule).where(schedule: self)
     time_log_entries.each do |t|
-
       next if self.employee_on_schedule?(t.employee)
-      next if t.start_time.present? || t.start_time.present? || t.complete
-      
+      next if t.start_time.present? || t.end_time.present? || t.complete
+
       on_other_schedule = Schedule.where(date: t.time_log.date).where("driver_id = ? OR helper_a_id = ? OR helper_b_id = ? OR helper_c_id = ? OR trainee_id = ?", t.employee_id, t.employee_id, t.employee_id, t.employee_id, t.employee_id).exists?
-      
+
       t.destroy if on_other_schedule
     end
   end
