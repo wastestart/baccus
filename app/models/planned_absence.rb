@@ -43,7 +43,9 @@ class PlannedAbsence < ApplicationRecord
   protected
 
   def half_days_in_absence_period(period_start_date, period_end_date)
+    return 0 if period_start_date > period_end_date # if start date is after end date return 0
     return 0 unless start_half_day? || end_half_day? # if neither half day is true then no deduction
+    return 0 if period_start_date == period_end_date && period_start_date.wday > employee.workdays_in_week # if same day but they don't work that day return 0
     return 0.5 if period_start_date == period_end_date && (start_half_day? || end_half_day?) # single day absence and if either half day is true then it is a half day absence
 
     deduction_days = 0
