@@ -1,6 +1,6 @@
 <%= form_with(model: holiday_request, id: "holiday-request-form", autocomplete: "off") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(holiday_request) %>
-  <div class="space-y-6 bg-white max-w-4xl px-4 py-2" data-controller="holiday-conflicts" data-holiday-conflicts-employee-value=<%= form.object.employee_id %>>
+  <div class="space-y-6 bg-white max-w-4xl px-4 py-2" data-controller="holiday-conflicts set-end-date" data-holiday-conflicts-employee-value=<%= form.object.employee_id %>>
     <div>
       <div class="grid grid-cols-2 gap-4 mb-2">         
         <div>
@@ -16,7 +16,7 @@
           <div class="grid grid-cols-3 gap-1">
             <div class="col-span-2" > 
               <%= render Forms::FieldComponent.new(form, :start_date, label: "Start Date") do |field| %>
-                <% field.with_input_date required: true, data: {holiday_conflicts_target: "start", action: "change->holiday-conflicts#refreshConflicts"} %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "start", set_end_date_target: "startDate", action: "change->set-end-date#updateEndDate change->holiday-conflicts#refreshConflicts"} %>
               <% end %>
             </div>
             <div class="mt-6">
@@ -28,7 +28,7 @@
           <div class="grid grid-cols-3 gap-1">
             <div class="col-span-2" > 
               <%= render Forms::FieldComponent.new(form, :end_date, label: "End Date" ) do |field| %>
-                <% field.with_input_date required: true, data: {holiday_conflicts_target: "end", action: "change->holiday-conflicts#refreshConflicts"} %>
+                <% field.with_input_date required: true, data: {holiday_conflicts_target: "end", set_end_date_target: "endDate", action: "change->holiday-conflicts#refreshConflicts"} %>
               <% end %>
             </div>
             <div class="mt-6">
