@@ -18,6 +18,7 @@ import MaintenanceController from "./maintenance_controller"
 import DutyController from "./duty_controller"
 import Default from "./default_controller"
 import HolidayConflictsController from "./holiday_conflicts_controller"
+import SetEndDateController from "./set_end_date_controller"
 application.register("reason", ReasonController)
 application.register("autofocus", AutofocusController)
 application.register("modal", ModalController)
@@ -32,6 +33,7 @@ application.register("maintenance", MaintenanceController)
 application.register("duty", DutyController)
 application.register("default", Default)
 application.register("holiday-conflicts", HolidayConflictsController)
+application.register("set-end-date", SetEndDateController)
 
 // Import and register all TailwindCSS Components
 import { Alert, Dropdown, Tabs, Popover, Slideover } from "tailwindcss-stimulus-components"
