@@ -4,16 +4,19 @@ export default class extends Controller {
   static targets = ['startDate', 'endDate'];
 
   connect() {
-    console.log("set end date controller connected")
     this.updateEndDate();
   }
 
   updateEndDate() {
-    console.log("set end date controller updating end date")
     const startDateValue = this.startDateTarget.value;
 
     if (!this.endDateTarget.value) {
-      this.endDateTarget.value = startDateValue;
+      var oldDate = new Date(startDateValue);
+      var todayDate = new Date();
+
+      if ((todayDate - oldDate) / (1000 * 3600 * 24 * 365) < 1) {
+        this.endDateTarget.value = startDateValue;
+      }
     }
   }
 }
