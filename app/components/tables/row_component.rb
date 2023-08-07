@@ -2,7 +2,7 @@
 
 class Tables::RowComponent < ApplicationComponent
   include Turbo::StreamsHelper
-  attr_reader :row_id, :broadcastable
+  attr_reader :row_id, :broadcastable, :toggle_id
   renders_many :cells, Tables::CellComponent
 
   def initialize(hidden: false, toggable: false, row_id: nil, toggle_id: nil, broadcastable: false)
@@ -21,7 +21,7 @@ class Tables::RowComponent < ApplicationComponent
     @toggable
   end
 
-  def toggle_id
-    "toggle_#{@toggle_id}"
+  def toggle_row_id
+    "toggle_#{toggle_id || row_id}"
   end
 end

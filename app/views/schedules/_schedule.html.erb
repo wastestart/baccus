@@ -1,30 +1,30 @@
 
-<% table.with_row(row_id: dom_id(schedule), broadcastable: true) do |row| %>   
+<% table.with_row(row_id: schedule.id, broadcastable: true) do |row| %>   
   <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.position %>        
   <% end %>          
-  <% row.with_cell primary: true, tight: false do %>
+  <% row.with_cell primary: true, tight: false, background_class: highlight_background_class(schedule, "name"), cell_id: "name", highlight: highlight_value(schedule, "name"), notes: notes_value(schedule, "name"), id: "name_#{schedule.id}" do %>
     <%= link_to schedule.name, edit_schedule_path(schedule), class: "block text-blue-800", data: { action: "click->modal#open", turbo_stream: "" } %> 
   <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.display_waste_type %>        
   <% end %>  
-  <% row.with_cell small_visible: false, tight: false  do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "vehicle_id"), cell_id: "vehicle_id", highlight: highlight_value(schedule, "vehicle_id"), notes: notes_value(schedule, "vehicle_id")  do %>
     <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles %> 
   <% end %>                            
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "driver_id"), cell_id: "driver_id", highlight: highlight_value(schedule, "driver_id"), notes: notes_value(schedule, "driver_id") do %>
      <%= render "schedules/driver/driver", schedule: schedule, double_booked_employees: double_booked_employees %>
   <% end %>
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_a_id"), cell_id: "helper_a_id", highlight: highlight_value(schedule, "helper_a_id"), notes: notes_value(schedule, "helper_a_id") do %>
     <%= render "schedules/helper_a/helper", schedule: schedule, double_booked_employees: double_booked_employees %> 
   <% end %>
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_b_id"), cell_id: "helper_b_id", highlight: highlight_value(schedule, "helper_b_id"), notes: notes_value(schedule, "helper_b_id") do %>
     <%= render "schedules/helper_b/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
   <% end %>
-  <% row.with_cell small_visible: false, tight: false do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_c_id"), cell_id: "helper_c_id", highlight: highlight_value(schedule, "helper_c_id"), notes: notes_value(schedule, "helper_c_id") do %>
     <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
   <% end %>   
-  <% row.with_cell small_visible: false, tight: false  do %>
+  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_number"), cell_id: "helper_number", highlight: highlight_value(schedule, "helper_number"), notes: notes_value(schedule, "helper_number") do %>
     <%= render "schedules/helper_number", schedule: schedule %>
   <% end %>    
   <% row.with_cell toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>

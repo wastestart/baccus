@@ -20,9 +20,9 @@ class PlansTest < ApplicationSystemTestCase
     fill_in "Start Date", with: Time.zone.today
     fill_in "Display Position", with: 10
     select "Weekly", from: "Frequency"
-    select "MyString1", from: "Location"    
+    select "MyString1", from: "Location"
     select "MyString1", from: "Vehicle"
-    select "MyString1", from: "Route Type"    
+    select "MyString1", from: "Route Type"
     select "MyString1", from: "Waste Type"
     click_on "Save"
 
@@ -33,7 +33,6 @@ class PlansTest < ApplicationSystemTestCase
   test "should update Plan" do
     visit plans_path
     click_on "Plan One From Outer Space", match: :first
-
 
     fill_in "# Helpers Required", with: 3
     fill_in "Name", with: "Plan One From Inner Space"
