@@ -101,6 +101,7 @@ Rails.application.routes.draw do
     end
     resources :employee_allocations, only: [:index], controller: "schedules/employee_allocations"
     resources :vehicle_allocations, only: [:index], controller: "schedules/vehicle_allocations"
+    resources :highlights, only: [:update], controller: "schedules/highlights"
   end
 
   resources :read_only_schedules, only: [:index] do

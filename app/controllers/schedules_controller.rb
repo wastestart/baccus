@@ -1,7 +1,7 @@
 class SchedulesController < ApplicationController
   include ScheduleConcern
   before_action :authenticate_user!
-  before_action :set_schedule, only: %i[ show edit update ]
+  before_action :set_schedule, only: %i[show edit update]
 
   # GET /schedules or /schedules.json
   def index
@@ -9,8 +9,8 @@ class SchedulesController < ApplicationController
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
-    @pagy, @schedules = pagy(@query.result, page: page)   
-    
+    @pagy, @schedules = pagy(@query.result, page: page)
+
     set_maintenance_paths
     @off_road_vehicles = off_road_vehicles_by_date(@query.date_eq)
     @double_booked_employees = double_booked_employees_by_date(@query.date_eq)

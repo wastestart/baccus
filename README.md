@@ -108,7 +108,7 @@ The background jobs are as follows
 
 The application uses the lightweight [stimulus](https://stimulus.hotwired.dev/) framework to to augment the HTML views with responsive features. 
 
-The main javascript file is located in ```app/javascript/controllers/index.js```. This contains the main stimulus controllers we have developed. The perform simple duties for example to toggle views, perform hours calculations on the client for timesheets and to report the employee used days for entitlements when an absence is created.
+The main javascript file is located in ```app/javascript/controllers/index.js```. This contains the main stimulus controllers we have developed. The perform simple duties for example to toggle views, perform hours calculations on the client for timesheets and to report the employee used days for entitlements when an absence is created. Stimulus controller ```context-highlight``` is used for right click context menu that appears on schedule screen to allow user to select a cell and highlight it.
 
 We use [slim-select](https://slimselectjs.com/) for the employee select boxes as this extends the normal HTML select box functionality to provide us with a search within the select box.
 

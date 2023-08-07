@@ -2,12 +2,11 @@ require "test_helper"
 
 class Schedules::DriverControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
-  
-  setup do 
+
+  setup do
     @sarah = users(:sarah)
     @schedule = schedules(:one)
     @employee_five = employees(:five)
-
   end
 
   test "should get edit" do
@@ -18,7 +17,7 @@ class Schedules::DriverControllerTest < ActionDispatch::IntegrationTest
 
   test "should get update" do
     sign_in @sarah
-    put schedule_driver_path(@schedule.id, format: :turbo_stream), params: { schedule: { driver_id: @employee_five.id } }
+    put schedule_driver_path(@schedule.id, format: :turbo_stream), params: {schedule: {driver_id: @employee_five.id}}
     assert_response :success
     @schedule.reload
     assert_equal @employee_five.id, @schedule.driver_id

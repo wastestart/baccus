@@ -10,8 +10,9 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_06_26_132307) do
+ActiveRecord::Schema[7.0].define(version: 2023_08_05_110644) do
   # These are extensions that must be enabled in order to support this database
+  enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
 
   create_table "adjustment_reasons", force: :cascade do |t|
@@ -449,6 +450,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_06_26_132307) do
     t.bigint "trainee_id"
     t.bigint "waste_type_id"
     t.bigint "route_type_id"
+    t.jsonb "highlights", default: [], array: true
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"

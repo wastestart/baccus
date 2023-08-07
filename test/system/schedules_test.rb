@@ -3,13 +3,31 @@ require "application_system_test_case"
 class SchedulesTest < ApplicationSystemTestCase
   setup do
     @schedule = schedules(:one)
+    @schedule.update(active: true, name: "Schedule Name")
     @user = users(:bob)
-    sign_in @user    
+    sign_in @user
   end
 
   test "visiting the index" do
+    # the test requires crfs to be turned on as token in the javascript for the higlihgts feature
+    ActionController::Base.allow_forgery_protection = true
     visit schedules_path
     assert_selector "h1", text: "Schedules"
+    visit schedules_path(params: {query: {date_eq: @schedule.date}})
+    name = "#name_#{@schedule.id}"
+    assert_selector name, text: "Schedule Name"
+    element = find(name)
+    assert_equal element.native.css_value("background-color"), "rgba(0, 0, 0, 0)"
+    element.right_click
+    check "Highlight"
+    click_on "Apply"
+    element = find(name)
+    assert_equal element.native.css_value("background-color"), "rgba(254, 240, 138, 1)"
+    element.right_click
+    uncheck "highlight"
+    click_on "Apply"
+    element = find(name)
+    assert_equal element.native.css_value("background-color"), "rgba(0, 0, 0, 0)"
   end
 
   test "should create schedule" do
@@ -20,10 +38,10 @@ class SchedulesTest < ApplicationSystemTestCase
     fill_in "Date", with: Time.zone.today
     fill_in "Name", with: "New Adhoc Schedule"
     fill_in "Notes", with: @schedule.notes
-    select "MyString1", from: "Location"    
+    select "MyString1", from: "Location"
     select "MyString1", from: "Add Schedule Reason"
     select "MyString1", from: "Vehicle"
-    select "MyString1", from: "Route Type"    
+    select "MyString1", from: "Route Type"
     select "MyString1", from: "Waste Type"
     click_on "Save"
 

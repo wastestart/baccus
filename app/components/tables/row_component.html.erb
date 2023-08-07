@@ -1,7 +1,7 @@
 <% if toggable? %>
-  <tr class="<%= classes %>" data-controller="row-toggle" data-row-toggle-row-id-value="<%= row_id %>">
+  <tr class="<%= classes %>" data-controller="row-toggle" data-row-toggle-row-id-value="<%= toggle_id %>" data-row-id="<%= row_id %>">
 <% else %>
-  <tr class="<%= classes %>" id="<%= toggle_id %>">
+  <tr class="<%= classes %>" id="<%= toggle_row_id %>" data-row-id="<%= row_id %>">
 <% end %>
   <% cells.each do |cell| %>
     <%= cell %>
