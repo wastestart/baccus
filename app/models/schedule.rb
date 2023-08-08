@@ -3,11 +3,11 @@ class Schedule < ApplicationRecord
   belongs_to :plan_occurrence, optional: true
   belongs_to :vehicle, optional: true
   belongs_to :location
-  belongs_to :driver, class_name: 'Employee', optional: true
-  belongs_to :helper_a, class_name: 'Employee', optional: true
-  belongs_to :helper_b, class_name: 'Employee', optional: true
-  belongs_to :helper_c, class_name: 'Employee', optional: true
-  belongs_to :trainee, class_name: 'Employee', optional: true
+  belongs_to :driver, class_name: "Employee", optional: true
+  belongs_to :helper_a, class_name: "Employee", optional: true
+  belongs_to :helper_b, class_name: "Employee", optional: true
+  belongs_to :helper_c, class_name: "Employee", optional: true
+  belongs_to :trainee, class_name: "Employee", optional: true
   belongs_to :plan_modification_reason, optional: true
   belongs_to :waste_type, optional: false
   belongs_to :route_type, optional: false
@@ -17,7 +17,7 @@ class Schedule < ApplicationRecord
   has_many :schedule_exceptions, dependent: :destroy
 
   validates :date, presence: true
-  validates :helper_number, numericality: { in: 0..3 }
+  validates :helper_number, numericality: {in: 0..3}
   validate :can_set_active_to_false
 
   before_save :set_has_helper_numbers
@@ -25,7 +25,7 @@ class Schedule < ApplicationRecord
   after_commit :update_schedule_exceptions, on: [:create, :update]
 
   def set_has_helper_numbers
-    self.has_helper_numbers = self.count_of_helpers >= self.helper_number
+    self.has_helper_numbers = count_of_helpers >= helper_number
   end
 
   def create_time_log_entries
@@ -66,9 +66,9 @@ class Schedule < ApplicationRecord
 
   def count_of_helpers
     helpers = 0
-    helpers+=1 if helper_a_id.present?
-    helpers+=1 if helper_b_id.present?
-    helpers+=1 if helper_c_id.present?
+    helpers += 1 if helper_a_id.present?
+    helpers += 1 if helper_b_id.present?
+    helpers += 1 if helper_c_id.present?
     helpers
   end
 
@@ -95,41 +95,45 @@ class Schedule < ApplicationRecord
   def update_schedule_exceptions
     ScheduleException.where(schedule: self).destroy_all
 
-    return unless self.active?
+    return unless active?
 
     # Get all planned absences in the date range
-    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", self.date, self.date).where(active: true)
+    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", date, date).where(active: true)
 
     planned_absences.each do |planned_absence|
-      check_and_create_schedule_exception(planned_absence) if self.driver_id == planned_absence.employee_id
-      check_and_create_schedule_exception(planned_absence) if self.helper_a_id == planned_absence.employee_id
-      check_and_create_schedule_exception(planned_absence) if self.helper_b_id == planned_absence.employee_id
-      check_and_create_schedule_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if driver_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if helper_a_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if helper_b_id == planned_absence.employee_id
+      check_and_create_schedule_exception(planned_absence) if helper_c_id == planned_absence.employee_id
     end
   end
 
   def maintenance_spare_drivers
-    # get schedule maintenance for this date and location 
-    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    # get schedule maintenance for this date and location
+    schedule_maintenance = ScheduleMaintenance.find_by(date: date, location: location)
     schedule_maintenance.present? ? schedule_maintenance.spare_drivers.reject { |item| item.nil? } : []
   end
 
   def maintenance_spare_helpers
-    # get schedule maintenance for this date and location 
-    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    # get schedule maintenance for this date and location
+    schedule_maintenance = ScheduleMaintenance.find_by(date: date, location: location)
     schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject { |item| item.nil? } : []
   end
 
   def maintenance_spare_employees
     # get schedule maintenance for this date and location
-    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance = ScheduleMaintenance.find_by(date: date, location: location)
     schedule_maintenance.present? ? schedule_maintenance.spare_helpers.reject { |item| item.nil? } | schedule_maintenance.spare_drivers.reject { |item| item.nil? } : []
   end
 
   def maintenance_spare_vehicles
     # get schedule maintenance for this date and location
-    schedule_maintenance = ScheduleMaintenance.find_by(date: self.date, location: self.location)
+    schedule_maintenance = ScheduleMaintenance.find_by(date: date, location: location)
     schedule_maintenance.present? ? schedule_maintenance.spare_commercial_vehicles.reject { |item| item.nil? } | schedule_maintenance.spare_domestic_vehicles.reject { |item| item.nil? } : []
+  end
+
+  def self.used_employees
+    pluck(:driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :trainee_id).flatten.uniq.reject { |item| item.nil? }
   end
 
   private
@@ -157,7 +161,7 @@ class Schedule < ApplicationRecord
   end
 
   def remove_time_log_entries_for_deactived_schedules
-    return if self.active?
+    return if active?
 
     time_log_entries = TimeLogEntry.where(schedule: self)
     time_log_entries.each do |t|
@@ -170,7 +174,7 @@ class Schedule < ApplicationRecord
 
     time_log_entries = TimeLogEntry.eager_load(:time_log).eager_load(:schedule).where(schedule: self)
     time_log_entries.each do |t|
-      next if self.employee_on_schedule?(t.employee)
+      next if employee_on_schedule?(t.employee)
       next if t.start_time.present? || t.end_time.present? || t.complete
 
       on_other_schedule = Schedule.where(date: t.time_log.date).where("driver_id = ? OR helper_a_id = ? OR helper_b_id = ? OR helper_c_id = ? OR trainee_id = ?", t.employee_id, t.employee_id, t.employee_id, t.employee_id, t.employee_id).exists?

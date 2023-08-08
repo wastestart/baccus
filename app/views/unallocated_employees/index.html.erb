@@ -1,0 +1,42 @@
+
+<%= turbo_frame_tag "unallocated_employees" do %>
+  <div class="sm:rounded-lg">
+    <div class="mt-6 ml-1">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-semibold leading-6 text-gray-900">Unallocated Employees - <%= @date.strftime("%d/%m/%Y") %></h3>      
+      </div>
+      <div class="mt-1">
+        <div class="relative z-0 overflow-hidden">
+          <%= render Tables::TableComponent.new do |table| %>  
+            <% table.with_header small_visible: false, tight: true do |header| %>
+              Employee
+            <% end %>   
+            <% if @location_id.nil? %>
+              <% table.with_header small_visible: false, tight: true do |header| %>
+                Location
+              <% end %>   
+            <% end %>
+            <% table.with_header small_visible: false, tight: true do |header| %>
+              Role
+            <% end %>                   
+            <% @employees.each do |employee| %>
+              <% table.with_row do |row| %>   
+                <% row.with_cell primary: true, tight: true do %>
+                  <span class="text-xs">  <%= employee.name %>  </span>  
+                <% end %>          
+                <% if @location_id.nil? %>
+                  <% row.with_cell tight: true do %>
+                    <span class="text-xs">  <%= employee.location.name %>  </span>  
+                  <% end %>
+                <% end %>
+                <% row.with_cell tight: true do %>
+                  <span class="text-xs">  <%= employee.employee_role.description %>  </span>  
+                <% end %>                
+              <% end %>
+            <% end %>            
+          <% end %>
+        </div>
+      </div>
+    </div>
+  </div>
+<% end %>        
