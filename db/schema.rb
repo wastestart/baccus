@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2023_08_05_110644) do
+ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_stat_statements"
   enable_extension "plpgsql"
@@ -231,6 +231,7 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_05_110644) do
     t.integer "default_break_minutes"
     t.bigint "trainee_employee_role_id"
     t.bigint "trainee_duty_type_id"
+    t.integer "refresh_interval", default: 2000
     t.index ["driver_employee_role_id"], name: "index_organisations_on_driver_employee_role_id"
     t.index ["helper_employee_role_id"], name: "index_organisations_on_helper_employee_role_id"
     t.index ["trainee_duty_type_id"], name: "index_organisations_on_trainee_duty_type_id"

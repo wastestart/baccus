@@ -103,6 +103,7 @@ Rails.application.routes.draw do
     resources :vehicle_allocations, only: [:index], controller: "schedules/vehicle_allocations"
     resources :highlights, only: [:update], controller: "schedules/highlights"
   end
+  resources :unallocated_employees, only: [:index]
 
   resources :read_only_schedules, only: [:index] do
     resources :employees, only: [:show], controller: "read_only_schedules/employees"

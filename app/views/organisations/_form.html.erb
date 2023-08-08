@@ -18,17 +18,22 @@
         <% field.with_input_text %>
       <% end %>
     </div>
-    <div class="grid grid-cols-2 gap-1">
+    <div class="grid grid-cols-3 gap-1">
       <div>
-        <%= render Forms::FieldComponent.new(form, :build_in_advance_weeks, label: "Build Plans In Advance Weeks") do |field| %>
+        <%= render Forms::FieldComponent.new(form, :build_in_advance_weeks, label: "Build Plans Advance(wks)") do |field| %>
           <% field.with_input_number %>
         <% end %>  
       </div>
       <div>
-        <%= render Forms::FieldComponent.new(form, :default_break_minutes, label: "Default Break Minutes") do |field| %>
+        <%= render Forms::FieldComponent.new(form, :default_break_minutes, label: "Default Break(mins)") do |field| %>
           <% field.with_input_number %>
         <% end %>  
       </div>
+      <div>
+        <%= render Forms::FieldComponent.new(form, :refresh_interval, label: "Refersh Interval(ms)") do |field| %>
+          <% field.with_input_number %>
+        <% end %>  
+      </div>      
     </div>
     <div>  
       <%= render Forms::FieldComponent.new(form, :driver_employee_role_id, label: "Default Driver Role") do |field| %>

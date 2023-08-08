@@ -4,8 +4,8 @@ class EmployeesTest < ApplicationSystemTestCase
   setup do
     @employee = employees(:one)
     @user = users(:bob)
-    sign_in @user   
-    
+    sign_in @user
+
     @employee.employee_extra_entitlements.delete_all
     Flipper.enable :holiday_functionality
   end
@@ -28,7 +28,7 @@ class EmployeesTest < ApplicationSystemTestCase
     fill_in "Mobile No.", with: @employee.mobile_no
     fill_in "Payroll No.", with: @employee.payroll_no
     fill_in "Tel No.", with: @employee.tel_no
-    fill_in "Default Hours", with: 7.5   
+    fill_in "Default Hours", with: 7.5
     fill_in "Monthly Bonus", with: 129.44
     fill_in "Employment Start", with: "2021-01-01"
     click_on "Save"

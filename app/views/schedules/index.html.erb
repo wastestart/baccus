@@ -81,6 +81,11 @@
             <p class="text-lg font-semibold text-green-900">loading</p>
           <% end %>        
         </div>
+        <div>
+          <%= turbo_frame_tag "unallocated_employees", src: unallocated_employees_path(params: {date: @query.date_eq, location_id: @query.location_id_eq }), data: {controller: :refresh, refresh_interval_value: @refresh_interval} do %>
+            <p class="text-lg font-semibold text-green-900">loading</p>
+          <% end %>        
+        </div>        
       </aside>
     </div>      
 
