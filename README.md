@@ -134,3 +134,26 @@ To get started with the app, clone the repo. Then:
 
 ```./bin/dev``` to start the server
 
+## Restoring Production Database to Test Server
+
+To restore the production database to the test server do the following we first need to take dump of production. 
+
+You will need to log into the managed digital ocean database cluster and get the connection details for the database. You can do this by clicking on the database cluster and then clicking on the connection details tab. You will need the following details <<host>> <<user>> <<database_name>>. Then in terminal run the following command replacing the <<host>> <<user>> <<database_name>> with the details from the database cluster.
+
+```pg_dump -h <<host>> -U <<user>> -p 25060 -Fc <<database_name>> > baccus.pgsql```
+
+You will be prompted for the password for the database user. You can get this from the database cluster by clicking on the database cluster and then clicking on the users tab. (Copy and Past works fine for the password).
+
+Next you need to restore this on the test server so you will need to log into hatchbox go to the test app and first get the SSH details so can use scp to copy the backup up, get the <<IPADDRESS>> and replace in the following command.
+
+```scp baccus.pgsql deploy@<<IPADDRESS>>:~```
+
+Once you have copied the database up SSH into the test server and run the following command to restore the database. The following settings can be got from the database section of the app section in hatchbox. You will need the <<user>> and <<database_name>>, replace in the following command and run from the server after you have ssh onto it.
+
+```pg_restore -U <<user>> -W -h 127.0.0.01 -d <<database_name>> --clean --no-acl --no-owner baccus.pgsql```
+
+You will be prompted for the password for the database user. You can get this from the same place on hatchbox as you got user and database_name. (Copy and Past works fine for the password).
+
+This will restore the data and database to state from backup, if you have undeployed changes you may need to run a db migrate again just to apply database changes ```bundle exec rails db:migrate db:seed```
+
+You could consider changing passwords to avoid confusion between production and test. 
