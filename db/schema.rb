@@ -643,6 +643,51 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
   add_foreign_key "time_logs", "locations"
   add_foreign_key "vehicles", "locations"
 
+  create_view "absence_adjustments", sql_definition: <<-SQL
+      SELECT gs.absence_date,
+      planned_absences.employee_id,
+      duty_types.description AS duty_type,
+      employees.first_name,
+      employees.last_name,
+      employees.payroll_no,
+      locations.name AS location,
+      planned_absences.notes,
+      employees.location_id,
+      adjustment_reasons.description AS adjustment_reason,
+      adjustments.details,
+      adjustments.spoke_to,
+      adjustments.amount,
+      adjustments.id AS adjustment_id
+     FROM ((((((planned_absences
+       JOIN employees ON ((planned_absences.employee_id = employees.id)))
+       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
+       LEFT JOIN adjustments ON (((employees.id = adjustments.employee_id) AND (adjustments.date = gs.absence_date))))
+       LEFT JOIN adjustment_reasons ON ((adjustments.adjustment_reason_id = adjustment_reasons.id)))
+    WHERE ((EXTRACT(isodow FROM gs.absence_date) <> (7)::numeric) AND ((EXTRACT(isodow FROM gs.absence_date) <> (6)::numeric) OR (employees.include_saturday_as_workday = true)) AND (planned_absences.active = true) AND (duty_types.report_missing_adjustment = true));
+  SQL
+  create_view "agency_emplyoee_hours", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      time_log_entries.employee_id,
+      min(time_log_entries.start_time) AS start_time,
+      max(time_log_entries.end_time) AS end_time,
+      sum(time_log_entries.hours_worked) AS hours_worked,
+          CASE
+              WHEN (sum(time_log_entries.hours_worked) < employees.default_hours) THEN employees.default_hours
+              ELSE NULL::numeric
+          END AS agreed_min_hours,
+      employees.first_name,
+      employees.last_name,
+      employees.location_id,
+      employee_roles.description AS role
+     FROM (((time_logs
+       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
+       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       LEFT JOIN employee_roles ON ((time_log_entries.employee_role_id = employee_roles.id)))
+    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
+    GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id, employee_roles.description;
+  SQL
   create_view "audit_versions", sql_definition: <<-SQL
       SELECT versions.id,
       versions.item_type,
@@ -657,6 +702,17 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
       users.email
      FROM (versions
        LEFT JOIN users ON (((versions.whodunnit)::integer = users.id)));
+  SQL
+  create_view "employee_adjustments_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM adjustments.date) AS adjustment_month,
+      EXTRACT(year FROM adjustments.date) AS adjustment_year,
+      count(adjustments.id) AS number_of_adjustments,
+      sum(adjustments.amount) AS total_adjustments
+     FROM (employees
+       JOIN adjustments ON ((employees.id = adjustments.employee_id)))
+    WHERE ((adjustments.amount <> (0)::numeric) AND ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= adjustments.date)))
+    GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
   SQL
   create_view "employee_plans_summaries", sql_definition: <<-SQL
       SELECT plans.driver_id AS employee_id,
@@ -710,6 +766,152 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
        JOIN frequency_types ON ((plans.frequency_type_id = frequency_types.id)))
        JOIN locations ON ((plans.location_id = locations.id)))
     WHERE ((plans.active = true) AND (plans.helper_c_id IS NOT NULL));
+  SQL
+  create_view "employee_time_log_day_summaries", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      time_log_entries.employee_id,
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN 1
+              ELSE 0
+          END AS workday,
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
+              ELSE 0
+          END AS saturday,
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
+              ELSE 0
+          END AS sunday,
+          CASE
+              WHEN (public_holiday_dates.date IS NOT NULL) THEN 1
+              ELSE 0
+          END AS public_holiday
+     FROM (((time_logs
+       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
+       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
+       LEFT JOIN ( SELECT DISTINCT public_holidays.date
+             FROM public_holidays
+            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
+    WHERE ((time_log_entries.hours_worked > (0)::numeric) AND ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= time_logs.date)))
+    GROUP BY time_logs.date, time_log_entries.employee_id, public_holiday_dates.date;
+  SQL
+  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
+      SELECT employees.id,
+      EXTRACT(month FROM time_logs.date) AS time_month,
+      EXTRACT(year FROM time_logs.date) AS time_year,
+      sum(time_log_entries.hours_worked) AS total_hours,
+      sum(
+          CASE
+              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_weekday_hours,
+      sum(
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_saturday_hours,
+      sum(
+          CASE
+              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_sunday_hours,
+      sum(
+          CASE
+              WHEN (public_holiday_dates.date IS NOT NULL) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_public_holiday_hours,
+      sum(
+          CASE
+              WHEN ((duty_types.id IS NOT NULL) AND (10 = ANY (duty_types.payroll_groups))) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_rate_1_5_hours,
+      sum(
+          CASE
+              WHEN ((duty_types.id IS NOT NULL) AND (11 = ANY (duty_types.payroll_groups))) THEN time_log_entries.hours_worked
+              ELSE (0)::numeric
+          END) AS total_rate_2_hours
+     FROM ((((employees
+       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
+       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
+       LEFT JOIN duty_types ON ((time_log_entries.duty_type_id = duty_types.id)))
+       LEFT JOIN ( SELECT DISTINCT public_holidays.date
+             FROM public_holidays
+            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
+    WHERE ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= time_logs.date))
+    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
+  SQL
+  create_view "overlapping_time_log_entries", sql_definition: <<-SQL
+      SELECT time_logs.date,
+      employees.first_name,
+      employees.last_name,
+      locations.name AS location,
+      schedules.name AS schedule,
+      duty_types.description AS duty_type,
+      (time_log_entries_outer.start_time)::time without time zone AS start_time,
+      (time_log_entries_outer.end_time)::time without time zone AS end_time,
+      locations.id AS location_id,
+      employees.id AS employee_id
+     FROM (((((time_log_entries time_log_entries_outer
+       JOIN time_logs ON ((time_log_entries_outer.time_log_id = time_logs.id)))
+       JOIN employees ON ((time_log_entries_outer.employee_id = employees.id)))
+       LEFT JOIN schedules ON ((time_log_entries_outer.schedule_id = schedules.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       LEFT JOIN duty_types ON ((time_log_entries_outer.duty_type_id = duty_types.id)))
+    WHERE ((EXISTS ( SELECT 1
+             FROM time_log_entries time_log_entries_inner
+            WHERE ((numrange(EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone) - (1)::numeric), '[]'::text) && numrange(EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone) - (1)::numeric), '[]'::text)) AND (time_log_entries_inner.employee_id = time_log_entries_outer.employee_id) AND (time_log_entries_inner.time_log_id = time_log_entries_outer.time_log_id) AND (time_log_entries_inner.id <> time_log_entries_outer.id) AND (time_log_entries_inner.start_time IS NOT NULL) AND (time_log_entries_inner.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone))))) AND (time_log_entries_outer.start_time IS NOT NULL) AND (time_log_entries_outer.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone)))
+    ORDER BY time_log_entries_outer.time_log_id, time_log_entries_outer.employee_id, time_log_entries_outer.start_time;
+  SQL
+  create_view "payroll_planned_absences", sql_definition: <<-SQL
+      SELECT planned_absences.id,
+      planned_absences.employee_id,
+      planned_absences.duty_type_id,
+      planned_absences.start_date,
+      planned_absences.end_date,
+      planned_absences.notes,
+      planned_absences.active,
+      COALESCE((1 = ANY (duty_types.payroll_groups)), false) AS absent_payroll_group,
+      COALESCE((2 = ANY (duty_types.payroll_groups)), false) AS holiday_payroll_group,
+      COALESCE((3 = ANY (duty_types.payroll_groups)), false) AS paid_leave_payroll_group,
+      COALESCE((4 = ANY (duty_types.payroll_groups)), false) AS parental_leave_payroll_group,
+      COALESCE((5 = ANY (duty_types.payroll_groups)), false) AS sick_certified_payroll_group,
+      COALESCE((6 = ANY (duty_types.payroll_groups)), false) AS sick_uncertified_payroll_group,
+      COALESCE((7 = ANY (duty_types.payroll_groups)), false) AS sick_work_payroll_group,
+      COALESCE((8 = ANY (duty_types.payroll_groups)), false) AS unpaid_leave_payroll_group,
+      COALESCE((9 = ANY (duty_types.payroll_groups)), false) AS not_scheduled_payroll_group
+     FROM ((planned_absences
+       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
+       JOIN employees ON ((planned_absences.employee_id = employees.id)))
+    WHERE ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= planned_absences.start_date));
+  SQL
+  create_view "planned_absences_logs", sql_definition: <<-SQL
+      SELECT planned_absences.id,
+      planned_absences.employee_id,
+      planned_absences.duty_type_id,
+      planned_absences.start_date,
+      planned_absences.end_date,
+      planned_absences.notes,
+      planned_absences.active,
+      planned_absences.created_at,
+      planned_absences.updated_at,
+      gs.absence_date,
+      employees.location_id,
+      employees.first_name,
+      employees.last_name,
+      employees.agency,
+      locations.name AS location_name,
+      employee_roles.description AS employee_role,
+      employees.payroll_no,
+      employees.include_saturday_as_workday,
+      duty_types.description AS duty_type,
+      employees.employment_end_date
+     FROM (((((planned_absences
+       JOIN employees ON ((planned_absences.employee_id = employees.id)))
+       JOIN employee_roles ON ((employees.employee_role_id = employee_roles.id)))
+       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
+       JOIN locations ON ((employees.location_id = locations.id)))
+       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
+    WHERE (planned_absences.active = true);
   SQL
   create_view "schedule_time_logs_summaries", sql_definition: <<-SQL
       SELECT schedules.id,
@@ -805,28 +1007,6 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
      FROM schedules
     WHERE ((schedules.active = true) AND (schedules.helper_c_id IS NOT NULL));
   SQL
-  create_view "overlapping_time_log_entries", sql_definition: <<-SQL
-      SELECT time_logs.date,
-      employees.first_name,
-      employees.last_name,
-      locations.name AS location,
-      schedules.name AS schedule,
-      duty_types.description AS duty_type,
-      (time_log_entries_outer.start_time)::time without time zone AS start_time,
-      (time_log_entries_outer.end_time)::time without time zone AS end_time,
-      locations.id AS location_id,
-      employees.id AS employee_id
-     FROM (((((time_log_entries time_log_entries_outer
-       JOIN time_logs ON ((time_log_entries_outer.time_log_id = time_logs.id)))
-       JOIN employees ON ((time_log_entries_outer.employee_id = employees.id)))
-       LEFT JOIN schedules ON ((time_log_entries_outer.schedule_id = schedules.id)))
-       JOIN locations ON ((employees.location_id = locations.id)))
-       LEFT JOIN duty_types ON ((time_log_entries_outer.duty_type_id = duty_types.id)))
-    WHERE ((EXISTS ( SELECT 1
-             FROM time_log_entries time_log_entries_inner
-            WHERE ((numrange(EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone) - (1)::numeric), '[]'::text) && numrange(EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone), (EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone) - (1)::numeric), '[]'::text)) AND (time_log_entries_inner.employee_id = time_log_entries_outer.employee_id) AND (time_log_entries_inner.time_log_id = time_log_entries_outer.time_log_id) AND (time_log_entries_inner.id <> time_log_entries_outer.id) AND (time_log_entries_inner.start_time IS NOT NULL) AND (time_log_entries_inner.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_inner.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_inner.end_time)::time without time zone))))) AND (time_log_entries_outer.start_time IS NOT NULL) AND (time_log_entries_outer.end_time IS NOT NULL) AND (EXTRACT(epoch FROM (time_log_entries_outer.start_time)::time without time zone) <> EXTRACT(epoch FROM (time_log_entries_outer.end_time)::time without time zone)))
-    ORDER BY time_log_entries_outer.time_log_id, time_log_entries_outer.employee_id, time_log_entries_outer.start_time;
-  SQL
   create_view "time_log_absence_no_planned_absences", sql_definition: <<-SQL
       SELECT time_logs.date,
       duty_types.description AS duty_type,
@@ -859,185 +1039,5 @@ ActiveRecord::Schema[7.0].define(version: 2023_08_08_110852) do
              FROM duty_types duty_types_1
             WHERE ((duty_types_1.working = false) AND (duty_types_1.exclude_time_log_exception_report = false)))) AND (planned_absences.id IS NULL))
     ORDER BY employees.last_name, time_logs.date;
-  SQL
-  create_view "absence_adjustments", sql_definition: <<-SQL
-      SELECT gs.absence_date,
-      planned_absences.employee_id,
-      duty_types.description AS duty_type,
-      employees.first_name,
-      employees.last_name,
-      employees.payroll_no,
-      locations.name AS location,
-      planned_absences.notes,
-      employees.location_id,
-      adjustment_reasons.description AS adjustment_reason,
-      adjustments.details,
-      adjustments.spoke_to,
-      adjustments.amount,
-      adjustments.id AS adjustment_id
-     FROM ((((((planned_absences
-       JOIN employees ON ((planned_absences.employee_id = employees.id)))
-       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
-       JOIN locations ON ((employees.location_id = locations.id)))
-       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
-       LEFT JOIN adjustments ON (((employees.id = adjustments.employee_id) AND (adjustments.date = gs.absence_date))))
-       LEFT JOIN adjustment_reasons ON ((adjustments.adjustment_reason_id = adjustment_reasons.id)))
-    WHERE ((EXTRACT(isodow FROM gs.absence_date) <> (7)::numeric) AND ((EXTRACT(isodow FROM gs.absence_date) <> (6)::numeric) OR (employees.include_saturday_as_workday = true)) AND (planned_absences.active = true) AND (duty_types.report_missing_adjustment = true));
-  SQL
-  create_view "planned_absences_logs", sql_definition: <<-SQL
-      SELECT planned_absences.id,
-      planned_absences.employee_id,
-      planned_absences.duty_type_id,
-      planned_absences.start_date,
-      planned_absences.end_date,
-      planned_absences.notes,
-      planned_absences.active,
-      planned_absences.created_at,
-      planned_absences.updated_at,
-      gs.absence_date,
-      employees.location_id,
-      employees.first_name,
-      employees.last_name,
-      employees.agency,
-      locations.name AS location_name,
-      employee_roles.description AS employee_role,
-      employees.payroll_no,
-      employees.include_saturday_as_workday,
-      duty_types.description AS duty_type,
-      employees.employment_end_date
-     FROM (((((planned_absences
-       JOIN employees ON ((planned_absences.employee_id = employees.id)))
-       JOIN employee_roles ON ((employees.employee_role_id = employee_roles.id)))
-       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
-       JOIN locations ON ((employees.location_id = locations.id)))
-       CROSS JOIN LATERAL generate_series((planned_absences.start_date)::timestamp with time zone, (planned_absences.end_date)::timestamp with time zone, 'P1D'::interval) gs(absence_date))
-    WHERE (planned_absences.active = true);
-  SQL
-  create_view "employee_time_log_day_summaries", sql_definition: <<-SQL
-      SELECT time_logs.date,
-      time_log_entries.employee_id,
-          CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN 1
-              ELSE 0
-          END AS workday,
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
-              ELSE 0
-          END AS saturday,
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN 1
-              ELSE 0
-          END AS sunday,
-          CASE
-              WHEN (public_holiday_dates.date IS NOT NULL) THEN 1
-              ELSE 0
-          END AS public_holiday
-     FROM (((time_logs
-       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
-       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
-       LEFT JOIN ( SELECT DISTINCT public_holidays.date
-             FROM public_holidays
-            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
-    WHERE ((time_log_entries.hours_worked > (0)::numeric) AND ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= time_logs.date)))
-    GROUP BY time_logs.date, time_log_entries.employee_id, public_holiday_dates.date;
-  SQL
-  create_view "employee_time_logs_summaries", sql_definition: <<-SQL
-      SELECT employees.id,
-      EXTRACT(month FROM time_logs.date) AS time_month,
-      EXTRACT(year FROM time_logs.date) AS time_year,
-      sum(time_log_entries.hours_worked) AS total_hours,
-      sum(
-          CASE
-              WHEN (EXTRACT(isodow FROM time_logs.date) < (6)::numeric) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_weekday_hours,
-      sum(
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (6)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_saturday_hours,
-      sum(
-          CASE
-              WHEN ((EXTRACT(isodow FROM time_logs.date) = (7)::numeric) AND (public_holiday_dates.date IS NULL)) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_sunday_hours,
-      sum(
-          CASE
-              WHEN (public_holiday_dates.date IS NOT NULL) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_public_holiday_hours,
-      sum(
-          CASE
-              WHEN ((duty_types.id IS NOT NULL) AND (10 = ANY (duty_types.payroll_groups))) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_rate_1_5_hours,
-      sum(
-          CASE
-              WHEN ((duty_types.id IS NOT NULL) AND (11 = ANY (duty_types.payroll_groups))) THEN time_log_entries.hours_worked
-              ELSE (0)::numeric
-          END) AS total_rate_2_hours
-     FROM ((((employees
-       JOIN time_log_entries ON ((employees.id = time_log_entries.employee_id)))
-       JOIN time_logs ON ((time_log_entries.time_log_id = time_logs.id)))
-       LEFT JOIN duty_types ON ((time_log_entries.duty_type_id = duty_types.id)))
-       LEFT JOIN ( SELECT DISTINCT public_holidays.date
-             FROM public_holidays
-            WHERE (public_holidays.active = true)) public_holiday_dates ON ((time_logs.date = public_holiday_dates.date)))
-    WHERE ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= time_logs.date))
-    GROUP BY employees.id, (EXTRACT(month FROM time_logs.date)), (EXTRACT(year FROM time_logs.date));
-  SQL
-  create_view "payroll_planned_absences", sql_definition: <<-SQL
-      SELECT planned_absences.id,
-      planned_absences.employee_id,
-      planned_absences.duty_type_id,
-      planned_absences.start_date,
-      planned_absences.end_date,
-      planned_absences.notes,
-      planned_absences.active,
-      COALESCE((1 = ANY (duty_types.payroll_groups)), false) AS absent_payroll_group,
-      COALESCE((2 = ANY (duty_types.payroll_groups)), false) AS holiday_payroll_group,
-      COALESCE((3 = ANY (duty_types.payroll_groups)), false) AS paid_leave_payroll_group,
-      COALESCE((4 = ANY (duty_types.payroll_groups)), false) AS parental_leave_payroll_group,
-      COALESCE((5 = ANY (duty_types.payroll_groups)), false) AS sick_certified_payroll_group,
-      COALESCE((6 = ANY (duty_types.payroll_groups)), false) AS sick_uncertified_payroll_group,
-      COALESCE((7 = ANY (duty_types.payroll_groups)), false) AS sick_work_payroll_group,
-      COALESCE((8 = ANY (duty_types.payroll_groups)), false) AS unpaid_leave_payroll_group,
-      COALESCE((9 = ANY (duty_types.payroll_groups)), false) AS not_scheduled_payroll_group
-     FROM ((planned_absences
-       JOIN duty_types ON ((planned_absences.duty_type_id = duty_types.id)))
-       JOIN employees ON ((planned_absences.employee_id = employees.id)))
-    WHERE ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= planned_absences.start_date));
-  SQL
-  create_view "employee_adjustments_summaries", sql_definition: <<-SQL
-      SELECT employees.id,
-      EXTRACT(month FROM adjustments.date) AS adjustment_month,
-      EXTRACT(year FROM adjustments.date) AS adjustment_year,
-      count(adjustments.id) AS number_of_adjustments,
-      sum(adjustments.amount) AS total_adjustments
-     FROM (employees
-       JOIN adjustments ON ((employees.id = adjustments.employee_id)))
-    WHERE ((adjustments.amount <> (0)::numeric) AND ((employees.employment_end_date IS NULL) OR (employees.employment_end_date >= adjustments.date)))
-    GROUP BY employees.id, (EXTRACT(month FROM adjustments.date)), (EXTRACT(year FROM adjustments.date));
-  SQL
-  create_view "agency_emplyoee_hours", sql_definition: <<-SQL
-      SELECT time_logs.date,
-      time_log_entries.employee_id,
-      min(time_log_entries.start_time) AS start_time,
-      max(time_log_entries.end_time) AS end_time,
-      sum(time_log_entries.hours_worked) AS hours_worked,
-          CASE
-              WHEN (sum(time_log_entries.hours_worked) < employees.default_hours) THEN employees.default_hours
-              ELSE NULL::numeric
-          END AS agreed_min_hours,
-      employees.first_name,
-      employees.last_name,
-      employees.location_id,
-      employee_roles.description AS role
-     FROM (((time_logs
-       JOIN time_log_entries ON ((time_logs.id = time_log_entries.time_log_id)))
-       JOIN employees ON ((time_log_entries.employee_id = employees.id)))
-       LEFT JOIN employee_roles ON ((time_log_entries.employee_role_id = employee_roles.id)))
-    WHERE ((employees.agency = true) AND (time_log_entries.hours_worked IS NOT NULL))
-    GROUP BY time_logs.date, time_log_entries.employee_id, employees.default_hours, employees.first_name, employees.last_name, employees.location_id, employee_roles.description;
   SQL
 end

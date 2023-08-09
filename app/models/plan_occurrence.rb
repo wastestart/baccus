@@ -15,7 +15,7 @@ class PlanOccurrence < ApplicationRecord
   has_one :schedule, dependent: :destroy
 
   validates :date, presence: true
-  validates :helper_number, numericality: { in: 0..3 }
+  validates :helper_number, numericality: {in: 0..3}
 
   before_save :set_modified
   before_save :set_has_helper_numbers
@@ -26,8 +26,8 @@ class PlanOccurrence < ApplicationRecord
   end
 
   def set_has_helper_numbers
-    self.has_helper_numbers = self.count_of_helpers >= self.helper_number
-  end  
+    self.has_helper_numbers = count_of_helpers >= helper_number
+  end
 
   def display_name
     plan&.name || name
@@ -38,7 +38,7 @@ class PlanOccurrence < ApplicationRecord
       plan.waste_type&.description
     else
       "Adhoc"
-    end  
+    end
   end
 
   def update_plan_occurrence_exceptions
@@ -46,39 +46,39 @@ class PlanOccurrence < ApplicationRecord
     PlanOccurrenceException.where(plan_occurrence: self).destroy_all
 
     # do nothing if the occurrence is not active
-    return unless self.active?
+    return unless active?
 
     # Get all planned absences in the date range
-    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", self.date, self.date).where(active: true)
+    planned_absences = PlannedAbsence.where("start_date <= ? AND end_date >= ?", date, date).where(active: true)
 
     # Create a plan occurrence exception for each planned absence
     planned_absences.each do |planned_absence|
-      check_and_create_plan_occurrence_exception(planned_absence) if self.driver_id == planned_absence.employee_id
-      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_a_id == planned_absence.employee_id
-      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_b_id == planned_absence.employee_id
-      check_and_create_plan_occurrence_exception(planned_absence) if self.helper_c_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if driver_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if helper_a_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if helper_b_id == planned_absence.employee_id
+      check_and_create_plan_occurrence_exception(planned_absence) if helper_c_id == planned_absence.employee_id
     end
   end
 
   def count_of_helpers
     helpers = 0
-    helpers+=1 if helper_a_id.present?
-    helpers+=1 if helper_b_id.present?
-    helpers+=1 if helper_c_id.present?
+    helpers += 1 if helper_a_id.present?
+    helpers += 1 if helper_b_id.present?
+    helpers += 1 if helper_c_id.present?
     helpers
-  end  
+  end
 
-  private 
+  private
 
   def occurrence_modified?
     return false if plan.nil?
 
     plan.vehicle != vehicle ||
-    plan.driver != driver ||
-    plan.helper_a != helper_a ||
-    plan.helper_b != helper_b ||
-    plan.helper_c != helper_c ||
-    plan.helper_number != helper_number
+      plan.driver != driver ||
+      plan.helper_a != helper_a ||
+      plan.helper_b != helper_b ||
+      plan.helper_c != helper_c ||
+      plan.helper_number != helper_number
   end
 
   def check_and_create_plan_occurrence_exception(planned_absence)
@@ -87,5 +87,5 @@ class PlanOccurrence < ApplicationRecord
 
     # Create the exception
     PlanOccurrenceException.create!(plan_occurrence: self, planned_absence: planned_absence)
-  end  
+  end
 end
