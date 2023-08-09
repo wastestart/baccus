@@ -40,22 +40,6 @@ class PlannedAbsence < ApplicationRecord
     end
   end
 
-  protected
-
-  def half_days_in_absence_period(period_start_date, period_end_date)
-    return 0 if period_start_date > period_end_date # if start date is after end date return 0
-    return 0 unless start_half_day? || end_half_day? # if neither half day is true then no deduction
-    return 0 if period_start_date == period_end_date && period_start_date.wday > employee.workdays_in_week # if same day but they don't work that day return 0
-    return 0.5 if period_start_date == period_end_date && (start_half_day? || end_half_day?) # single day absence and if either half day is true then it is a half day absence
-
-    deduction_days = 0
-    deduction_days += 0.5 if start_half_day? && period_start_date == start_date && period_start_date.wday <= employee.workdays_in_week # if start half day is true and period start date is the same as the absence start date then it is a half day absence
-    deduction_days += 0.5 if end_half_day? && period_end_date == end_date && period_end_date.wday <= employee.workdays_in_week  # if end half day is true and period end date is the same as the absence end date then it is a half day absence
-    deduction_days
-  end
-
-  private
-
   def check_and_create_plan_occurrence_exception(plan_occurrence)
     # Check if the plan occurrence is already covered by an exception
     return if PlanOccurrenceException.where(plan_occurrence: plan_occurrence, planned_absence: self).exists?
@@ -70,5 +54,19 @@ class PlannedAbsence < ApplicationRecord
 
     # Create the exception
     ScheduleException.create!(schedule: schedule, planned_absence: self)
+  end
+
+  protected
+
+  def half_days_in_absence_period(period_start_date, period_end_date)
+    return 0 if period_start_date > period_end_date # if start date is after end date return 0
+    return 0 unless start_half_day? || end_half_day? # if neither half day is true then no deduction
+    return 0 if period_start_date == period_end_date && period_start_date.wday > employee.workdays_in_week # if same day but they don't work that day return 0
+    return 0.5 if period_start_date == period_end_date && (start_half_day? || end_half_day?) # single day absence and if either half day is true then it is a half day absence
+
+    deduction_days = 0
+    deduction_days += 0.5 if start_half_day? && period_start_date == start_date && period_start_date.wday <= employee.workdays_in_week # if start half day is true and period start date is the same as the absence start date then it is a half day absence
+    deduction_days += 0.5 if end_half_day? && period_end_date == end_date && period_end_date.wday <= employee.workdays_in_week  # if end half day is true and period end date is the same as the absence end date then it is a half day absence
+    deduction_days
   end
 end
