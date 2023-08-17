@@ -39,7 +39,7 @@ class EmployeeEntitlementPeriodsTest < ApplicationSystemTestCase
     visit employee_path(@employee)
     click_on "Holiday Entitlement"
 
-    click_on "Actions" 
+    click_on "Actions"
     click_on "Create entitlement for 01/01/22 to 31/12/22"
 
     assert_current_path employee_path(@employee, params: {tab: "holidays"})
@@ -58,10 +58,11 @@ class EmployeeEntitlementPeriodsTest < ApplicationSystemTestCase
     visit employee_path(@employee_no_extras)
     click_on "Holiday Entitlement"
 
-    click_on "Actions" 
+    click_on "Actions"
     click_on "Create entitlement for 01/01/22 to 31/12/22"
     assert_current_path employee_path(@employee_no_extras, params: {tab: "holidays"})
-    
+    assert_selector "td", text: "01/01/2022"
+
     click_on "01/01/2022", match: :first
 
     fill_in "Contract holiday days", with: "20"

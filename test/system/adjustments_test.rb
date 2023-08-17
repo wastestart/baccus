@@ -4,7 +4,7 @@ class AdjustmentsTest < ApplicationSystemTestCase
   setup do
     @adjustment = adjustments(:one)
     @user = users(:bob)
-    sign_in @user    
+    sign_in @user
   end
 
   test "visiting the index" do
@@ -54,10 +54,10 @@ class AdjustmentsTest < ApplicationSystemTestCase
 
     assert_selector "a", text: "Trent Reznor"
 
-    accept_confirm do 
+    accept_confirm do
       click_on "del_adjustment_#{@adjustment.id}", match: :first
     end
-    
+
     assert_current_path adjustments_path
 
     assert_selector "a", text: "Trent Reznor", count: 0
@@ -72,7 +72,7 @@ class AdjustmentsTest < ApplicationSystemTestCase
 
     dismiss_confirm do
       click_on "del_adjustment_#{@adjustment.id}", match: :first
-    end 
+    end
 
     assert_current_path adjustments_path
 

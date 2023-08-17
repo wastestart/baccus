@@ -2,6 +2,7 @@ class User < ApplicationRecord
   SCHEDULE_ABSENCE_TOGGLE = "schedule_absence_toggle"
 
   has_paper_trail
+
   # Keep track of ransack search parameters to reset after edit for example
   kredis_hash :index_settings
   kredis_hash :index_searches
@@ -10,18 +11,18 @@ class User < ApplicationRecord
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable and :omniauthable
   devise :invitable, :database_authenticatable, :registerable,
-         :recoverable, :rememberable, :validatable, :trackable, :invitable
+    :recoverable, :rememberable, :validatable, :trackable, :invitable
 
   has_person_name
 
   before_save :set_access_based_on_employee_only
-  
-  #this method is called by devise to check for "active" state of the model
+
+  # this method is called by devise to check for "active" state of the model
   def active_for_authentication?
-    #remember to call the super
-    #then put our own check to determine "active" state using 
-    #the "active" column we added
-    super and self.active?
+    # remember to call the super
+    # then put our own check to determine "active" state using
+    # the "active" column we added
+    super and active?
   end
 
   def get_toggle_setting(key)
@@ -33,7 +34,11 @@ class User < ApplicationRecord
     page_toggles.update(key => !value)
   end
 
-  private 
+  def has_restricted_locations?
+    restricted_locations.compact.any?
+  end
+
+  private
 
   def set_access_based_on_employee_only
     if employee_only?
