@@ -6,6 +6,8 @@ class UsersController < ApplicationController
     @query, page = ransack_query(User, "last_name asc")
 
     @pagy, @users = pagy(@query.result, page: page)
+
+    @locations = Location.all
   end
 
   def update

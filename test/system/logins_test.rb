@@ -1,7 +1,7 @@
 require "application_system_test_case"
 
 class LoginsTest < ApplicationSystemTestCase
-  setup do 
+  setup do
     @user = users(:bob)
   end
 

@@ -1,0 +1,2 @@
+<%= turbo_stream.update "modal-title", "Restrict this user to following locations" %>
+<%= turbo_stream.update "modal-body", partial: "users/restricted_locations/form", locals: { user: @user, locations: @locations } %>

@@ -1,0 +1,15 @@
+<%= form_with(model: user, url: user_restricted_locations_path(user), id: "user-form", autocomplete: "off") do |form| %>
+  <%= render Forms::ErrorMessageComponent.new(user) %>
+  <%= collection_check_boxes(:user, :restricted_locations, locations, :id, :name) do |b| %>
+    <div class="px-4 py-1" >
+      <%= b.check_box %>
+      <%= b.label class: "ml-1 text-sm md:text-base" %>
+    </div>
+  <% end %>  
+  <div class="bg-white px-4 py-3 flex justify-between max-w-lg">
+    <div> 
+      <%= render Forms::ButtonSubmitComponent.new(button_classes: "mr-3") %>    
+      <%= render Forms::ButtonCloseModalComponent.new %> 
+    </div>
+  </div>     
+<% end %>

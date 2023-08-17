@@ -50,7 +50,7 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     url = assigns(:url)
     assert_equal employee_adjustments_path(@employee), url
     assert_equal @employee, adjustment.employee
-  end  
+  end
 
   test "should get new date" do
     sign_in @sarah
@@ -90,7 +90,7 @@ class AdjustmentsControllerTest < ActionDispatch::IntegrationTest
     url = assigns(:url)
     assert_equal date_adjustment_path(@date_as_i, @adjustment), url
   end
-  
+
   test "should not get edit" do
     get edit_adjustment_path(@adjustment)
     assert_redirected_to new_user_session_path
