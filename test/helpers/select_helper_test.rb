@@ -20,4 +20,26 @@ class SelectHelperTest < ActionView::TestCase
     select_locations = locations_for_select
     assert_equal 3, select_locations.count
   end
+
+  test "should return only employees have access to" do
+    select_employees = employees_for_select
+    assert_equal 2, select_employees.count
+  end
+
+  test "should return all the employees" do
+    @current_user = users(:bob)
+    select_employees = employees_for_select
+    assert_equal 6, select_employees.count
+  end
+
+  test "should return only vehicles have access to" do
+    select_vehicles = vehicles_for_select
+    assert_equal 1, select_vehicles.count
+  end
+
+  test "should return all the vehicles" do
+    @current_user = users(:bob)
+    select_vehicles = vehicles_for_select
+    assert_equal 4, select_vehicles.count
+  end
 end
