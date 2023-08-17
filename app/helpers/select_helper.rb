@@ -16,7 +16,9 @@ module SelectHelper
   end
 
   def employees_for_select(selected = nil)
-    Employee.where(active: true).or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
+    employee = Employee.where(active: true)
+    employee = employee.where(location_id: current_user.restricted_locations) if current_user.has_restricted_locations?
+    employee.or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
   end
 
   def employee_roles_for_select(selected = nil)
@@ -54,7 +56,9 @@ module SelectHelper
   end
 
   def vehicles_for_select(selected = nil)
-    Vehicle.where(active: true).or(Vehicle.where(id: selected)).order(:registration_no).map { |vehicle| [vehicle.registration_no, vehicle.id] }
+    vehicle = Vehicle.where(active: true)
+    vehicle = vehicle.where(location_id: current_user.restricted_locations) if current_user.has_restricted_locations?
+    vehicle.or(Vehicle.where(id: selected)).order(:registration_no).map { |vehicle| [vehicle.registration_no, vehicle.id] }
   end
 
   def waste_types_for_select(selected = nil)
