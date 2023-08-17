@@ -17,5 +17,4 @@ class PlannedAbsences::DaysControllerTest < ActionDispatch::IntegrationTest
     get planned_absences_days_path
     assert_redirected_to new_user_session_path
   end
-  
 end

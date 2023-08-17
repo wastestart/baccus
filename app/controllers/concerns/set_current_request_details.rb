@@ -8,7 +8,7 @@ module SetCurrentRequestDetails
 
   private
 
-    def set_current_attributes
-      Current.user = current_user
-    end
+  def set_current_attributes
+    Current.user = current_user
+  end
 end

@@ -6,6 +6,7 @@ class HolidayRequestsController < ApplicationController
   # GET /holiday_requests or /holiday_requests.json
   def index
     query = HolidayRequest.pending.eager_load(:duty_type, employee: [:location])
+    query = query.where("employees.location_id IN (?)", current_user.restricted_locations) if current_user.has_restricted_locations?
 
     @query, page = ransack_query(query, "start_date")
 

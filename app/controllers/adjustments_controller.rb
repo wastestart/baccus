@@ -10,6 +10,7 @@ class AdjustmentsController < ApplicationController
   def index
     query = Adjustment.eager_load(:adjustment_reason, employee: [:location])
     query = query.where(employee_id: @employee.id) if @employee.present?
+    query = query.where("employees.location_id IN (?)", current_user.restricted_locations) if current_user.has_restricted_locations?
     @query, page = ransack_query(query, "date desc")
 
     @pagy, @adjustments = pagy(@query.result, page: page)

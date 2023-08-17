@@ -38,6 +38,10 @@ class User < ApplicationRecord
     restricted_locations.compact.any?
   end
 
+  def can_select_all_locations?
+    !has_restricted_locations?
+  end
+
   private
 
   def set_access_based_on_employee_only

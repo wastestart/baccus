@@ -1,7 +1,7 @@
 class AbsenceCalendar::Calendar < BaseCalendar
   attr_accessor :weeks_absences, :absences
 
-  def initialize(year, month, location_id: nil)
+  def initialize(year, month, location_id: nil, restricted_locations: [])
     super
 
     set_absences
@@ -19,7 +19,7 @@ class AbsenceCalendar::Calendar < BaseCalendar
     absences
   end
 
-  private 
+  private
 
   def build_week_absences
     @weeks_absences = []
@@ -32,11 +32,11 @@ class AbsenceCalendar::Calendar < BaseCalendar
   end
 
   def build_week_absence(week_number)
-    target_week = week_split[week_number-1]
+    target_week = week_split[week_number - 1]
 
     week_absences = []
     week_absences << AbsenceCalendar::Row.new(target_week[0], target_week[6])
-    @absences.select { |absence| absence.start_date <= target_week[6] && absence.end_date >= target_week[0]}.each do |absence|
+    @absences.select { |absence| absence.start_date <= target_week[6] && absence.end_date >= target_week[0] }.each do |absence|
       slot_found = false
       week_absences.each do |row|
         slot_found = row.slot_in_absence?(absence)
@@ -54,6 +54,7 @@ class AbsenceCalendar::Calendar < BaseCalendar
   def set_absences
     query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ?", last_date, first_date).where(active: true)
     query = query.where("employees.location_id = ?", location_id) if location_id.present? && location_id != 0
+    query = query.where("employees.location_id IN (?)", restricted_locations) if restricted_locations.compact.any?
     @absences = query.order(:start_date)
   end
 end

@@ -6,22 +6,22 @@ class ApplicationController < ActionController::Base
   before_action :authenticate_read_only_user!
   before_action :authenticate_report_viewer!
   before_action :authenticate_employee_only!
-  
+
   protected
 
   def authenticate_admin!
     redirect_to root_path unless current_user.admin
   end
 
-  def authenticate_employee_only!  
+  def authenticate_employee_only!
     return if current_user.nil?
     return unless current_user.employee_only
     return if request.fullpath.starts_with?("/booking")
     return if request.fullpath == destroy_user_session_path
 
-    redirect_to bookings_path 
-  end 
-  
+    redirect_to bookings_path
+  end
+
   def authenticate_read_only_user!
     return if current_user.nil?
     return unless current_user.read_only
@@ -37,7 +37,7 @@ class ApplicationController < ActionController::Base
     return if current_user.nil?
     return unless current_user.report_viewer
     return if request.fullpath.starts_with?(reports_path)
-    return if request.fullpath.starts_with?("/report_section") 
+    return if request.fullpath.starts_with?("/report_section")
     return if request.fullpath == destroy_user_session_path
     return if request.fullpath.starts_with?(read_only_schedules_path) && current_user.read_only
 
@@ -60,7 +60,11 @@ class ApplicationController < ActionController::Base
 
     # this can be expanded to have default filters applied to all queries
     # e.g.  query = model.column_names.include?("organisation_id") ? model.where(organisation_id: current_user.current_organisation.id) : model
-    query = model
+    query = if model.column_names.include?("location_id") && current_user.has_restricted_locations?
+      model.where(location_id: current_user.restricted_locations)
+    else
+      model
+    end
 
     ransack_query = query.ransack(params[:query])
 
@@ -76,15 +80,15 @@ class ApplicationController < ActionController::Base
   def current_page
     # update kredis hash with current page if user has changed page then return current page from kredis hash or default to 1
     page_key = search_hash_key("page")
-    current_user.index_settings.update(page_key =>  params[:page]) if params[:page].present?
+    current_user.index_settings.update(page_key => params[:page]) if params[:page].present?
     current_user.index_settings[page_key] || 1
   end
 
   def apply_sort_to_ransack_params(default_sort)
     # update kredis hash with current sort if user has changed sort then return sort from kredis hash or default to default_sort
     sort_key = search_hash_key("sort")
-    current_user.index_settings.update(sort_key =>  params[:query][:s]) if params[:query][:s].present?
-    params[:query][:s] = current_user.index_settings[sort_key]|| default_sort
+    current_user.index_settings.update(sort_key => params[:query][:s]) if params[:query][:s].present?
+    params[:query][:s] = current_user.index_settings[sort_key] || default_sort
   end
 
   def apply_query_to_ransack_params(default_filters, cache_filter_exclusions)
@@ -92,7 +96,7 @@ class ApplicationController < ActionController::Base
     params[:query].each do |key, value|
       next if key == "s"
       query_key = search_hash_key(key)
-      current_user.index_searches.update(query_key =>  value)
+      current_user.index_searches.update(query_key => value)
       Rails.logger.debug "[Application][Controller][Cache]: query_key: #{query_key}, value: #{value}"
     end
 

@@ -5,7 +5,6 @@ class CalendarControllerTest < ActionDispatch::IntegrationTest
 
   setup do
     @bob = users(:bob)
-    
   end
 
   test "should get index" do
@@ -17,5 +16,5 @@ class CalendarControllerTest < ActionDispatch::IntegrationTest
   test "should not get index" do
     get calendar_index_path
     assert_redirected_to new_user_session_path
-  end  
+  end
 end

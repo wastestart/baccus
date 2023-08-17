@@ -10,6 +10,6 @@ class PlannedAbsences::CalendarController < ApplicationController
 
   def set_calendar
     year, month, location_id = calendar_params
-    @calendar = AbsenceCalendar::Calendar.new(year, month, location_id: location_id)
+    @calendar = AbsenceCalendar::Calendar.new(year, month, location_id: location_id, restricted_locations: current_user.restricted_locations)
   end
 end

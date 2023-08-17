@@ -7,7 +7,7 @@ class Schedules::WeeklyController < ApplicationController
     @query.date_eq = Date.today if @query.date_eq.blank?
     start_date = @query.date_eq
     @schedules = @query.result
-  
+
     @query.date_eq = start_date + 1.days
     @schedules_1 = @query.result
     @query.date_eq = start_date + 2.days
@@ -22,7 +22,7 @@ class Schedules::WeeklyController < ApplicationController
     @schedules_6 = @query.result
     @query.date_eq = start_date
 
-    all_positions = @schedules.map { |s| s.position} + @schedules_1.map { |s| s.position} + @schedules_2.map { |s| s.position} + @schedules_3.map { |s| s.position} + @schedules_4.map { |s| s.position} + @schedules_5.map { |s| s.position} + @schedules_6.map { |s| s.position}
+    all_positions = @schedules.map { |s| s.position } + @schedules_1.map { |s| s.position } + @schedules_2.map { |s| s.position } + @schedules_3.map { |s| s.position } + @schedules_4.map { |s| s.position } + @schedules_5.map { |s| s.position } + @schedules_6.map { |s| s.position }
 
     @rows = all_positions.uniq
   end

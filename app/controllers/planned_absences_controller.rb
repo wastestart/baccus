@@ -10,6 +10,7 @@ class PlannedAbsencesController < ApplicationController
   def index
     query = PlannedAbsence.eager_load(:plan_occurrence_exceptions, :schedule_exceptions, :duty_type, employee: [:location])
     query = query.where(employee_id: @employee.id) if @employee.present?
+    query = query.where("employees.location_id IN (?)", current_user.restricted_locations) if current_user.has_restricted_locations?
     @query, page = ransack_query(query, "start_date desc", {active_eq: 1})
 
     @pagy, @planned_absences = pagy(@query.result, page: page)

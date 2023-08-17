@@ -2,8 +2,8 @@ require "test_helper"
 
 class Schedules::WeeklyControllerTest < ActionDispatch::IntegrationTest
   include Devise::Test::IntegrationHelpers
-  
-  setup do 
+
+  setup do
     @sarah = users(:sarah)
   end
 
