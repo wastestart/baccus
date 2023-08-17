@@ -1,7 +1,7 @@
 
 <%= render(IndexContainerComponent.new(title: "Vehicles", new_path: new_vehicle_path, sub_title: "Vehicles in your organistion, you manage schedules from")) do |c| %>
   <% c.search_form do %>
-    <%= render "shared/ransack_search_form", frame: "vehicles", placeholder: "vehicles", query: @query, search_field_name: :registration_no_cont, active_filter: true %>
+    <%= render "shared/ransack_search_form", frame: "vehicles", placeholder: "vehicles", query: @query, search_field_name: :registration_no_cont, active_filter: true, location_filter: true %>
   <% end %>
   <%= turbo_frame_tag "vehicles" do %>
     <%= render Tables::TableComponent.new do |table| %>
