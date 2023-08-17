@@ -1,8 +1,7 @@
 module SelectHelper
-
   def adjustment_reasons_for_select(selected = nil)
     AdjustmentReason.includes(:adjustment_type).or(AdjustmentReason.where(id: selected)).where(active: true).order(:adjustment_type_id, :description).map { |adjustment_reason| ["#{adjustment_reason.adjustment_type.description} - #{adjustment_reason.description}", adjustment_reason.id] }
-  end  
+  end
 
   def adjustment_types_for_select
     AdjustmentType.all.order(:description).map { |adjustment_type| [adjustment_type.description, adjustment_type.id] }
@@ -14,7 +13,7 @@ module SelectHelper
 
   def entitlement_periods_for_select
     EntitlementPeriod.order(start_date: :desc).map { |period| [period.description, period.id] }
-  end  
+  end
 
   def employees_for_select(selected = nil)
     Employee.where(active: true).or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
@@ -32,13 +31,14 @@ module SelectHelper
     FrequencyType.where(active: true).order(:weeks).map { |frequency_type| [frequency_type.description, frequency_type.id] }
   end
 
-
   def holiday_duty_types_for_select(selected = nil)
     DutyType.where(active: true, holiday_entitlement: true).or(DutyType.where(id: selected, holiday_entitlement: true)).order(:description).map { |duty_type| [duty_type.description, duty_type.id] }
   end
 
   def locations_for_select(selected = nil)
-    Location.where(active: true).or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
+    location = Location.where(active: true)
+    location = location.where(id: current_user.restricted_locations) if current_user.has_restricted_locations?
+    location.or(Location.where(id: selected)).order(:name).map { |location| [location.name, location.id] }
   end
 
   def payroll_groups_for_select(selected = nil)

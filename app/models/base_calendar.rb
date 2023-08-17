@@ -1,13 +1,14 @@
 class BaseCalendar
-  attr_accessor :first_day_of_month, :year, :month, :week_split, :location_id, :public_holidays
+  attr_accessor :first_day_of_month, :year, :month, :week_split, :location_id, :public_holidays, :restricted_locations
 
-  def initialize(year, month, location_id: nil)
+  def initialize(year, month, location_id: nil, restricted_locations: [])
     @year = year
     @month = month
     @first_day_of_month = Date.new(year, month, 1)
     @week_split = weeks
     @location_id = location_id
     @public_holidays = PublicHoliday.where("date >= ? AND date <= ?", first_date, last_date).where(active: true)
+    @restricted_locations = restricted_locations
   end
 
   def first_date

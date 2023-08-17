@@ -15,6 +15,7 @@ class UnallocatedEmployeesController < ApplicationController
     employees = employees.includes(:location) if @location_id.nil?
     employees = employees.where(active: true).where.not(id: used_employees + absent_employees)
     employees = employees.where(location_id: @location_id) if @location_id.present?
+    employees = employees.where(location_id: current_user.restricted_locations) if current_user.has_restricted_locations?
     @employees = employees
   end
 end

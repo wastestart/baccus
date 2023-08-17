@@ -31,7 +31,7 @@ class EmployeeEntitlementPeriodsController < ApplicationController
       else
         format.html { render :edit, status: :unprocessable_entity }
         format.json { render json: @employee_entitlement_period.errors, status: :unprocessable_entity }
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("employee-entitlement-period-form", partial: "form", locals: {employee: @employee, employee_entitlement_period: @employee_entitlement_period}), status: :unprocessable_entity }   
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("employee-entitlement-period-form", partial: "form", locals: {employee: @employee, employee_entitlement_period: @employee_entitlement_period}), status: :unprocessable_entity }
       end
     end
   end
