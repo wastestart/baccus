@@ -87,6 +87,7 @@ class SchedulesController < ApplicationController
     else
       Location.where(active: true).order(:name)
     end
+    locations = locations.where(id: current_user.restricted_locations) if current_user.has_restricted_locations?
     locations.each do |location|
       schedule_maintenance = ScheduleMaintenance.find_by(location_id: location.id, date: date)
       @maintenance_paths << if schedule_maintenance.present?
