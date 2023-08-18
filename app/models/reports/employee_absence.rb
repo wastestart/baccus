@@ -11,20 +11,20 @@ class Reports::EmployeeAbsence < Reports::Base
     absences = []
     query = PlannedAbsence.eager_load(employee: [:employee_role, :location]).where(active: true).where("start_date <= ? AND end_date >= ?", view_end, view_start)
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
+    query = query.where("employees.location_id IN (?)", Current.user.restricted_locations) if Current.user.has_restricted_locations?
     query = query.where("employees.agency = false") unless param_include_agency
     query.order("planned_absences.start_date").each do |absence|
       next if absence.employee.employment_end_date.present? && absence.employee.employment_end_date < absence.start_date
-      absences << Reports::EmployeeAbsence.new(id: absence.id, 
-                                               employee_id: absence.employee_id, 
-                                               start_date: absence.start_date.strftime("%d/%m/%Y"), 
-                                               end_date: absence.end_date.strftime("%d/%m/%Y"),                                               
-                                               name: absence.employee.name, 
-                                               payroll_no: absence.employee.payroll_no, 
-                                               location: absence.employee.location&.name,
-                                               role: absence.employee.employee_role&.description,
-                                               type: absence.duty_type.description,
-                                               notes: absence.notes
-                                              )
+      absences << Reports::EmployeeAbsence.new(id: absence.id,
+        employee_id: absence.employee_id,
+        start_date: absence.start_date.strftime("%d/%m/%Y"),
+        end_date: absence.end_date.strftime("%d/%m/%Y"),
+        name: absence.employee.name,
+        payroll_no: absence.employee.payroll_no,
+        location: absence.employee.location&.name,
+        role: absence.employee.employee_role&.description,
+        type: absence.duty_type.description,
+        notes: absence.notes)
     end
     absences
   end

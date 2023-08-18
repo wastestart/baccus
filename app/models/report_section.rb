@@ -20,16 +20,16 @@ class ReportSection < ApplicationRecord
 
   acts_as_list scope: :report
 
-  def run(params, preview=false)
+  def run(params, preview = false)
     case id
     when ReportSection::MONTHLY_PAYROLL_SUMMARY
       Reports::EmployeePayrollSummary.run(params)
     when ReportSection::TIME_LOGS
       Reports::EmployeeTimeLog.run(params, preview)
-    when ReportSection::ADJUSTMENTS      
+    when ReportSection::ADJUSTMENTS
       Reports::EmployeeAdjustment.run(params)
     when ReportSection::ABSCENCES
-      Reports::EmployeeAbsence.run(params)   
+      Reports::EmployeeAbsence.run(params)
     when ReportSection::WEEKLY_SCHEDULE
       Reports::WeeklySchedule.run(params)
     when ReportSection::DAILY_SCHEDULE
@@ -37,7 +37,7 @@ class ReportSection < ApplicationRecord
       rows
     when ReportSection::DAILY_SCHEDULE_LARGE
       rows, @footers = Reports::DailySchedule.run(params)
-      rows 
+      rows
     when ReportSection::WEEKLY_SCHEDULE_LARGE
       Reports::WeeklySchedule.run(params)
     when ReportSection::UPCOMING_ABSENCES
@@ -53,20 +53,18 @@ class ReportSection < ApplicationRecord
     when ReportSection::AGENCY_HOURS
       Reports::AgencyHour.run(params)
     when ReportSection::ABSENCES_VS_ADJUSTMENTS
-      Reports::AbsenceVsAdjustment.run(params)      
+      Reports::AbsenceVsAdjustment.run(params)
     end
   end
 
   def footers(params)
     case id
     when ReportSection::DAILY_SCHEDULE
-      rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
+      _rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
       @footers
     when ReportSection::DAILY_SCHEDULE_LARGE
-      rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
+      _rows, @footers = Reports::DailySchedule.run(params) unless @footers.present?
       @footers
-    else 
-      nil
     end
   end
 
@@ -79,15 +77,15 @@ class ReportSection < ApplicationRecord
     when ReportSection::UPCOMING_ABSENCES
       Reports::Absence.subtitle(params)
     else
-      self.subtitle
-    end      
+      subtitle
+    end
   end
 
   def display_previewable
-    self.previewable ? "(Preview Only - Showing Limited Rows)" : ""
+    previewable ? "(Preview Only - Showing Limited Rows)" : ""
   end
 
-  def surpress_title 
+  def surpress_title
     group_field.present? && break_on_group
   end
 

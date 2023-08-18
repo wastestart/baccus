@@ -4,7 +4,7 @@ class Reports::WeeklySchedule
 
   def self.run(params)
     date = params[:report_parameters][:date].to_date
-    location = Location.find_by(id: params[:report_parameters][:location_id]) 
+    location = Location.find_by(id: params[:report_parameters][:location_id])
     route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
     schedules = []
     7.times do |i|
@@ -12,8 +12,9 @@ class Reports::WeeklySchedule
       query = query.where(location_id: location.id) if location.present?
       query = query.where(route_type_id: route_type.id) if route_type.present?
       query = query.where(active: true)
+      query = query.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
       schedules << query.order(:position)
-    end      
+    end
 
     days = []
     7.times do |i|
@@ -24,18 +25,18 @@ class Reports::WeeklySchedule
     rows << Reports::WeeklySchedule.new(id: 1, day_1: days[0], day_2: days[1], day_3: days[2], day_4: days[3], day_5: days[4], day_6: days[5], day_7: days[6])
     unless schedules.flatten.empty?
       positions = schedules.flatten.map(&:position).uniq
-      positions.sort_by! {|u| u || 0}.each do |position| 
-        rows << Reports::WeeklySchedule.new(id: 2, 
-                                            row_color: row_color(schedules, position),
-                                            day_1: weekly_schedule_cell(schedules[0], position),
-                                            day_2: weekly_schedule_cell(schedules[1], position),
-                                            day_3: weekly_schedule_cell(schedules[2], position),
-                                            day_4: weekly_schedule_cell(schedules[3], position),
-                                            day_5: weekly_schedule_cell(schedules[4], position),
-                                            day_6: weekly_schedule_cell(schedules[5], position),
-                                            day_7: weekly_schedule_cell(schedules[6], position))
-      end  
-    end                                
+      positions.sort_by! { |u| u || 0 }.each do |position|
+        rows << Reports::WeeklySchedule.new(id: 2,
+          row_color: row_color(schedules, position),
+          day_1: weekly_schedule_cell(schedules[0], position),
+          day_2: weekly_schedule_cell(schedules[1], position),
+          day_3: weekly_schedule_cell(schedules[2], position),
+          day_4: weekly_schedule_cell(schedules[3], position),
+          day_5: weekly_schedule_cell(schedules[4], position),
+          day_6: weekly_schedule_cell(schedules[5], position),
+          day_7: weekly_schedule_cell(schedules[6], position))
+      end
+    end
     rows
   end
 
@@ -48,29 +49,28 @@ class Reports::WeeklySchedule
     "#{date.strftime("%d/%m/%Y")} to #{(date + 6.days).strftime("%d/%m/%Y")} for #{location_name} #{route_type_name}"
   end
 
-  private 
-    def self.weekly_schedule_cell(schedules, position)
-      cell = ""
-      schedules.select { |s| s.position == position }.each do |schedule|
-        cell += "<color rgb='4772ED'><b>#{schedule.name}</b></color>
-        <color rgb='047229'>V: #{schedule.vehicle&.registration_no}</color>
-        D: #{schedule.driver&.name}
-        H: #{schedule.display_helpers}
-        "      
-      end
-      cell.strip
-    end  
-
-    def self.row_color(schedules, position)
-      row_color = nil
-      7.times do |i| 
-        schedule = schedules[i].select { |s| s.position == position }.each do |schedule|
-          next if schedule.nil? || schedule.route_type.nil? || schedule.route_type.color.nil?
-          row_color = schedule.route_type.color.tr('#', '')
-          break
-        end
-        break if row_color.present?
-      end
-      row_color
+  def self.weekly_schedule_cell(schedules, position)
+    cell = ""
+    schedules.select { |s| s.position == position }.each do |schedule|
+      cell += "<color rgb='4772ED'><b>#{schedule.name}</b></color>
+      <color rgb='047229'>V: #{schedule.vehicle&.registration_no}</color>
+      D: #{schedule.driver&.name}
+      H: #{schedule.display_helpers}
+      "
     end
+    cell.strip
+  end
+
+  def self.row_color(schedules, position)
+    row_color = nil
+    7.times do |i|
+      schedules[i].select { |s| s.position == position }.each do |schedule|
+        next if schedule.nil? || schedule.route_type.nil? || schedule.route_type.color.nil?
+        row_color = schedule.route_type.color.tr("#", "")
+        break
+      end
+      break if row_color.present?
+    end
+    row_color
+  end
 end
