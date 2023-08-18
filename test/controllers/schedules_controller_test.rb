@@ -12,6 +12,14 @@ class SchedulesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get schedules_path
     assert_response :success
+    maintenance_paths = assigns(:maintenance_paths)
+    assert_equal 3, maintenance_paths.length
+
+    @sarah.update(restricted_locations: [locations(:one).id])
+    get schedules_path
+    assert_response :success
+    maintenance_paths = assigns(:maintenance_paths)
+    assert_equal 1, maintenance_paths.length
   end
 
   test "should not get index" do
@@ -28,24 +36,24 @@ class SchedulesControllerTest < ActionDispatch::IntegrationTest
   test "should create schedule" do
     sign_in @sarah
     assert_difference("Schedule.count") do
-      post schedules_path, params: { schedule: {helper_number: 2, 
-                                                location_id: locations(:one).id, 
-                                                active: @schedule.active, 
-                                                adhoc: true, 
-                                                date: @schedule.date, 
-                                                driver_id: @schedule.driver_id, 
-                                                helper_a_id: @schedule.helper_a_id, 
-                                                helper_b_id: @schedule.helper_b_id, 
-                                                helper_c_id: @schedule.helper_c_id, 
-                                                trainee_id: employees(:trainee).id,
-                                                notes: @schedule.notes, 
-                                                plan_modification_reason_id: @schedule.plan_modification_reason_id, 
-                                                plan_occurrence_id: nil, 
-                                                name: "New Adhoc", 
-                                                vehicle_id: @schedule.vehicle_id,
-                                                route_type_id: route_types(:two).id,
-                                                waste_type_id: waste_types(:two).id,
-                                                position: 201 } }
+      post schedules_path, params: {schedule: {helper_number: 2,
+                                               location_id: locations(:one).id,
+                                               active: @schedule.active,
+                                               adhoc: true,
+                                               date: @schedule.date,
+                                               driver_id: @schedule.driver_id,
+                                               helper_a_id: @schedule.helper_a_id,
+                                               helper_b_id: @schedule.helper_b_id,
+                                               helper_c_id: @schedule.helper_c_id,
+                                               trainee_id: employees(:trainee).id,
+                                               notes: @schedule.notes,
+                                               plan_modification_reason_id: @schedule.plan_modification_reason_id,
+                                               plan_occurrence_id: nil,
+                                               name: "New Adhoc",
+                                               vehicle_id: @schedule.vehicle_id,
+                                               route_type_id: route_types(:two).id,
+                                               waste_type_id: waste_types(:two).id,
+                                               position: 201}}
     end
 
     assert_redirected_to schedules_path
@@ -77,11 +85,11 @@ class SchedulesControllerTest < ActionDispatch::IntegrationTest
     old_position = @schedule.position || 33
     schedule_weiging = 134.456
     schedule_count = 3
-    patch schedule_path(@schedule), params: { schedule: { active: @schedule.active, adhoc: @schedule.adhoc, date: new_date, driver_id: @schedule.driver_id, 
-                                                          helper_a_id: @schedule.helper_a_id, helper_b_id: @schedule.helper_b_id, helper_c_id: @schedule.helper_c_id, 
-                                                          name: @schedule.name, notes: @schedule.notes, plan_modification_reason_id: @schedule.plan_modification_reason_id, 
-                                                          plan_occurrence_id: @schedule.plan_occurrence_id, vehicle_id: @schedule.vehicle_id, schedule_weighings_count: schedule_count, 
-                                                          schedule_weighings_total: schedule_weiging, position: old_position + 1  } }
+    patch schedule_path(@schedule), params: {schedule: {active: @schedule.active, adhoc: @schedule.adhoc, date: new_date, driver_id: @schedule.driver_id,
+                                                        helper_a_id: @schedule.helper_a_id, helper_b_id: @schedule.helper_b_id, helper_c_id: @schedule.helper_c_id,
+                                                        name: @schedule.name, notes: @schedule.notes, plan_modification_reason_id: @schedule.plan_modification_reason_id,
+                                                        plan_occurrence_id: @schedule.plan_occurrence_id, vehicle_id: @schedule.vehicle_id, schedule_weighings_count: schedule_count,
+                                                        schedule_weighings_total: schedule_weiging, position: old_position + 1}}
     assert_redirected_to schedules_path
     @schedule.reload
     assert_equal old_active, @schedule.active
