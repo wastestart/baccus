@@ -27,13 +27,13 @@ class Reports::Base
 
   def self.param_all(params)
     params[:report_parameters][:all] == "true"
-  end  
+  end
 
   def self.month_start_date(params)
-    Date.new(self.param_year(params), self.param_month(params), 1)
-  end 
+    Date.new(param_year(params), param_month(params), 1)
+  end
 
   def self.month_end_date(params)
-    self.month_start_date(params).end_of_month
+    month_start_date(params).end_of_month
   end
 end

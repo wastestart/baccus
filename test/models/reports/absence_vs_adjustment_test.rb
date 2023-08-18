@@ -1,7 +1,6 @@
 require "test_helper"
 
 class AbsenceVsAdjustmentTest < ActiveSupport::TestCase
-
   setup do
     @employee_one = employees(:one)
     @employee_two = employees(:two)
@@ -17,6 +16,9 @@ class AbsenceVsAdjustmentTest < ActiveSupport::TestCase
     @leave_absence = PlannedAbsence.create!(employee_id: @employee_one.id, duty_type_id: @leave.id, start_date: @start_date + 7.days, end_date: @start_date + 13.days)
 
     @sick_absence_two = PlannedAbsence.create!(employee_id: @employee_two.id, duty_type_id: @sick.id, start_date: @start_date, end_date: @start_date + 6.days)
+    Current.user = users(:bob)
+    sarah = users(:sarah)
+    sarah.update(restricted_locations: [@employee_one.location_id])
   end
 
   test "absence vs adjustment no adjustments" do
@@ -31,7 +33,12 @@ class AbsenceVsAdjustmentTest < ActiveSupport::TestCase
 
     params = {report_parameters: {location_id: nil, all: "false"}, date: {year: @start_date.year, month: @start_date.month}}
     report = Reports::AbsenceVsAdjustment.run(params)
-    assert_equal 11, report.length, "Should be 6 days M-S for one, 5 days for two, for sickness, nothing for leave"    
+    assert_equal 11, report.length, "Should be 6 days M-S for one, 5 days for two, for sickness, nothing for leave"
+
+    Current.user = users(:sarah)
+    params = {report_parameters: {location_id: nil, all: "false"}, date: {year: @start_date.year, month: @start_date.month}}
+    report = Reports::AbsenceVsAdjustment.run(params)
+    assert_equal 6, report.length, "Should be 6 days M-S for one, 5 days for two are removed because restricted location, for sickness, nothing for leave"
   end
 
   test "absence vs adjustment with adjustments" do
@@ -56,6 +63,15 @@ class AbsenceVsAdjustmentTest < ActiveSupport::TestCase
 
     params = {report_parameters: {location_id: nil, all: "true"}, date: {year: @start_date.year, month: @start_date.month}}
     report = Reports::AbsenceVsAdjustment.run(params)
-    assert_equal 10, report.length, "Should be 5 days M-F for one and 5 days M-F for two, for sickness, nothing for leave"    
-  end    
+    assert_equal 10, report.length, "Should be 5 days M-F for one and 5 days M-F for two, for sickness, nothing for leave"
+
+    Current.user = users(:sarah)
+    params = {report_parameters: {location_id: nil, all: "true"}, date: {year: @start_date.year, month: @start_date.month}}
+    report = Reports::AbsenceVsAdjustment.run(params)
+    assert_equal 5, report.length, "Should be 5 days M-F for one and 5 days M-F for two are removed as restricted locations, for sickness, nothing for leave"
+  end
+
+  test "view is readonly" do
+    assert AbsenceAdjustment.first.readonly?
+  end
 end

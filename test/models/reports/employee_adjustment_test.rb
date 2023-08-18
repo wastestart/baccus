@@ -1,8 +1,7 @@
 require "test_helper"
 
 class EmployeeAdjustmentTest < ActiveSupport::TestCase
-
-  setup do 
+  setup do
     @this_month = Date.today.beginning_of_month
     @next_month = @this_month.next_month
     @employee_one = employees(:one)
@@ -14,6 +13,11 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
     Adjustment.create(employee_id: @employee_one.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: 100, spoke_to: "John", details: "Details")
     Adjustment.create(employee_id: @employee_two.id, date: @next_month, adjustment_reason_id: adjustment_reason.id, amount: +100, spoke_to: "John", details: "Details")
     Adjustment.create(employee_id: @employee_two.id, date: @next_month + 1.days, adjustment_reason_id: adjustment_reason.id, amount: -100, spoke_to: "John", details: "Details")
+
+    @bob = users(:bob)
+    Current.user = @bob
+    @sarah = users(:sarah)
+    @sarah.update(restricted_locations: [@employee_one.location_id])
   end
 
   test "should be get data and filter by location" do
@@ -22,6 +26,16 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
 
   test "should be get data and filter by location and employment ends in future" do
     run_standard_tests(Time.zone.now + 356.days)
+  end
+
+  test "should be respect the restricted_locations on user" do
+    params = {report_parameters: {location_id: nil, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 3, employee_adjustments.count
+
+    Current.user = @sarah
+    employee_adjustments = Reports::EmployeeAdjustment.run(params)
+    assert_equal 2, employee_adjustments.count
   end
 
   test "should be get the correct data" do
@@ -43,7 +57,7 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
     @employee_one.update!(active: false)
     params = {report_parameters: {location_id: @employee_one.location_id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
-    assert_equal 2, employee_adjustments.count  
+    assert_equal 2, employee_adjustments.count
   end
 
   test "should be get data and filter by include_agency" do
@@ -65,11 +79,11 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
     params = {report_parameters: {location_id: locations(:one).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
     employee_adjustments = Reports::EmployeeAdjustment.run(params)
     assert_equal 1, employee_adjustments.count, "has 2 adjustments but the second adjustment is after employment end date"
-  end    
+  end
 
-  private 
+  private
 
-  def run_standard_tests(employment_end_date=nil)
+  def run_standard_tests(employment_end_date = nil)
     @employee_one.update!(employment_end_date: employment_end_date)
     @employee_two.update!(employment_end_date: employment_end_date)
     params = {report_parameters: {location_id: locations(:one).id, include_agency: "false"}, date: {year: @this_month.year, month: @this_month.month}}
@@ -97,4 +111,3 @@ class EmployeeAdjustmentTest < ActiveSupport::TestCase
     assert_equal 3, employee_adjustments.count
   end
 end
-

@@ -8,6 +8,7 @@ class Reports::AgencyHour
     agency_hours = AgencyEmplyoeeHour
     agency_hours = agency_hours.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
     agency_hours = agency_hours.where("date >= ? AND date <= ?", start_date, end_date).order(:employee_id, :date)
+    agency_hours = agency_hours.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
     last_employee_id = agency_hours.first&.employee_id
     total_hours = 0
     rows = []
@@ -15,27 +16,24 @@ class Reports::AgencyHour
     agency_hours.each do |agency_hour|
       if last_employee_id == agency_hour.employee_id
         rows.last.week_total = nil if rows.last.present?
-        total_hours += agency_hour.agreed_min_hours || agency_hour.hours_worked 
-      else 
+        total_hours += agency_hour.agreed_min_hours || agency_hour.hours_worked
+      else
         total_hours = agency_hour.agreed_min_hours || agency_hour.hours_worked
       end
 
-      total_hours_display = last_employee_id == agency_hour.employee_id 
-
-      rows << Reports::AgencyHour.new(employee_id: agency_hour.employee_id, 
-                                      date: agency_hour.date.strftime("%d/%m/%Y"), 
-                                      name: agency_hour.name,
-                                      role: agency_hour.role,
-                                      week_no: agency_hour.date.cweek,
-                                      start_time: agency_hour.start_time.strftime("%H:%M:%S"),
-                                      end_time: agency_hour.end_time.strftime("%H:%M:%S"),   
-                                      hours_worked: agency_hour.hours_worked,
-                                      agreed_min_hours: agency_hour.agreed_min_hours,
-                                      week_total: total_hours)
-
+      rows << Reports::AgencyHour.new(employee_id: agency_hour.employee_id,
+        date: agency_hour.date.strftime("%d/%m/%Y"),
+        name: agency_hour.name,
+        role: agency_hour.role,
+        week_no: agency_hour.date.cweek,
+        start_time: agency_hour.start_time.strftime("%H:%M:%S"),
+        end_time: agency_hour.end_time.strftime("%H:%M:%S"),
+        hours_worked: agency_hour.hours_worked,
+        agreed_min_hours: agency_hour.agreed_min_hours,
+        week_total: total_hours)
 
       last_employee_id = agency_hour.employee_id
-    end           
+    end
     rows
   end
 end

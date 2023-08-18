@@ -9,6 +9,7 @@ class ReportSectionTest < ActiveSupport::TestCase
     @schedule_one = Schedule.create(name: "A Test Schedule1", date: Date.today, location: locations(:one), route_type: route_types(:one), waste_type: waste_types(:one), position: 200, active: true)
     @schedule_two = Schedule.create(name: "Test Schedule2", date: Date.today, location: locations(:two), route_type: route_types(:two), waste_type: waste_types(:one), position: 100, active: true)
     @schedule_three = Schedule.create(name: "My Test Schedule3", date: Date.today, location: locations(:two), route_type: route_types(:one), waste_type: waste_types(:one), position: 150, active: true)
+    Current.user = users(:bob)
   end
 
   test "should run DAILY_SCHEDULE with various parameters" do
@@ -39,6 +40,6 @@ class ReportSectionTest < ActiveSupport::TestCase
     results = report_section.run({report_parameters: {date: Date.today, route_type_id: route_types(:one).id}})
     assert_equal results.length, 3, "this includes header row"
     results = report_section.run({report_parameters: {date: Date.today, location_id: locations(:two).id, route_type_id: route_types(:one).id}})
-    assert_equal results.length, 2, "this includes header row"    
+    assert_equal results.length, 2, "this includes header row"
   end
 end

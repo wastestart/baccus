@@ -21,7 +21,7 @@ two:
   mobile_no: MyString
   email: MyString
   location: two
-  employee_role: two
+  employee_role: one
   agency: false
   active: true
 
