@@ -17,6 +17,7 @@ Rails.application.routes.draw do
   resources :users, only: [:index, :update] do
     post :toggles, to: "users/toggles#update"
     resource :restricted_locations, only: [:edit, :update], controller: "users/restricted_locations"
+    resource :invitation_changes, only: [:update, :destroy], controller: "users/invitation_changes"
   end
 
   # Only allow one organisation to be created

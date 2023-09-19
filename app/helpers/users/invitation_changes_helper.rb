@@ -1,0 +1,2 @@
+module Users::InvitationChangesHelper
+end

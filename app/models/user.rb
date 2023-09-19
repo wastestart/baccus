@@ -42,6 +42,10 @@ class User < ApplicationRecord
     !has_restricted_locations?
   end
 
+  def has_pending_invitation?
+    invitation_created_at.present? && invitation_accepted_at.nil?
+  end
+
   private
 
   def set_access_based_on_employee_only
