@@ -119,6 +119,10 @@ GEM
       actionmailer (>= 5.0)
       devise (>= 4.6)
     docile (1.4.0)
+    dotenv (2.8.1)
+    dotenv-rails (2.8.1)
+      dotenv (= 2.8.1)
+      railties (>= 3.2)
     dotiw (5.3.3)
       activesupport
       i18n
@@ -383,6 +387,7 @@ DEPENDENCIES
   debug
   devise
   devise_invitable (~> 2.0.0)
+  dotenv-rails
   dotiw (~> 5.3)
   flipper-active_record (~> 0.28.0)
   flipper-ui (~> 0.28.0)

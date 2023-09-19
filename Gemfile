@@ -2,6 +2,7 @@ source "https://rubygems.org"
 git_source(:github) { |repo| "https://github.com/#{repo}.git" }
 
 ruby "3.1.2"
+gem "dotenv-rails", groups: [:development, :test]
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.0.4"
@@ -85,13 +86,13 @@ end
 gem "caxlsx", "~> 3.2"
 gem "caxlsx_rails", "~> 0.6.0"
 gem "acts_as_list"
-gem "counter_culture", '~> 3.2'
+gem "counter_culture", "~> 3.2"
 gem "devise"
 gem "devise_invitable", "~> 2.0.0"
-gem 'dotiw', "~> 5.3"
+gem "dotiw", "~> 5.3"
 gem "flipper-active_record", "~> 0.28.0"
 gem "flipper-ui", "~> 0.28.0"
-gem "matrix", '~> 0.4.2'
+gem "matrix", "~> 0.4.2"
 gem "name_of_person"
 gem "paper_trail"
 gem "pagy"
@@ -104,6 +105,4 @@ gem "scenic"
 gem "sidekiq", "~> 6.2"
 gem "sidekiq-failures"
 gem "view_component"
-gem 'week_of_month', "~> 1.2"
-
-
+gem "week_of_month", "~> 1.2"
