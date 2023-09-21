@@ -81,7 +81,7 @@ Rails.application.configure do
   config.action_mailer.raise_delivery_errors = true
   config.action_mailer.delivery_method = :smtp
   host = ENV["EMAIL_HOST"] || "baccus.citybin.com" # Don't use this literally; use your local dev host instead
-  config.action_mailer.default_url_options = { host: host }
+  config.action_mailer.default_url_options = { protocol: 'https', host: host }
   ActionMailer::Base.smtp_settings = {
     :user_name => "The City Bin Co.",
     :password => ENV["MANDRILL_API_KEY"],
