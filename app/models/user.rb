@@ -13,6 +13,9 @@ class User < ApplicationRecord
   devise :invitable, :database_authenticatable, :registerable,
     :recoverable, :rememberable, :validatable, :trackable, :invitable
 
+  # Add password strength validation
+  validate :password_complexity
+
   has_person_name
 
   before_save :set_access_based_on_employee_only
@@ -47,6 +50,12 @@ class User < ApplicationRecord
   end
 
   private
+
+  def password_complexity
+    if password.present? && !password.match(/^(?=.*[A-Z])(?=.*[a-z])(?=.*\d).{8,}$/)
+      errors.add :password, "Password must include at least one uppercase letter, one lowercase letter, one digit, and one special character."
+    end
+  end
 
   def set_access_based_on_employee_only
     if employee_only?

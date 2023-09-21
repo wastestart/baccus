@@ -1,5 +1,5 @@
 class Users::SessionsController < Devise::SessionsController
-  # POST /destroy
+  layout "application_landing"
   def destroy
     current_user.index_settings.remove
     current_user.index_searches.remove
