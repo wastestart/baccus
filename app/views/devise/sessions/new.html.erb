@@ -1,12 +1,16 @@
+<div class="relative">
+    <div class="absolute">
+    <%= image_tag "TCBC_Kieran.jpg", class: "h-screen w-screen object-cover" %>
+  </div>
 <% if notice.present? %>
   <p class="py-2 px-3 bg-green-50 mb-5 text-green-500 font-medium rounded-lg flex items-center" id="notice"><%= notice %></p>
 <% end %>
 
-<div class="flex min-h-full items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-  <div class="w-full max-w-md space-y-8">
+<div class="relative flex min-h-full items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+  <div class="w-full max-w-md space-y-4">
     <div>
       <%= render(LogoComponent.new) %>
-      <h2 class="mt-6 text-center text-3xl font-bold tracking-tight text-gray-900">Log in to your account</h2>
+      <h2 class="mt-6 text-center text-4xl font-bold tracking-tight text-red-600">Log in to your account</h2>
     </div>
 
     <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6", data: {turbo: false }} ) do |f| %>
@@ -20,16 +24,16 @@
         <% end %>        
       </div>
       <% if alert.present? %>
-        <p class="text-red-600 italic text-sm" id="alert"><%= alert %></p>
+        <p class="text-red-600 italic text-lg font-bold" id="alert"><%= alert %></p>
       <% end %>
       <% if devise_mapping.rememberable? %>
         <div class="flex items-center justify-between">      
           <div class="flex items-center">
             <%= f.check_box :remember_me, class: "h-4 w-4 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500" %>
-            <%= f.label :remember_me, class: "ml-2 block text-sm text-gray-900" %>
+            <%= f.label :remember_me, class: "ml-2 block text-sm text-red-600 font-semibold" %>
           </div>
           <div class="text-sm">
-            <%= link_to "Forgot your password?",  new_password_path(resource), class:  "font-medium text-indigo-600 hover:text-indigo-500"%>
+            <%= link_to "Forgot your password?",  new_password_path(resource), class:  "font-medium text-red-600 hover:text-indigo-500 font-semibold"%>
           </div>
         </div>      
       <% end %>
@@ -44,4 +48,5 @@
       <% end %>
     <% end %>
   </div>
+</div>
 </div>
