@@ -6,7 +6,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   setup do
     @bob = users(:bob)
     @sarah = users(:sarah)
-  end 
+  end
 
   test "should get index" do
     sign_in @bob
@@ -31,7 +31,7 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
 
     sign_in @bob
     assert_nil response
-  end 
+  end
 
   test "should not be able to create an account if active user" do
     get new_user_registration_path
@@ -46,50 +46,50 @@ class UsersControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "should not create user if active user" do
-    assert_no_difference('User.count') do
-      post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    assert_no_difference("User.count") do
+      post user_registration_path, params: {user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password"}}
     end
     assert_response :redirect
     assert_redirected_to new_user_session_path
   end
 
-  test "should create user if active user" do
+  test "should create user if no active user" do
     User.update_all(active: false)
-    assert_difference('User.count') do
-      post user_registration_path, params: { user: {name: "Josey Wales", email: "test@example.com", password: "password", password_confirmation: "password" } }
+    assert_difference("User.count") do
+      post user_registration_path, params: {user: {name: "Josey Wales", email: "test@example.com", password: "Password1234", password_confirmation: "Password1234"}}
     end
     assert_redirected_to root_path
   end
 
   test "should update user to admin and remove admin" do
     sign_in @bob
-    patch user_path(@sarah), params: {  user: { admin: true } }
+    patch user_path(@sarah), params: {user: {admin: true}}
     assert_redirected_to users_path
     assert @sarah.reload.admin?
-    patch user_path(@sarah), params: {  user: { admin: false } }
-    assert_redirected_to users_path   
-    assert_not @sarah.reload.admin?     
+    patch user_path(@sarah), params: {user: {admin: false}}
+    assert_redirected_to users_path
+    assert_not @sarah.reload.admin?
   end
 
   test "should update user to not active and make active" do
     sign_in @bob
-    patch user_path(@sarah), params: {  user: { active: false } }
+    patch user_path(@sarah), params: {user: {active: false}}
     assert_redirected_to users_path
     assert_not @sarah.reload.active?
-    patch user_path(@sarah), params: {  user: { active: true } }
-    assert_redirected_to users_path   
-    assert @sarah.reload.active?     
-  end  
+    patch user_path(@sarah), params: {user: {active: true}}
+    assert_redirected_to users_path
+    assert @sarah.reload.active?
+  end
 
   test "should not update user to admin" do
     sign_in @sarah
-    patch user_path(@sarah), params: {  user: { admin: true } }
+    patch user_path(@sarah), params: {user: {admin: true}}
     assert_redirected_to root_path
     assert_not @sarah.reload.admin?
   end
 
   test "should not update user to admin - not signed in " do
-    patch user_path(@sarah), params: {  user: { admin: true } }
+    patch user_path(@sarah), params: {user: {admin: true}}
     assert_redirected_to new_user_session_path
     assert_not @sarah.reload.admin?
   end
