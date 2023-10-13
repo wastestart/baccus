@@ -2,12 +2,12 @@ class TimeLogEntry < ApplicationRecord
   has_paper_trail
   belongs_to :time_log
   counter_culture :time_log
-  counter_culture :time_log, column_name: proc {|model| model.complete? ? 'completed_time_log_entries_count' : nil }, column_names: { ["time_log_entries.complete = true"] => 'completed_time_log_entries_count'}
+  counter_culture :time_log, column_name: proc { |model| model.complete? ? "completed_time_log_entries_count" : nil }, column_names: {["time_log_entries.complete = true"] => "completed_time_log_entries_count"}
   belongs_to :schedule, optional: true
   belongs_to :employee
   belongs_to :employee_role, optional: true
   belongs_to :duty_type, optional: true
-  
+
   before_save :set_hours_worked
   before_save :set_duty_type_if_absence
   before_save :set_complete
@@ -18,11 +18,20 @@ class TimeLogEntry < ApplicationRecord
 
   def set_hours_worked
     if end_time.present? && start_time.present?
-      self.hours_worked = (end_time.strftime("%H:%M").to_time - start_time.strftime("%H:%M").to_time)  / 3600.0 
-      self.hours_worked = self.hours_worked - (break_minutes / 60.0) if break_minutes.present?
+      # first we elimnate the date part of the time
+      start_time_only = start_time.strftime("%H:%M").to_time
+      end_time_only = end_time.strftime("%H:%M").to_time
+
+      # now if end time before start time we assume it is the next day
+      if end_time_only < start_time_only
+        end_time_only += 1.day
+      end
+      hours_worked = (end_time_only.to_time - start_time_only.to_time) / 3600.0
+      hours_worked -= (break_minutes / 60.0) if break_minutes.present?
+      self.hours_worked = hours_worked
     end
-  
-    if hours_worked.present?
+
+    if self.hours_worked.present?
       self.hours_worked = nil unless end_time.present? && start_time.present?
     end
   end
@@ -40,6 +49,6 @@ class TimeLogEntry < ApplicationRecord
   private
 
   def completed?
-   duty_type.present? && (!duty_type.working? || (start_time.present? && end_time.present?))
+    duty_type.present? && (!duty_type.working? || (start_time.present? && end_time.present?))
   end
 end
