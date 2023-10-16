@@ -15,6 +15,7 @@ class ReportSection < ApplicationRecord
   OVERLAPPING_TIME_LOG_ENTRIES = 13
   AGENCY_HOURS = 14
   ABSENCES_VS_ADJUSTMENTS = 15
+  ABSENCES = 16
 
   belongs_to :report
 
@@ -41,7 +42,7 @@ class ReportSection < ApplicationRecord
     when ReportSection::WEEKLY_SCHEDULE_LARGE
       Reports::WeeklySchedule.run(params)
     when ReportSection::UPCOMING_ABSENCES
-      Reports::Absence.run(params)
+      Reports::UpcompingAbsence.run(params)
     when ReportSection::WEEKLY_SCHEDULE_KPI
       Reports::ScheduleTimeLog.run_weekly(params)
     when ReportSection::DAILY_SCHEDULE_KPI
@@ -54,6 +55,8 @@ class ReportSection < ApplicationRecord
       Reports::AgencyHour.run(params)
     when ReportSection::ABSENCES_VS_ADJUSTMENTS
       Reports::AbsenceVsAdjustment.run(params)
+    when ReportSection::ABSENCES
+      Reports::Absence.run(params, preview)
     end
   end
 
