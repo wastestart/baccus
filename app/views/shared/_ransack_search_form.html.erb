@@ -56,8 +56,10 @@
       </div>
     <% end %>     
     <% if active_filter %>
+      <% active_filter_name = "active_eq" %>
+      <% active_filter_name = local_assigns[:active_filter_override] if local_assigns.has_key? :active_filter_override %>
       <div class="relative flex-grow focus-within:z-10 ml-3 mt-2">
-        <%= render Forms::CheckboxInputComponent.new(f, :active_eq, label: "Active", oninput: "this.form.requestSubmit()") %>
+        <%= render Forms::CheckboxInputComponent.new(f, active_filter_name, label: "Active", oninput: "this.form.requestSubmit()") %>
       </div>
     <% end %>
 
