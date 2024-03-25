@@ -1,7 +1,6 @@
 require "test_helper"
 
 class UpdatePlanOccurrencesJobTest < ActiveJob::TestCase
-
   def setup
     @frequency = frequency_types(:one)
     @waste_type = waste_types(:one)
@@ -17,6 +16,22 @@ class UpdatePlanOccurrencesJobTest < ActiveJob::TestCase
 
     assert_difference("PlanOccurrence.count", @orgainsation.build_in_advance_weeks + 1) do
       UpdatePlanOccurrencesJob.perform_now(plan.id)
+    end
+
+    assert_equal @orgainsation.build_in_advance_weeks + 1, plan.plan_occurrences.where(active: true).count
+
+    perform_enqueued_jobs do
+      assert_difference("PlanOccurrence.where(active: true).count", -(@orgainsation.build_in_advance_weeks + 1)) do
+        plan.active = false
+        plan.save
+      end
+    end
+
+    perform_enqueued_jobs do
+      assert_difference("PlanOccurrence.where(active: true).count", (@orgainsation.build_in_advance_weeks + 1)) do
+        plan.active = true
+        plan.save
+      end
     end
   end
 end
