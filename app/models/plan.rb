@@ -13,14 +13,14 @@ class Plan < ApplicationRecord
 
   validates :name, presence: true
   validates :start_date, presence: true
-  validates :helper_number, numericality: { in: 0..3 }
+  validates :helper_number, numericality: {in: 0..3}
   validates :position, presence: true
-  
+
   before_save :update_day_of_week
   after_commit :schedule_update_plan_occurrences, on: [:create, :update]
 
   def update_day_of_week
-    self.day_of_week = self.start_date.cwday
+    self.day_of_week = start_date.cwday
   end
 
   def update_plan_occurrences
@@ -39,7 +39,7 @@ class Plan < ApplicationRecord
   end
 
   def schedule_update_plan_occurrences
-    UpdatePlanOccurrencesJob.perform_later(self.id)
+    UpdatePlanOccurrencesJob.perform_later(id)
   end
 
   def active_on_date?(date)
@@ -55,52 +55,52 @@ class Plan < ApplicationRecord
   end
 
   def has_plan_occurrence_for_date?(date)
-    PlanOccurrence.where(plan_id: self.id, date: date).exists?
+    PlanOccurrence.where(plan_id: id, date: date).exists?
   end
 
   def create_plan_occurrence_if_required(date)
-    if self.frequency_type.description == "Weekly"
-      if date.wday == self.start_date.wday
-        self.create_plan_occurrence_for_date(date)
+    if frequency_type.description == "Weekly"
+      if date.wday == start_date.wday
+        create_plan_occurrence_for_date(date)
       end
-    elsif self.frequency_type.description == "Fortnightly"
-      if date.wday == self.start_date.wday && date.cweek % 2 == self.start_date.cweek % 2
-        self.create_plan_occurrence_for_date(date)
+    elsif frequency_type.description == "Fortnightly"
+      if date.wday == start_date.wday && date.cweek % 2 == start_date.cweek % 2
+        create_plan_occurrence_for_date(date)
       end
-    end  
-  end
-
-  def create_plan_occurrence_for_date(date)
-    return nil if PlanOccurrence.where(plan_id: self.id, date: date).exists?
-    
-    PlanOccurrence.create(plan_id: self.id, 
-                          vehicle_id: self.vehicle_id,
-                          location_id: self.location_id,
-                          driver_id: self.driver_id, 
-                          helper_a_id: self.helper_a_id, 
-                          helper_b_id: self.helper_b_id, 
-                          helper_c_id: self.helper_c_id,
-                          position: self.position,
-                          helper_number: self.helper_number,
-                          date: date) 
-  end
-
-  def update_plan_occurrence_for_date(date)
-    PlanOccurrence.where(plan_id: self.id, date: date).each do |plan_occurrence|
-      if plan_occurrence.plan_modification_reason && !plan_occurrence.plan_modification_reason.overrideable
-        plan_occurrence.update(position: self.position)
-        next
-      end
-
-      plan_occurrence.update(vehicle_id: self.vehicle_id,
-                             driver_id: self.driver_id, 
-                             location_id: self.location_id,                            
-                             helper_a_id: self.helper_a_id, 
-                             helper_b_id: self.helper_b_id, 
-                             position: self.position,
-                             helper_number: self.helper_number,
-                             helper_c_id: self.helper_c_id)
     end
   end
 
+  def create_plan_occurrence_for_date(date)
+    return nil if PlanOccurrence.where(plan_id: id, date: date).exists?
+
+    PlanOccurrence.create(plan_id: id,
+      vehicle_id: vehicle_id,
+      location_id: location_id,
+      driver_id: driver_id,
+      helper_a_id: helper_a_id,
+      helper_b_id: helper_b_id,
+      helper_c_id: helper_c_id,
+      position: position,
+      helper_number: helper_number,
+      date: date)
+  end
+
+  def update_plan_occurrence_for_date(date)
+    PlanOccurrence.where(plan_id: id, date: date).each do |plan_occurrence|
+      if plan_occurrence.plan_modification_reason && !plan_occurrence.plan_modification_reason.overrideable
+        plan_occurrence.update(position: position, active: active)
+        next
+      end
+
+      plan_occurrence.update(vehicle_id: vehicle_id,
+        driver_id: driver_id,
+        location_id: location_id,
+        helper_a_id: helper_a_id,
+        helper_b_id: helper_b_id,
+        position: position,
+        active: active,
+        helper_number: helper_number,
+        helper_c_id: helper_c_id)
+    end
+  end
 end

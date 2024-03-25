@@ -7,22 +7,21 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
     query.each do |plan_occurrence|
       next if plan_occurrence.schedule.present?
 
-      @schedule = Schedule.create(
-        name: plan_occurrence.display_name,
-        plan_occurrence: plan_occurrence,
-        location: plan_occurrence.location,
-        vehicle: plan_occurrence.vehicle,
-        driver: plan_occurrence.driver,
-        helper_a: plan_occurrence.helper_a,
-        helper_b: plan_occurrence.helper_b,
-        helper_c: plan_occurrence.helper_c,
-        trainee: plan_occurrence.trainee,
-        date: plan_occurrence.date,
-        position: plan_occurrence.position,
-        helper_number: plan_occurrence.helper_number,
-        waste_type_id: plan_occurrence.plan.waste_type_id,
-        route_type_id: plan_occurrence.plan.route_type_id
-      )
+      @schedule = Schedule.find_or_create_by(plan_occurrence: plan_occurrence) do |schedule|
+        schedule.name = plan_occurrence.display_name
+        schedule.location = plan_occurrence.location
+        schedule.vehicle = plan_occurrence.vehicle
+        schedule.driver = plan_occurrence.driver
+        schedule.helper_a = plan_occurrence.helper_a
+        schedule.helper_b = plan_occurrence.helper_b
+        schedule.helper_c = plan_occurrence.helper_c
+        schedule.trainee = plan_occurrence.trainee
+        schedule.date = plan_occurrence.date
+        schedule.position = plan_occurrence.position
+        schedule.helper_number = plan_occurrence.helper_number
+        schedule.waste_type_id = plan_occurrence.plan.waste_type_id
+        schedule.route_type_id = plan_occurrence.plan.route_type_id
+      end
     end
   end
 end
