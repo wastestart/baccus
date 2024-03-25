@@ -8,7 +8,7 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     @employee_two = employees(:two)
     @employee_one.update(default_hours: 8.8)
     @employee_one.update(monthly_bonus: 123.44)
-    Employee.create(last_name: "Carson", first_name: "Tervor", location_id: @employee_one.location_id, payroll_no: "123456", active: true)
+    Employee.create(last_name: "Carson", first_name: "Tervor", location_id: @employee_one.location_id, employee_role_id: @employee_one.employee_role_id, payroll_no: "123456", active: true)
     create_schedules_with_driver(@employee_one, @this_month, 4)
     create_schedules_with_driver(@employee_two, @this_month, 0)
 
@@ -68,7 +68,7 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     assert_equal 24, employee_one_summary.total_weekday_hours
     assert_equal 8.8, employee_one_summary.daily_contract_hours
     assert_equal 26.4, employee_one_summary.contract_hours_days_worked, "3 weekdays_recorded * 8.8"
-    assert_equal -2.4, employee_one_summary.overtime_hours, "total_weekeday_hours - contract_hours_days_worked"
+    assert_equal(-2.4, employee_one_summary.overtime_hours, "total_weekeday_hours - contract_hours_days_worked")
     assert_equal 8, employee_one_summary.total_saturday_hours
     assert_equal 8, employee_one_summary.total_sunday_hours
     assert_equal 8, employee_one_summary.total_public_holiday_hours
@@ -132,7 +132,7 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     assert_equal 16, employee_one_summary.total_weekday_hours
     assert_equal 8.8, employee_one_summary.daily_contract_hours
     assert_equal 17.6, employee_one_summary.contract_hours_days_worked, "2 weekdays_recorded * 8.8"
-    assert_equal -1.6, employee_one_summary.overtime_hours, "total_weekeday_hours - contract_hours_days_worked"
+    assert_equal(-1.6, employee_one_summary.overtime_hours, "total_weekeday_hours - contract_hours_days_worked")
     assert_equal 0, employee_one_summary.total_saturday_hours
     assert_equal 0, employee_one_summary.total_sunday_hours
     assert_equal 8, employee_one_summary.total_public_holiday_hours, "day 1 was public holiday so 8 hours"

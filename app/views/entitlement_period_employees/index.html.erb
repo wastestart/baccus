@@ -40,7 +40,7 @@
             <%= link_to emplyoee_entitlement_period.employee.name, path, class: "block" %>
           <% end %>
           <% row.with_cell do %>
-            <%= link_to emplyoee_entitlement_period.employee.location&.name.to_s, path, class: "block" %>
+            <%= link_to emplyoee_entitlement_period.employee.location_name.to_s, path, class: "block" %>
           <% end %>          
           <% row.with_cell small_visible: false do %>
             <%= link_to number_with_precision(emplyoee_entitlement_period.annual_holiday_entitlement.to_d, precision: 2, strip_insignificant_zeros: true), path, class: "block" %>        

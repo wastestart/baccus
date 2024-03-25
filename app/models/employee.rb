@@ -1,7 +1,7 @@
 class Employee < ApplicationRecord
   has_paper_trail
-  belongs_to :location, optional: true
-  belongs_to :employee_role, optional: true
+  belongs_to :location, optional: false
+  belongs_to :employee_role, optional: false
   has_many :planned_absences, dependent: :restrict_with_error
   has_many :holidays, dependent: :restrict_with_error
   has_many :holiday_requests, dependent: :restrict_with_error
@@ -16,6 +16,9 @@ class Employee < ApplicationRecord
 
   before_save :set_annual_holiday_entitlement
   after_commit :schedule_update_employee_entitlement_used_days, on: [:update]
+
+  delegate :description, to: :employee_role, prefix: true, allow_nil: true
+  delegate :name, to: :location, prefix: true, allow_nil: true
 
   def self.exportable_attributes
     super + ["name", "extra_entitlement_days"]

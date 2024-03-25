@@ -26,11 +26,11 @@
                 <% end %>          
                 <% if @location_id.nil? %>
                   <% row.with_cell tight: true do %>
-                    <span class="text-xs">  <%= employee.location.name %>  </span>  
+                    <span class="text-xs">  <%= employee.location_name %>  </span>  
                   <% end %>
                 <% end %>
                 <% row.with_cell tight: true do %>
-                  <span class="text-xs">  <%= employee.employee_role.description %>  </span>  
+                  <span class="text-xs">  <%= employee.employee_role_description %>  </span>  
                 <% end %>                
               <% end %>
             <% end %>            
