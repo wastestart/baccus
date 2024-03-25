@@ -55,7 +55,7 @@
             <%= link_to planned_absence.employee.name, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
           <% end %>
           <% row.with_cell do %>
-            <%= link_to planned_absence.employee.location&.name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+            <%= link_to planned_absence.employee.location_name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
           <% end %>          
           <% row.with_cell small_visible: false do %>
             <%= link_to planned_absence.duty_type.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        

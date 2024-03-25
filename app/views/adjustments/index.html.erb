@@ -50,7 +50,7 @@
               <%= link_to adjustment.employee.name, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
             <% end %>
             <% row.with_cell do %>
-              <%= link_to adjustment.employee.location&.name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+              <%= link_to adjustment.employee.location_name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
             <% end %>          
             <% row.with_cell  do %>
               <%= link_to adjustment.adjustment_reason.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        

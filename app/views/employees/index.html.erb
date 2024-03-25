@@ -53,10 +53,10 @@
             <%= link_to employee.payroll_no.to_s, employee_path(employee), class: "block" %>        
           <% end %>            
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.employee_role&.description || "", employee_path(employee), class: "block" %>        
+            <%= link_to employee.employee_role_description || "", employee_path(employee), class: "block" %>        
           <% end %>
           <% row.with_cell small_visible: false do %>
-            <%= link_to employee.location&.name || "", employee_path(employee), class: "block" %>        
+            <%= link_to employee.location_name || "", employee_path(employee), class: "block" %>        
           <% end %>               
           <% row.with_cell small_visible: false do %>
             <%= link_to employee.mobile_no.to_s, employee_path(employee), class: "block" %>        

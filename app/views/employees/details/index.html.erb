@@ -29,11 +29,11 @@
       </div>
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-500">Location</dt>
-        <dd class="mt-1 text-sm text-gray-900""><%= @employee.location&.name %></dd>
+        <dd class="mt-1 text-sm text-gray-900"><%= @employee.location_name %></dd>
       </div>   
       <div class="sm:col-span-1">
         <dt class="text-sm font-medium text-gray-500">Primary Role</dt>
-        <dd class="mt-1 text-sm text-gray-900"><%= @employee.employee_role&.description %>
+        <dd class="mt-1 text-sm text-gray-900"><%= @employee.employee_role_description %>
         <% if @employee.default_hours.present? %>
           <span class="text-xs"> (Default Hours: <%= @employee.default_hours %>)</span>
         <% end %>

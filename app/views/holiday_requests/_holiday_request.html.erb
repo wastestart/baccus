@@ -4,7 +4,7 @@
     <%= link_to holiday_request.employee.name, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
   <% end %>
   <% row.with_cell do %>
-    <%= link_to holiday_request.employee.location&.name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
+    <%= link_to holiday_request.employee.location_name.to_s, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>
   <% end %>          
   <% row.with_cell small_visible: false do %>
     <%= link_to holiday_request.duty_type.description, edit_path, class: "block", data: { action: "click->modal#open", turbo_stream: "" } %>        
