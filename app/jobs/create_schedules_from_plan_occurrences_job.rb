@@ -21,6 +21,8 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
         schedule.helper_number = plan_occurrence.helper_number
         schedule.waste_type_id = plan_occurrence.plan.waste_type_id
         schedule.route_type_id = plan_occurrence.plan.route_type_id
+        schedule.start_description = plan_occurrence.plan_start_description
+        schedule.tipping_description = plan_occurrence.plan_tipping_description
       end
     end
   end

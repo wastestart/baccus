@@ -1,6 +1,6 @@
 class PlansController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_plan, only: %i[ show edit update ]
+  before_action :set_plan, only: %i[show edit update]
 
   # GET /plans or /plans.json
   def index
@@ -49,15 +49,16 @@ class PlansController < ApplicationController
       end
     end
   end
-  
-  private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_plan
-      @plan = Plan.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def plan_params
-      params.require(:plan).permit(:name, :route_type_id, :waste_type_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :frequency_type_id, :start_date, :end_date, :position, :helper_number)
-    end
+  private
+
+  # Use callbacks to share common setup or constraints between actions.
+  def set_plan
+    @plan = Plan.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def plan_params
+    params.require(:plan).permit(:name, :route_type_id, :waste_type_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :frequency_type_id, :start_date, :end_date, :position, :helper_number, :start_description, :tipping_description)
+  end
 end

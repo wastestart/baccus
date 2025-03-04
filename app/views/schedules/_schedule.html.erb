@@ -9,6 +9,9 @@
   <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.display_waste_type %>        
   <% end %>  
+  <% row.with_cell small_visible: false, tight: false do %>
+    <%= schedule.start_description %>        
+  <% end %>  
   <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "vehicle_id"), cell_id: "vehicle_id", highlight: highlight_value(schedule, "vehicle_id"), notes: notes_value(schedule, "vehicle_id")  do %>
     <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles %> 
   <% end %>                            
@@ -37,11 +40,8 @@
     <% end %>
   <% end %>  
   <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <%= schedule.schedule_weighings_total %>        
-  <% end %>     
-  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <%= schedule.schedule_weighings_count %>         
-  <% end %>           
+    <%= schedule.tipping_description %>        
+  <% end %>              
   <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
     <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
   <% end %>       

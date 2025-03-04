@@ -1,4 +1,3 @@
-
 # frozen_string_literal: true
 
 module ScheduleConcern
@@ -8,7 +7,7 @@ module ScheduleConcern
     schedule_maintenances = ScheduleMaintenance.where(date: date)
     off_road_vehicles = []
     schedule_maintenances.each do |schedule_maintenance|
-      off_road_vehicles = off_road_vehicles + schedule_maintenance.off_road_vehicles
+      off_road_vehicles += schedule_maintenance.off_road_vehicles
     end
     off_road_vehicles
   end
@@ -41,29 +40,35 @@ module ScheduleConcern
     Turbo::StreamsChannel.broadcast_update_to(
       "schedule_#{selected_schedule.id}",
       target: "schedule_#{selected_schedule.id}_helper_number",
-      partial: "schedules/helper_number", locals: {schedule: selected_schedule})
+      partial: "schedules/helper_number", locals: {schedule: selected_schedule}
+    )
 
-    schedules.each do |schedule|      
+    schedules.each do |schedule|
       Turbo::StreamsChannel.broadcast_update_to(
         "schedule_#{schedule.id}",
         target: "schedule_#{schedule.id}_vehicle_edit",
-        partial: "schedules/vehicle/vehicle", locals: {schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles})      
+        partial: "schedules/vehicle/vehicle", locals: {schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles}
+      )
       Turbo::StreamsChannel.broadcast_update_to(
         "schedule_#{schedule.id}",
         target: "schedule_#{schedule.id}_driver_edit",
-        partial: "schedules/driver/driver", locals: {schedule: schedule, double_booked_employees: double_booked_employees})
+        partial: "schedules/driver/driver", locals: {schedule: schedule, double_booked_employees: double_booked_employees}
+      )
       Turbo::StreamsChannel.broadcast_update_to(
-          "schedule_#{schedule.id}",
-          target: "schedule_#{schedule.id}_helper_a_edit",
-          partial: "schedules/helper_a/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees})     
+        "schedule_#{schedule.id}",
+        target: "schedule_#{schedule.id}_helper_a_edit",
+        partial: "schedules/helper_a/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees}
+      )
       Turbo::StreamsChannel.broadcast_update_to(
-          "schedule_#{schedule.id}",
-          target: "schedule_#{schedule.id}_helper_b_edit",
-          partial: "schedules/helper_b/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees})        
+        "schedule_#{schedule.id}",
+        target: "schedule_#{schedule.id}_helper_b_edit",
+        partial: "schedules/helper_b/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees}
+      )
       Turbo::StreamsChannel.broadcast_update_to(
-            "schedule_#{schedule.id}",
-            target: "schedule_#{schedule.id}_helper_c_edit",
-            partial: "schedules/helper_c/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees})                         
+        "schedule_#{schedule.id}",
+        target: "schedule_#{schedule.id}_helper_c_edit",
+        partial: "schedules/helper_c/helper", locals: {schedule: schedule, double_booked_employees: double_booked_employees}
+      )
     end
-  end  
+  end
 end

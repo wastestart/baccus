@@ -75,7 +75,7 @@ class SchedulesController < ApplicationController
   def schedule_params
     params.require(:schedule).permit(:plan_occurrence_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :trainee_id, :date,
       :notes, :active, :adhoc, :name, :plan_modification_reason_id, :schedule_weighings_total, :schedule_weighings_count,
-      :helper_number, :waste_type_id, :route_type_id, :position)
+      :helper_number, :waste_type_id, :route_type_id, :position, :start_description, :tipping_description)
   end
 
   def set_maintenance_paths

@@ -28,6 +28,19 @@
         <% end %>
       </div>
       <div class="" >
+        <%= render Forms::FieldComponent.new(form, :start_description, label: "Start") do |field| %>
+          <% field.with_input_text %>
+        <% end %>
+      </div>
+       <div class="" >
+        <%= render Forms::FieldComponent.new(form, :tipping_description, label: "Tipping") do |field| %>
+          <% field.with_input_text %>
+        <% end %>
+      </div>    
+      <div class="" >
+        <!-- Place holder for alingment -->
+      </div>
+      <div class="" >
         <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle") do |field| %>
           <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
         <% end %>

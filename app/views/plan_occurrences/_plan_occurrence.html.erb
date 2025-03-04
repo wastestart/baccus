@@ -11,6 +11,12 @@
   <% row.with_cell small_visible: false do %>
     <%=  plan_occurrence.display_waste_type %>        
   <% end %>  
+  <% row.with_cell small_visible: false do %>
+    <%=  plan_occurrence.plan_start_description %>        
+  <% end %>  
+  <% row.with_cell small_visible: false do %>
+    <%=  plan_occurrence.plan_tipping_description %>        
+  <% end %>  
   <% vehicle_background_class = plan_occurrence.vehicle_id.present? ? "" : "bg-green-300" %>      
   <% row.with_cell small_visible: false, background_class: vehicle_background_class do %>
     <%=  plan_occurrence.vehicle&.registration_no || "" %>        
