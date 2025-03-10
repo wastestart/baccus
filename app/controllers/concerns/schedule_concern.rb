@@ -3,6 +3,50 @@
 module ScheduleConcern
   extend ActiveSupport::Concern
 
+  included do
+    helper_method :current_tab, :tab_filters, :tab_hidden_field, :tab_param, :with_tab_param
+  end
+
+  def tab_hidden_field
+    if current_tab
+      ActionController::Base.helpers.hidden_field_tag :tab, current_tab
+    end
+  end
+
+  def tab_param
+    params[:tab]
+  end
+
+  def with_tab_param(path, options = {})
+    return path if tab_param.blank? || path.blank?
+
+    uri = URI(path)
+    query_params = Rack::Utils.parse_query(uri.query)
+    query_params["tab"] = current_tab
+    uri.query = query_params.to_query
+    uri.to_s
+  end
+
+  def current_tab
+    return nil if Current.user_schedule_tabs.empty?
+    # Get the current tab from params or default to the first tab
+    params[:tab] = tab_param || Current.user_schedule_tabs.first.id
+    params[:tab]
+  end
+
+  def tab_filters(user_schedule_tab_id)
+    schedule_tab = Current.user_schedule_tabs.find(user_schedule_tab_id).schedule_tab
+    filters = {}
+    filters = filters.merge(location_id_in: schedule_tab.location_ids) if schedule_tab.location_ids.any?
+    filters = filters.merge(route_type_id_in: schedule_tab.route_type_ids) if schedule_tab.route_type_ids.any?
+    filters
+  end
+
+  def tab_hidden_columns(user_schedule_tab_id)
+    schedule_tab = Current.user_schedule_tabs.find(user_schedule_tab_id).schedule_tab
+    schedule_tab.hidden_columns
+  end
+
   def off_road_vehicles_by_date(date)
     schedule_maintenances = ScheduleMaintenance.where(date: date)
     off_road_vehicles = []

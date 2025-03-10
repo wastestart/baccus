@@ -12,6 +12,7 @@ export default class extends Controller {
     this.interval = setInterval(() => {
       if (this.element.src) {
         this.element.reload()
+        // console.log("refreshing", new Date().toISOString())
       }
       else {
         this.element.setAttribute('src', this.srcValue)

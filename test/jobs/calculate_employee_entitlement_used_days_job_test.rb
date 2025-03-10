@@ -1,7 +1,6 @@
 require "test_helper"
 
 class CalculateEmployeeEntitlementUsedDaysJobTest < ActiveJob::TestCase
-
   test "job updates used days for employee entitlements" do
     jessica = employees(:three) # no entitlement periods in the fixtures
     create_holiday_entitlements(jessica)

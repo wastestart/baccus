@@ -35,16 +35,24 @@ class TimeLogsControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get edit_schedule_time_log_path(@schedule, @time_log)
     time_log = assigns(:time_log)
-    assert_equal 1, time_log.time_log_entries.length    
+    assert_equal 1, time_log.time_log_entries.length
     assert_response :success
     # no search on this form
     assert_select "form[action=?]", "/time_logs/#{@time_log.id}/edit", false
     assert_select "a[href=?]", "/schedules"
   end
 
+  test "should get edit with selected schedule tab" do
+    sign_in @sarah
+    user_schedule_tab_ids = change_user_to_use_schedule_tabs(@sarah)
+    get edit_schedule_time_log_path(@schedule, @time_log, params: {tab: user_schedule_tab_ids[0]})
+    assert_response :success
+    assert_select "a[href=?]", "/schedules?tab=#{user_schedule_tab_ids[0].id}"
+  end
+
   test "should update time_log" do
     sign_in @sarah
-    patch time_log_path(@time_log), params: { time_log: { date: @time_log.date, notes: @time_log.notes } }
+    patch time_log_path(@time_log), params: {time_log: {date: @time_log.date, notes: @time_log.notes}}
     assert_redirected_to time_logs_path
   end
 end

@@ -1,13 +1,13 @@
 <%= search_form_for query, url: schedules_weekly_index_path, method: :get do |f| %>
   <label for="name_cont" class="sr-only">Search</label>
   <div class="flex">
-    <% if local_assigns.has_key? :location_filter %>
+    <% if (local_assigns.has_key? :location_filter) && location_filter %>
       <div class="relative flex-grow focus-within:z-10 mr-3">
         <%= f.label "Location:", class: "mr-2 text-sm font-medium text-gray-700" %>
         <%= f.select :location_id_eq, locations_for_select, { :include_blank => true, :placeholder => "Location..." }, :class => "w-56 rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:text-sm", onchange: "this.form.requestSubmit()" %>
       </div>
     <% end %> 
-    <% if local_assigns.has_key? :route_type_filter %>
+    <% if (local_assigns.has_key? :route_type_filter) && route_type_filter %>
       <div class="relative flex-grow focus-within:z-10 mr-3">
         <%= f.label "Route Type:", class: "mr-2 text-sm font-medium text-gray-700" %>
         <% route_type_filter = "route_type_id_eq" %>

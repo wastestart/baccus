@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_04_150720) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -231,6 +231,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_04_150720) do
     t.bigint "trainee_employee_role_id"
     t.bigint "trainee_duty_type_id"
     t.integer "refresh_interval", default: 2000
+    t.string "hidden_schedule_columns", default: [], array: true
     t.index ["driver_employee_role_id"], name: "index_organisations_on_driver_employee_role_id"
     t.index ["helper_employee_role_id"], name: "index_organisations_on_helper_employee_role_id"
     t.index ["trainee_duty_type_id"], name: "index_organisations_on_trainee_duty_type_id"
@@ -427,6 +428,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_04_150720) do
     t.index ["location_id"], name: "index_schedule_maintenances_on_location_id"
   end
 
+  create_table "schedule_tabs", force: :cascade do |t|
+    t.string "name"
+    t.integer "location_ids", default: [], array: true
+    t.integer "route_type_ids", default: [], array: true
+    t.string "hidden_columns", default: [], array: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "schedules", force: :cascade do |t|
     t.bigint "plan_occurrence_id"
     t.bigint "vehicle_id"
@@ -509,6 +519,16 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_04_150720) do
     t.bigint "location_id"
     t.index ["date"], name: "index_time_logs_on_date"
     t.index ["location_id"], name: "index_time_logs_on_location_id"
+  end
+
+  create_table "user_schedule_tabs", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "schedule_tab_id", null: false
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["schedule_tab_id"], name: "index_user_schedule_tabs_on_schedule_tab_id"
+    t.index ["user_id"], name: "index_user_schedule_tabs_on_user_id"
   end
 
   create_table "users", force: :cascade do |t|
@@ -645,6 +665,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_04_150720) do
   add_foreign_key "time_log_entries", "schedules"
   add_foreign_key "time_log_entries", "time_logs"
   add_foreign_key "time_logs", "locations"
+  add_foreign_key "user_schedule_tabs", "schedule_tabs"
+  add_foreign_key "user_schedule_tabs", "users"
   add_foreign_key "vehicles", "locations"
 
   create_view "audit_versions", sql_definition: <<-SQL

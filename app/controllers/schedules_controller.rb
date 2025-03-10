@@ -5,17 +5,37 @@ class SchedulesController < ApplicationController
 
   # GET /schedules or /schedules.json
   def index
-    @query, page = ransack_query(Schedule.includes(:time_logs).eager_load(:vehicle, :location, :waste_type, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]), "name asc", {active_eq: 1}, ["plan_occurrence_plan_route_type_id_eq"])
+    # Define default filters for each tab
+    tab_filters = current_tab.present? ? tab_filters(current_tab) : {}
+    tab_filters = tab_filters.merge({active_eq: 1})
+
+    @query, page = ransack_query(
+      Schedule.includes(:time_logs).eager_load(:vehicle, :location, :waste_type, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]),
+      "name asc",
+      tab_filters,
+      ["plan_occurrence_plan_route_type_id_eq"],
+      current_tab
+    )
 
     @query.date_eq = Date.today if @query.date_eq.blank?
 
     @pagy, @schedules = pagy(@query.result, page: page)
+
+    @filtered_locations = @query.location_id_in || [@query.location_id_eq].compact
+    @filtered_route_types = @query.route_type_id_in || [@query.route_type_id_eq].compact
+
+    @hidden_columns = current_tab.present? ? tab_hidden_columns(current_tab) : Current.organisation.hidden_schedule_columns
 
     set_maintenance_paths
     @off_road_vehicles = off_road_vehicles_by_date(@query.date_eq)
     @double_booked_employees = double_booked_employees_by_date(@query.date_eq)
     @double_booked_vehicles = double_booked_vehicles_by_date(@query.date_eq)
     @refresh_interval = Organisation.first.refresh_interval
+
+    # Set the current tab for the view
+    @current_tab = current_tab
+
+    Rails.logger.debug "🚀🚀🚀 tab_filters: #{tab_filters} 🚀🚀🚀"
   end
 
   # GET /schedules/1 or /schedules/1.json
@@ -38,7 +58,7 @@ class SchedulesController < ApplicationController
 
     respond_to do |format|
       if @schedule.save
-        format.html { redirect_to schedules_path, notice: "Schedule was successfully created." }
+        format.html { redirect_to with_tab_param(schedules_path), notice: "Schedule was successfully created." }
         format.json { render :show, status: :created, location: @schedule }
       else
         format.html { render :new, status: :unprocessable_entity }
@@ -52,7 +72,7 @@ class SchedulesController < ApplicationController
   def update
     respond_to do |format|
       if @schedule.update(schedule_params)
-        format.html { redirect_to schedules_path, notice: "Schedule was successfully updated." }
+        format.html { redirect_to with_tab_param(schedules_path), notice: "Schedule was successfully updated." }
         format.json { render :show, status: :created, location: @schedule }
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -80,8 +100,9 @@ class SchedulesController < ApplicationController
 
   def set_maintenance_paths
     @maintenance_paths = []
-    location_id = @query.location_id_eq
+    location_id = @filtered_locations
     date = @query.date_eq
+
     locations = if location_id.present?
       Location.where(id: location_id).order(:name)
     else
@@ -91,9 +112,9 @@ class SchedulesController < ApplicationController
     locations.each do |location|
       schedule_maintenance = ScheduleMaintenance.find_by(location_id: location.id, date: date)
       @maintenance_paths << if schedule_maintenance.present?
-        {title: "#{location.name} Maintenance Details", path: edit_schedule_maintenance_path(schedule_maintenance)}
+        {title: "#{location.name} Maintenance Details", path: with_tab_param(edit_schedule_maintenance_path(schedule_maintenance))}
       else
-        {title: "#{location.name} Maintenance Details", path: new_schedule_maintenance_path(date: date, location_id: location.id)}
+        {title: "#{location.name} Maintenance Details", path: with_tab_param(new_schedule_maintenance_path(date: date, location_id: location.id))}
       end
     end
   end

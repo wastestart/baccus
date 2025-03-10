@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: All
+  location_ids: []
+  route_type_ids: []
+  hidden_columns: []
+
+two:
+  name: Nothing
+  location_ids: []
+  route_type_ids: []
+  hidden_columns: []

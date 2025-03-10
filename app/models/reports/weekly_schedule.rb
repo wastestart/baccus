@@ -4,13 +4,15 @@ class Reports::WeeklySchedule
 
   def self.run(params)
     date = params[:report_parameters][:date].to_date
-    location = Location.find_by(id: params[:report_parameters][:location_id])
-    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
+
+    locations = find_locations(params)
+    route_types = find_route_types(params)
+
     schedules = []
     7.times do |i|
       query = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :route_type, plan_occurrence: [plan: :waste_type]).where(date: date + i.days)
-      query = query.where(location_id: location.id) if location.present?
-      query = query.where(route_type_id: route_type.id) if route_type.present?
+      query = query.where(location_id: locations.pluck(:id)) if locations.present?
+      query = query.where(route_type_id: route_types.pluck(:id)) if route_types.present?
       query = query.where(active: true)
       query = query.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
       schedules << query.order(:position)
@@ -42,10 +44,10 @@ class Reports::WeeklySchedule
 
   def self.subtitle(params)
     date = params[:report_parameters][:date].to_date
-    location = Location.find_by(id: params[:report_parameters][:location_id])
-    location_name = location.present? ? location.name : "All Locations"
-    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
-    route_type_name = route_type.present? ? "(#{route_type.description})" : ""
+    locations = find_locations(params)
+    location_name = locations.present? ? locations.map(&:name).join(", ") : "All Locations"
+    route_types = find_route_types(params)
+    route_type_name = route_types.present? ? "(#{route_types.map(&:description).join(", ")})" : ""
     "#{date.strftime("%d/%m/%Y")} to #{(date + 6.days).strftime("%d/%m/%Y")} for #{location_name} #{route_type_name}"
   end
 
@@ -72,5 +74,17 @@ class Reports::WeeklySchedule
       break if row_color.present?
     end
     row_color
+  end
+
+  def self.find_locations(params)
+    location_ids = [params[:report_parameters][:location_id]].compact.flatten
+    location_ids = location_ids.flatten.reject(&:empty?) if location_ids.is_a?(Array) && location_ids.all? { |id| id.is_a?(String) }
+    Location.where(id: location_ids)
+  end
+
+  def self.find_route_types(params)
+    route_type_ids = [params[:report_parameters][:route_type_id]].compact.flatten
+    route_type_ids = route_type_ids.flatten.reject(&:empty?) if route_type_ids.present? && route_type_ids.is_a?(Array) && route_type_ids.all? { |id| id.is_a?(String) }
+    RouteType.where(id: route_type_ids)
   end
 end

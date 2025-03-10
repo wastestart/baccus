@@ -18,6 +18,8 @@ class User < ApplicationRecord
 
   has_person_name
 
+  has_many :user_schedule_tabs, dependent: :destroy
+
   before_save :set_access_based_on_employee_only
 
   # this method is called by devise to check for "active" state of the model
