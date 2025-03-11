@@ -47,6 +47,18 @@ module ScheduleConcern
     schedule_tab.hidden_columns
   end
 
+  def location_ids_param
+    location_ids = [params[:location_id]].flatten.compact
+    location_ids = location_ids.reject(&:empty?) if location_ids.all? { |id| id.is_a?(String) }
+    location_ids
+  end
+
+  def route_type_ids_param
+    route_type_ids = [params[:route_type_id]].flatten.compact
+    route_type_ids = route_type_ids.reject(&:empty?) if route_type_ids.all? { |id| id.is_a?(String) }
+    route_type_ids
+  end
+
   def off_road_vehicles_by_date(date)
     schedule_maintenances = ScheduleMaintenance.where(date: date)
     off_road_vehicles = []

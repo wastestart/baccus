@@ -10,10 +10,8 @@ class PlanOccurrences::SchedulesController < ApplicationController
   def create
     @date = params[:date].to_date
     @open = params[:open] || "false"
-    @location_ids = params[:location_id]
-    @route_type_ids = params[:route_type_id]
-    @location_ids = @location_ids.flatten.reject(&:empty?) if @location_ids.present? && @location_ids.is_a?(Array) && @location_ids.all? { |id| id.is_a?(String) }
-    @route_type_ids = @route_type_ids.flatten.reject(&:empty?) if @route_type_ids.present? && @route_type_ids.is_a?(Array) && @route_type_ids.all? { |id| id.is_a?(String) }
+    @location_ids = location_ids_param
+    @route_type_ids = route_type_ids_param
 
     if @location_ids.present?
       CreateSchedulesFromPlanOccurrencesJob.perform_now(@date, @location_ids, @route_type_ids)

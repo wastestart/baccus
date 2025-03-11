@@ -9,6 +9,18 @@ class Reports::Base
     RouteType.find_by(id: params[:report_parameters][:route_type_id]) if params[:report_parameters]
   end
 
+  def self.param_location_ids(params)
+    location_ids = [params[:report_parameters][:location_id]].compact.flatten
+    location_ids.flatten.reject(&:empty?) if location_ids.is_a?(Array) && location_ids.all? { |id| id.is_a?(String) }
+    location_ids
+  end
+
+  def self.param_route_type_ids(params)
+    route_type_ids = [params[:report_parameters][:route_type_id]].compact.flatten
+    route_type_ids.flatten.reject(&:empty?) if route_type_ids.is_a?(Array) && route_type_ids.all? { |id| id.is_a?(String) }
+    route_type_ids
+  end
+
   def self.param_year(params)
     params[:date][:year].to_i
   end

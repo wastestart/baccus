@@ -10,10 +10,8 @@ class BatchSchedulesController < ApplicationController
 
   def edit
     @date = params[:date].present? ? Date.parse(params[:date]) : Date.today
-    location_ids = params[:location_id].present? ? [params[:location_id]].flatten : []
-    route_type_ids = params[:route_type_id].present? ? [params[:route_type_id]].flatten : []
-    location_ids = location_ids.reject(&:empty?) if location_ids.all? { |id| id.is_a?(String) }
-    route_type_ids = route_type_ids.reject(&:empty?) if route_type_ids.all? { |id| id.is_a?(String) }
+    location_ids = location_ids_param
+    route_type_ids = route_type_ids_param
 
     @locations = Location.where(id: location_ids)
     @route_types = RouteType.where(id: route_type_ids)

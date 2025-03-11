@@ -1,4 +1,4 @@
-class Reports::WeeklySchedule
+class Reports::WeeklySchedule < Reports::Base
   include ActiveModel::Model
   attr_accessor :id, :day_1, :day_2, :day_3, :day_4, :day_5, :day_6, :day_7, :row_color
 
@@ -77,14 +77,10 @@ class Reports::WeeklySchedule
   end
 
   def self.find_locations(params)
-    location_ids = [params[:report_parameters][:location_id]].compact.flatten
-    location_ids = location_ids.flatten.reject(&:empty?) if location_ids.is_a?(Array) && location_ids.all? { |id| id.is_a?(String) }
-    Location.where(id: location_ids)
+    Location.where(id: param_location_ids(params))
   end
 
   def self.find_route_types(params)
-    route_type_ids = [params[:report_parameters][:route_type_id]].compact.flatten
-    route_type_ids = route_type_ids.flatten.reject(&:empty?) if route_type_ids.present? && route_type_ids.is_a?(Array) && route_type_ids.all? { |id| id.is_a?(String) }
-    RouteType.where(id: route_type_ids)
+    RouteType.where(id: param_route_type_ids(params))
   end
 end

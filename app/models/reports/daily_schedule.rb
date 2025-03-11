@@ -1,4 +1,4 @@
-class Reports::DailySchedule
+class Reports::DailySchedule < Reports::Base
   include ActiveModel::Model
   attr_accessor :id, :schedule_date, :name, :waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c
 
@@ -6,13 +6,11 @@ class Reports::DailySchedule
     footers = []
     start_date = params[:report_parameters][:start_date].to_date
     end_date = params[:report_parameters][:end_date].to_date
-    route_type_ids = params[:report_parameters][:route_type_id]
-    route_type_ids = route_type_ids.flatten.reject(&:empty?) if route_type_ids.present? && route_type_ids.is_a?(Array) && route_type_ids.all? { |id| id.is_a?(String) }
+    route_type_ids = param_route_type_ids(params)
     route_types = RouteType.where(id: route_type_ids)
 
     if params[:report_parameters][:location_id].present?
-      location_ids = [params[:report_parameters][:location_id]].compact.flatten
-      location_ids = location_ids.flatten.reject(&:empty?) if location_ids.is_a?(Array) && location_ids.all? { |id| id.is_a?(String) }
+      location_ids = param_location_ids(params)
     end
 
     schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :waste_type)
