@@ -1,4 +1,5 @@
 class TimeLogsController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_time_log, only: %i[show edit update]
   before_action :set_select_options, only: %i[edit update]
@@ -16,7 +17,7 @@ class TimeLogsController < ApplicationController
 
   # GET /time_logs/1/edit
   def edit
-    @close_path = @schedule.present? ? schedules_path : time_logs_path
+    @close_path = @schedule.present? ? with_tab_param(schedules_path) : time_logs_path
   end
 
   # PATCH/PUT /time_logs/1 or /time_logs/1.json
@@ -24,11 +25,11 @@ class TimeLogsController < ApplicationController
     respond_to do |format|
       if @time_log.update(time_log_params)
         format.html { redirect_to time_logs_path, notice: "Time log was successfully updated." }
-        format.turbo_stream do 
+        format.turbo_stream do
           time_log_params[:time_log_entries_attributes].each do |key, value|
             broadcast_complete_status(value[:id])
           end
-          head :ok 
+          head :ok
         end
       else
         format.html { render :edit, status: :unprocessable_entity }
@@ -74,7 +75,7 @@ class TimeLogsController < ApplicationController
   # Only allow a list of trusted parameters through.
   def time_log_params
     params.require(:time_log).permit(:date, :notes,
-                                      time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :break_minutes, :_destroy])
+      time_log_entries_attributes: [:id, :schedule_id, :employee_id, :start_time, :end_time, :employee_role_id, :duty_type_id, :hours_worked, :break_minutes, :_destroy])
   end
 
   def broadcast_complete_status(time_log_entry_id)
@@ -84,6 +85,7 @@ class TimeLogsController < ApplicationController
     Turbo::StreamsChannel.broadcast_update_to(
       "time_log_entry_#{time_log_entry.id}",
       target: "time_log_entry_#{time_log_entry.id}_complete",
-      partial: "time_logs/time_log_entry_complete_status", locals: {time_log_entry: time_log_entry})
+      partial: "time_logs/time_log_entry_complete_status", locals: {time_log_entry: time_log_entry}
+    )
   end
 end

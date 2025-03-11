@@ -65,6 +65,16 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 3, schedules.count
   end
 
+  test "should get edit with selected schedule tab" do
+    sign_in @sarah
+    user_schedule_tabs = change_user_to_use_schedule_tabs(@sarah)
+    get edit_batch_schedule_path(params: {date: @start, location_id: user_schedule_tabs[0].schedule_tab.location_ids, route_type_id: user_schedule_tabs[0].schedule_tab.route_type_ids, tab: user_schedule_tabs[0].id})
+    assert_response :success
+    assert_select "a[href=?]", schedules_path(params: {query: {date_eq: @start}, tab: user_schedule_tabs[0].id})
+    schedules = assigns(:schedules)
+    assert_equal 2, schedules.count
+  end
+
   test "should get new" do
     sign_in @sarah
     get new_batch_schedule_path(params: {date: @start, location_id: nil})
@@ -87,12 +97,12 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     location = locations(:one)
     start = @start
 
-    assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 1.days, location.id.to_s]) do
-      assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 2.days, location.id.to_s]) do
-        assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 3.days, location.id.to_s]) do
-          assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 4.days, location.id.to_s]) do
-            assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 5.days, location.id.to_s]) do
-              assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 6.days, location.id.to_s]) do
+    assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 1.days, location.id.to_s, nil]) do
+      assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 2.days, location.id.to_s, nil]) do
+        assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 3.days, location.id.to_s, nil]) do
+          assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 4.days, location.id.to_s, nil]) do
+            assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 5.days, location.id.to_s, nil]) do
+              assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 6.days, location.id.to_s, nil]) do
                 assert_difference("Schedule.count", 2) do
                   post batch_schedule_path(params: {new_batch_schedule: {start_date: start, end_date: start + 1.weeks, location_id: location.id}})
                 end

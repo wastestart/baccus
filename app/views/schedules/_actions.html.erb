@@ -12,12 +12,12 @@
   <div data-dropdown-target="menu" class="hidden absolute right-0 z-10 mt-2 w-64 origin-top-right divide-y divide-gray-100 rounded-md bg-white shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none" role="menu" aria-orientation="vertical" aria-labelledby="menu-button" tabindex="-1">
     <div class="py-1" role="none">
       <!-- Active: "bg-gray-100 text-gray-900", Not Active: "text-gray-700" -->
-      <%= link_to "Bulk Edit", edit_batch_schedule_path(params: {date: date, location_id: location_id, route_type_id: route_type_id}), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-0"%>
+      <%= link_to "Bulk Edit", with_tab_param(edit_batch_schedule_path(params: {date: date, location_id: location_id, route_type_id: route_type_id})), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-0"%>
     </div> 
     <div class="py-1" role="none">      
-      <%= link_to "New Adhoc Schedule", new_schedule_path(params: {date: date}), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", data: { action: "click->modal#open", turbo_stream: "" }%>
-      <%= link_to "Create Schedules for #{date.strftime('%d/%m/%y')}", plan_occurrences_schedules_path(params: {date: date, open: true, location_id: location_id }), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "POST"  %>
-      <%= link_to "Create Schedules for...", new_batch_schedule_path(params: {date: date, location_id: location_id }), data: { action: "click->modal#open", turbo_stream: "" }, class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1" %> 
+      <%= link_to "New Adhoc Schedule", with_tab_param(new_schedule_path(params: {date: date})), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", data: { action: "click->modal#open", turbo_stream: "" }%>
+      <%= link_to "Create Schedules for #{date.strftime('%d/%m/%y')}", with_tab_param(plan_occurrences_schedules_path(params: {date: date, open: true, location_id: location_id, route_type_id: route_type_id })), class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-2",  "data-turbo-method": "POST"  %>
+      <%= link_to "Create Schedules for...", with_tab_param(new_batch_schedule_path(params: {date: date, location_id: location_id, route_type_id: route_type_id })), data: { action: "click->modal#open", turbo_stream: "" }, class: "text-gray-700 block px-4 py-2 text-sm  hover:bg-gray-50", role: "menuitem", tabindex: "-1" %> 
     </div> 
     <div class="py-1" role="none">      
       <% maintenance_paths.each do |path| %>
@@ -25,8 +25,8 @@
       <% end %>   
     </div>       
     <div class="py-1" role="none">      
-      <%= link_to "Worksheet", report_path(Report::DAILY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      
-      <%= link_to "Worksheet (Large)", report_path(Report::DAILY_SCHEDULE_LARGE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>            
+      <%= link_to "Worksheet", with_tab_param(report_path(Report::DAILY_SCHEDULE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id } }, format: :pdf)), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>      
+      <%= link_to "Worksheet (Large)", with_tab_param(report_path(Report::DAILY_SCHEDULE_LARGE, params: {date: {year: date.year, month: date.month }, report_parameters: {date: date, start_date: date, end_date: date, location_id: location_id, route_type_id: route_type_id} }, format: :pdf)), class: "text-gray-700 block px-4 py-2 text-sm hover:bg-gray-50", role: "menuitem", tabindex: "-1", id: "menu-item-1", target: "_blank" %>            
     </div>         
   </div>
 </div>

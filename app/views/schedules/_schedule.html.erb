@@ -4,51 +4,79 @@
     <%= schedule.position %>        
   <% end %>          
   <% row.with_cell primary: true, tight: false, background_class: highlight_background_class(schedule, "name"), cell_id: "name", highlight: highlight_value(schedule, "name"), notes: notes_value(schedule, "name"), id: "name_#{schedule.id}" do %>
-    <%= link_to schedule.name, edit_schedule_path(schedule), class: "block text-blue-800", data: { action: "click->modal#open", turbo_stream: "" } %> 
+    <%= link_to schedule.name, with_tab_param(edit_schedule_path(schedule)), class: "block text-blue-800", data: { action: "click->modal#open", turbo_stream: "" } %> 
   <% end %>
-  <% row.with_cell small_visible: false, tight: false do %>
-    <%= schedule.display_waste_type %>        
-  <% end %>  
+  <% unless @hidden_columns.include?("waste_type_id") %>
+    <% row.with_cell small_visible: false, tight: false do %>
+      <%= schedule.display_waste_type %>        
+    <% end %>  
+  <% end %>
+  <% unless @hidden_columns.include?("start_description") %>
+    <% row.with_cell small_visible: false, tight: false do %>
+      <%= schedule.start_description %>        
+    <% end %>  
+  <% end %>
   <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "vehicle_id"), cell_id: "vehicle_id", highlight: highlight_value(schedule, "vehicle_id"), notes: notes_value(schedule, "vehicle_id")  do %>
     <%= render "schedules/vehicle/vehicle", schedule: schedule, off_road_vehicles: off_road_vehicles, double_booked_vehicles: double_booked_vehicles %> 
   <% end %>                            
   <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "driver_id"), cell_id: "driver_id", highlight: highlight_value(schedule, "driver_id"), notes: notes_value(schedule, "driver_id") do %>
      <%= render "schedules/driver/driver", schedule: schedule, double_booked_employees: double_booked_employees %>
   <% end %>
-  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_a_id"), cell_id: "helper_a_id", highlight: highlight_value(schedule, "helper_a_id"), notes: notes_value(schedule, "helper_a_id") do %>
-    <%= render "schedules/helper_a/helper", schedule: schedule, double_booked_employees: double_booked_employees %> 
-  <% end %>
-  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_b_id"), cell_id: "helper_b_id", highlight: highlight_value(schedule, "helper_b_id"), notes: notes_value(schedule, "helper_b_id") do %>
-    <%= render "schedules/helper_b/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
-  <% end %>
-  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_c_id"), cell_id: "helper_c_id", highlight: highlight_value(schedule, "helper_c_id"), notes: notes_value(schedule, "helper_c_id") do %>
-    <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
-  <% end %>   
-  <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_number"), cell_id: "helper_number", highlight: highlight_value(schedule, "helper_number"), notes: notes_value(schedule, "helper_number") do %>
-    <%= render "schedules/helper_number", schedule: schedule %>
-  <% end %>    
-  <% row.with_cell toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <% if schedule.trainee_id.present? %>
-      <div title="<%= schedule.trainee.name %>" class="inline">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
-          <path fill-rule="evenodd" d="M9.674 2.075a.75.75 0 01.652 0l7.25 3.5A.75.75 0 0117 6.957V16.5h.25a.75.75 0 010 1.5H2.75a.75.75 0 010-1.5H3V6.957a.75.75 0 01-.576-1.382l7.25-3.5zM11 6a1 1 0 11-2 0 1 1 0 012 0zM7.5 9.75a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5zm3.25 0a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5zm3.25 0a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5z" clip-rule="evenodd" />
-        </svg>
-      </div>
+  <% unless @hidden_columns.include?("helper_a_id") %>
+    <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_a_id"), cell_id: "helper_a_id", highlight: highlight_value(schedule, "helper_a_id"), notes: notes_value(schedule, "helper_a_id") do %>
+      <%= render "schedules/helper_a/helper", schedule: schedule, double_booked_employees: double_booked_employees %> 
     <% end %>
-  <% end %>  
-  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <%= schedule.schedule_weighings_total %>        
-  <% end %>     
-  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <%= schedule.schedule_weighings_count %>         
-  <% end %>           
-  <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
-    <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
-  <% end %>       
+  <% end %>
+  <% unless @hidden_columns.include?("helper_b_id") %>
+    <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_b_id"), cell_id: "helper_b_id", highlight: highlight_value(schedule, "helper_b_id"), notes: notes_value(schedule, "helper_b_id") do %>
+      <%= render "schedules/helper_b/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
+    <% end %>
+  <% end %>
+  <% unless @hidden_columns.include?("helper_c_id") %>
+    <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_c_id"), cell_id: "helper_c_id", highlight: highlight_value(schedule, "helper_c_id"), notes: notes_value(schedule, "helper_c_id") do %>
+      <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
+    <% end %>   
+  <% end %>
+  <% unless @hidden_columns.include?("helper_number") %>
+    <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_number"), cell_id: "helper_number", highlight: highlight_value(schedule, "helper_number"), notes: notes_value(schedule, "helper_number") do %>
+      <%= render "schedules/helper_number", schedule: schedule %>
+    <% end %>    
+  <% end %>
+  <% unless @hidden_columns.include?("trainee_id") %>
+    <% row.with_cell toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+      <% if schedule.trainee_id.present? %>
+        <div title="<%= schedule.trainee.name %>" class="inline">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5">
+            <path fill-rule="evenodd" d="M9.674 2.075a.75.75 0 01.652 0l7.25 3.5A.75.75 0 0117 6.957V16.5h.25a.75.75 0 010 1.5H2.75a.75.75 0 010-1.5H3V6.957a.75.75 0 01-.576-1.382l7.25-3.5zM11 6a1 1 0 11-2 0 1 1 0 012 0zM7.5 9.75a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5zm3.25 0a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5zm3.25 0a.75.75 0 00-1.5 0v5.5a.75.75 0 001.5 0v-5.5z" clip-rule="evenodd" />
+          </svg>
+        </div>
+      <% end %>
+    <% end %>
+  <% end %>
+  <% unless @hidden_columns.include?("tipping_description") %>  
+    <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+      <%= schedule.tipping_description %>        
+    <% end %>              
+  <% end %>
+  <% unless @hidden_columns.include?("scheduled_weighings_total") %>
+    <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+      <%= schedule.schedule_weighings_total %>        
+    <% end %>     
+  <% end %>
+  <% unless @hidden_columns.include?("schedule_weighings_count") %>
+    <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+      <%= schedule.schedule_weighings_count %>         
+    <% end %>          
+  <% end %>
+  <% unless @hidden_columns.include?("notes") %>
+    <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+      <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
+    <% end %>       
+  <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
     <% time_log = schedule.time_logs.last %>
     <% if time_log.present? %>
-      <%= render LinkIconComponent.new(path: edit_schedule_time_log_path(schedule,time_log)) do |c| %>
+      <%= render LinkIconComponent.new(path: with_tab_param(edit_schedule_time_log_path(schedule,time_log))) do |c| %>
         <%= c.icon_path do %>
           <!-- Heroicon name: mini/clock -->
           <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm.75-13a.75.75 0 00-1.5 0v5c0 .414.336.75.75.75h4a.75.75 0 000-1.5h-3.25V5z" clip-rule="evenodd" />

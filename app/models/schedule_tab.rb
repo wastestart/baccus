@@ -1,0 +1,2 @@
+class ScheduleTab < ApplicationRecord
+end

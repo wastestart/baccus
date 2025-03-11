@@ -1,3 +1,3 @@
 class Current < ActiveSupport::CurrentAttributes
-  attribute :user, :organisation
+  attribute :user, :organisation, :user_schedule_tabs
 end

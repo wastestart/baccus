@@ -9,6 +9,9 @@ class WeeklyScheduleTest < ActiveSupport::TestCase
     Current.user = @bob
     @sarah = users(:sarah)
     @sarah.update(restricted_locations: [@other_location.id])
+
+    @route_type_one = route_types(:one)
+    @route_type_two = route_types(:two)
   end
 
   test "should get data" do
@@ -26,6 +29,21 @@ class WeeklyScheduleTest < ActiveSupport::TestCase
     params = {report_parameters: {location_id: @employee.location_id, date: Time.zone.today}}
     rows = Reports::WeeklySchedule.run(params)
     assert_equal 2, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: [@employee.location_id, @other_location.id], date: Time.zone.today}}
+    rows = Reports::WeeklySchedule.run(params)
+    assert_equal 2, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_one.id, @route_type_two.id], date: Time.zone.today}}
+    rows = Reports::WeeklySchedule.run(params)
+    assert_equal 2, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_two.id], date: Time.zone.today}}
+    rows = Reports::WeeklySchedule.run(params)
+    assert_equal 1, rows.count, "Should return the header row only"
 
     params = {report_parameters: {location_id: @other_location.id, date: Time.zone.today}}
     rows = Reports::WeeklySchedule.run(params)

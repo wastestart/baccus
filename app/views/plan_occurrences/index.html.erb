@@ -19,7 +19,13 @@
       <% end %>    
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :plan_waste_type_description, "Waste") %>
-      <% end %>         
+      <% end %>       
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :start_description, "Start") %>
+      <% end %>   
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :tipping_description, "Tipping") %>
+      <% end %>     
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :vehicle_registration_no, "Vehicle") %>
       <% end %>

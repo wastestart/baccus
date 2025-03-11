@@ -19,7 +19,13 @@
       <% end %>      
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :waste_type_description, "Waste") %>
-      <% end %>         
+      <% end %>     
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :start_description, "Start") %>
+      <% end %>   
+      <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :tipping_description, "Tipping") %>
+      <% end %>                   
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :frequency_type_description, "Frequency") %>
       <% end %>
@@ -33,7 +39,7 @@
         <% sort_link(@query, :helper_number, "H #") %>
       <% end %>         
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :start_date, "Start") %>
+        <% sort_link(@query, :start_date, "Date") %>
       <% end %>  
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :day_of_week, "Day") %>
@@ -60,7 +66,13 @@
           <% end %>
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.waste_type&.description || "", edit_plan_path(plan), class: "block" %>        
-          <% end %>          
+          <% end %>     
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.start_description || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>
+          <% row.with_cell small_visible: false do %>
+            <%= link_to plan.tipping_description || "", edit_plan_path(plan), class: "block" %>        
+          <% end %>
           <% row.with_cell small_visible: false do %>
             <%= link_to plan.frequency_type&.description || "", edit_plan_path(plan), class: "block" %>           
           <% end %>  

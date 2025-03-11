@@ -12,6 +12,7 @@ class ReportsController < ApplicationController
   def show
     build_parameter_values
     build_excel_audit_params
+
     @report_sections = @report.report_sections.order(:position)
     @params_for_excel = params
     respond_to do |format|
@@ -64,8 +65,10 @@ class ReportsController < ApplicationController
         @date = @start_date
       when "location_select"
         @location_id = params[:report_parameters][:location_id] if params[:report_parameters].present?
+        @location_id = @location_id.flatten.reject(&:empty?) if @location_id.present? && @location_id.is_a?(Array)
       when "route_type_select"
         @route_type_id = params[:report_parameters][:route_type_id] if params[:report_parameters].present?
+        @route_type_id = @route_type_id.flatten.reject(&:empty?) if @route_type_id.present? && @route_type_id.is_a?(Array)
       when "schedule_name"
         @schedule_name = params[:report_parameters][:schedule_name] if params[:report_parameters].present?
       when "include_agency"
@@ -91,9 +94,9 @@ class ReportsController < ApplicationController
         @excel_audit_params[:start_date] = @start_date
         @excel_audit_params[:end_date] = @end_date
       when "location_select"
-        @excel_audit_params[:location_id] = Location.find_by(id: @location_id)&.name if @location_id.present?
+        @excel_audit_params[:location_id] = Location.where(id: @location_id)&.map(&:name) if @location_id.present?
       when "route_type_select"
-        @excel_audit_params[:route_type_id] = RouteType.find_by(id: @route_type_id)&.description if @route_type_id.present?
+        @excel_audit_params[:route_type_id] = RouteType.where(id: @route_type_id)&.map(&:description) if @route_type_id.present?
       when "schedule_name"
         @excel_audit_params[:schedule_name] = @schedule_name
       when "include_agency"
@@ -105,7 +108,7 @@ class ReportsController < ApplicationController
   end
 
   def report_pdf
-    pdf = Prawn::Document.new(page_size: (@report.page_size || "A4"), page_layout: (@report.page_layout || "landscape").to_sym)
+    pdf = Prawn::Document.new(page_size: @report.page_size || "A4", page_layout: (@report.page_layout || "landscape").to_sym)
 
     @report.report_sections.each do |section|
       @results = section.run(params)
@@ -169,8 +172,8 @@ class ReportsController < ApplicationController
           row(0).border_color = "000000"
           row(0).border_width = 2
 
-          for i in 1..array.length-1 
-            for j in 0..array[i].length-1
+          for i in 1..array.length - 1
+            for j in 0..array[i].length - 1
               cells[i, j].background_color = row_colors[i] if row_colors[i].present?
             end
           end

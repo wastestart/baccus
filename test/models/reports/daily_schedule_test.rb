@@ -9,6 +9,8 @@ class DailyScheduleTest < ActiveSupport::TestCase
     Current.user = @bob
     @sarah = users(:sarah)
     @sarah.update(restricted_locations: [@other_location.id])
+    @route_type_one = route_types(:one)
+    @route_type_two = route_types(:two)
   end
 
   test "should get data" do
@@ -20,6 +22,34 @@ class DailyScheduleTest < ActiveSupport::TestCase
     params = {report_parameters: {location_id: nil, start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
     rows, _footers = Reports::DailySchedule.run(params)
     assert_equal 0, rows.count, "Retricted Locations prevent this returning any rows"
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: @employee.location_id, start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 2, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: [@employee.location_id, @other_location.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 2, rows.count
+
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_one.id, @route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 2, rows.count
+
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 0, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: [@employee.location_id, @other_location.id], route_type_id: [@route_type_one.id, @route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 2, rows.count
+
+    Current.user = @bob
+    params = {report_parameters: {location_id: [@employee.location_id, @other_location.id], route_type_id: [@route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    rows, _footers = Reports::DailySchedule.run(params)
+    assert_equal 0, rows.count
 
     Current.user = @bob
     params = {report_parameters: {location_id: @employee.location_id, start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}

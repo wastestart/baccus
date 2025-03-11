@@ -1,4 +1,4 @@
-class Reports::DailySchedule
+class Reports::DailySchedule < Reports::Base
   include ActiveModel::Model
   attr_accessor :id, :schedule_date, :name, :waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c
 
@@ -6,18 +6,27 @@ class Reports::DailySchedule
     footers = []
     start_date = params[:report_parameters][:start_date].to_date
     end_date = params[:report_parameters][:end_date].to_date
-    route_type = RouteType.find_by(id: params[:report_parameters][:route_type_id])
+    route_type_ids = param_route_type_ids(params)
+    route_types = RouteType.where(id: route_type_ids)
+
+    if params[:report_parameters][:location_id].present?
+      location_ids = param_location_ids(params)
+    end
+
     schedules = Schedule.eager_load(:vehicle, :driver, :helper_a, :helper_b, :helper_c, :waste_type)
     schedules = schedules.where(active: true)
-    schedules = schedules.where(location_id: params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
-    schedules = schedules.where(route_type_id: route_type.id) if route_type.present?
+
+    schedules = schedules.where(location_id: location_ids) if location_ids.present?
+
+    schedules = schedules.where(route_type_id: route_type_ids) if route_type_ids.present?
+
     schedules = schedules.where("schedules.date >= ? AND schedules.date <= ?", start_date, end_date).order(:date, :position)
     schedules = schedules.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
     rows = []
 
     schedules.each do |schedule|
       schedule_date = "#{schedule.date.strftime("%A %d %B %Y")} - #{schedule.location&.name}"
-      schedule_date = "#{schedule_date} (#{route_type.description})" if route_type.present?
+      schedule_date = "#{schedule_date} (#{route_types.map(&:description).join(", ")})" if route_types.any?
       rows << Reports::DailySchedule.new(id: schedule.id,
         schedule_date: schedule_date,
         name: schedule.name,
@@ -30,7 +39,7 @@ class Reports::DailySchedule
 
       unless footers.any? { |f| f[:name] == schedule_date }
         query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ? and planned_absences.active = true", schedule.date, schedule.date)
-        query = query.where("employees.location_id = ?", params[:report_parameters][:location_id]) if params[:report_parameters][:location_id].present?
+        query = query.where("employees.location_id in (?)", location_ids) if location_ids.present?
         planned_absences = query.order("employees.last_name ASC, employees.first_name ASC")
         absences_names = planned_absences.map { |pa| "#{pa.employee.name} <i>(#{pa.duty_type.description})</i>" }.join(", ")
         schedule_maintenance = ScheduleMaintenance.where(date: schedule.date, location_id: schedule.location_id).first

@@ -19,7 +19,7 @@ class IndexContainerComponent < ApplicationComponent
   end
 
   def outer_padding
-    embedded ? "" : "py-6 px-6"
+    embedded ? "" : "py-4 px-1"
   end
 
   def inner_padding
