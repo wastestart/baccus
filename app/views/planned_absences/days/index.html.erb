@@ -3,7 +3,7 @@
     <div class="mt-6 ml-1">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-semibold leading-6 text-gray-900">Absences - <%= @date.strftime("%d/%m/%Y") %></h3>
-        <%= render(PrimaryExtraSmallButtonComponent.new(title: "New", path: new_date_planned_absence_path(@date.to_time.to_i), data: { action: "click->modal#open", turbo_stream: "" } )) %>
+        <%= render(PrimaryExtraSmallButtonComponent.new(title: "New", path: with_tab_param(new_date_planned_absence_path(@date.to_time.to_i)), data: { action: "click->modal#open", turbo_stream: "" } )) %>
       </div>
       <div class="mt-1">
         <div class="relative z-0 overflow-hidden">
@@ -26,7 +26,7 @@
                   <span class="text-xs text-gray-500" title="<%= planned_absence.duty_type.description %>"><%= planned_absence.duty_type.description.truncate(30) %></span> 
                 <% end %>
                 <% row.with_cell tight: true do %>
-                  <%= render LinkComponent.new("Edit", edit_date_planned_absence_path(@date.to_time.to_i, planned_absence.id), data: { action: "click->modal#open", turbo_stream: "" }) %>
+                  <%= render LinkComponent.new("Edit", with_tab_param(edit_date_planned_absence_path(@date.to_time.to_i, planned_absence.id)), data: { action: "click->modal#open", turbo_stream: "" }) %>
                 <% end %>                
               <% end %>
             <% end %>            

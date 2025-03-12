@@ -1,6 +1,7 @@
 class AdjustmentsController < ApplicationController
   include EmployeeConcern
   include DateParamsConcern
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_adjustment, only: %i[show edit update destroy]
   before_action :set_new_url, only: %i[new create]
@@ -90,7 +91,7 @@ class AdjustmentsController < ApplicationController
     if @employee.present?
       employee_path(@employee, {tab: "adjustments"})
     elsif params[:date_id].present?
-      schedules_path
+      with_tab_param(schedules_path)
     else
       adjustments_path
     end

@@ -1,6 +1,7 @@
 class PlannedAbsencesController < ApplicationController
   include EmployeeConcern
   include DateParamsConcern
+  include ScheduleConcern
   before_action :authenticate_user!
   before_action :set_planned_absence, only: %i[edit update]
   before_action :set_new_url, only: %i[new create]
@@ -78,7 +79,7 @@ class PlannedAbsencesController < ApplicationController
     if @employee.present?
       employee_path(@employee, {tab: "absences"})
     elsif params[:date_id].present?
-      schedules_path
+      with_tab_param(schedules_path)
     elsif params[:calendar_planned_absence_id].present?
       calendar_planned_absences_path
     else
