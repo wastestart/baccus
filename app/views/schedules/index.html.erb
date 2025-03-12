@@ -64,12 +64,12 @@
                 <% end %>      
               <% end %>
               <% unless @hidden_columns.include?("trainee_id") %>
-                <% table.with_header  tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+                <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
                   <% sort_link(@query, :trainee_id, "T") %>
                 <% end %>         
               <% end %>
               <% unless @hidden_columns.include?("tipping_description") %>
-                <% table.with_header small_visible: false, tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+                <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
                   <% sort_link(@query, :tipping_description, "Tipping") %>
                 <% end %>   
               <% end %>

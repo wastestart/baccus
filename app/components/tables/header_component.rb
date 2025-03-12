@@ -17,7 +17,7 @@ class Tables::HeaderComponent < ApplicationComponent
 
   def call
     tag.th title || content, scope: "col",
-      class: class_names("text-xs font-medium text-gray-500 uppercase tracking-wider", padding_class, align_class, small_visible_class, toggle_initial_state),
+      class: class_names("text-xs font-medium text-gray-500 uppercase tracking-wider whitespace-nowrap", padding_class, align_class, small_visible_class, toggle_initial_state),
       data: data
   end
 
@@ -28,6 +28,6 @@ class Tables::HeaderComponent < ApplicationComponent
   end
 
   def data
-    {"toggle-target": 'toggleable'} if toggle
+    {"toggle-target": "toggleable"} if toggle
   end
 end
