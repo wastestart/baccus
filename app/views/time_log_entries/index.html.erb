@@ -31,7 +31,7 @@
           <% sort_link(@query, :hours_worked, "Hrs") %>
         <% end %>        
         <% table.with_header align: :right do %>
-          <span class="sr-only">Actions</span>
+          <span class="relative"><span class="sr-only">Actions</span></span>
         <% end %>        
         <% @time_log_entries.each do |time_log_entry| %>
           <% table.with_row do |row| %>

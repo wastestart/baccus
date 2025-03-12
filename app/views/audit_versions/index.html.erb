@@ -27,7 +27,7 @@
   <%= turbo_frame_tag "audit_versions" do %>
     <%= render Tables::TableComponent.new do |table| %>
       <% table.with_header align: :left do %>
-        <span class="sr-only">Toggle</span>
+        <span class="relative"><span class="sr-only">Toggle</span></span>
       <% end %>         
       <% table.with_header do |header| %>
         <% sort_link(@query, :created_at) %>

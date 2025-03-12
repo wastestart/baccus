@@ -1,34 +1,31 @@
 
 <% sub_title = @schedule.present? ? "Record time worked or reason for not working for schedule #{@schedule.name} on #{@time_log.date.strftime("%A %d %B %Y")}" : "Record time worked or reason for not working on #{@time_log.date.strftime("%A %d %B %Y")}" %>
 <%= render(FormContainerComponent.new(title: "Time Record", sub_title: sub_title)) do %>
-
-<div class="flex flex-1 justify-between px-4 md:px-0 mb-2 max-w-7xl">
-  <div class="flex flex-1">
-    <% unless @schedule.present? %> 
-      <p class="text-gray-900 font-semibold pr-2">Filters: </p>
-      <%= search_form_for @query, method: :get, url: edit_time_log_path(@time_log), data: { turbo_frame: "#{dom_id(@time_log)}_time_log_entries", turbo_action: "advance" } do |f| %>
-        <div class="flex">
-          <div class="relative flex ml-3">
-            <%= f.label "Schedule:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
-            <%= f.select :schedule_id_eq, @schedules_for_filter, { :include_blank => true, :placeholder => "Schedules..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
+  <div class="flex flex-1 justify-between px-4 md:px-0 mb-2 ">
+    <div class="flex flex-1">
+      <% unless @schedule.present? %> 
+        <p class="text-gray-900 font-semibold pr-2">Filters: </p>
+        <%= search_form_for @query, method: :get, url: edit_time_log_path(@time_log), data: { turbo_frame: "#{dom_id(@time_log)}_time_log_entries", turbo_action: "advance" } do |f| %>
+          <div class="flex">
+            <div class="relative flex ml-3">
+              <%= f.label "Schedule:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+              <%= f.select :schedule_id_eq, @schedules_for_filter, { :include_blank => true, :placeholder => "Schedules..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
+            </div>
+            <div class="relative flex ml-3">
+              <%= f.label "Employee:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
+              <%= f.select :employee_id_eq, @employees_for_filter, { :include_blank => true, :placeholder => "Employees..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
+            </div>      
+            <div class="relative flex-grow focus-within:z-10 ml-3 mt-2">
+              <%= render Forms::CheckboxInputComponent.new(f, :complete_not_eq, label: "Hide Completed", oninput: "this.form.requestSubmit()", include_hidden: false) %>
+            </div>
           </div>
-          <div class="relative flex ml-3">
-            <%= f.label "Employee:", class: "mt-1 mr-2 text-sm font-medium text-gray-700" %>
-            <%= f.select :employee_id_eq, @employees_for_filter, { :include_blank => true, :placeholder => "Employees..." }, :class => "rounded-md border-gray-300 focus:border-indigo-500 focus:ring-indigo-500 sm:block sm:text-sm p-1", onchange: "this.form.requestSubmit()" %>
-          </div>      
-          <div class="relative flex-grow focus-within:z-10 ml-3 mt-2">
-            <%= render Forms::CheckboxInputComponent.new(f, :complete_not_eq, label: "Hide Completed", oninput: "this.form.requestSubmit()", include_hidden: false) %>
-          </div>
-        </div>
-      <% end %> 
-     <% end %>
-  </div>
-  <div class="ml-4 flex items-center md:ml-6">
-    <%= link_to "Add Time Entry", new_time_log_time_log_entry_path(time_log_id: @time_log.id, schedule_id: @schedule&.id), class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->modal#open", turbo_stream: "" } %>
-  </div>
-</div>      
-
-<%= render "form", time_log: @time_log, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select, close_path: @close_path %>
-
+        <% end %> 
+      <% end %>
+    </div>
+    <div class="ml-4 flex items-center md:ml-6">
+      <%= link_to "Add Time Entry", new_time_log_time_log_entry_path(time_log_id: @time_log.id, schedule_id: @schedule&.id), class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2", data: { action: "click->modal#open", turbo_stream: "" } %>
+    </div>
+  </div>      
+  <%= render "form", time_log: @time_log, schedules_for_select: @schedules_for_select, employees_for_select: @employees_for_select, duty_types_for_select: @duty_types_for_select, employee_roles_for_select: @employee_roles_for_select, close_path: @close_path %>
 <% end %>
 

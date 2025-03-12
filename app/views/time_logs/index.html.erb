@@ -38,7 +38,7 @@
         <% sort_link(@query, :completed_time_log_entries_count, "Completed Entries") %>
       <% end %>   
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @time_logs.each do |time_log| %>
         <% table.with_row do |row| %>

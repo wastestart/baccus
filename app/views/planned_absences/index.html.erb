@@ -43,10 +43,10 @@
         <% sort_link(@query, :active) %>
       <% end %>
       <% table.with_header do %>
-        <span class="sr-only">Problems</span>
+        <span class="relative"><span class="sr-only">Problems</span></span>
       <% end %>                 
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @planned_absences.each do |planned_absence| %>
         <% edit_path = embedded ? edit_employee_planned_absence_path(@employee, planned_absence) : edit_planned_absence_path(planned_absence) %>

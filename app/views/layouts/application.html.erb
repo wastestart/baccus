@@ -1,27 +1,35 @@
 <!DOCTYPE html>
 <html class="h-full">
   <%= render "shared/head" %>
-
-  <body class="h-full" data-controller="modal">
-    <div data-controller="slideover" data-slideover-open-value="false" 
+  <body class="bg-white" data-controller="modal">
+    <div class="sm:h-screen flex flex-col" data-controller="slideover" data-slideover-open-value="false" 
         data-slideover-invisible-class="-translate-x-full,opacity-0" 
         data-slideover-visible-class="translate-x-0,opacity-100" 
         data-slideover-entering-class="" data-slideover-enter-timeout="300,300" 
         data-slideover-leaving-class="" data-slideover-leave-timeout="300,0" 
         data-slideover-active-target="#slideover-target" aria-haspopup="true" aria-expanded="false">
-      <% if user_signed_in? %>
-        <%= render "shared/sidebar_mobile" %>
-        <%= render "shared/sidebar" %>
-      <% end %>
+      <div class="flex-1 flex overflow-hidden">
+        <!-- Sidebar -->
+        <div class="hidden w-64 xl:flex-shrink-0 xl:flex xl:flex-col border-r border-slate-200">
+          <div class="flex flex-shrink-0 items-center px-4">
+            <%= image_tag logo_path, class: "h-12 w-auto", alt: "Baccus" %>
+          </div>
+          <div class="min-h-0 flex-1 overflow-y-auto">
+            <% if user_signed_in? %>
+              <%= render "shared/sidebar_mobile" %>
+              <%= render "shared/sidebar" %>
+            <% end %>
+          </div>
+        </div>
 
-
-      <div class="flex flex-1 flex-col md:pl-64">
-        <% if user_signed_in? %>
-          <%= render "shared/sidebar_mobile_show_button" %>
-        <% end %>
-        <main class="flex-1">
+        <!-- Main content -->
+        <div class="flex-1 p-2 overflow-y-auto">
+          <% if user_signed_in? %>
+            <%= render "shared/sidebar_mobile_show_button" %>
+          <% end %>     
+          
           <%= yield %>
-        </main>
+        </div>
       </div>
     </div>
     <%= render "shared/modal" %>

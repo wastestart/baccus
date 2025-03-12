@@ -48,7 +48,7 @@
         <% sort_link(@query, :active) %>
       <% end %>           
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @plans.each do |plan| %>
         <% table.with_row do |row| %>

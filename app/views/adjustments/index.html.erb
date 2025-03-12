@@ -34,10 +34,10 @@
           <% sort_link(@query, :spoke_to) %>
         <% end %>            
         <% table.with_header align: :right do %>
-          <span class="sr-only">Edit Action</span>
+          <span class="relative"><span class="sr-only">Edit Action</span></span>
         <% end %>
         <% table.with_header align: :right do %>
-          <span class="sr-only">Delete Action</span>
+          <span class="relative"><span class="sr-only">Delete Action</span></span>
         <% end %>        
         <% @adjustments.each do |adjustment| %>
           <% edit_path = embedded ? edit_employee_adjustment_path(@employee, adjustment) : edit_adjustment_path(adjustment) %>

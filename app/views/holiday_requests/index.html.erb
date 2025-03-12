@@ -37,10 +37,10 @@
         <% sort_link(@query, :supervisor_notes) %>
       <% end %>        
       <% table.with_header align: :center do %>
-        <span class="sr-only">Approving and Declining Buttons</span>
+        <span class="relative"><span class="sr-only">Approving and Declining Buttons</span></span>
       <% end %>                                         
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @holiday_requests.each do |holiday_request| %>
         <%= render "holiday_request", table: table, holiday_request: holiday_request %>

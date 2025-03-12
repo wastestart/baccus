@@ -31,7 +31,7 @@
       <% end %>    
      
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @emplyoee_entitlement_periods.each do |emplyoee_entitlement_period| %>
         <% path = employee_path(emplyoee_entitlement_period.employee, params: {tab: "holidays", back_path: entitlement_period_employees_path})%>

@@ -54,7 +54,7 @@
     <% end %>
   <% end %>
   <% unless @hidden_columns.include?("tipping_description") %>  
-    <% row.with_cell tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do %>
+    <% row.with_cell tight: false, small_visible: false do %>
       <%= schedule.tipping_description %>        
     <% end %>              
   <% end %>
