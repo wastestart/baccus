@@ -1,4 +1,5 @@
 <%= form_with(model: planned_absence, url: url, id: "planned-absence-form", autocomplete: "off") do |form| %>
+  <%= tab_hidden_field %>
   <%= render Forms::ErrorMessageComponent.new(planned_absence) %>
   <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
     <div data-controller="duty" data-duty-count-value="<%= planned_absence.adjustments.length %>" data-duty-nested-form-outlet=".nested">

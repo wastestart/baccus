@@ -15,13 +15,13 @@
         <% sort_link(@query, :end_date) %>
       <% end %>     
       <% table.with_header align: :right do %>
-        <span class="sr-only">Create Employee Entitlements</span>
+        <span class="relative"><span class="sr-only">Create Employee Entitlements</span></span>
       <% end %>      
       <% table.with_header align: :right do %>
-        <span class="sr-only">Carry Over</span>
+        <span class="relative"><span class="sr-only">Carry Over</span></span>
       <% end %>        
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @entitlement_periods.each do |entitlement_period| %>
         <% table.with_row do |row| %>

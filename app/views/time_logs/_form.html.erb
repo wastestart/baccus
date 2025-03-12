@@ -2,7 +2,6 @@
 <%= form_with(model: time_log, autocomplete: "off", builder: AutoSaveBuilder, id: "#{dom_id(time_log)}_form") do |form| %>
   <%= render Forms::ErrorMessageComponent.new(time_log) %>
   <div class="space-y-6 bg-white max-w-7xl">
-
     <div> 
       <%= render "time_log_entry_fields_header" %>
       <%= turbo_frame_tag "#{dom_id(time_log)}_time_log_entries" do %>
@@ -19,7 +18,7 @@
           <% end %>
         </div>
         <div>
-      </div>
+        </div>
       </div>
     </div>    
   </div>

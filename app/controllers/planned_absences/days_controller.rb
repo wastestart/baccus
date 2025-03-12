@@ -1,4 +1,5 @@
 class PlannedAbsences::DaysController < ApplicationController
+  include ScheduleConcern
   before_action :authenticate_user!
 
   def index

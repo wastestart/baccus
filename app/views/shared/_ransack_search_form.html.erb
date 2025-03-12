@@ -1,5 +1,5 @@
 <%= search_form_for query, url: request.path, data: { turbo_frame: frame } do |f| %>
-  <label for="name_cont" class="sr-only">Search</label>
+  <span class="relative"><label for="name_cont" class="sr-only">Search</label></span>
   <div class="flex">
     <% if local_assigns.has_key? :location_filter %>
       <div class="relative flex-grow focus-within:z-10 mr-3">

@@ -18,7 +18,7 @@
         <% sort_link(@query, :active) %>
       <% end %>    
       <% table.with_header align: :right do %>
-        <span class="sr-only">Actions</span>
+        <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
       <% @adjustment_reasons.each do |adjustment_reason| %>
         <% table.with_row do |row| %>
