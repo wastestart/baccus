@@ -43,6 +43,12 @@ class Schedule < ApplicationRecord
     remove_time_log_entries_for_deactived_schedules
   end
 
+  def regular_driver
+    return nil if plan.nil?
+
+    plan.driver&.name
+  end
+
   def display_name
     # when we create schedule now we populate name with plan_occurrence.display_name so we can use that
     name

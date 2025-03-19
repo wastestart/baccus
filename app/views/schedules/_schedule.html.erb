@@ -73,6 +73,11 @@
       <p title="<%= schedule.notes %>"> <%= schedule.notes&.truncate(50) %> </p>
     <% end %>       
   <% end %>
+  <% unless @hidden_columns.include?("regular_driver") %>
+    <% row.with_cell small_visible: false, tight: false do %>
+      <%= schedule.regular_driver %>
+    <% end %>
+  <% end %>
   <% row.with_cell small_visible: false, tight: false do %>
     <% time_log = schedule.time_logs.last %>
     <% if time_log.present? %>

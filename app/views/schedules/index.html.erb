@@ -89,6 +89,11 @@
                   Notes
                 <% end %>     
               <% end %>
+              <% unless @hidden_columns.include?("regular_driver") %>
+                <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+                  Regular Driver
+                <% end %>     
+              <% end %>              
               <% table.with_header small_visible: false, tight: false do |header| %>
                 <span class="relative"><span class="sr-only">Edit Time</span></span>
               <% end %>                                   
