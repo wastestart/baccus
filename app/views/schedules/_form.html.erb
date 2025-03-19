@@ -49,6 +49,7 @@
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Driver") %>
         <%= form.select :driver_id, employees_for_select(form.object.driver_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
+        <p class="text-xs text-gray-500">Regular Driver: <%= form.object.regular_driver %></p>
       </div>    
       <div class="">
         <%= render Forms::FieldComponent.new(form, :position, label: "Display Position") do |field| %>

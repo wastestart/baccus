@@ -10,7 +10,7 @@ class SchedulesController < ApplicationController
     tab_filters = tab_filters.merge({active_eq: 1})
 
     @query, page = ransack_query(
-      Schedule.includes(:time_logs).eager_load(:vehicle, :location, :waste_type, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: :waste_type], schedule_exceptions: [:planned_absence]),
+      Schedule.includes(:time_logs).eager_load(:vehicle, :location, :waste_type, :driver, :helper_a, :helper_b, :helper_c, :trainee, plan_occurrence: [plan: [:driver, :waste_type]], schedule_exceptions: [:planned_absence]),
       "name asc",
       tab_filters,
       ["plan_occurrence_plan_route_type_id_eq"],
