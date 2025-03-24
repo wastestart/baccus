@@ -253,4 +253,64 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal 1, TimeLogEntry.where(schedule: schedule_three, employee: jessica).count, "stays on cause time recorded"
     assert_equal 1, TimeLogEntry.where(schedule: schedule_four, employee: jessica).count, "added cause added to the schedule"
   end
+
+  test "should create schedules NO time log entries if employee does not require time sheet" do
+    Employee.update_all(timesheet_required: false)
+    start_date = @start + 1.day
+    sign_in @sarah
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_one).count
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_two).count
+    assert_equal 0, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_two).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
+
+    assert_difference("Schedule.count", 2) do
+      assert_difference("TimeLog.count", 2) do
+        assert_no_difference("TimeLogEntry.count") do
+          post plan_occurrences_schedules_path, params: {date: start_date}
+        end
+      end
+    end
+
+    assert_equal 2, TimeLog.where(date: start_date).count, "should have two time logs"
+
+    @plan_three.create_plan_occurrence_for_date(start_date)
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_three).first
+    debbie = employees(:four)
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
+    plan_occurrence.update(helper_c_id: debbie.id)
+
+    assert_difference("Schedule.count", 1) do
+      assert_no_difference("TimeLog.count") do
+        assert_no_difference("TimeLogEntry.count") do
+          post plan_occurrences_schedules_path, params: {date: start_date}
+        end
+      end
+    end
+  end
+
+  test "should create schedules and some time_log entries" do
+    employee_two = employees(:two)
+    employee_two.update(timesheet_required: false)
+    employee_five = employees(:five)
+    employee_five.update(timesheet_required: false)
+    start_date = @start + 1.day
+    sign_in @sarah
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_one).count
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_two).count
+    assert_equal 0, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_two).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
+
+    assert_difference("Schedule.count", 2) do
+      assert_difference("TimeLog.count", 2) do
+        assert_difference("TimeLogEntry.count", 6) do
+          post plan_occurrences_schedules_path, params: {date: start_date}
+        end
+      end
+    end
+  end
 end

@@ -18,7 +18,7 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
   test "should not get index" do
     get employees_path
     assert_redirected_to new_user_session_path
-  end  
+  end
 
   test "should get new" do
     sign_in @sarah
@@ -47,5 +47,4 @@ class EmployeesControllerTest < ActionDispatch::IntegrationTest
     get edit_employee_path(@employee)
     assert_response :success
   end
-
 end

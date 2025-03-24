@@ -12,6 +12,7 @@ one:
   agency: false
   active: true
   contract_holiday_days: 25
+  timesheet_required: true
 
 two:
   first_name: John
@@ -24,6 +25,7 @@ two:
   employee_role: one
   agency: false
   active: true
+  timesheet_required: true
 
 three:
   first_name: Jessica
@@ -36,6 +38,7 @@ three:
   employee_role: two
   agency: false
   active: true
+  timesheet_required: true
 
 four:
   first_name: Debbie
@@ -48,6 +51,7 @@ four:
   employee_role: two
   agency: false
   active: true
+  timesheet_required: true
 
 five:
   first_name: Alex
@@ -60,6 +64,7 @@ five:
   employee_role: two
   agency: false
   active: true
+  timesheet_required: true
 
 trainee:
   first_name: Nicola
@@ -72,3 +77,4 @@ trainee:
   employee_role: one
   agency: false
   active: true
+  timesheet_required: true

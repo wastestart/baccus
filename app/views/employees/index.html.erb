@@ -33,7 +33,7 @@
         <% sort_link(@query, :employment_end_date, "End Date") %>
       <% end %>         
       <% table.with_header do |header| %>
-        <% sort_link(@query, :agency) %>
+        <% sort_link(@query, :timesheet_required, "Timesheet?") %>
       <% end %>           
       <% table.with_header do |header| %>
         <% sort_link(@query, :include_saturday_as_workday, "Sat?") %>
@@ -74,7 +74,7 @@
             <%= link_to display_date(employee.employment_end_date), employee_path(employee), class: "block" %>        
           <% end %>          
           <% row.with_cell do %>
-            <%= render Tables::CheckboxCellComponent.new(employee.agency) %>
+            <%= render Tables::CheckboxCellComponent.new(employee.timesheet_required) %>
           <% end %>            
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.include_saturday_as_workday) %>
