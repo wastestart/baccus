@@ -49,6 +49,10 @@ class Schedule < ApplicationRecord
     plan.driver&.name
   end
 
+  def restrict_to_route_types?
+    !no_employee_type_restriction
+  end
+
   def display_name
     # when we create schedule now we populate name with plan_occurrence.display_name so we can use that
     name

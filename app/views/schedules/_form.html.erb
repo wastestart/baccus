@@ -48,7 +48,7 @@
       </div>            
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Driver") %>
-        <%= form.select :driver_id, employees_for_select(form.object.driver_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
+        <%= form.select :driver_id, employees_for_select(form.object.driver_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>      
         <p class="text-xs text-gray-500">Regular Driver: <%= form.object.regular_driver %></p>
       </div>    
       <div class="">
@@ -58,15 +58,15 @@
       </div>
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Helper A") %>
-        <%= form.select :helper_a_id, employees_for_select(form.object.helper_a_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
+        <%= form.select :helper_a_id, employees_for_select(form.object.helper_a_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div>  
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Helper B") %>
-        <%= form.select :helper_b_id, employees_for_select(form.object.helper_b_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
+        <%= form.select :helper_b_id, employees_for_select(form.object.helper_b_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div>  
       <div class="">
         <%= render Forms::LabelComponent.new(title: "Helper C") %>
-        <%= form.select :helper_c_id, employees_for_select(form.object.helper_c_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
+        <%= form.select :helper_c_id, employees_for_select(form.object.helper_c_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div> 
       <div class="" >
         <%= render Forms::FieldComponent.new(form, :helper_number, label: "# Helpers Required") do |field| %>
@@ -94,6 +94,9 @@
           <% field.with_input_number%>
         <% end %>   
       </div>
+      <div class="mt-6 space-y-2" >
+        <%= render Forms::CheckboxInputComponent.new(form, :no_employee_type_restriction) %>    
+      </div> 
       <div>
       </div>      
       <div class="col-span-3">

@@ -15,10 +15,13 @@ class EmployeesTest < ActionDispatch::IntegrationTest
     get new_employee_path
 
     assert_difference("Employee.count") do
-      post employees_url, params: {employee: {active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true, work_no: "034034034"}}
+      post employees_url, params: {employee: {active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: "Tom Cruise", location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, include_saturday_as_workday: true, work_no: "034034034", restricted_route_types: [route_types(:one).id]}}
     end
 
     assert_redirected_to employees_path
+
+    employee = Employee.last
+    assert_equal [route_types(:one).id], employee.restricted_route_types
   end
 
   test "should not create employee invalid name" do
@@ -29,7 +32,7 @@ class EmployeesTest < ActionDispatch::IntegrationTest
     get new_employee_path
 
     assert_no_difference("Employee.count") do
-      post employees_url, params: {employee: {active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: nil, location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no}}
+      post employees_url, params: {employee: {active: @employee.active, agency: @employee.agency, email: @employee.email, employee_role_id: @employee.employee_role_id, name: nil, location_id: @employee.location_id, mobile_no: @employee.mobile_no, payroll_no: @employee.payroll_no, tel_no: @employee.tel_no, restricted_route_types: [route_types(:one).id]}}
     end
 
     assert_template :new

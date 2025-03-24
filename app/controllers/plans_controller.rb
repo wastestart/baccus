@@ -59,6 +59,6 @@ class PlansController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def plan_params
-    params.require(:plan).permit(:name, :route_type_id, :waste_type_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :frequency_type_id, :start_date, :end_date, :position, :helper_number, :start_description, :tipping_description)
+    params.require(:plan).permit(:name, :route_type_id, :waste_type_id, :location_id, :vehicle_id, :driver_id, :helper_a_id, :helper_b_id, :helper_c_id, :active, :frequency_type_id, :start_date, :end_date, :position, :helper_number, :start_description, :tipping_description, :no_employee_type_restriction)
   end
 end
