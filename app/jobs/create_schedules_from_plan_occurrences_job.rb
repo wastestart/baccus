@@ -24,6 +24,7 @@ class CreateSchedulesFromPlanOccurrencesJob < ApplicationJob
         schedule.route_type_id = plan_occurrence.plan.route_type_id
         schedule.start_description = plan_occurrence.plan_start_description
         schedule.tipping_description = plan_occurrence.plan_tipping_description
+        schedule.no_employee_type_restriction = plan_occurrence.plan.no_employee_type_restriction
       end
     end
   end

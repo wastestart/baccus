@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_24_100105) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_24_105244) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -124,6 +124,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_100105) do
     t.decimal "monthly_bonus", precision: 10, scale: 2
     t.date "employment_start_date"
     t.boolean "timesheet_required", default: false
+    t.integer "restricted_route_types", default: [], array: true
     t.index ["employee_role_id"], name: "index_employees_on_employee_role_id"
     t.index ["location_id"], name: "index_employees_on_location_id"
   end
@@ -337,6 +338,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_100105) do
     t.integer "helper_number", default: 0
     t.string "start_description"
     t.string "tipping_description"
+    t.boolean "no_employee_type_restriction", default: false
     t.index ["driver_id"], name: "index_plans_on_driver_id"
     t.index ["frequency_type_id"], name: "index_plans_on_frequency_type_id"
     t.index ["helper_a_id"], name: "index_plans_on_helper_a_id"
@@ -468,6 +470,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_24_100105) do
     t.jsonb "highlights", default: [], array: true
     t.string "start_description"
     t.string "tipping_description"
+    t.boolean "no_employee_type_restriction", default: false
     t.index ["date"], name: "index_schedules_on_date"
     t.index ["driver_id"], name: "index_schedules_on_driver_id"
     t.index ["helper_a_id"], name: "index_schedules_on_helper_a_id"

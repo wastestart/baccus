@@ -13,6 +13,7 @@ class PlanOccurrence < ApplicationRecord
   delegate :route_type, to: :plan, allow_nil: true
   delegate :start_description, to: :plan, allow_nil: true, prefix: true
   delegate :tipping_description, to: :plan, allow_nil: true, prefix: true
+  delegate :no_employee_type_restriction, to: :plan, allow_nil: true
   has_many :plan_occurrence_exceptions, dependent: :destroy
   has_one :schedule, dependent: :destroy
 

@@ -39,6 +39,10 @@
         <% end %>
         </dd>
       </div>  
+      <div class="sm:col-span-2">
+        <dt class="text-sm font-medium text-gray-500">Restricted Route Types</dt>
+        <dd class="mt-1 text-sm text-gray-900"><%= @employee.restricted_route_type_descriptions %></dd>
+      </div>  
       <div class="sm:col-span-1">
         <dt class="text-sm text-gray-900">
           <% if @employee.include_saturday_as_workday %>

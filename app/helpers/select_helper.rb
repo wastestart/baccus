@@ -15,9 +15,10 @@ module SelectHelper
     EntitlementPeriod.order(start_date: :desc).map { |period| [period.description, period.id] }
   end
 
-  def employees_for_select(selected = nil)
+  def employees_for_select(selected = nil, restrict_to_route_types: false, route_type_id: nil)
     employee = Employee.where(active: true)
     employee = employee.where(location_id: current_user.restricted_locations) if current_user.has_restricted_locations?
+    employee = employee.where("restricted_route_types = '{}' OR ? = ANY(restricted_route_types)", route_type_id) if restrict_to_route_types && route_type_id.present?
     employee.or(Employee.where(id: selected)).order(:last_name).map { |employee| [employee.name, employee.id] }
   end
 

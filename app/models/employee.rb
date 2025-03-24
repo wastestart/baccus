@@ -28,6 +28,10 @@ class Employee < ApplicationRecord
     super + ["payroll_no"]
   end
 
+  def restricted_route_type_descriptions
+    RouteType.where(id: restricted_route_types).pluck(:description).join(", ")
+  end
+
   def workdays_in_week
     include_saturday_as_workday ? 6 : 5
   end
