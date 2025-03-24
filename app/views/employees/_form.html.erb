@@ -57,8 +57,9 @@
         <% end %>        
       </div>
       <div class="mt-2 space-y-2" >
-        <%= render Forms::CheckboxInputComponent.new(form, :agency) %>    
+        <% render Forms::CheckboxInputComponent.new(form, :agency) %>    
         <%= render Forms::CheckboxInputComponent.new(form, :include_saturday_as_workday) %>   
+        <%= render Forms::CheckboxInputComponent.new(form, :timesheet_required) %>
       </div>
       <div class="">
         <%= render Forms::FieldComponent.new(form, :contract_holiday_days, label: "Contract Holiday Days") do |field| %>

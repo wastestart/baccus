@@ -145,6 +145,7 @@ class Schedule < ApplicationRecord
   private
 
   def create_update_time_log_entry_for(time_log, employee, role, duty_type, break_minutes)
+    return unless employee.timesheet_required
     # If schedule changed date for operational reasons update the time log entry to new time log, otherwise create new time log entry
     time_log_entry = TimeLogEntry.find_by(schedule: self, employee: employee)
     if time_log_entry.present?
