@@ -42,7 +42,7 @@ class ReportSection < ApplicationRecord
     when ReportSection::WEEKLY_SCHEDULE_LARGE
       Reports::WeeklySchedule.run(params)
     when ReportSection::UPCOMING_ABSENCES
-      Reports::UpcompingAbsence.run(params)
+      Reports::UpcomingAbsence.run(params)
     when ReportSection::WEEKLY_SCHEDULE_KPI
       Reports::ScheduleTimeLog.run_weekly(params)
     when ReportSection::DAILY_SCHEDULE_KPI
@@ -78,7 +78,7 @@ class ReportSection < ApplicationRecord
     when ReportSection::WEEKLY_SCHEDULE_LARGE
       Reports::WeeklySchedule.subtitle(params)
     when ReportSection::UPCOMING_ABSENCES
-      Reports::Absence.subtitle(params)
+      Reports::UpcomingAbsence.subtitle(params)
     else
       subtitle
     end
