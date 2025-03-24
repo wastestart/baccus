@@ -17,10 +17,10 @@ class ReportsController < ApplicationController
     @params_for_excel = params
     respond_to do |format|
       format.html
-      format.xlsx { render xlsx: "show", filename: @report.title }
+      format.xlsx { render xlsx: "show", filename: @report.print_title }
       format.pdf do
         pdf = report_pdf
-        send_data pdf.render, filename: "#{@report.title}.pdf", type: "application/pdf", disposition: "inline"
+        send_data pdf.render, filename: "#{@report.print_title}.pdf", type: "application/pdf", disposition: "inline"
       end
     end
   end
@@ -114,7 +114,7 @@ class ReportsController < ApplicationController
       @results = section.run(params)
       @footers = section.footers(params)
       unless section.surpress_title
-        pdf.float { pdf.text "#{@report.title} - #{section.display_subtitle(params)}", size: 20 }
+        pdf.float { pdf.text "#{@report.print_title} - #{section.display_subtitle(params)}", size: 20 }
         pdf.move_down 8
         pdf.line_width = 3
         # pdf.stroke_horizontal_rule
@@ -128,9 +128,9 @@ class ReportsController < ApplicationController
 
         if section.surpress_title
           if section.subtitle.present?
-            pdf.text "#{@report.title} - #{section.subtitle} - #{group}", size: 20, style: :bold
+            pdf.text "#{@report.print_title} - #{section.subtitle} - #{group}", size: 20, style: :bold
           else
-            pdf.text "#{@report.title} - #{group}", size: 20, style: :bold
+            pdf.text "#{@report.print_title} - #{group}", size: 20, style: :bold
           end
           pdf.line_width = 3
           pdf.stroke_horizontal_rule
@@ -145,16 +145,12 @@ class ReportsController < ApplicationController
 
         array = []
         row_colors = []
-        array << if section.group_headers[group].present?
-          section.group_headers[group].split(",")
-        else
-          section.headers.split(",")
-        end
+        array << section_headers(section, group)
 
         row_colors << nil
         table_data(group, section).each do |result|
           row = []
-          section.fields.split(",").each do |column|
+          section_fields(section).each do |column|
             row << if column.include?(".")
               result.send(column.split(".").first).send(column.split(".").last)
             else
@@ -166,7 +162,7 @@ class ReportsController < ApplicationController
           array << row
         end
 
-        pdf.table(array, column_widths: section.widths, cell_style: {size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true}) do
+        pdf.table(array, column_widths: section_widths(section), cell_style: {size: 9, padding: 3, border_color: "DDDDDD", border_width: 1, borders: [:bottom], inline_format: true}) do
           row(0).size = 11
           row(0).font_style = :bold
           row(0).border_color = "000000"
@@ -231,5 +227,45 @@ class ReportsController < ApplicationController
       # return default layout for other users
       "application"
     end
+  end
+
+  def section_headers(section, group)
+    headers = extract_headers(section, group)
+    remove_indexed_element(headers, section)
+  end
+
+  def section_widths(section)
+    widths = section.widths.dup
+    index_to_remove = helper_c_remove_index(section)
+
+    if index_to_remove.is_a?(Integer)
+      width_to_distribute = widths.delete_at(index_to_remove)
+      if widths.any? && width_to_distribute
+        additional_width = (width_to_distribute.to_f / widths.length).floor
+        widths.map! { |w| w + additional_width }
+      end
+    end
+
+    widths
+  end
+
+  def section_fields(section)
+    fields = section.fields.split(",")
+    remove_indexed_element(fields, section)
+  end
+
+  def extract_headers(section, group)
+    section.group_headers[group].present? ? section.group_headers[group].split(",") : section.headers.split(",")
+  end
+
+  def remove_indexed_element(array, section)
+    index_to_remove = helper_c_remove_index(section)
+    array.delete_at(index_to_remove) if index_to_remove.is_a?(Integer)
+    array
+  end
+
+  def helper_c_remove_index(section)
+    return nil if Current.user.user_schedule_tabs.empty?
+    section.fields.split(",").index("helper_c")
   end
 end

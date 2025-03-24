@@ -18,6 +18,10 @@ class Report < ApplicationRecord
   has_many :report_sections, dependent: :destroy
   has_many :report_parameters, dependent: :destroy
 
+  def print_title
+    title.gsub(/\s*\(Large\)\s*/, "")
+  end
+
   def excel?
     [MONTHLY_PAYROLL, WEEKLY_SCHEDULE_KPI, DAILY_SCHEDULE_KPI, TIME_LOG_ABSENCE_EXCEPTIONS, OVERLAPPING_TIME_LOG_ENTRIES, AGENCY_HOURS, ABSENCES_VS_ADJUSTMENTS, ABSENCES].include?(id)
   end
