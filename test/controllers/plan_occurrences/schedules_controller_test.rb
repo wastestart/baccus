@@ -290,4 +290,27 @@ class PlanOccurrences::SchedulesControllerTest < ActionDispatch::IntegrationTest
       end
     end
   end
+
+  test "should create schedules and some time_log entries" do
+    employee_two = employees(:two)
+    employee_two.update(timesheet_required: false)
+    employee_five = employees(:five)
+    employee_five.update(timesheet_required: false)
+    start_date = @start + 1.day
+    sign_in @sarah
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_one).count
+    assert_equal 1, PlanOccurrence.where(date: start_date, plan: @plan_two).count
+    assert_equal 0, PlanOccurrence.where(date: start_date, plan: @plan_three).count
+
+    plan_occurrence = PlanOccurrence.where(date: start_date, plan: @plan_two).first
+    plan_occurrence.update(trainee_id: employees(:trainee).id)
+
+    assert_difference("Schedule.count", 2) do
+      assert_difference("TimeLog.count", 2) do
+        assert_difference("TimeLogEntry.count", 6) do
+          post plan_occurrences_schedules_path, params: {date: start_date}
+        end
+      end
+    end
+  end
 end
