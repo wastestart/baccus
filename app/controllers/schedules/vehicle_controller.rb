@@ -12,9 +12,9 @@ class Schedules::VehicleController < ApplicationController
       if @schedule.update(schedule_params)
         format.turbo_stream do
           broadcast_schedule_change(@schedule, [], old_vehicle_id)
-        end      
+        end
       else
-        format.turbo_stream { render turbo_stream: turbo_stream.replace("#{helpers.dom_id(@schedule)}_vehicle_form", partial: "form", locals: { schedule: @schedule }) }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace("#{helpers.dom_id(@schedule)}_vehicle_form", partial: "form", locals: {schedule: @schedule}) }
       end
     end
   end

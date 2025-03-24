@@ -18,6 +18,9 @@
         <% sort_link(@query, :tel_no) %>
       <% end %>      
       <% table.with_header do |header| %>
+        <% sort_link(@query, :auto_determine_spare_vehicles, "Auto Spare Vehicles") %>
+      <% end %> 
+      <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
       <% end %>    
       <% table.with_header align: :right do %>
@@ -36,7 +39,10 @@
           <% end %>
           <% row.with_cell small_visible: false do %>
             <%= link_to location.tel_no.to_s, edit_location_path(location), class: "block" %>        
-          <% end %>          
+          <% end %>      
+          <% row.with_cell do %>
+            <%= render Tables::CheckboxCellComponent.new(location.auto_determine_spare_vehicles) %>
+          <% end %>
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(location.active) %>
           <% end %>        

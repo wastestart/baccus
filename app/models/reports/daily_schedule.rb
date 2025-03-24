@@ -44,8 +44,8 @@ class Reports::DailySchedule < Reports::Base
         absences_names = planned_absences.map { |pa| "#{pa.employee.name} <i>(#{pa.duty_type.description})</i>" }.join(", ")
         schedule_maintenance = ScheduleMaintenance.where(date: schedule.date, location_id: schedule.location_id).first
         off_roads = schedule_maintenance&.off_road_vehicle_registration_nos || ""
-        spare_commercials = schedule_maintenance&.spare_commercial_vehicle_registration_nos || ""
-        spare_domestics = schedule_maintenance&.spare_domestic_vehicle_registration_nos || ""
+        spare_commercials = schedule_maintenance&.spare_commercial_for_report || ""
+        spare_domestics = schedule_maintenance&.spare_domestic_for_report || ""
         spare_drivers = schedule_maintenance&.spare_driver_names || ""
         spare_helpers = schedule_maintenance&.spare_helper_names || ""
         footers << {name: schedule_date,

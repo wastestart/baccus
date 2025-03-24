@@ -1,7 +1,7 @@
 class LocationsController < ApplicationController
   before_action :authenticate_user!
   before_action :authenticate_admin!
-  before_action :set_location, only: %i[ edit update ]
+  before_action :set_location, only: %i[edit update]
 
   # GET /locations or /locations.json
   def index
@@ -48,13 +48,14 @@ class LocationsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_location
-      @location = Location.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def location_params
-      params.require(:location).permit(:name, :address, :post_code, :tel_no, :active, :default_on_call_notes)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_location
+    @location = Location.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def location_params
+    params.require(:location).permit(:name, :address, :post_code, :tel_no, :active, :default_on_call_notes, :auto_determine_spare_vehicles)
+  end
 end
