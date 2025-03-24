@@ -24,7 +24,7 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
     sign_in @sarah
     get vehicles_path
     assert_response :success
-  end  
+  end
 
   test "should get new" do
     sign_in @bob
@@ -35,20 +35,31 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
   test "should create vehicle" do
     sign_in @bob
     assert_difference("Vehicle.count") do
-      post vehicles_path, params: { vehicle: { active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: "brand new registration" } }
+      post vehicles_path, params: {vehicle: {active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: "brand new registration"}}
     end
 
     assert_redirected_to vehicles_path
   end
 
+  test "should create vehicle with route type" do
+    sign_in @bob
+    assert_difference("Vehicle.count") do
+      post vehicles_path, params: {vehicle: {active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, route_type_id: route_types(:one).id, notes: @vehicle.notes, registration_no: "brand new registration"}}
+    end
+
+    assert_redirected_to vehicles_path
+    vehicle = Vehicle.last
+    assert_equal route_types(:one).id, vehicle.route_type_id
+  end
+
   test "should not create vehicle" do
     sign_in @bob
     assert_no_difference("Vehicle.count") do
-      post vehicles_path, params: { vehicle: { active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: nil } }
+      post vehicles_path, params: {vehicle: {active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, notes: @vehicle.notes, registration_no: nil}}
     end
 
     assert_template :new
-  end  
+  end
 
   test "should get edit" do
     sign_in @bob
@@ -60,13 +71,13 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
     sign_in @bob
     old_active = @vehicle.active
     old_hired = @vehicle.hired
-    patch vehicle_path(@vehicle), params: { vehicle: { active: !@vehicle.active, hired: !@vehicle.hired, location_id: @vehicle.location_id, notes: "new notes", registration_no: "new registration_no" } }
+    patch vehicle_path(@vehicle), params: {vehicle: {active: !@vehicle.active, hired: !@vehicle.hired, location_id: @vehicle.location_id, route_type_id: route_types(:one).id, notes: "new notes", registration_no: "new registration_no"}}
     assert_redirected_to vehicles_path
     @vehicle.reload
     assert_not_equal old_active, @vehicle.active
     assert_not_equal old_hired, @vehicle.hired
     assert_equal "new notes", @vehicle.notes
     assert_equal "new registration_no", @vehicle.registration_no
+    assert_equal route_types(:one).id, @vehicle.route_type_id
   end
-
 end

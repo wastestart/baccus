@@ -1,10 +1,10 @@
 class VehiclesController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_vehicle, only: %i[ show edit update destroy ]
+  before_action :set_vehicle, only: %i[show edit update destroy]
 
   # GET /vehicles or /vehicles.json
   def index
-    @query, page = ransack_query(Vehicle.includes(:location), "name asc", {active_eq: 1})
+    @query, page = ransack_query(Vehicle.includes(:location, :route_type), "name asc", {active_eq: 1})
 
     @pagy, @vehicles = pagy(@query.result, page: page)
   end
@@ -47,13 +47,14 @@ class VehiclesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_vehicle
-      @vehicle = Vehicle.find(params[:id])
-    end
 
-    # Only allow a list of trusted parameters through.
-    def vehicle_params
-      params.require(:vehicle).permit(:registration_no, :notes, :location_id, :active, :hired)
-    end
+  # Use callbacks to share common setup or constraints between actions.
+  def set_vehicle
+    @vehicle = Vehicle.find(params[:id])
+  end
+
+  # Only allow a list of trusted parameters through.
+  def vehicle_params
+    params.require(:vehicle).permit(:registration_no, :notes, :location_id, :active, :hired, :route_type_id)
+  end
 end

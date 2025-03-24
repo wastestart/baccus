@@ -1,5 +1,5 @@
-class ScheduleMaintenance < ApplicationRecord    
-  has_paper_trail  
+class ScheduleMaintenance < ApplicationRecord
+  has_paper_trail
   belongs_to :location
 
   def off_road_vehicle_registration_nos
@@ -9,18 +9,58 @@ class ScheduleMaintenance < ApplicationRecord
   def spare_commercial_vehicle_registration_nos
     Vehicle.where(id: spare_commercial_vehicles).pluck(:registration_no).join(", ")
   end
-  
+
   def spare_domestic_vehicle_registration_nos
     Vehicle.where(id: spare_domestic_vehicles).pluck(:registration_no).join(", ")
   end
 
-  def spare_driver_names 
+  def spare_driver_names
     drivers = Employee.where(id: spare_drivers)
     drivers.map { |driver| driver.name }.join(", ")
   end
 
-  def spare_helper_names 
+  def spare_helper_names
     helpers = Employee.where(id: spare_helpers)
     helpers.map { |helper| helper.name }.join(", ")
-  end  
+  end
+
+  def spare_vehicle_registration_nos_for_commercial_vehicles
+    registrations_nos = active_vehicles_for_location_commercial.pluck(:registration_no).join(", ")
+    registrations_nos.empty? ? "None" : registrations_nos
+  end
+
+  def spare_vehicle_registration_nos_for_domestic_vehicles
+    registrations_nos = active_vehicles_for_location_domestic.pluck(:registration_no).join(", ")
+    registrations_nos.empty? ? "None" : registrations_nos
+  end
+
+  def spare_commercial_for_report
+    if location.auto_determine_spare_vehicles
+      spare_vehicle_registration_nos_for_commercial_vehicles
+    else
+      spare_commercial_vehicle_registration_nos
+    end
+  end
+
+  def spare_domestic_for_report
+    if location.auto_determine_spare_vehicles
+      spare_vehicle_registration_nos_for_domestic_vehicles
+    else
+      spare_domestic_vehicle_registration_nos
+    end
+  end
+
+  private
+
+  def active_vehicles_for_location_not_off_road
+    Vehicle.active.where(location_id: location_id).where.not(id: off_road_vehicles)
+  end
+
+  def active_vehicles_for_location_domestic
+    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: true))
+  end
+
+  def active_vehicles_for_location_commercial
+    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: false) + [nil])
+  end
 end

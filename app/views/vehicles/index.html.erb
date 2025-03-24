@@ -15,6 +15,9 @@
         <% sort_link(@query, :location_name, "Location") %>
       <% end %>       
       <% table.with_header small_visible: false do |header| %>
+        <% sort_link(@query, :route_type_description, "Route Type") %>
+      <% end %>
+      <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :hired) %>
       <% end %>      
       <% table.with_header do |header| %>
@@ -32,8 +35,11 @@
             <%= link_to vehicle.notes.to_s.truncate(80), edit_vehicle_path(vehicle), class: "block" %>        
           <% end %>
           <% row.with_cell do %>
-            <%= link_to vehicle.location.name, edit_vehicle_path(vehicle), class: "block" %>
+            <%= link_to vehicle.location_name, edit_vehicle_path(vehicle), class: "block" %>
           <% end %>          
+          <% row.with_cell do %>
+            <%= link_to vehicle.route_type_description || "", edit_vehicle_path(vehicle), class: "block" %>
+          <% end %>
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(vehicle.hired) %>
           <% end %>          

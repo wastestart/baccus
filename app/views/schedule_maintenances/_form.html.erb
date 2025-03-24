@@ -1,5 +1,6 @@
 <%= form_with(model: schedule_maintenance, id: "schedule-maintenance-form", autocomplete: "off") do |form| %>
   <%= tab_hidden_field %>
+  <% location = form.object.location %>
   <%= render Forms::ErrorMessageComponent.new(schedule_maintenance) %>
   <div class="space-y-2 bg-white max-w-4xl px-4 py-2" data-controller="maintenance" 
           data-maintenance-offroad-value="<%= previous_schedule_maintenance.off_road_vehicles.compact %>"
@@ -25,14 +26,25 @@
         <%= render Forms::LabelComponent.new(title: "Off Road Vehicles") %>
         <%= form.select :off_road_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "offroad"}} %>         
       </div>
-      <div class="col-span-4">
-        <%= render Forms::LabelComponent.new(title: "Spare Commercial Vehicles") %>
-        <%= form.select :spare_commercial_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "commercial"}} %>         
-      </div>
-      <div class="col-span-4">
-        <%= render Forms::LabelComponent.new(title: "Spare Domestic Vehicles") %>
-        <%= form.select :spare_domestic_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "domestic"}} %>         
-      </div>
+      <% if location.auto_determine_spare_vehicles %>
+        <div class="col-span-4">
+          <%= render Forms::LabelComponent.new(title: "Spare Commercial Vehicles") %>
+          <p class="text-sm font-semibold text-gray-500"><%= form.object.spare_vehicle_registration_nos_for_commercial_vehicles %></p>
+        </div>
+        <div class="col-span-4">
+          <%= render Forms::LabelComponent.new(title: "Spare Domestic Vehicles") %>
+          <p class="text-sm font-semibold text-gray-500"><%= form.object.spare_vehicle_registration_nos_for_domestic_vehicles %></p>
+        </div>
+      <% else %>
+        <div class="col-span-4">
+          <%= render Forms::LabelComponent.new(title: "Spare Commercial Vehicles") %>
+          <%= form.select :spare_commercial_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "commercial"}} %>         
+        </div>
+        <div class="col-span-4">
+          <%= render Forms::LabelComponent.new(title: "Spare Domestic Vehicles") %>
+          <%= form.select :spare_domestic_vehicles, vehicles_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "domestic"}} %>         
+        </div>
+      <% end %>
       <div class="col-span-4">
         <%= render Forms::LabelComponent.new(title: "Spare Drivers") %>
         <%= form.select :spare_drivers, employees_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: "", "maintenance-target": "driver"}} %>         

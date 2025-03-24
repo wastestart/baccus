@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_24_092610) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -217,6 +217,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.text "default_on_call_notes"
+    t.boolean "auto_determine_spare_vehicles", default: false
   end
 
   create_table "organisations", force: :cascade do |t|
@@ -402,6 +403,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "color"
+    t.boolean "domestic", default: false
   end
 
   create_table "schedule_exceptions", force: :cascade do |t|
@@ -575,7 +577,9 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
     t.boolean "hired"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "route_type_id"
     t.index ["location_id"], name: "index_vehicles_on_location_id"
+    t.index ["route_type_id"], name: "index_vehicles_on_route_type_id"
   end
 
   create_table "versions", force: :cascade do |t|
@@ -668,6 +672,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_10_143616) do
   add_foreign_key "user_schedule_tabs", "schedule_tabs"
   add_foreign_key "user_schedule_tabs", "users"
   add_foreign_key "vehicles", "locations"
+  add_foreign_key "vehicles", "route_types"
 
   create_view "audit_versions", sql_definition: <<-SQL
       SELECT versions.id,
