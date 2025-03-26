@@ -19,10 +19,10 @@ class AutoSaveBuilder < ActionView::Helpers::FormBuilder
   #   super(attribute, collection, value_method, text_method, options, html_options)
   # end
 
-  # def color_field(attribute, options = {})
-  #   merge_data_controller(options)
-  #   super(attribute, options)
-  # end
+  def color_field(attribute, options = {})
+    merge_data_controller(options)
+    super
+  end
 
   # def date_field(attribute, options = {})
   #   merge_data_controller(options)
@@ -71,7 +71,7 @@ class AutoSaveBuilder < ActionView::Helpers::FormBuilder
 
   def number_field(attribute, options = {})
     merge_data_controller(options)
-    super(attribute, options)
+    super
   end
 
   # def password_field(attribute, options = {})
@@ -106,7 +106,7 @@ class AutoSaveBuilder < ActionView::Helpers::FormBuilder
 
   def select(method, choices = nil, options = {}, html_options = {}, &block)
     merge_data_controller(html_options)
-    super(method, choices, options, html_options, &block)
+    super
   end
 
   # def text_area(attribute, options = {})
@@ -121,12 +121,12 @@ class AutoSaveBuilder < ActionView::Helpers::FormBuilder
 
   def text_field(attribute, options = {})
     merge_data_controller(options)
-    super(attribute, options)
+    super
   end
 
   def time_field(attribute, options = {})
     merge_data_controller(options)
-    super(attribute, options)
+    super
   end
 
   # def time_select(attribute, options = {})

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_26_113501) do
+ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -220,6 +220,27 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_113501) do
     t.datetime "updated_at", null: false
     t.text "default_on_call_notes"
     t.boolean "auto_determine_spare_vehicles", default: false
+  end
+
+  create_table "office_rosters", force: :cascade do |t|
+    t.string "name"
+    t.string "name_color", default: "#ffffff"
+    t.string "monday_text"
+    t.string "monday_color", default: "#ffffff"
+    t.string "tuesday_text"
+    t.string "tuesday_color", default: "#ffffff"
+    t.string "wednesday_text"
+    t.string "wednesday_color", default: "#ffffff"
+    t.string "thursday_text"
+    t.string "thursday_color", default: "#ffffff"
+    t.string "friday_text"
+    t.string "friday_color", default: "#ffffff"
+    t.string "saturday_text"
+    t.string "saturday_color", default: "#ffffff"
+    t.string "sunday_text"
+    t.string "sunday_color", default: "#ffffff"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
   end
 
   create_table "organisations", force: :cascade do |t|

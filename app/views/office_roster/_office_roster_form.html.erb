@@ -1,0 +1,82 @@
+  <div class="flex flex-row ">
+    <div class="flex-grow bg-white">
+      <%= form_with(model: office_roster, builder: AutoSaveBuilder, id: dom_id(office_roster), autocomplete: "off") do |form| %>
+        <div class="grid grid-cols-8 bg-white">
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :name, label_class: "sr-only") do |field| %>
+              <% field.with_input_text(placeholder: "Name...", rounded: false) %>
+            <% end %>
+            <%= render Forms::FieldComponent.new(form, :name_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>      
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :monday_text, label: "Monday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Monday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :monday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :tuesday_text, label: "Tuesday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Tuesday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :tuesday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :wednesday_text, label: "Wednesday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Wednesday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :wednesday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :thursday_text, label: "Thursday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Thursday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :thursday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :friday_text, label: "Friday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Friday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :friday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :saturday_text, label: "Saturday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Saturday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :saturday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>
+          <div class="flex items-stretch flex-grow max-w-lg">
+            <%= render Forms::FieldComponent.new(form, :sunday_text, label: "Sunday", label_class: "sr-only") do |field| %>
+              <% field.with_input_text(classes: "", placeholder: "Sunday...", rounded: false) %>
+            <% end %>  
+            <%= render Forms::FieldComponent.new(form, :sunday_color, label: "Color", label_class: "sr-only") do |field| %>
+              <% field.with_input_color(classes: "h-8 w-16", placeholder: "select color...", rounded: false) %>
+            <% end %>
+          </div>    
+          <div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    <div class="w-32">
+      <%= button_to "Delete", office_roster_path(office_roster, redirect: redirect), 
+    method: :delete, 
+    data: { 
+      turbo_confirm: "Are you sure you want to delete this roster?" 
+    }, 
+    class: "px-4 text-red-500 text-sm text-center" %>
+    </div>
+  </div>
