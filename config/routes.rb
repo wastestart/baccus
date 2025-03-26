@@ -131,6 +131,10 @@ Rails.application.routes.draw do
   # Audit Trail
   resources :audit_versions, only: [:index, :show]
 
+  # Office Rosters
+  resources :office_rosters, only: [:index, :update, :create, :destroy]
+  resource :office_roster, only: [:edit], controller: "office_roster"
+
   # bookings
   get "bookings/index"
   namespace :bookings do

@@ -1,0 +1,17 @@
+<%= render "schedules/tabs" %>
+<%= render(IndexContainerComponent.new(title: "Office Roster", new_path: nil, sub_title: "This is the current office roster, use edit button to update or add lines")) do |c| %>
+  <% c.actions do %> 
+    <%= render SecondaryLinkButtonComponent.new(path: edit_office_roster_path(redirect: @redirect), title: "Edit", small: true) unless current_user.read_only %>
+  <% end %>
+
+  <div class="grid grid-cols-8 gap-2 bg-gray-200">
+    <%= render "office_roster/office_roster_header" %>
+
+  </div>
+  <div class="grid grid-cols-8 bg-white-200">
+    <% @office_rosters.each do |office_roster| %>
+      <%= render "office_roster", office_roster: office_roster %>
+    <% end %>
+  </div>
+<% end %>
+

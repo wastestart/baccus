@@ -1,0 +1,2 @@
+class OfficeRoster < ApplicationRecord
+end

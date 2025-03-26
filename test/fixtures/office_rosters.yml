@@ -1,0 +1,35 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  monday_text: MyString
+  monday_color: MyString
+  tuesday_text: MyString
+  tuesday_color: MyString
+  wednesday_text: MyString
+  wednesday_color: MyString
+  thursday_text: MyString
+  thursday_color: MyString
+  friday_text: MyString
+  friday_color: MyString
+  saturday_text: MyString
+  saturday_color: MyString
+  sunday_text: MyString
+  sunday_color: MyString
+
+two:
+  name: MyString
+  monday_text: MyString
+  monday_color: MyString
+  tuesday_text: MyString
+  tuesday_color: MyString
+  wednesday_text: MyString
+  wednesday_color: MyString
+  thursday_text: MyString
+  thursday_color: MyString
+  friday_text: MyString
+  friday_color: MyString
+  saturday_text: MyString
+  saturday_color: MyString
+  sunday_text: MyString
+  sunday_color: MyString

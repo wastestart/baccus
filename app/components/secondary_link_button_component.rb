@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-
 class SecondaryLinkButtonComponent < ApplicationComponent
   private attr_reader :title, :path, :button_classes, :target, :small
 
@@ -23,6 +22,6 @@ class SecondaryLinkButtonComponent < ApplicationComponent
   end
 
   def padding_classes
-    small ? "px-2 py-1" : "px-4 py-3" 
-  end  
+    small ? "px-2 py-1" : "px-4 py-3"
+  end
 end

@@ -29,6 +29,7 @@ class ApplicationController < ActionController::Base
     return if request.fullpath == destroy_user_session_path
     return if request.fullpath.starts_with?(reports_path) && current_user.report_viewer
     return if request.fullpath.starts_with?("/report_section") && current_user.report_viewer
+    return if request.fullpath.starts_with?(office_rosters_path)
 
     redirect_to read_only_schedules_path if current_user.read_only
   end
@@ -40,7 +41,7 @@ class ApplicationController < ActionController::Base
     return if request.fullpath.starts_with?("/report_section")
     return if request.fullpath == destroy_user_session_path
     return if request.fullpath.starts_with?(read_only_schedules_path) && current_user.read_only
-
+    return if request.fullpath.starts_with?(office_rosters_path) && current_user.read_only
     redirect_to reports_path if current_user.report_viewer
   end
 
