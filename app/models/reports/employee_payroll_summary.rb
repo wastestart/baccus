@@ -17,6 +17,7 @@ class Reports::EmployeePayrollSummary < Reports::Base
     query = query.where(location_id: param_location.id) if param_location.present?
     query = query.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
     query = query.where(agency: false) unless param_include_agency(params)
+    query = query.where(timesheet_required: true)
     query = query.order("locations.name ASC, employee_roles.description ASC, employees.payroll_no ASC")
     query.each do |employee|
       hours_summary = employee.hours_summary(param_year, param_month)

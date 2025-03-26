@@ -8,7 +8,9 @@ class EmployeePayrollSummaryTest < ActiveSupport::TestCase
     @employee_two = employees(:two)
     @employee_one.update(default_hours: 8.8)
     @employee_one.update(monthly_bonus: 123.44)
-    Employee.create(last_name: "Carson", first_name: "Tervor", location_id: @employee_one.location_id, employee_role_id: @employee_one.employee_role_id, payroll_no: "123456", active: true)
+    Employee.create(last_name: "Hemming", first_name: "Zach", location_id: @employee_one.location_id, employee_role_id: @employee_one.employee_role_id, payroll_no: "123456", active: true, timesheet_required: true)
+    # this employee is not timesheet required so should not be included in the report
+    Employee.create(last_name: "Robinson", first_name: "Stephen", location_id: @employee_one.location_id, employee_role_id: @employee_one.employee_role_id, payroll_no: "654321", active: true, timesheet_required: false)
     create_schedules_with_driver(@employee_one, @this_month, 4)
     create_schedules_with_driver(@employee_two, @this_month, 0)
 

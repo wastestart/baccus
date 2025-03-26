@@ -11,6 +11,7 @@ class Reports::EmployeeAdjustment < Reports::Base
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
     query = query.where("employees.location_id IN (?)", Current.user.restricted_locations) if Current.user.has_restricted_locations?
     query = query.where("employees.agency = false") unless param_include_agency
+    query = query.where("employees.timesheet_required = true")
     query.order("adjustments.date").each do |adjustment|
       next if adjustment.employee.employment_end_date.present? && adjustment.employee.employment_end_date < adjustment.date
       adjustments << Reports::EmployeeAdjustment.new(id: adjustment.id,
