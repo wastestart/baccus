@@ -63,4 +63,15 @@ class EmployeeTest < ActiveSupport::TestCase
     employee_entitlement_period = EmployeeEntitlementPeriod.find_by(employee: @employee, entitlement_period: @entitlement_period)
     assert_equal 3.5, employee_entitlement_period.annual_holiday_entitlement, "contract 25, prorate % 0 = 0 + 3.5 extra"
   end
+
+  test "compact_restricted_route_types" do
+    @employee.update(restricted_route_types: [1, 2, 2, 3])
+    assert_equal [1, 2, 3], @employee.restricted_route_types
+
+    @employee.update(restricted_route_types: [nil])
+    assert_equal [], @employee.restricted_route_types
+
+    @employee.update(restricted_route_types: [1, nil, 2, nil, 3])
+    assert_equal [1, 2, 3], @employee.restricted_route_types
+  end
 end

@@ -12,6 +12,7 @@ class Reports::EmployeeTimeLog < Reports::Base
     query = query.where("employees.location_id = ?", param_location.id) if param_location.present?
     query = query.where("employees.location_id IN (?)", Current.user.restricted_locations) if Current.user.has_restricted_locations?
     query = query.where("employees.agency = false") unless param_include_agency
+    query = query.where("employees.timesheet_required = true")
     query = query.where("duty_types.working = true")
     query = query.limit(100) if preview
     query.order("time_logs.date").each do |time_log_entry|
@@ -39,6 +40,7 @@ class Reports::EmployeeTimeLog < Reports::Base
     absences = absences.where(location_id: param_location.id) if param_location.present?
     absences = absences.where(location_id: Current.user.restricted_locations) if Current.user.has_restricted_locations?
     absences = absences.where("agency = false") unless param_include_agency
+    absences = absences.where("timesheet_required = true")
     absences = absences.limit(100) if preview
     absences.each do |absence|
       next if absence.absence_date.wday == 0

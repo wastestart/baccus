@@ -14,6 +14,7 @@ class Employee < ApplicationRecord
   has_person_name
   validates :name, presence: true
 
+  before_save :compact_restricted_route_types
   before_save :set_annual_holiday_entitlement
   after_commit :schedule_update_employee_entitlement_used_days, on: [:update]
 
@@ -121,6 +122,10 @@ class Employee < ApplicationRecord
   end
 
   private
+
+  def compact_restricted_route_types
+    self.restricted_route_types = restricted_route_types.compact.uniq
+  end
 
   def set_annual_holiday_entitlement
     self.annual_holiday_entitlement = contract_holiday_days.to_d + employee_extra_entitlements.select { |ex| ex._destroy == false }.sum(&:days).to_d
