@@ -1,4 +1,4 @@
-<div class="flex min-h-0 flex-1 flex-col border-r border-gray-200 bg-white">
+<div class="flex sm:h-[calc(100vh-66px)] flex-col justify-between border-r border-gray-200 bg-white">
   <nav class="mt-5 flex-1 space-y-1 bg-white px-2 flex-grow">
     <%= render MenuLinkComponent.new(title: "Calendar", path: calendar_index_path) do |c| %>
       <%= c.icon_path do %>
@@ -121,7 +121,7 @@
   <div class="flex flex-shrink-0 border-t border-gray-200 p-2">
     <%= link_to destroy_user_session_path, class:"group block w-full flex-shrink-0", method: :delete, data: { turbo_method: :delete } do %>
       <div class="flex items-center">
-        <div class="ml-3">
+        <div class="ml-3 mt-2">
           <p class="text-sm font-medium text-gray-700 group-hover:text-gray-900">Log Out</p>
         </div>
       </div>
