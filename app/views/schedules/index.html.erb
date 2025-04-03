@@ -90,7 +90,7 @@
                 <% end %>     
               <% end %>
               <% unless @hidden_columns.include?("regular_driver") %>
-                <% table.with_header tight: false, toggle: true, toggle_initial_state: reverse_toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) do |header| %>
+                <% table.with_header tight: false, toggle: false do |header| %>
                   Regular Driver
                 <% end %>     
               <% end %>              

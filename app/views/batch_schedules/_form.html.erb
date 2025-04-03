@@ -1,7 +1,8 @@
 <%= form_for :new_batch_schedule, url: batch_schedule_path, id: "planned-absence-form", autocomplete: "off" do |form| %>
   <%= tab_hidden_field %>
+  <%= form.hidden_field :open, value: open %>
   <div class="space-y-6 bg-white max-w-4xl px-4 py-2">
-    <div class="grid grid-cols-3 gap-4">         
+    <div class="grid grid-cols-4 gap-4">         
       <div>
         <%= render(Forms::SymbolFieldInputComponent.new(form, label: "Location")) do |c| %>
           <%= c.input do %>
@@ -9,6 +10,13 @@
           <% end %>
         <% end %>         
       </div>  
+      <div>
+        <%= render(Forms::SymbolFieldInputComponent.new(form, label: "Route Type")) do |c| %>
+          <%= c.input do %>
+            <%= form.select(:route_type_id, route_types_for_select(), {selected: nil, include_blank: true}, {class: default_input_css, required: current_user.require_route_type_schedule_create}) %>
+          <% end %>
+        <% end %>         
+      </div>        
       <div>
         <%= render(Forms::SymbolFieldInputComponent.new(form, label: "Start Date")) do |c| %>
           <%= c.input do %>

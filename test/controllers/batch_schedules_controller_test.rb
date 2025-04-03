@@ -85,6 +85,17 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
     assert_equal @start, start_date
     end_date = assigns(:end_date)
     assert_equal @start + 1.weeks, end_date
+
+    get new_batch_schedule_path(params: {date: @start, end_date: @start, location_id: nil, open: "plan_occurrences"})
+    assert_response :success
+    location_id = assigns(:location_id)
+    assert_nil location_id
+    start_date = assigns(:start_date)
+    assert_equal @start, start_date
+    end_date = assigns(:end_date)
+    assert_equal @start, end_date
+    open = assigns(:open)
+    assert_equal "plan_occurrences", open
   end
 
   test "should enqueue jobs to create schedules" do
@@ -111,6 +122,42 @@ class BatchSchedulesControllerTest < ActionDispatch::IntegrationTest
           end
         end
       end
+    end
+  end
+
+  test "should enqueue jobs to create schedules - route type restricted" do
+    # the create should create first date straight away remove these created in set up for other tests
+    assert_difference("Schedule.count", -2) do
+      @schedule_1.destroy
+      @schedule_2.destroy
+    end
+    sign_in @sarah
+    location = locations(:one)
+    start = @start
+
+    assert_enqueued_with(job: CreateSchedulesFromPlanOccurrencesJob, args: [start + 1.days, location.id.to_s, route_types(:one).id.to_s]) do
+      assert_difference("Schedule.count", 1) do
+        post batch_schedule_path(params: {new_batch_schedule: {start_date: start, end_date: start + 1.days, location_id: location.id, route_type_id: route_types(:one).id}})
+      end
+    end
+
+    assert_difference("Schedule.count", 1) do
+      post batch_schedule_path(params: {new_batch_schedule: {start_date: start, end_date: start, location_id: location.id, route_type_id: route_types(:two).id}})
+    end
+  end
+
+  test "should enqueue jobs to create schedules - route type restricted -all" do
+    # the create should create first date straight away remove these created in set up for other tests
+    assert_difference("Schedule.count", -2) do
+      @schedule_1.destroy
+      @schedule_2.destroy
+    end
+    sign_in @sarah
+    location = locations(:one)
+    route_type_ids = [route_types(:one).id, route_types(:two).id]
+
+    assert_difference("Schedule.count", 2) do
+      CreateSchedulesFromPlanOccurrencesJob.perform_now(@start, location.id, route_type_ids)
     end
   end
 end
