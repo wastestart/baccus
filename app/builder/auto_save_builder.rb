@@ -1,8 +1,8 @@
 class AutoSaveBuilder < ActionView::Helpers::FormBuilder
-  # def check_box(attribute, options = {})
-  #   merge_data_controller(options)
-  #   super(attribute, options)
-  # end
+  def check_box(attribute, options = {})
+    merge_data_controller(options)
+    super
+  end
 
   # def collection_check_boxes(attribute, collection, value_method, text_method, options = {}, html_options = {}, &block)
   #   merge_data_controller(html_options)

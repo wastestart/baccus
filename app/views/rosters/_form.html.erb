@@ -1,0 +1,22 @@
+<%= form_with(model: roster, builder: AutoSaveBuilder, id: dom_id(roster), autocomplete: "off") do |form| %>
+  <div class="space-y-6 bg-white max-w-2xl">
+    <div class="grid grid-cols-8 gap-4">
+      <div class="col-span-4">
+        <%= render Forms::FieldComponent.new(form, :description) do |field| %>
+          <% field.with_input_text(placeholder: "Description...") %>
+        <% end %>
+      </div>
+      <div class="col-span-2">
+        <%= render Forms::FieldComponent.new(form, :position, ) do |field| %>
+          <% field.with_input_number %>
+        <% end %>
+      </div>
+      <div class="mt-4 space-y-2 mx-2" >
+        <%= render Forms::CheckboxInputComponent.new(form, :show) %>    
+      </div>   
+      <div class="px-2 mt-4 space-y-2 mx-2" >
+        <%= render Forms::CheckboxInputComponent.new(form, :active) %>    
+      </div>   
+    </div>
+  </div>
+<% end %>

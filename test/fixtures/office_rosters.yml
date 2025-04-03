@@ -1,6 +1,7 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
+  roster: one
   name: MyString
   monday_text: MyString
   monday_color: MyString
@@ -18,6 +19,7 @@ one:
   sunday_color: MyString
 
 two:
+  roster: two
   name: MyString
   monday_text: MyString
   monday_color: MyString

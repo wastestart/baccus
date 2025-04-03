@@ -12,15 +12,15 @@
           <nav class="md:flex md:space-x-8 md:py-2" aria-label="Global">
             <% if request.fullpath.starts_with?(read_only_schedules_path) %>
               <%= link_to "Schedules", read_only_schedules_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
-              <%= link_to "Office Rosters", office_rosters_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>              
+              <%= link_to "Office Rosters", shown_rosters_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>              
               <%= link_to "Reports", reports_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.report_viewer %>
-            <% elsif request.fullpath.starts_with?(office_rosters_path) %>
+            <% elsif request.fullpath.starts_with?(shown_rosters_path) %>
               <%= link_to "Schedules", read_only_schedules_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.read_only %>
-              <%= link_to "Office Rosters", office_rosters_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
+              <%= link_to "Office Rosters", shown_rosters_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
               <%= link_to "Reports", reports_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.report_viewer %>
             <% else %>
               <%= link_to "Schedules", read_only_schedules_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.read_only %>
-              <%= link_to "Office Rosters", office_rosters_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.read_only %>      
+              <%= link_to "Office Rosters", shown_rosters_path, class: "text-gray-900 hover:bg-gray-50 hover:text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" if current_user.read_only %>      
               <%= link_to "Reports", reports_path, class: "bg-gray-100 text-gray-900 inline-flex items-center rounded-md py-2 px-3 text-sm font-medium" %>
             <% end %>
           </nav>   

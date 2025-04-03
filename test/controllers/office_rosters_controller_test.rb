@@ -5,20 +5,15 @@ class OfficeRostersControllerTest < ActionDispatch::IntegrationTest
     @office_roster = office_rosters(:one)
     @bob = users(:bob)
     sign_in @bob
-  end
-
-  test "should get index" do
-    get office_rosters_path
-    assert_response :success
-    assert_not_nil assigns(:office_rosters)
+    @redirect = "weekly"
   end
 
   test "should create office_roster" do
     assert_difference("OfficeRoster.count") do
-      post office_rosters_url
+      post office_rosters_url(roster_id: @office_roster.roster.id, redirect: @redirect)
     end
 
-    assert_redirected_to edit_office_roster_path
+    assert_redirected_to edit_roster_path(@office_roster.roster, redirect: @redirect)
     assert_equal "Office roster created successfully", flash[:notice]
   end
 
@@ -31,7 +26,7 @@ class OfficeRostersControllerTest < ActionDispatch::IntegrationTest
       }
     }
 
-    assert_redirected_to office_rosters_path
+    assert_redirected_to shown_rosters_path
     assert_equal "Office roster updated successfully", flash[:notice]
     @office_roster.reload
     assert_equal "Updated Name", @office_roster.name
@@ -49,10 +44,10 @@ class OfficeRostersControllerTest < ActionDispatch::IntegrationTest
 
   test "should destroy office_roster" do
     assert_difference("OfficeRoster.count", -1) do
-      delete office_roster_url(@office_roster)
+      delete office_roster_url(@office_roster, redirect: @redirect)
     end
 
-    assert_redirected_to edit_office_roster_path
+    assert_redirected_to edit_roster_path(@office_roster.roster, redirect: @redirect)
     assert_equal "Office roster deleted successfully", flash[:notice]
   end
 end
