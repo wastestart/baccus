@@ -2,7 +2,7 @@
   <div class="bg-white w-full">
     <div class="flex">
       <%= render Forms::LabelComponent.new(title: "Helper B", classes: "sr-only") %>
-      <%= form.select :helper_b_id, employees_for_select(form.object.helper_b_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, { style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}, onchange: "this.form.requestSubmit()"} %>                                                          
+      <%= form.select :helper_b_id, employees_for_select(form.object.helper_b_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), {include_blank: true}, { style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: "", slim_add_to_body_value: true}, onchange: "this.form.requestSubmit()"} %>                                                          
       <%= link_to schedule_helper_b_path(schedule.id), class: "pt-1" do %>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
