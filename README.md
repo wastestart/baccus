@@ -157,3 +157,29 @@ You will be prompted for the password for the database user. You can get this fr
 This will restore the data and database to state from backup, if you have undeployed changes you may need to run a db migrate again just to apply database changes ```bundle exec rails db:migrate db:seed```
 
 You could consider changing passwords to avoid confusion between production and test. 
+
+
+## Useful Log Commands 
+
+### Logs between two times
+
+```journalctl << Get Value From Hatchbox>> --since "2025-04-01 12:27:53" --until "2025-04-01 12:27:55" ```
+
+### Logs since ago minutes 
+
+```journalctl << Get Value From Hatchbox>> --since "-60min" ```
+
+### Logs since ago with Grep can grep 
+
+```journalctl << Get Value From Hatchbox>> --since "-60min" | grep "FATAL" ```
+
+### Other useful Grep search terms 
+
+```grep "Error"```
+
+```grep "POST"```
+
+```grep "PATCH"```
+
+```grep "500 Internal Server"```
+

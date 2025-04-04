@@ -1,18 +1,19 @@
+# This is called when the user clicks Create Schedules... from the Plan Occurrences page and the schedules page
 class BatchSchedulesController < ApplicationController
   include ScheduleConcern
   before_action :authenticate_user!
 
   def new
     @start_date = params[:date].present? ? Date.parse(params[:date]) : Date.today + 1.days
-    @end_date = @start_date + 1.weeks
+    @end_date = params[:end_date].present? ? Date.parse(params[:end_date]) : @start_date + 1.weeks
     @location_id = params[:location_id].present? ? params[:location_id] : nil
+    @open = params[:open].present? ? params[:open] : "schedules"
   end
 
   def edit
     @date = params[:date].present? ? Date.parse(params[:date]) : Date.today
     location_ids = location_ids_param
     route_type_ids = route_type_ids_param
-
     @locations = Location.where(id: location_ids)
     @route_types = RouteType.where(id: route_type_ids)
     query = Schedule.eager_load(:vehicle, :waste_type, :driver, :helper_a, :helper_b, :helper_c, plan_occurrence: [plan: :waste_type]).where(date: @date, active: true)
@@ -24,6 +25,7 @@ class BatchSchedulesController < ApplicationController
   end
 
   def create
+    open = params[:new_batch_schedule][:open].present? ? params[:new_batch_schedule][:open] : "schedules"
     start_date = Date.parse(params[:new_batch_schedule][:start_date])
     end_date = Date.parse(params[:new_batch_schedule][:end_date])
     location_ids = params[:new_batch_schedule][:location_id]
@@ -40,7 +42,11 @@ class BatchSchedulesController < ApplicationController
       end
     end
 
-    redirect_to with_tab_param(schedules_path(params: {query: {date_eq: start_date}}))
+    if open == "plan_occurrences"
+      redirect_to plan_occurrences_path
+    else
+      redirect_to with_tab_param(schedules_path(params: {query: {date_eq: start_date}}))
+    end
   end
 
   private

@@ -1,3 +1,8 @@
+# frozen_string_literal: true
+
+# This is called when the user clicks Create Schedules for Date from schedules page
+# Create schedules for a single date on plan occurrences page now uses the new batch schedule form
+
 class PlanOccurrences::SchedulesController < ApplicationController
   include ScheduleConcern
   before_action :authenticate_user!

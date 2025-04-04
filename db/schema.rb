@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_03_151527) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -241,6 +241,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
     t.string "sunday_color", default: "#ffffff"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "roster_id", null: false
+    t.index ["roster_id"], name: "index_office_rosters_on_roster_id"
   end
 
   create_table "organisations", force: :cascade do |t|
@@ -421,6 +423,15 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
     t.string "page_size"
   end
 
+  create_table "rosters", force: :cascade do |t|
+    t.string "description"
+    t.integer "position"
+    t.boolean "show", default: true
+    t.boolean "active", default: true
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "route_types", force: :cascade do |t|
     t.string "description"
     t.boolean "active", default: true
@@ -587,6 +598,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
     t.boolean "report_viewer", default: false
     t.boolean "employee_only", default: false
     t.integer "restricted_locations", default: [], array: true
+    t.boolean "require_route_type_schedule_create", default: true
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["invitation_token"], name: "index_users_on_invitation_token", unique: true
     t.index ["invited_by_id"], name: "index_users_on_invited_by_id"
@@ -645,6 +657,7 @@ ActiveRecord::Schema[7.0].define(version: 2025_03_26_124129) do
   add_foreign_key "holiday_requests", "users", column: "handled_by_id"
   add_foreign_key "holiday_warn_levels", "employee_roles"
   add_foreign_key "holiday_warn_levels", "locations"
+  add_foreign_key "office_rosters", "rosters"
   add_foreign_key "organisations", "duty_types", column: "trainee_duty_type_id"
   add_foreign_key "organisations", "duty_types", column: "working_duty_type_id"
   add_foreign_key "organisations", "employee_roles", column: "driver_employee_role_id"

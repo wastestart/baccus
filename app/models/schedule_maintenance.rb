@@ -57,10 +57,14 @@ class ScheduleMaintenance < ApplicationRecord
   end
 
   def active_vehicles_for_location_domestic
-    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: true))
+    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: true)).where.not(id: allocated_vehicles)
   end
 
   def active_vehicles_for_location_commercial
-    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: false) + [nil])
+    active_vehicles_for_location_not_off_road.where(route_type_id: RouteType.where(domestic: false) + [nil]).where.not(id: allocated_vehicles)
+  end
+
+  def allocated_vehicles
+    Schedule.where(date: date).where.not(vehicle_id: nil).pluck(:vehicle_id)
   end
 end

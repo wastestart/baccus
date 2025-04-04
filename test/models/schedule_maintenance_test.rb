@@ -16,7 +16,7 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
       route_type: @route_type_commercial,
       active: true
     )
-    Vehicle.create!(
+    vehicle2 = Vehicle.create!(
       location: @location,
       registration_no: "COM002",
       route_type: @route_type_commercial,
@@ -44,6 +44,18 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     vehicle1.update(active: false)
 
     assert_equal "COM002", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles
+
+    Schedule.create!(
+      route_type: @route_type_commercial,
+      waste_type: waste_types(:one),
+      date: Time.zone.today,
+      vehicle: vehicle2,
+      location: @location
+    )
+
+    assert_equal "None", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles, "one is inactive and two is on schedule"
+
+    assert_equal "DOME1", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles
   end
 
   test "returns 'None' when no active commercial vehicles are available" do
@@ -58,7 +70,7 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
       route_type: @route_type_domestic,
       active: true
     )
-    Vehicle.create!(
+    vehicle2 = Vehicle.create!(
       location: @location,
       registration_no: "DOM002",
       route_type: @route_type_domestic,
@@ -86,6 +98,18 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     vehicle1.update(active: false)
 
     assert_equal "DOM002", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles
+
+    Schedule.create!(
+      route_type: @route_type_commercial, # deliberately put dom vehicle on commercial schedule still should be unavailable
+      waste_type: waste_types(:one),
+      date: Time.zone.today,
+      vehicle: vehicle2,
+      location: @location
+    )
+
+    assert_equal "None", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles, "one is inactive and two is on schedule"
+
+    assert_equal "COM001", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles
   end
 
   test "returns 'None' when no active domestic vehicles are available" do

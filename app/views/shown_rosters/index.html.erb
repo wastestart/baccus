@@ -1,0 +1,38 @@
+<% unless current_user.read_only %>
+  <%= render "schedules/tabs" unless @redirect == "weekly" %>
+  <%= render "schedules/weekly/tabs" if @redirect == "weekly" %>
+<% end %>
+<%= render(IndexContainerComponent.new(title: "Shown Rosters", embedded: true)) do |c| %>
+  <% c.actions do %> 
+    <%= render SecondaryLinkButtonComponent.new(path: rosters_path(redirect: @redirect), title: "Edit", small: true) unless current_user.read_only %>
+  <% end %>
+
+  <div class="mx-4">
+    <div data-controller="tabs" data-tabs-active-tab="-mb-px border-l border-t border-r rounded-t">
+      <ul class="list-reset flex border-b">
+        <% @rosters.each_with_index do |roster, index| %>
+          <% if index == 0 %>
+            <li class="-mb-px mr-1" data-tabs-target="tab" data-action="click->tabs#change:prevent">
+              <a class="bg-white inline-block py-2 px-4 text-blue-500 hover:text-blue-700 font-semibold no-underline" href="#"><%= roster.description %></a>
+            </li>
+          <% else %>
+            <li class="-mb-px mr-1" data-tabs-target="tab" data-action="click->tabs#change:prevent">
+              <a class="bg-white inline-block py-2 px-4 text-blue-500 hover:text-blue-700 font-semibold no-underline" href="#"><%= roster.description %></a>
+            </li>
+          <% end %>
+        <% end %>
+      </ul>
+
+      <% @rosters.each_with_index do |roster, index| %>
+        <div class="hidden py-4 px-4 border-l border-b border-r" data-tabs-target="panel">
+          <div class="grid grid-cols-8 bg-white-200">
+            <% roster.office_rosters.order(:name).each do |office_roster| %>
+              <%= render "office_roster", office_roster: office_roster %>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div> 
+  </div>
+<% end %>
+

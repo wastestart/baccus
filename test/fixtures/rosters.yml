@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  description: MyString
+  show: true
+  active: true
+  position: 1
+
+two:
+  description: MyString
+  show: false
+  active: false
+  position: 2

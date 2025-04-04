@@ -1,9 +1,11 @@
-
 <% sub_title = "You can edit the office roster here use the add line button to add a new line" %>
 <%= render(FormContainerComponent.new(title: "Office Roster", sub_title: sub_title)) do %>
-  <div class="flex flex-1 justify-between md:px-0 mb-2 ">
+  
+  <%= render "form", roster: @roster %>
+  <hr class="my-2">
+  <div class="flex flex-1 justify-between md:px-0 mb-2">
     <div class="flex items-center">
-      <%= button_to "Add Line", office_rosters_path(redirect: @redirect), class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
+      <%= button_to "Add Line", office_rosters_path(roster_id: @roster.id, redirect: @redirect), class: "inline-flex items-center rounded-full border border-transparent bg-indigo-100 px-2.5 py-1.5 text-xs font-medium text-indigo-700 hover:bg-indigo-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2" %>
     </div>
   </div>      
     
@@ -15,13 +17,12 @@
     </div>
     <div class="bg-gray-200 w-32"></div>
   </div>
-  <% @office_rosters.each do |office_roster| %>
+  <% @roster.office_rosters.order(:name).each do |office_roster| %>
     <%= render "office_roster_form", office_roster: office_roster, redirect: @redirect %>
   <% end %>
   <div class="bg-white py-3 flex justify-between max-w-lg">
     <div> 
-      <%= render Forms::ButtonCancelComponent.new(office_rosters_path(redirect: @redirect), "Close") %>         
+      <%= render Forms::ButtonCancelComponent.new(rosters_path(redirect: @redirect), "Close") %>         
     </div>
   </div>   
 <% end %>
-
