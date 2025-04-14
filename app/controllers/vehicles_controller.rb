@@ -4,7 +4,7 @@ class VehiclesController < ApplicationController
 
   # GET /vehicles or /vehicles.json
   def index
-    @query, page = ransack_query(Vehicle.includes(:location, :route_type), "name asc", {active_eq: 1})
+    @query, page = ransack_query(Vehicle.includes(:location), "name asc", {active_eq: 1})
 
     @pagy, @vehicles = pagy(@query.result, page: page)
   end
@@ -55,6 +55,6 @@ class VehiclesController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def vehicle_params
-    params.require(:vehicle).permit(:registration_no, :notes, :location_id, :active, :hired, :route_type_id)
+    params.require(:vehicle).permit(:registration_no, :notes, :location_id, :active, :hired, restricted_route_types: [])
   end
 end

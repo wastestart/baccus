@@ -83,7 +83,7 @@
         <%= form.select :helper_c_id, employees_for_select(form.object.helper_c_id), {include_blank: true}, {style: "font-size:14px", multiple: false, data: {controller: 'slim', slim_placeholder_value: ""}} %>  
       </div>     
       <div class="mt-2 space-y-2 col-span-2" >
-        <%= render Forms::CheckboxInputComponent.new(form, :no_employee_type_restriction) %>    
+        <%= render Forms::CheckboxInputComponent.new(form, :no_employee_type_restriction, label: "No Type Restriction") %>    
       </div>                                                
     </div>
   </div>

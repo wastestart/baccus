@@ -15,7 +15,7 @@
         <% sort_link(@query, :location_name, "Location") %>
       <% end %>       
       <% table.with_header small_visible: false do |header| %>
-        <% sort_link(@query, :route_type_description, "Route Type") %>
+       <%= "Restricted Route Types" %>
       <% end %>
       <% table.with_header small_visible: false do |header| %>
         <% sort_link(@query, :hired) %>
@@ -38,7 +38,7 @@
             <%= link_to vehicle.location_name, edit_vehicle_path(vehicle), class: "block" %>
           <% end %>          
           <% row.with_cell do %>
-            <%= link_to vehicle.route_type_description || "", edit_vehicle_path(vehicle), class: "block" %>
+            <%= link_to vehicle.restricted_route_type_descriptions || "", edit_vehicle_path(vehicle), class: "block" %>
           <% end %>
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(vehicle.hired) %>

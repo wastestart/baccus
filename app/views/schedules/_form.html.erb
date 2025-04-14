@@ -43,7 +43,7 @@
       </div>
       <div class="" >
         <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle") do |field| %>
-          <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true) %>
+          <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), include_blank: true) %>
         <% end %>
       </div>            
       <div class="">
@@ -95,7 +95,7 @@
         <% end %>   
       </div>
       <div class="mt-6 space-y-2" >
-        <%= render Forms::CheckboxInputComponent.new(form, :no_employee_type_restriction) %>    
+        <%= render Forms::CheckboxInputComponent.new(form, :no_employee_type_restriction, label: "No Type Restriction") %>    
       </div> 
       <div>
       </div>      

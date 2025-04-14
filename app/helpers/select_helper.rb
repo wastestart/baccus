@@ -56,9 +56,10 @@ module SelectHelper
     RouteType.where(active: true).or(RouteType.where(id: selected)).order(:description).map { |route_type| [route_type.description, route_type.id] }
   end
 
-  def vehicles_for_select(selected = nil)
+  def vehicles_for_select(selected = nil, restrict_to_route_types: false, route_type_id: nil)
     vehicle = Vehicle.where(active: true)
     vehicle = vehicle.where(location_id: current_user.restricted_locations) if current_user.has_restricted_locations?
+    vehicle = vehicle.where("restricted_route_types = '{}' OR ? = ANY(restricted_route_types)", route_type_id) if restrict_to_route_types && route_type_id.present?
     vehicle.or(Vehicle.where(id: selected)).order(:registration_no).map { |vehicle| [vehicle.registration_no, vehicle.id] }
   end
 

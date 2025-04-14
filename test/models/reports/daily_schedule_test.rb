@@ -33,11 +33,11 @@ class DailyScheduleTest < ActiveSupport::TestCase
     rows, _footers = Reports::DailySchedule.run(params)
     assert_equal 2, rows.count
 
-    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_one.id, @route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_one.id.to_s, @route_type_two.id.to_s], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
     rows, _footers = Reports::DailySchedule.run(params)
     assert_equal 2, rows.count
 
-    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_two.id], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
+    params = {report_parameters: {location_id: nil, route_type_id: [@route_type_two.id.to_s], start_date: Time.zone.today, end_date: Time.zone.today + 1.days}}
     rows, _footers = Reports::DailySchedule.run(params)
     assert_equal 0, rows.count
 

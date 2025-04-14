@@ -107,17 +107,17 @@
         </div>
         <div data-toggle-target='toggleable' class="relative <%= toggle_class(User::SCHEDULE_ABSENCE_TOGGLE) %> md:ml-2 w-96 flex-shrink-0 overflow-y-auto border-t md:border-t-0 md:border-l border-gray-200 divide-y-2 divide-dashed">
           <div class="mb-4">
-            <%= turbo_frame_tag "day_planned_absences", src: with_tab_param(planned_absences_days_path(params: {date: @query.date_eq, location_id: @query.location_id_eq, tab: params[:tab] })), loading: "lazy" do %>
+            <%= turbo_frame_tag "day_planned_absences", src: with_tab_param(planned_absences_days_path(params: {date: @query.date_eq, location_id: @filtered_locations, tab: params[:tab] })), loading: "lazy" do %>
               <p class="text-lg font-semibold text-green-900">loading</p>
             <% end %>
           </div>
           <div>
-            <%= turbo_frame_tag "day_adjustments", src: with_tab_param(adjustments_days_path(params: {date: @query.date_eq, location_id: @query.location_id_eq, tab: params[:tab] })), loading: "lazy" do %>
+            <%= turbo_frame_tag "day_adjustments", src: with_tab_param(adjustments_days_path(params: {date: @query.date_eq, location_id: @filtered_locations, tab: params[:tab] })), loading: "lazy" do %>
               <p class="text-lg font-semibold text-green-900">loading</p>
             <% end %>        
           </div>
           <div>
-            <%= turbo_frame_tag "unallocated_employees", src: with_tab_param(unallocated_employees_path(params: {date: @query.date_eq, location_id: @query.location_id_eq, tab: params[:tab] })), data: {controller: :refresh, refresh_interval_value: @refresh_interval} do %>
+            <%= turbo_frame_tag "unallocated_employees", src: with_tab_param(unallocated_employees_path(params: {date: @query.date_eq, location_id: @filtered_locations, tab: params[:tab], route_type_ids: @filtered_route_types })), data: {controller: :refresh, refresh_interval_value: @refresh_interval} do %>
               <p class="text-lg font-semibold text-green-900">loading</p>
             <% end %>        
           </div>        

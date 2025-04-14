@@ -40,6 +40,8 @@ class Reports::DailySchedule < Reports::Base
       unless footers.any? { |f| f[:name] == schedule_date }
         query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ? and planned_absences.active = true", schedule.date, schedule.date)
         query = query.where("employees.location_id in (?)", location_ids) if location_ids.present?
+
+        query = query.where("employees.restricted_route_types = '{}' OR restricted_route_types && ARRAY[?]::integer[]", route_type_ids) if route_type_ids.present?
         planned_absences = query.order("employees.last_name ASC, employees.first_name ASC")
         absences_names = planned_absences.map { |pa| "#{pa.employee.name} <i>(#{pa.duty_type.description})</i>" }.join(", ")
         schedule_maintenance = ScheduleMaintenance.where(date: schedule.date, location_id: schedule.location_id).first
