@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.0].define(version: 2025_04_03_151527) do
+ActiveRecord::Schema[7.0].define(version: 2025_04_14_080230) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
@@ -614,9 +614,8 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_151527) do
     t.boolean "hired"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.bigint "route_type_id"
+    t.integer "restricted_route_types", default: [], array: true
     t.index ["location_id"], name: "index_vehicles_on_location_id"
-    t.index ["route_type_id"], name: "index_vehicles_on_route_type_id"
   end
 
   create_table "versions", force: :cascade do |t|
@@ -710,7 +709,6 @@ ActiveRecord::Schema[7.0].define(version: 2025_04_03_151527) do
   add_foreign_key "user_schedule_tabs", "schedule_tabs"
   add_foreign_key "user_schedule_tabs", "users"
   add_foreign_key "vehicles", "locations"
-  add_foreign_key "vehicles", "route_types"
 
   create_view "audit_versions", sql_definition: <<-SQL
       SELECT versions.id,

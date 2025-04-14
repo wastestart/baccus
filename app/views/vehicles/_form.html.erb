@@ -13,9 +13,8 @@
         <% end %>
       </div>   
       <div class="col-span-2">
-        <%= render Forms::FieldComponent.new(form, :route_type_id, label: "Route Type") do |field| %>
-          <% field.with_input_select(options: route_types_for_select(form.object.route_type_id), include_blank: true) %>
-        <% end %>
+        <%= render Forms::LabelComponent.new(title: "Restricted Route Types") %>
+        <%= form.select :restricted_route_types, route_types_for_select, {include_blank: false}, {style: "font-size:14px", multiple: true, data: {controller: 'slim', slim_placeholder_value: ""}} %>   
       </div>
               
       <div class="col-span-2" >

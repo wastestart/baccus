@@ -44,12 +44,12 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
   test "should create vehicle with route type" do
     sign_in @bob
     assert_difference("Vehicle.count") do
-      post vehicles_path, params: {vehicle: {active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, route_type_id: route_types(:one).id, notes: @vehicle.notes, registration_no: "brand new registration"}}
+      post vehicles_path, params: {vehicle: {active: @vehicle.active, hired: @vehicle.hired, location_id: @vehicle.location_id, restricted_route_types: [route_types(:one).id], notes: @vehicle.notes, registration_no: "brand new registration"}}
     end
 
     assert_redirected_to vehicles_path
     vehicle = Vehicle.last
-    assert_equal route_types(:one).id, vehicle.route_type_id
+    assert_equal [route_types(:one).id], vehicle.restricted_route_types
   end
 
   test "should not create vehicle" do
@@ -71,13 +71,13 @@ class VehiclesControllerTest < ActionDispatch::IntegrationTest
     sign_in @bob
     old_active = @vehicle.active
     old_hired = @vehicle.hired
-    patch vehicle_path(@vehicle), params: {vehicle: {active: !@vehicle.active, hired: !@vehicle.hired, location_id: @vehicle.location_id, route_type_id: route_types(:one).id, notes: "new notes", registration_no: "new registration_no"}}
+    patch vehicle_path(@vehicle), params: {vehicle: {active: !@vehicle.active, hired: !@vehicle.hired, location_id: @vehicle.location_id, restricted_route_types: [route_types(:one).id], notes: "new notes", registration_no: "new registration_no"}}
     assert_redirected_to vehicles_path
     @vehicle.reload
     assert_not_equal old_active, @vehicle.active
     assert_not_equal old_hired, @vehicle.hired
     assert_equal "new notes", @vehicle.notes
     assert_equal "new registration_no", @vehicle.registration_no
-    assert_equal route_types(:one).id, @vehicle.route_type_id
+    assert_equal [route_types(:one).id], @vehicle.restricted_route_types
   end
 end

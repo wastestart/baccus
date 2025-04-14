@@ -2,7 +2,7 @@
   <div class="bg-white w-full">
     <div class="flex">
       <%= render Forms::FieldComponent.new(form, :vehicle_id, label: "Vehicle", label_class: "sr-only") do |field| %>
-        <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id), include_blank: true, onchange: "this.form.requestSubmit()", data: {controller: "autofocus"}) %>
+        <% field.with_input_select(options: vehicles_for_select(form.object.vehicle_id, restrict_to_route_types: form.object.restrict_to_route_types?, route_type_id: form.object.route_type_id), include_blank: true, onchange: "this.form.requestSubmit()", data: {controller: "autofocus"}) %>
       <% end %>                                         
       <%= link_to schedule_vehicle_path(schedule.id), class: "pt-1" do %>
         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-4 h-4">

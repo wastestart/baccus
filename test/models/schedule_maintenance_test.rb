@@ -13,19 +13,19 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     vehicle1 = Vehicle.create!(
       location: @location,
       registration_no: "COM001",
-      route_type: @route_type_commercial,
+      restricted_route_types: [@route_type_commercial.id],
       active: true
     )
     vehicle2 = Vehicle.create!(
       location: @location,
       registration_no: "COM002",
-      route_type: @route_type_commercial,
+      restricted_route_types: [@route_type_commercial.id],
       active: true
     )
-    Vehicle.create!(
+    vehciledom = Vehicle.create!(
       location: @location,
       registration_no: "DOME1",
-      route_type: @route_type_domestic,
+      restricted_route_types: [@route_type_domestic.id],
       active: true
     )
 
@@ -33,7 +33,7 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     off_road = Vehicle.create!(
       location: @location,
       registration_no: "OFF001",
-      route_type: @route_type_commercial,
+      restricted_route_types: [@route_type_commercial.id],
       active: true
     )
 
@@ -56,6 +56,16 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     assert_equal "None", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles, "one is inactive and two is on schedule"
 
     assert_equal "DOME1", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles
+
+    vehciledom.update(restricted_route_types: [@route_type_commercial.id, @route_type_domestic.id])
+
+    assert_equal "DOME1", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles
+    assert_equal "DOME1", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles
+
+    vehciledom.update(restricted_route_types: [])
+
+    assert_equal "DOME1", @schedule_maintenance.spare_vehicle_registration_nos_for_commercial_vehicles
+    assert_equal "None", @schedule_maintenance.spare_vehicle_registration_nos_for_domestic_vehicles
   end
 
   test "returns 'None' when no active commercial vehicles are available" do
@@ -67,19 +77,19 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     vehicle1 = Vehicle.create!(
       location: @location,
       registration_no: "DOM001",
-      route_type: @route_type_domestic,
+      restricted_route_types: [@route_type_domestic.id],
       active: true
     )
     vehicle2 = Vehicle.create!(
       location: @location,
       registration_no: "DOM002",
-      route_type: @route_type_domestic,
+      restricted_route_types: [@route_type_domestic.id],
       active: true
     )
     Vehicle.create!(
       location: @location,
       registration_no: "COM001",
-      route_type: @route_type_commercial,
+      restricted_route_types: [@route_type_commercial.id],
       active: true
     )
 
@@ -87,7 +97,7 @@ class ScheduleMaintenanceTest < ActiveSupport::TestCase
     off_road = Vehicle.create!(
       location: @location,
       registration_no: "OFF002",
-      route_type: @route_type_domestic,
+      restricted_route_types: [@route_type_domestic.id],
       active: true
     )
 
