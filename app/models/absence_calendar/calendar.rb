@@ -1,9 +1,9 @@
 class AbsenceCalendar::Calendar < BaseCalendar
-  attr_accessor :weeks_absences, :absences
+  attr_accessor :weeks_absences, :absences, :route_type_id
 
-  def initialize(year, month, location_id: nil, restricted_locations: [])
-    super
-
+  def initialize(year, month, location_id: nil, restricted_locations: [], route_type_id: nil)
+    super(year, month, location_id: location_id, restricted_locations: restricted_locations)
+    @route_type_id = route_type_id
     set_absences
     build_week_absences
   end
@@ -55,6 +55,7 @@ class AbsenceCalendar::Calendar < BaseCalendar
     query = PlannedAbsence.eager_load(:employee, :duty_type).where("start_date <= ? AND end_date >= ?", last_date, first_date).where(active: true)
     query = query.where("employees.location_id = ?", location_id) if location_id.present? && location_id != 0
     query = query.where("employees.location_id IN (?)", restricted_locations) if restricted_locations.compact.any?
+    query = query.where("? = ANY(employees.restricted_route_types)", route_type_id) if route_type_id.present? && route_type_id != 0
     @absences = query.order(:start_date)
   end
 end

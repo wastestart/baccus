@@ -11,6 +11,7 @@ module CalendarConcern
     key = search_hash_key("location_id")
     year_key = search_hash_key("year")
     month_key = search_hash_key("month")
+    route_type_key = search_hash_key("route_type_id")
 
     location_id = if params.has_key?(:location_id)
       params[:location_id].to_i
@@ -18,6 +19,13 @@ module CalendarConcern
       current_user.index_searches[key].to_i
     end
     current_user.index_searches.update(key => location_id)
+
+    route_type_id = if params.has_key?(:route_type_id)
+      params[:route_type_id].to_i
+    else
+      current_user.index_searches[route_type_key].to_i
+    end
+    current_user.index_searches.update(route_type_key => route_type_id)
 
     param_year = params[:date][:year].to_i if params[:date].present?
     param_month = params[:date][:month].to_i if params[:date].present?
@@ -27,7 +35,7 @@ module CalendarConcern
     current_user.index_searches.update(month_key => param_month) if param_month.present?
     month = param_month || Time.zone.today.month
     year = param_year || Time.zone.today.year
-    return year, month, location_id
+    [year, month, location_id, route_type_id]
   end
 
   private
