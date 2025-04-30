@@ -33,14 +33,19 @@
         <% sort_link(@query, :employment_end_date, "End Date") %>
       <% end %>         
       <% table.with_header do |header| %>
-        <% sort_link(@query, :timesheet_required, "Timesheet?") %>
+        <% sort_link(@query, :timesheet_required, "T/S?") %>
       <% end %>           
       <% table.with_header do |header| %>
         <% sort_link(@query, :include_saturday_as_workday, "Sat?") %>
-      <% end %>          
+      <% end %>   
       <% table.with_header do |header| %>
         <% sort_link(@query, :active) %>
-      <% end %>    
+      <% end %>             
+      <% if current_user.show_route_type_on_employee %>
+        <% table.with_header do |header| %>
+          <%= "Route Types" %>
+        <% end %>     
+      <% end %>
       <% table.with_header align: :right do %>
         <span class="relative"><span class="sr-only">Actions</span></span>
       <% end %>
@@ -78,10 +83,15 @@
           <% end %>            
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.include_saturday_as_workday) %>
-          <% end %>                     
+          <% end %>   
           <% row.with_cell do %>
             <%= render Tables::CheckboxCellComponent.new(employee.active) %>
-          <% end %>        
+          <% end %>             
+          <% if current_user.show_route_type_on_employee %>
+            <% row.with_cell do %>
+              <%= link_to employee.restricted_route_type_descriptions, employee_path(employee), class: "block" %>     
+            <% end %>
+          <% end %>
           <% row.with_cell align: :right do %>
             <%= render LinkComponent.new("Open", employee_path(employee), data: { turbo_frame: :_top }) %>
           <% end %>
