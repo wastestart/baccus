@@ -1,6 +1,6 @@
 class Reports::DailySchedule < Reports::Base
   include ActiveModel::Model
-  attr_accessor :id, :schedule_date, :name, :waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c
+  attr_accessor :id, :schedule_date, :name, :waste_type, :vehicle, :driver, :helper_a, :helper_b, :helper_c, :start, :tipping
 
   def self.run(params)
     footers = []
@@ -30,6 +30,8 @@ class Reports::DailySchedule < Reports::Base
       rows << Reports::DailySchedule.new(id: schedule.id,
         schedule_date: schedule_date,
         name: schedule.name,
+        start: schedule.start_description,
+        tipping: schedule.tipping_description,
         vehicle: schedule.vehicle&.registration_no,
         driver: schedule.driver&.name,
         helper_a: schedule.helper_a&.name,
