@@ -233,3 +233,18 @@ Report.find(9).update(position: 9) # Time Log Exceptions
 Report.find(10).update(position: 10) # Overlapping Time
 Report.find(12).update(position: 11) # Absences vs Adjustments
 Report.find(6).update(position: 12) # Upcoming Absences
+
+# Schedule Worksheet - Update
+schedule_worksheet_section = ReportSection.find_by(id: 5, report_id: 3)
+
+schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,driver,helper_a,helper_b,helper_c",
+  headers: "Route, Waste, Vehicle, Start, Driver, Helper A, Helper B, Helper C",
+  group_field: "schedule_date",
+  widths: [100, 80, 80, 80, 100, 100, 100, 100])
+
+large_schedule_worksheet_section = ReportSection.find_by(id: 6, report_id: 4)
+
+large_schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,driver,helper_a,helper_b,helper_c",
+  headers: "Route, Waste, Vehicle, Start, Driver, Helper A, Helper B, Helper C",
+  group_field: "schedule_date",
+  widths: [100, 80, 80, 80, 100, 100, 100, 100])
