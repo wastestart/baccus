@@ -40,6 +40,8 @@ export default class extends Controller {
       this.notesTarget.value = cellNotes ? cellNotes : "";
       this.toggleFocusBorder(false); // remove focus border from previous cell
       this.cellTarget = clickedElement.closest("td");
+      this.linkTarget = clickedElement.closest("[data-note-highlight]");
+      console.log("linkTarget", this.linkTarget)
       this.toggleFocusBorder(true);
     }
     else {
@@ -76,10 +78,24 @@ export default class extends Controller {
     if (this.highlightTarget.checked) {
       console.log("highlight applied", this.cellTarget)
       this.cellTarget.classList.add("bg-yellow-200");
+      if (this.linkTarget) {
+        if (this.cellTarget.dataset.cellNotes === "") {
+          this.linkTarget.classList.remove("after:content-['📝']")
+          this.linkTarget.classList.remove("after:ml-1")
+        }
+        else {
+          this.linkTarget.classList.add("after:content-['📝']")
+          this.linkTarget.classList.add("after:ml-1")
+        }
+      }
     }
     else {
       console.log("highlight cleared", this.cellTarget)
       this.cellTarget.classList.remove("bg-yellow-200");
+      if (this.linkTarget) {
+        this.linkTarget.classList.remove("after:content-['📝']")
+        this.linkTarget.classList.remove("after:ml-1")
+      }
     }
 
     this.hideMenu(event);

@@ -2,9 +2,10 @@
 <% table.with_row(row_id: schedule.id, broadcastable: true) do |row| %>   
   <% row.with_cell small_visible: false, tight: false do %>
     <%= schedule.position %>        
-  <% end %>          
+  <% end %>      
+  <% highlight_after_context_schedule = highlight_after_context(schedule, "name") %>
   <% row.with_cell primary: true, tight: false, background_class: highlight_background_class(schedule, "name"), cell_id: "name", highlight: highlight_value(schedule, "name"), notes: notes_value(schedule, "name"), id: "name_#{schedule.id}" do %>
-    <%= link_to schedule.name, with_tab_param(edit_schedule_path(schedule)), class: "block text-blue-800", data: { action: "click->modal#open", turbo_stream: "" } %> 
+    <%= link_to schedule.name, with_tab_param(edit_schedule_path(schedule)), class: "block text-blue-800 #{highlight_after_context_schedule}", data: { action: "click->modal#open", turbo_stream: "", note_highlight: "true" } %> 
   <% end %>
   <% unless @hidden_columns.include?("waste_type_id") %>
     <% row.with_cell small_visible: false, tight: false do %>
@@ -34,7 +35,7 @@
   <% end %>
   <% unless @hidden_columns.include?("helper_c_id") %>
     <% row.with_cell small_visible: false, tight: false, background_class: highlight_background_class(schedule, "helper_c_id"), cell_id: "helper_c_id", highlight: highlight_value(schedule, "helper_c_id"), notes: notes_value(schedule, "helper_c_id") do %>
-      <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees %>      
+      <%= render "schedules/helper_c/helper", schedule: schedule, double_booked_employees: double_booked_employees%>      
     <% end %>   
   <% end %>
   <% unless @hidden_columns.include?("helper_number") %>

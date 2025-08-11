@@ -237,14 +237,14 @@ Report.find(6).update(position: 12) # Upcoming Absences
 # Schedule Worksheet - Update
 schedule_worksheet_section = ReportSection.find_by(id: 5, report_id: 3)
 
-schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,driver,helper_a,helper_b,helper_c",
-  headers: "Route, Waste, Vehicle, Start, Driver, Helper A, Helper B, Helper C",
+schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,tipping,driver,helper_a,helper_b,helper_c",
+  headers: "Route, Waste, Vehicle, Start, Tipping, Driver, Helper A, Helper B, Helper C",
   group_field: "schedule_date",
-  widths: [100, 80, 80, 80, 100, 100, 100, 100])
+  widths: [90, 65, 65, 85, 85, 95, 95, 95, 95])
 
 large_schedule_worksheet_section = ReportSection.find_by(id: 6, report_id: 4)
 
-large_schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,driver,helper_a,helper_b,helper_c",
-  headers: "Route, Waste, Vehicle, Start, Driver, Helper A, Helper B, Helper C",
+large_schedule_worksheet_section.update(fields: "name,waste_type,vehicle,start,tipping,driver,helper_a,helper_b,helper_c",
+  headers: "Route, Waste, Vehicle, Start, Tipping, Driver, Helper A, Helper B, Helper C",
   group_field: "schedule_date",
-  widths: [100, 80, 80, 80, 100, 100, 100, 100])
+  widths: [90, 65, 65, 85, 85, 95, 95, 95, 95])

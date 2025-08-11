@@ -1,3 +1,2 @@
-<%= turbo_frame_tag "#{dom_id(@schedule)}_helper_b_edit" do %>
-  <%= render "schedules/helper_b/helper", schedule: @schedule, double_booked_employees: @double_booked_employees %>
-<% end %>
+
+<%= render "schedules/helper_b/helper", schedule: @schedule, double_booked_employees: @double_booked_employees %>
