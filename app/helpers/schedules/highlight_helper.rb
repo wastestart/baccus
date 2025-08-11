@@ -16,4 +16,10 @@ module Schedules::HighlightHelper
     return "" if highlight.nil?
     highlight["notes"]
   end
+
+  def highlight_after_context(schedule, cell)
+    notes = notes_value(schedule, cell)
+    return "" if notes.blank?
+    "after:content-['📝'] after:ml-1"
+  end
 end
